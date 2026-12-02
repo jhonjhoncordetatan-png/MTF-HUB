@@ -1,0 +1,3478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nordic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0E14" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MTF Hub" />
+  <title>MTF Hub — Multi-Timeframe Command Center</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root, [data-theme="nordic"] {
+      --bg-canvas: #0B0E14;
+      --bg-card: #151A23;
+      --bg-card-elev: #1C2330;
+      --bg-input: #10141C;
+      --glass-bg: rgba(21, 26, 35, 0.72);
+      --glass-dock: rgba(24, 30, 42, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-spec: rgba(255, 255, 255, 0.16);
+      --hairline: rgba(255, 255, 255, 0.07);
+      --text-primary: #F3F6FA;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --bull: #10B981;
+      --bull-soft: rgba(16, 185, 129, 0.14);
+      --bear: #F43F5E;
+      --bear-soft: rgba(244, 63, 94, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.52);
+      --fade-bottom: linear-gradient(to top, rgba(11, 14, 20, 0.96) 15%, rgba(11, 14, 20, 0) 100%);
+    }
+
+    [data-theme="oled"] {
+      --bg-canvas: #000000;
+      --bg-card: #0D1016;
+      --bg-card-elev: #151922;
+      --bg-input: #080A0E;
+      --glass-bg: rgba(14, 17, 24, 0.76);
+      --glass-dock: rgba(18, 22, 30, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-spec: rgba(255, 255, 255, 0.18);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --text-primary: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --fade-bottom: linear-gradient(to top, rgba(0, 0, 0, 0.96) 15%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    [data-theme="daylight"] {
+      --bg-canvas: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-card-elev: #F8FAFC;
+      --bg-input: #EFEFF4;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-dock: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-spec: rgba(255, 255, 255, 0.85);
+      --hairline: rgba(15, 23, 42, 0.08);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #0284C7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --bull: #059669;
+      --bull-soft: rgba(5, 150, 105, 0.12);
+      --bear: #E11D48;
+      --bear-soft: rgba(225, 29, 72, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --fade-bottom: linear-gradient(to top, rgba(242, 242, 247, 0.96) 15%, rgba(242, 242, 247, 0) 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      overscroll-behavior-y: contain;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    svg.ico {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    svg.ico-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Sticky iOS Liquid Glass Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 0.5px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+
+    .top-header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .status-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-pill-btn.demo-mode {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.34);
+      color: var(--amber);
+    }
+
+    .status-pill-btn.live-mode {
+      background: var(--bull-soft);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: var(--bull);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .circle-glass-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .circle-glass-btn:active {
+      transform: scale(0.92);
+    }
+
+    .circle-glass-btn.active-filter {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Status Popover Menu */
+    .popover-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+    }
+    .popover-backdrop.open {
+      display: block;
+    }
+    .status-popover {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 54px);
+      left: max(16px, calc(50vw - 340px));
+      width: 252px;
+      z-index: 85;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      border-radius: 18px;
+      padding: 6px;
+      display: none;
+      transform-origin: top left;
+      animation: popIn 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .status-popover.open {
+      display: block;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .pop-item:hover, .pop-item:active {
+      background: var(--hairline);
+    }
+    .pop-divider {
+      height: 0.5px;
+      background: var(--hairline);
+      margin: 4px 8px;
+    }
+
+    /* Main Workspace Container */
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 104px);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeTab 0.2s ease;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active Filter Banner */
+    .filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 0.5px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .filter-banner.show {
+      display: flex;
+    }
+    .filter-clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* Progressive-Disclosure iOS Scanner Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scan-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 0.5px solid var(--hairline);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.2s ease;
+      position: relative;
+    }
+    .scan-card:active {
+      transform: scale(0.985);
+    }
+    .scan-card.aplus-long {
+      border-color: rgba(16, 185, 129, 0.42);
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.07);
+    }
+    .scan-card.aplus-short {
+      border-color: rgba(244, 63, 94, 0.42);
+      box-shadow: 0 6px 24px rgba(244, 63, 94, 0.07);
+    }
+
+    .card-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sym-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sym-name {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .price-col {
+      text-align: right;
+    }
+    .price-val {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .chg-val {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .txt-bull { color: var(--bull); }
+    .txt-bear { color: var(--bear); }
+    .txt-amber { color: var(--amber); }
+    .txt-accent { color: var(--accent); }
+    .txt-muted { color: var(--text-muted); }
+
+    .card-row-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 13px;
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .grade-pill.bull {
+      background: var(--bull-soft);
+      color: var(--bull);
+    }
+    .grade-pill.bear {
+      background: var(--bear-soft);
+      color: var(--bear);
+    }
+    .grade-pill.neutral {
+      background: var(--bg-card-elev);
+      color: var(--text-secondary);
+    }
+
+    /* 5 Slim Timeframe Alignment Bars */
+    .tf-bars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tf-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .tf-bar {
+      width: 24px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--hairline);
+    }
+    .tf-bar.bull { background: var(--bull); }
+    .tf-bar.bear { background: var(--bear); }
+    .tf-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-row-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .foot-levels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rr-tag {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-card-elev);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    /* Bottom Edge Fade + 3-Circle iOS Liquid Glass Floating Dock */
+    .bottom-fade-mask {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(env(safe-area-inset-bottom, 0px) + 88px);
+      background: var(--fade-bottom);
+      pointer-events: none;
+      z-index: 55;
+    }
+
+    .liquid-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .liquid-dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-dock);
+      backdrop-filter: blur(24px) saturate(195%);
+      -webkit-backdrop-filter: blur(24px) saturate(195%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+    }
+
+    .dock-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 0.5px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .dock-btn span {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .dock-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 4px 14px rgba(56, 189, 248, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .dock-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--bull);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-badge.show {
+      display: inline-flex;
+    }
+
+    /* Spotlight Search Overlay (Image 2 Inspired) */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 20px;
+    }
+    .spotlight-backdrop.open {
+      display: flex;
+    }
+
+    .spotlight-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      border-radius: 22px;
+      overflow: hidden;
+      animation: popIn 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .spotlight-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 0.5px solid var(--hairline);
+    }
+
+    .spotlight-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 16px;
+      outline: none;
+    }
+    .spotlight-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .spot-clear-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--hairline);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .spotlight-body {
+      padding: 14px 16px 16px;
+      max-height: 68vh;
+      overflow-y: auto;
+    }
+
+    .spot-sec-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hint-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hint-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .spot-res-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .spot-res-item:hover, .spot-res-item:active {
+      background: var(--hairline);
+    }
+
+    /* Native iOS Slide-Up Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .ios-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      background: var(--bg-canvas);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      display: flex;
+      flex-direction: column;
+      animation: sheetUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-grabber-wrap {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sheet-grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .sheet-header {
+      padding: 6px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--hairline);
+      flex-shrink: 0;
+    }
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-content {
+      padding: 16px 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
+      overflow-y: auto;
+    }
+
+    /* Apple Inset Grouped Sections */
+    .ios-group-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 16px 6px 7px;
+    }
+    .ios-group-label:first-child {
+      margin-top: 2px;
+    }
+
+    .ios-group {
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 0.5px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .ios-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 0.5px solid var(--hairline);
+      font-size: 14px;
+    }
+    .ios-row:last-child {
+      border-bottom: none;
+    }
+    .ios-row-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ios-input, .ios-select {
+      background: var(--bg-input);
+      border: 0.5px solid var(--hairline);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      outline: none;
+      text-align: right;
+      max-width: 190px;
+    }
+    .ios-input.full {
+      max-width: 100%;
+      width: 100%;
+      text-align: left;
+    }
+
+    /* iOS Pill Switch */
+    .ios-switch {
+      position: relative;
+      width: 46px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--hairline);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: 0.22s;
+    }
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      width: 23px;
+      height: 23px;
+      left: 2px;
+      top: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background: var(--bull);
+    }
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(19px);
+    }
+
+    /* Segmented Control */
+    .segmented-ctrl {
+      display: flex;
+      background: var(--bg-card);
+      padding: 3px;
+      border-radius: 12px;
+      border: 0.5px solid var(--hairline);
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .seg-btn.active {
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    /* Buttons & Grids */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.15s;
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-bull {
+      background: var(--bull);
+      border-color: var(--bull);
+      color: #fff;
+    }
+    .btn-bear {
+      background: var(--bear);
+      border-color: var(--bear);
+      color: #fff;
+    }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131F;
+      font-weight: 700;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 480px) {
+      .kpi-grid.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .kpi-box {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Detail Chart Canvas & 4-Pillar Grid */
+    .chart-wrap {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+    .chart-tf-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tf-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tf-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    canvas.price-canvas {
+      width: 100%;
+      height: 225px;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .pillar-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+    .pillar-hdr {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pillar-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .pillar-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .sr-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .sr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      font-size: 12px;
+    }
+    .sr-bell {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 2px;
+      cursor: pointer;
+      display: inline-flex;
+    }
+    .sr-bell.armed {
+      color: var(--amber);
+    }
+
+    /* Lock Vault Overlay */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg-canvas);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lock-screen.open {
+      display: flex;
+    }
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-secondary);
+    }
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      gap: 14px;
+    }
+    .pin-key {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pin-key.sm-txt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 62px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 250;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .toast-box.show {
+      display: inline-flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <!-- PIN Vault Lock Screen -->
+  <div id="lockScreen" class="lock-screen">
+    <svg class="ico" style="width:36px;height:36px;color:var(--accent)" viewBox="0 0 24 24">
+      <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </svg>
+    <div style="font-size:19px;font-weight:700;margin-top:12px">MTF Hub Locked</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-top:4px">Enter your 4-digit local PIN or launch Demo</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pressPin('1')">1</button>
+      <button class="pin-key" onclick="pressPin('2')">2</button>
+      <button class="pin-key" onclick="pressPin('3')">3</button>
+      <button class="pin-key" onclick="pressPin('4')">4</button>
+      <button class="pin-key" onclick="pressPin('5')">5</button>
+      <button class="pin-key" onclick="pressPin('6')">6</button>
+      <button class="pin-key" onclick="pressPin('7')">7</button>
+      <button class="pin-key" onclick="pressPin('8')">8</button>
+      <button class="pin-key" onclick="pressPin('9')">9</button>
+      <button class="pin-key" style="font-size:13px" onclick="pressPin('CLR')">CLR</button>
+      <button class="pin-key" onclick="pressPin('0')">0</button>
+      <button class="pin-key sm-txt" onclick="unlockDemoQuick()">DEMO</button>
+    </div>
+  </div>
+
+  <!-- Sticky Decluttered iOS Top Header -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <button id="statusPillBtn" class="status-pill-btn demo-mode" onclick="toggleStatusPopover()">
+        <span class="status-dot"></span>
+        <span id="statusPillText">MTF HUB · Demo</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
+      <div class="header-actions">
+        <button id="topSearchBtn" class="circle-glass-btn" title="Search (/)" onclick="openSpotlight()">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+        </button>
+        <button class="circle-glass-btn" title="Controls" onclick="openSheet('controlsSheet')">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+        </button>
+        <button class="circle-glass-btn" title="Settings" onclick="openSheet('settingsSheet')">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Title Liquid Glass Popover -->
+  <div id="popoverBackdrop" class="popover-backdrop" onclick="closeStatusPopover()"></div>
+  <div id="statusPopover" class="status-popover">
+    <button class="pop-item" onclick="switchMarketMode('crypto')">
+      <span>Crypto Market</span>
+      <span id="popCheckCrypto" class="txt-accent">●</span>
+    </button>
+    <button class="pop-item" onclick="switchMarketMode('stocks')">
+      <span>US Stocks Market</span>
+      <span id="popCheckStocks" class="txt-muted"></span>
+    </button>
+    <div class="pop-divider"></div>
+    <button class="pop-item" onclick="toggleDemoQuick()">
+      <span>Demo Test Mode</span>
+      <span id="popDemoState" class="txt-amber" style="font-weight:700">ON</span>
+    </button>
+    <button class="pop-item" onclick="closeStatusPopover(); scanAllAssets(true)">
+      <span>Rescan All Timeframes</span>
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+    </button>
+    <div class="pop-divider"></div>
+    <button class="pop-item" onclick="closeStatusPopover(); triggerManualLock()">
+      <span>Lock Screen</span>
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="app-main">
+    <!-- TAB 1: SCANNER -->
+    <section id="tab-scan" class="tab-pane active">
+      <div id="activeFilterBanner" class="filter-banner">
+        <span id="activeFilterText">Filtered: A+ Setups</span>
+        <button class="filter-clear-btn" onclick="clearScannerFilter()">Reset</button>
+      </div>
+      <div id="scannerCardsContainer" class="cards-list"></div>
+    </section>
+
+    <!-- TAB 2: REPORT, RISK CALC & REPLAY LAB -->
+    <section id="tab-report" class="tab-pane">
+      <div class="segmented-ctrl">
+        <button class="seg-btn active" id="segBtnReport" onclick="switchLabSub('report')">Report & History</button>
+        <button class="seg-btn" id="segBtnRisk" onclick="switchLabSub('risk')">Risk Calc</button>
+        <button class="seg-btn" id="segBtnReplay" onclick="switchLabSub('replay')">Backtest & Replay</button>
+      </div>
+
+      <!-- Subview 1: Forward-Test Report -->
+      <div id="labSub-report">
+        <div class="kpi-grid cols-4" id="reportKpiGrid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 2px">
+          <span style="font-size:13px;font-weight:700;color:var(--text-secondary)">Forward-Test Ledger (MAE / MFE)</span>
+          <div style="display:flex;gap:8px">
+            <button class="btn" style="padding:6px 10px;font-size:12px" onclick="exportReportPng()">Export PNG</button>
+            <button class="btn" style="padding:6px 10px;font-size:12px" onclick="clearForwardHistory()">Clear</button>
+          </div>
+        </div>
+        <div id="forwardLedgerList" class="cards-list"></div>
+      </div>
+
+      <!-- Subview 2: Standalone Risk & Position Size Calculator -->
+      <div id="labSub-risk" style="display:none">
+        <div class="ios-group-label">Position Sizing Inputs</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <span>Account Balance ($)</span>
+            <input type="number" id="rcBalance" class="ios-input tabular" value="10000" oninput="calcStandaloneRisk()" />
+          </div>
+          <div class="ios-row">
+            <span>Risk per Trade (%)</span>
+            <input type="number" id="rcRiskPct" class="ios-input tabular" step="0.1" value="1.0" oninput="calcStandaloneRisk()" />
+          </div>
+          <div class="ios-row">
+            <span>Leverage (x)</span>
+            <input type="number" id="rcLeverage" class="ios-input tabular" step="1" value="5" oninput="calcStandaloneRisk()" />
+          </div>
+          <div class="ios-row">
+            <span>Entry Price</span>
+            <input type="number" id="rcEntry" class="ios-input tabular" step="any" value="95000" oninput="calcStandaloneRisk()" />
+          </div>
+          <div class="ios-row">
+            <span>Stop-Loss Price</span>
+            <input type="number" id="rcStop" class="ios-input tabular" step="any" value="93800" oninput="calcStandaloneRisk()" />
+          </div>
+          <div class="ios-row">
+            <span>Target R:R Ratio</span>
+            <input type="number" id="rcRR" class="ios-input tabular" step="0.5" value="2.0" oninput="calcStandaloneRisk()" />
+          </div>
+        </div>
+        <div class="ios-group-label">Calculated Execution Plan</div>
+        <div class="kpi-grid" id="rcOutputGrid"></div>
+      </div>
+
+      <!-- Subview 3: Strategy Backtest & Layer 2 Bar-by-Bar Replay -->
+      <div id="labSub-replay" style="display:none">
+        <div class="chart-wrap">
+          <div class="chart-tf-bar">
+            <div style="display:flex;gap:6px;align-items:center">
+              <select id="replaySymSelect" class="ios-select" style="text-align:left;padding:5px 8px" onchange="initReplaySession()"></select>
+              <span class="rr-tag tabular" id="replayBarCounter">Bar 40 / 80</span>
+            </div>
+            <button class="btn" style="padding:5px 10px;font-size:12px" onclick="runStrategyBacktest()">Run Full Backtest</button>
+          </div>
+          <canvas id="replayCanvas" class="price-canvas"></canvas>
+          <div style="display:flex;gap:6px;justify-content:space-between;margin-top:10px;flex-wrap:wrap">
+            <div style="display:flex;gap:6px">
+              <button class="btn" style="padding:7px 10px" onclick="replayReset()" title="Reset">|&lt;</button>
+              <button class="btn" style="padding:7px 10px" onclick="replayStep(-1)" title="Prev Bar">&lt; Prev</button>
+              <button class="btn btn-accent" id="replayPlayBtn" style="padding:7px 12px" onclick="replayTogglePlay()">Play</button>
+              <button class="btn" style="padding:7px 10px" onclick="replayStep(1)" title="Next Bar">Next &gt;</button>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-bull" style="padding:7px 10px" onclick="replayTrade('LONG')">Sim Buy</button>
+              <button class="btn btn-bear" style="padding:7px 10px" onclick="replayTrade('SHORT')">Sim Sell</button>
+              <button class="btn" style="padding:7px 10px" onclick="replayClosePos()">Flat</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid cols-4" id="replayStatsGrid"></div>
+
+        <div class="ios-group-label">Layer 2 Replay Structure (Horizontal S/R)</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <input type="number" id="replayLevelInput" class="ios-input full tabular" placeholder="Draw horizontal S/R price on replay..." step="any" />
+            <button class="btn" onclick="addReplaySR()">+ Line</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIGNALS, $10K PAPER LEDGER & APPS -->
+    <section id="tab-apps" class="tab-pane">
+      <div class="ios-group-label">Practice Sandbox ($10,000 Paper Equity)</div>
+      <div class="kpi-grid cols-4" id="paperKpiGrid"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 2px">
+        <span style="font-size:13px;font-weight:700;color:var(--text-secondary)">Open & Recent Paper Positions</span>
+        <button class="btn" style="padding:6px 10px;font-size:12px" onclick="resetPaperAccount()">Reset $10,000</button>
+      </div>
+      <div id="paperPositionsList" class="cards-list" style="margin-bottom:18px"></div>
+
+      <div class="ios-group-label">Armed Layer 2 Price Alerts & A+ Feed</div>
+      <div id="alertsFeedList" class="cards-list" style="margin-bottom:18px"></div>
+
+      <div class="ios-group-label">1-Tap Pro Platform Launcher</div>
+      <div class="kpi-grid" id="appLauncherGrid"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Fade + 3-Circle iOS Liquid Glass Floating Dock -->
+  <div class="bottom-fade-mask"></div>
+  <nav class="liquid-dock-wrap" aria-label="Primary Navigation">
+    <div class="liquid-dock">
+      <button class="dock-btn active" id="dock-scan" onclick="switchTab('scan')">
+        <span class="dock-badge" id="aplusDockBadge">0</span>
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Scan</span>
+      </button>
+      <button class="dock-btn" id="dock-report" onclick="switchTab('report')">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Report</span>
+      </button>
+      <button class="dock-btn" id="dock-apps" onclick="switchTab('apps')">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Apps</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Two-Stage Spotlight Search Overlay -->
+  <div id="spotlightBackdrop" class="spotlight-backdrop" onclick="if(event.target===this) closeSpotlight()">
+    <div class="spotlight-card">
+      <div class="spotlight-input-row">
+        <svg class="ico txt-muted" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+        <input type="text" id="spotlightInput" class="spotlight-input" placeholder="What are you looking for?" autocomplete="off" oninput="renderSpotlightBody()" />
+        <button class="spot-clear-btn" onclick="handleSpotClearOrClose()" title="Clear or Close">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="spotlight-body" id="spotlightBody"></div>
+    </div>
+  </div>
+
+  <!-- SHEET 1: Interactive Detail Chart + 4-Pillar + Layer 2 S/R + Inline Sizing -->
+  <div id="detailSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('detailSheet')">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-title" id="detSymTitle">BTC/USDT</div>
+          <div style="font-size:12px;color:var(--text-muted)" id="detSubInfo">OKX · Live Confluence</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="circle-glass-btn" title="Share Setup" onclick="openShareSheet()">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <button class="circle-glass-btn" onclick="closeSheet('detailSheet')">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-content">
+        <div class="chart-wrap">
+          <div class="chart-tf-bar">
+            <div id="detTfButtons">
+              <button class="tf-btn" onclick="setDetailTf('1m')">1m</button>
+              <button class="tf-btn" onclick="setDetailTf('5m')">5m</button>
+              <button class="tf-btn active" onclick="setDetailTf('15m')">15m</button>
+              <button class="tf-btn" onclick="setDetailTf('1h')">1h</button>
+              <button class="tf-btn" onclick="setDetailTf('4h')">4h</button>
+            </div>
+            <span class="rr-tag tabular" id="detLivePriceBadge">$0.00</span>
+          </div>
+          <canvas id="detailCanvas" class="price-canvas"></canvas>
+        </div>
+
+        <!-- Layer 1: 4 Non-Overlapping Indicator Pillars -->
+        <div class="ios-group-label">Layer 1 · 4-Pillar Indicator Confluence</div>
+        <div class="pillars-grid" id="detPillarsGrid"></div>
+
+        <!-- Layer 2: Chart Structure (Auto & Custom S/R + Price Alerts) -->
+        <div class="ios-group-label">Layer 2 · Structure Levels & Bell Alerts</div>
+        <div class="ios-group" style="padding:12px;margin-bottom:14px">
+          <div style="display:flex;gap:8px">
+            <input type="number" id="customSrInput" class="ios-input full tabular" placeholder="Add horizontal S/R price level..." step="any" />
+            <button class="btn" onclick="addCustomSRLevel()">+ Level</button>
+          </div>
+          <div id="detSrChips" class="sr-chip-list"></div>
+        </div>
+
+        <!-- Inline Risk & Position Sizing -->
+        <div class="ios-group-label">Execution Levels & Inline Position Size</div>
+        <div class="kpi-grid cols-4" id="detSizingGrid"></div>
+
+        <!-- Action Buttons -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+          <button class="btn btn-bull" onclick="executePaperTrade('LONG')">Paper Long</button>
+          <button class="btn btn-bear" onclick="executePaperTrade('SHORT')">Paper Short</button>
+          <button class="btn" onclick="trackSetupForward()">Track Report</button>
+        </div>
+
+        <!-- Deep Links -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="detDeepLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 2: Quick Controls Drawer -->
+  <div id="controlsSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('controlsSheet')">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Scanner Controls</span>
+        <button class="circle-glass-btn" onclick="closeSheet('controlsSheet')">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-content">
+        <div class="ios-group-label">Live Mode & Simulation</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <div>
+              <div>Demo Test Mode</div>
+              <div class="ios-row-sub">Simulate live ticks & setups offline or off-hours</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="ctrlDemoToggle" onchange="setDemoMode(this.checked)" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>30s Auto-Scan Loop</div>
+              <div class="ios-row-sub">Continuously refresh multi-timeframe confluence</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="ctrlAutoScanToggle" onchange="toggleAutoScan(this.checked)" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <span>Trigger Sample A+ Signal</span>
+            <button class="btn btn-accent" style="padding:7px 12px" onclick="forceDemoAPlus()">+ Force Demo A+</button>
+          </div>
+        </div>
+
+        <div class="ios-group-label">Watchlist Management</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <input type="text" id="addSymbolInput" class="ios-input full" placeholder="Add symbol (e.g. DOGE, AVAX, AMD)..." />
+            <button class="btn" onclick="addWatchlistSymbol()">Add</button>
+          </div>
+          <div class="ios-row" style="flex-wrap:wrap;gap:6px" id="watchlistChipsRow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 3: Apple-Style Inset Grouped Settings -->
+  <div id="settingsSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('settingsSheet')">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Settings</span>
+        <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
+      </div>
+      <div class="sheet-content">
+        <div class="ios-group-label">Data Feeds (No Exchange Secret Needed)</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <div>
+              <div>Crypto Exchange</div>
+              <div class="ios-row-sub">Public REST & candle stream</div>
+            </div>
+            <select id="setExchange" class="ios-select">
+              <option value="okx">OKX (v5 Public)</option>
+              <option value="bybit">Bybit (v5 Public)</option>
+              <option value="binance">Binance (Public)</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>US Stocks Provider</span>
+            <select id="setStockProvider" class="ios-select">
+              <option value="finnhub">Finnhub</option>
+              <option value="twelvedata">Twelve Data</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>Stocks API Key</span>
+            <input type="password" id="setStockApiKey" class="ios-input" placeholder="Optional free key" />
+          </div>
+        </div>
+
+        <div class="ios-group-label">Risk & Strategy Calibration</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <span>Default Balance ($)</span>
+            <input type="number" id="setBalance" class="ios-input tabular" value="10000" />
+          </div>
+          <div class="ios-row">
+            <span>Risk per Trade (%)</span>
+            <input type="number" id="setRiskPct" class="ios-input tabular" step="0.1" value="1.0" />
+          </div>
+          <div class="ios-row">
+            <span>Default Leverage (x)</span>
+            <input type="number" id="setLeverage" class="ios-input tabular" step="1" value="5" />
+          </div>
+          <div class="ios-row">
+            <span>Target R:R Ratio</span>
+            <select id="setRR" class="ios-select">
+              <option value="1.5">1 : 1.5</option>
+              <option value="2.0" selected>1 : 2.0</option>
+              <option value="2.5">1 : 2.5</option>
+              <option value="3.0">1 : 3.0</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>ATR Stop-Loss Multiplier</span>
+            <select id="setAtrMult" class="ios-select">
+              <option value="1.2">1.2x ATR (Tight)</option>
+              <option value="1.5" selected>1.5x ATR (Standard)</option>
+              <option value="2.0">2.0x ATR (Wide)</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>Forward-Test Expiry</span>
+            <select id="setExpiryHrs" class="ios-select">
+              <option value="4">4 Hours</option>
+              <option value="12" selected>12 Hours</option>
+              <option value="24">24 Hours</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ios-group-label">Simulation & Webhook Automation</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <span>Demo Test Mode</span>
+            <label class="ios-switch">
+              <input type="checkbox" id="setDemoSwitch" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <span>Audio Chime on A+ / Alert</span>
+            <label class="ios-switch">
+              <input type="checkbox" id="setAudioSwitch" checked />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <span>Webhook Payload Format</span>
+            <select id="setWebhookFormat" class="ios-select">
+              <option value="discord">Discord Channel Alert</option>
+              <option value="okx">OKX Signal Bot JSON</option>
+              <option value="binance">Binance Webhook JSON</option>
+              <option value="bot">3Commas / Cornix JSON</option>
+            </select>
+          </div>
+          <div class="ios-row" style="flex-direction:column;align-items:stretch">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+              <span>Discord / Bot Webhook URL</span>
+              <button class="btn" style="padding:3px 9px;font-size:11.5px" onclick="sendTestWebhook()">Test Ping</button>
+            </div>
+            <input type="url" id="setWebhookUrl" class="ios-input full" placeholder="https://discord.com/api/webhooks/... or Bot URL" />
+          </div>
+          <div class="ios-row">
+            <span>OKX Signal Token (Optional)</span>
+            <input type="password" id="setOkxToken" class="ios-input" placeholder="For OKX Signal Bot" />
+          </div>
+        </div>
+
+        <div class="ios-group-label">Appearance & SHA-256 PIN Vault</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <span>Eye-Comfort Theme</span>
+            <select id="setTheme" class="ios-select" onchange="applyTheme(this.value)">
+              <option value="nordic">Nordic Slate (Dark)</option>
+              <option value="oled">OLED Midnight</option>
+              <option value="daylight">Soft Daylight</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>Set / Update 4-Digit PIN</span>
+            <input type="password" id="setNewPin" maxlength="4" pattern="[0-9]*" inputmode="numeric" class="ios-input tabular" placeholder="Leave blank to keep" />
+          </div>
+          <div class="ios-row">
+            <span>Idle Auto-Lock</span>
+            <select id="setIdleMins" class="ios-select">
+              <option value="0">Disabled</option>
+              <option value="5">After 5 Minutes</option>
+              <option value="15">After 15 Minutes</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>Vault Actions</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn" style="padding:6px 10px;font-size:12px" onclick="clearPinVault()">Remove PIN</button>
+              <button class="btn" style="padding:6px 10px;font-size:12px" onclick="closeSheet('settingsSheet'); triggerManualLock()">Lock Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 4: Unified Single-SVG Share Menu -->
+  <div id="shareSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('shareSheet')">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Share Setup</span>
+        <button class="circle-glass-btn" onclick="closeSheet('shareSheet')">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-content">
+        <div class="ios-group">
+          <div class="ios-row" style="cursor:pointer" onclick="copySetupText()">
+            <span>Copy Formatted Trade Levels</span>
+            <svg class="ico ico-sm txt-accent" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </div>
+          <div class="ios-row" style="cursor:pointer" onclick="downloadSetupCardPng()">
+            <span>Download High-DPI Setup PNG</span>
+            <svg class="ico ico-sm txt-bull" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="ios-row" style="cursor:pointer" onclick="copyReadOnlyLink()">
+            <span>Copy Read-Only Signals Link (?view=signals)</span>
+            <svg class="ico ico-sm txt-secondary" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div class="ios-row" style="cursor:pointer" onclick="dispatchActiveSetupWebhook()">
+            <span>Push to Discord / Bot Webhook Now</span>
+            <svg class="ico ico-sm txt-amber" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MTF HUB — CORE STATE, PERSISTENCE & TECHNICAL ENGINE
+       ========================================================================= */
+    const STORAGE_KEY = 'mtf_hub_state_v3';
+    const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h'];
+
+    const DEFAULT_CRYPTO = [
+      { sym: 'BTC', name: 'Bitcoin', seed: 94850 },
+      { sym: 'ETH', name: 'Ethereum', seed: 3120 },
+      { sym: 'SOL', name: 'Solana', seed: 194.5 },
+      { sym: 'XRP', name: 'XRP', seed: 2.38 },
+      { sym: 'BNB', name: 'BNB', seed: 658 },
+      { sym: 'SUI', name: 'Sui', seed: 3.85 }
+    ];
+
+    const DEFAULT_STOCKS = [
+      { sym: 'NVDA', name: 'NVIDIA Corp', seed: 142.8 },
+      { sym: 'AAPL', name: 'Apple Inc', seed: 236.4 },
+      { sym: 'TSLA', name: 'Tesla Inc', seed: 348.2 },
+      { sym: 'MSFT', name: 'Microsoft', seed: 428.5 },
+      { sym: 'META', name: 'Meta Platforms', seed: 612.0 }
+    ];
+
+    let state = {
+      market: 'crypto',
+      demoMode: true,
+      autoScan: true,
+      audioEnabled: true,
+      exchange: 'okx',
+      stockProvider: 'finnhub',
+      stockApiKey: '',
+      balance: 10000,
+      riskPct: 1.0,
+      leverage: 5,
+      rrTarget: 2.0,
+      atrMult: 1.5,
+      expiryHrs: 12,
+      webhookFormat: 'discord',
+      webhookUrl: '',
+      okxToken: '',
+      theme: 'nordic',
+      pinHash: '',
+      idleMins: 0,
+      cryptoList: JSON.parse(JSON.stringify(DEFAULT_CRYPTO)),
+      stocksList: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
+      customSR: {},       // { 'BTC': [{ price: 96000, armed: true }] }
+      forwardLedger: [],  // Tracked A+ / manual setups
+      paperCash: 10000,
+      paperPositions: [], // Open & closed virtual trades
+      signalFeed: []
+    };
+
+    let marketData = {}; // Computed setups & candles per symbol
+    let sentimentInfo = { label: 'F&G 64 · Greed', bull: true };
+    let activeFilter = 'ALL'; // ALL, APLUS, LONG, SHORT, VOL
+    let searchQuery = '';
+    let activeDetailSym = null;
+    let activeDetailTf = '15m';
+    let pinBuffer = '';
+    let demoTickTimer = null;
+    let autoScanTimer = null;
+    let lastActivityTs = Date.now();
+
+    // Replay Engine State
+    let replayState = {
+      sym: 'BTC',
+      candles: [],
+      idx: 42,
+      playing: false,
+      timer: null,
+      pos: null, // { dir, entry, units }
+      realizedPnl: 0,
+      wins: 0,
+      losses: 0,
+      srLevels: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+        }
+      } catch (e) {}
+      applyTheme(state.theme || 'nordic');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) {
+        meta.setAttribute('content', theme === 'daylight' ? '#F2F2F7' : (theme === 'oled' ? '#000000' : '#0B0E14'));
+      }
+      const sel = document.getElementById('setTheme');
+      if (sel) sel.value = theme;
+    }
+
+    /* =========================================================================
+       TECHNICAL INDICATORS (EMA, RSI, ATR, RVOL, SWING S/R)
+       ========================================================================= */
+    function calcEMA(values, period) {
+      if (!values.length) return [];
+      const k = 2 / (period + 1);
+      const out = [values[0]];
+      for (let i = 1; i < values.length; i++) {
+        out.push(values[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
+    }
+
+    function calcRSI(closes, period = 14) {
+      if (closes.length <= period) return 50;
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff; else losses -= diff;
+      }
+      let avgGain = gains / period;
+      let avgLoss = losses / period;
+      for (let i = period + 1; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        avgGain = (avgGain * (period - 1) + (diff > 0 ? diff : 0)) / period;
+        avgLoss = (avgLoss * (period - 1) + (diff < 0 ? -diff : 0)) / period;
+      }
+      if (avgLoss === 0) return 100;
+      const rs = avgGain / avgLoss;
+      return 100 - 100 / (1 + rs);
+    }
+
+    function calcATR(candles, period = 14) {
+      if (candles.length < 2) return candles[0] ? candles[0].c * 0.008 : 1;
+      const trs = [];
+      for (let i = 1; i < candles.length; i++) {
+        const c = candles[i], prev = candles[i - 1];
+        trs.push(Math.max(c.h - c.l, Math.abs(c.h - prev.c), Math.abs(c.l - prev.c)));
+      }
+      const slice = trs.slice(-period);
+      return slice.reduce((a, b) => a + b, 0) / slice.length;
+    }
+
+    function generateSyntheticCandles(seedPrice, tfIndex, driftBias) {
+      const count = 80;
+      const volScale = [0.0022, 0.0038, 0.0055, 0.009, 0.014][tfIndex] || 0.005;
+      let p = seedPrice * (1 - driftBias * volScale * 14);
+      const now = Date.now();
+      const stepMs = [60e3, 300e3, 900e3, 3600e3, 14400e3][tfIndex] || 900e3;
+      const candles = [];
+      for (let i = 0; i < count; i++) {
+        const wave = Math.sin(i / 5.5 + tfIndex) * volScale * 0.45;
+        const rnd = (Math.random() - 0.485 + driftBias * 0.14) * volScale + wave * 0.25;
+        const o = p;
+        const c = Math.max(seedPrice * 0.2, o * (1 + rnd));
+        const h = Math.max(o, c) * (1 + Math.random() * volScale * 0.65);
+        const l = Math.min(o, c) * (1 - Math.random() * volScale * 0.65);
+        const v = (800 + Math.random() * 900) * (i > count - 4 && Math.abs(driftBias) > 0.35 ? 1.75 : 1.0);
+        candles.push({ t: now - (count - i) * stepMs, o, h, l, c, v });
+        p = c;
+      }
+      return candles;
+    }
+
+    async function fetchLiveCandlesCrypto(sym, tf) {
+      const pairUSDT = sym.toUpperCase() + 'USDT';
+      const okxInst = sym.toUpperCase() + '-USDT';
+      if (state.exchange === 'okx') {
+        const barMap = { '1m': '1m', '5m': '5m', '15m': '15m', '1h': '1H', '4h': '4H' };
+        const res = await fetch(`https://www.okx.com/api/v5/market/candles?instId=${okxInst}&bar=${barMap[tf]}&limit=70`);
+        const j = await res.json();
+        if (j && j.data && j.data.length) {
+          return j.data.slice().reverse().map(r => ({
+            t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
+          }));
+        }
+      } else if (state.exchange === 'bybit') {
+        const intMap = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240' };
+        const res = await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${pairUSDT}&interval=${intMap[tf]}&limit=70`);
+        const j = await res.json();
+        if (j && j.result && j.result.list && j.result.list.length) {
+          return j.result.list.slice().reverse().map(r => ({
+            t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
+          }));
+        }
+      } else {
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${pairUSDT}&interval=${tf}&limit=70`);
+        const j = await res.json();
+        if (Array.isArray(j) && j.length) {
+          return j.map(r => ({
+            t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
+          }));
+        }
+      }
+      throw new Error('Fallback');
+    }
+
+    async function fetchLiveCandlesStock(sym, seedPrice) {
+      if (state.stockApiKey && state.stockProvider === 'finnhub') {
+        const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(state.stockApiKey)}`);
+        const q = await res.json();
+        if (q && q.c > 0) {
+          const bias = q.dp >= 0 ? 0.35 : -0.35;
+          const map = {};
+          TIMEFRAMES.forEach((tf, idx) => {
+            const arr = generateSyntheticCandles(q.c, idx, bias);
+            arr[arr.length - 1].c = q.c;
+            map[tf] = arr;
+          });
+          return { map, chg24h: q.dp || 0 };
+        }
+      }
+      throw new Error('Stock fallback');
+    }
+
+    function evaluateAssetConfluence(item, tfMap, chgOverride) {
+      const tfStates = {};
+      let bullCount = 0, bearCount = 0;
+
+      TIMEFRAMES.forEach(tf => {
+        const candles = tfMap[tf];
+        const closes = candles.map(c => c.c);
+        const ema9 = calcEMA(closes, 9);
+        const ema21 = calcEMA(closes, 21);
+        const last = closes.length - 1;
+        const diffPct = ((ema9[last] - ema21[last]) / closes[last]) * 100;
+        let dir = 'NEUTRAL';
+        if (diffPct > 0.03) { dir = 'BULL'; bullCount++; }
+        else if (diffPct < -0.03) { dir = 'BEAR'; bearCount++; }
+        tfStates[tf] = { dir, ema9: ema9[last], ema21: ema21[last], rsi: calcRSI(closes, 14) };
+      });
+
+      const refCandles = tfMap['15m'];
+      const closes15 = refCandles.map(c => c.c);
+      const price = closes15[closes15.length - 1];
+      const firstPrice = tfMap['1h'][0].o || price;
+      const chg24h = typeof chgOverride === 'number' ? chgOverride : ((price - firstPrice) / firstPrice) * 100;
+
+      const rsi15 = calcRSI(closes15, 14);
+      const atr15 = calcATR(refCandles, 14);
+      const avgVol = refCandles.slice(-21, -1).reduce((s, c) => s + c.v, 0) / 20 || 1;
+      const rvol = refCandles[refCandles.length - 1].v / avgVol;
+
+      // Auto Swing Support & Resistance from 1h candles
+      const hCandles = tfMap['1h'].slice(-35);
+      const swingR1 = Math.max(...hCandles.map(c => c.h));
+      const swingS1 = Math.min(...hCandles.map(c => c.l));
+
+      let bias = 'NEUTRAL';
+      if (bullCount >= 3 && tfStates['1h'].dir === 'BULL') bias = 'LONG';
+      else if (bearCount >= 3 && tfStates['1h'].dir === 'BEAR') bias = 'SHORT';
+      else if (bullCount > bearCount) bias = 'LONG';
+      else if (bearCount > bullCount) bias = 'SHORT';
+
+      // Non-overlapping 4-Pillar Scoring
+      let score = 0;
+      const alignedCount = bias === 'LONG' ? bullCount : (bias === 'SHORT' ? bearCount : Math.max(bullCount, bearCount));
+      score += alignedCount * 14; // Trend max 70
+      if (bias === 'LONG' && rsi15 >= 48 && rsi15 <= 70) score += 15;
+      else if (bias === 'SHORT' && rsi15 <= 52 && rsi15 >= 30) score += 15;
+      else score += 6;
+      if (rvol >= 1.25) score += 15; else if (rvol >= 0.95) score += 8;
+
+      let grade = 'C';
+      if (score >= 82 && alignedCount >= 4) grade = 'A+';
+      else if (score >= 64 && alignedCount >= 3) grade = 'B';
+
+      const slDist = Math.max(atr15 * state.atrMult, price * 0.0035);
+      const dirSign = bias === 'SHORT' ? -1 : 1;
+      const entry = price;
+      const sl = entry - dirSign * slDist;
+      const tp = entry + dirSign * slDist * state.rrTarget;
+
+      return {
+        sym: item.sym,
+        displaySym: state.market === 'crypto' ? `${item.sym}/USDT` : item.sym,
+        name: item.name,
+        price,
+        chg24h,
+        bias,
+        grade,
+        score,
+        bullCount,
+        bearCount,
+        alignedCount,
+        rsi15,
+        atr15,
+        rvol,
+        swingR1,
+        swingS1,
+        entry,
+        sl,
+        tp,
+        tfStates,
+        tfMap
+      };
+    }
+
+    async function scanAllAssets(manualToast = false) {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        let tfMap = {};
+        let chgOverride = undefined;
+
+        if (!state.demoMode) {
+          try {
+            if (state.market === 'crypto') {
+              const results = await Promise.all(TIMEFRAMES.map(tf => fetchLiveCandlesCrypto(item.sym, tf)));
+              TIMEFRAMES.forEach((tf, idx) => { tfMap[tf] = results[idx]; });
+            } else {
+              const st = await fetchLiveCandlesStock(item.sym, item.seed);
+              tfMap = st.map;
+              chgOverride = st.chg24h;
+            }
+          } catch (err) {
+            const drift = (i % 3 === 0) ? 0.55 : ((i % 3 === 1) ? -0.48 : 0.12);
+            TIMEFRAMES.forEach((tf, idx) => {
+              tfMap[tf] = generateSyntheticCandles(item.seed, idx, drift);
+            });
+          }
+        } else {
+          const drift = (i === 0) ? 0.62 : ((i === 2) ? -0.58 : ((i % 2 === 0) ? 0.32 : -0.15));
+          TIMEFRAMES.forEach((tf, idx) => {
+            tfMap[tf] = generateSyntheticCandles(item.seed, idx, drift);
+          });
+        }
+
+        const prevGrade = marketData[item.sym] ? marketData[item.sym].grade : null;
+        const evaluated = evaluateAssetConfluence(item, tfMap, chgOverride);
+        marketData[item.sym] = evaluated;
+        item.seed = evaluated.price;
+
+        if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
+          registerAPlusEvent(evaluated, false);
+        }
+      }
+
+      updateHeaderStatusUI();
+      renderScannerCards();
+      evaluateForwardAndPaperTicks();
+      if (activeDetailSym && marketData[activeDetailSym]) {
+        renderDetailModalContent(activeDetailSym);
+      }
+      if (manualToast) showToast('All 5 timeframes rescanned');
+    }
+
+    /* Live/Demo Price Micro-Ticks */
+    function runDemoPriceTicks() {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      list.forEach(item => {
+        const d = marketData[item.sym];
+        if (!d) return;
+        const delta = (Math.random() - 0.492) * d.atr15 * 0.16;
+        const newP = Math.max(0.0001, d.price + delta);
+        d.price = newP;
+        item.seed = newP;
+        TIMEFRAMES.forEach(tf => {
+          const arr = d.tfMap[tf];
+          if (arr && arr.length) {
+            const last = arr[arr.length - 1];
+            last.c = newP;
+            if (newP > last.h) last.h = newP;
+            if (newP < last.l) last.l = newP;
+          }
+        });
+        checkCustomSRAlerts(d.sym, newP);
+      });
+
+      renderScannerCards();
+      evaluateForwardAndPaperTicks();
+      renderPaperTab();
+      if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
+        drawDetailCanvas(activeDetailSym);
+        const badge = document.getElementById('detLivePriceBadge');
+        if (badge && marketData[activeDetailSym]) {
+          badge.textContent = '$' + fmtPrice(marketData[activeDetailSym].price);
+        }
+      }
+    }
+
+    async function fetchMarketSentiment() {
+      try {
+        const res = await fetch('https://api.alternative.me/fng/?limit=1');
+        const j = await res.json();
+        if (j && j.data && j.data[0]) {
+          const v = +j.data[0].value;
+          sentimentInfo = {
+            label: `F&G ${v} · ${j.data[0].value_classification}`,
+            bull: v >= 50
+          };
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       FORMATTERS & SOUND ENGINE
+       ========================================================================= */
+    function fmtPrice(p) {
+      if (p === undefined || p === null || isNaN(p)) return '0.00';
+      const abs = Math.abs(p);
+      if (abs >= 1000) return p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (abs >= 1) return p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+      return p.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 5 });
+    }
+
+    function playChime(freq = 740) {
+      if (!state.audioEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.32, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.29);
+      } catch (e) {}
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    /* =========================================================================
+       UI RENDERING — TOP BAR, SCANNER CARDS & SPOTLIGHT SEARCH
+       ========================================================================= */
+    function updateHeaderStatusUI() {
+      const btn = document.getElementById('statusPillBtn');
+      const txt = document.getElementById('statusPillText');
+      const exLabel = state.market === 'crypto' ? state.exchange.toUpperCase() : 'STOCKS';
+      if (state.demoMode) {
+        btn.className = 'status-pill-btn demo-mode';
+        txt.textContent = `MTF HUB · Demo`;
+      } else {
+        btn.className = 'status-pill-btn live-mode';
+        txt.textContent = `${exLabel} · Live`;
+      }
+      document.getElementById('popCheckCrypto').textContent = state.market === 'crypto' ? '●' : '';
+      document.getElementById('popCheckStocks').textContent = state.market === 'stocks' ? '●' : '';
+      const dEl = document.getElementById('popDemoState');
+      dEl.textContent = state.demoMode ? 'ON' : 'OFF';
+      dEl.className = state.demoMode ? 'txt-amber' : 'txt-muted';
+      document.getElementById('ctrlDemoToggle').checked = state.demoMode;
+      document.getElementById('setDemoSwitch').checked = state.demoMode;
+      document.getElementById('ctrlAutoScanToggle').checked = state.autoScan;
+    }
+
+    function getFilteredAssets() {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      let items = list.map(x => marketData[x.sym]).filter(Boolean);
+
+      if (activeFilter === 'APLUS') items = items.filter(d => d.grade === 'A+');
+      else if (activeFilter === 'LONG') items = items.filter(d => d.bias === 'LONG');
+      else if (activeFilter === 'SHORT') items = items.filter(d => d.bias === 'SHORT');
+      else if (activeFilter === 'VOL') items = items.filter(d => d.rvol >= 1.2);
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        items = items.filter(d =>
+          d.sym.toLowerCase().includes(q) ||
+          d.name.toLowerCase().includes(q) ||
+          d.grade.toLowerCase().includes(q) ||
+          d.bias.toLowerCase().includes(q)
+        );
+      }
+
+      return items.sort((a, b) => b.score - a.score);
+    }
+
+    function renderScannerCards() {
+      const container = document.getElementById('scannerCardsContainer');
+      const allItems = (state.market === 'crypto' ? state.cryptoList : state.stocksList)
+        .map(x => marketData[x.sym]).filter(Boolean);
+      const aplusTotal = allItems.filter(d => d.grade === 'A+').length;
+
+      const badge = document.getElementById('aplusDockBadge');
+      if (aplusTotal > 0) {
+        badge.textContent = aplusTotal;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+
+      const searchBtn = document.getElementById('topSearchBtn');
+      const banner = document.getElementById('activeFilterBanner');
+      if (activeFilter !== 'ALL' || searchQuery.trim() !== '') {
+        searchBtn.classList.add('active-filter');
+        banner.classList.add('show');
+        const parts = [];
+        if (activeFilter !== 'ALL') parts.push(activeFilter);
+        if (searchQuery.trim()) parts.push(`"${searchQuery.trim()}"`);
+        document.getElementById('activeFilterText').textContent = `Filter: ${parts.join(' + ')}`;
+      } else {
+        searchBtn.classList.remove('active-filter');
+        banner.classList.remove('show');
+      }
+
+      const filtered = getFilteredAssets();
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="ios-group" style="padding:28px 16px;text-align:center;color:var(--text-muted)">
+            No setups match your active filter.
+            <div style="margin-top:10px"><button class="btn" onclick="clearScannerFilter()">Show All Pairs</button></div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => {
+        const isBull = d.bias === 'LONG';
+        const isBear = d.bias === 'SHORT';
+        const cardCls = d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : '';
+        const pillCls = isBull ? 'bull' : (isBear ? 'bear' : 'neutral');
+        const chgSign = d.chg24h >= 0 ? '+' : '';
+        const chgCls = d.chg24h >= 0 ? 'txt-bull' : 'txt-bear';
+
+        const tfBarsHtml = TIMEFRAMES.map(tf => {
+          const st = d.tfStates[tf];
+          const bCls = st.dir === 'BULL' ? 'bull' : (st.dir === 'BEAR' ? 'bear' : '');
+          return `<div class="tf-item"><div class="tf-bar ${bCls}"></div><span class="tf-lbl">${tf}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="scan-card ${cardCls}" onclick="openDetailModal('${d.sym}')">
+            <div class="card-row-top">
+              <div>
+                <div class="sym-title">${d.displaySym}</div>
+                <div class="sym-name">${d.name}</div>
+              </div>
+              <div class="price-col tabular">
+                <div class="price-val">$${fmtPrice(d.price)}</div>
+                <div class="chg-val ${chgCls}">${chgSign}${d.chg24h.toFixed(2)}%</div>
+              </div>
+            </div>
+
+            <div class="card-row-mid">
+              <span class="grade-pill ${pillCls}">${d.grade} · ${d.bias}</span>
+              <div class="tf-bars">${tfBarsHtml}</div>
+            </div>
+
+            <div class="card-row-foot tabular">
+              <div class="foot-levels">
+                <span>Entry <strong>$${fmtPrice(d.entry)}</strong></span>
+                <span class="txt-muted">→</span>
+                <span>TP <strong class="${isBear ? 'txt-bear' : 'txt-bull'}">$${fmtPrice(d.tp)}</strong></span>
+              </div>
+              <span class="rr-tag">R:R 1:${state.rrTarget.toFixed(1)}</span>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* Two-Stage Spotlight Search */
+    function openSpotlight() {
+      const bd = document.getElementById('spotlightBackdrop');
+      const inp = document.getElementById('spotlightInput');
+      bd.classList.add('open');
+      inp.value = searchQuery;
+      renderSpotlightBody();
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function closeSpotlight() {
+      document.getElementById('spotlightBackdrop').classList.remove('open');
+    }
+
+    function handleSpotClearOrClose() {
+      const inp = document.getElementById('spotlightInput');
+      if (inp.value.trim() !== '') {
+        inp.value = '';
+        searchQuery = '';
+        renderSpotlightBody();
+        renderScannerCards();
+        inp.focus();
+      } else {
+        closeSpotlight();
+      }
+    }
+
+    function applyQuickFilterChip(flt) {
+      activeFilter = (activeFilter === flt) ? 'ALL' : flt;
+      renderScannerCards();
+      renderSpotlightBody();
+      closeSpotlight();
+      switchTab('scan');
+    }
+
+    function clearScannerFilter() {
+      activeFilter = 'ALL';
+      searchQuery = '';
+      renderScannerCards();
+    }
+
+    function renderSpotlightBody() {
+      const inp = document.getElementById('spotlightInput');
+      const body = document.getElementById('spotlightBody');
+      searchQuery = inp.value;
+      renderScannerCards();
+
+      const q = searchQuery.trim().toLowerCase();
+      const sentLabel = state.market === 'crypto' ? sentimentInfo.label : 'US Consensus · Constructive';
+
+      if (!q) {
+        // Stage 1: Instant Hints + Sentiment + Top Ranked Setups
+        const topItems = getFilteredAssets().slice(0, 4);
+        body.innerHTML = `
+          <div class="spot-sec-hdr">
+            <span>Quick Filters</span>
+            <span class="${sentimentInfo.bull ? 'txt-bull' : 'txt-amber'}">${sentLabel}</span>
+          </div>
+          <div class="hint-chips">
+            <button class="hint-chip ${activeFilter==='APLUS'?'active':''}" onclick="applyQuickFilterChip('APLUS')">A+ Setups</button>
+            <button class="hint-chip ${activeFilter==='LONG'?'active':''}" onclick="applyQuickFilterChip('LONG')">Bullish Long</button>
+            <button class="hint-chip ${activeFilter==='SHORT'?'active':''}" onclick="applyQuickFilterChip('SHORT')">Bearish Short</button>
+            <button class="hint-chip ${activeFilter==='VOL'?'active':''}" onclick="applyQuickFilterChip('VOL')">Volume Spike</button>
+          </div>
+          <div class="spot-sec-hdr"><span>Top Confluence Setups</span></div>
+          <div>
+            ${topItems.map(d => `
+              <div class="spot-res-item" onclick="closeSpotlight(); openDetailModal('${d.sym}')">
+                <div>
+                  <div style="font-weight:700">${d.displaySym} <span class="txt-muted" style="font-weight:500;font-size:12px">· ${d.name}</span></div>
+                  <div style="font-size:11.5px;color:var(--text-muted)">${d.alignedCount}/5 TFs aligned · RVOL ${d.rvol.toFixed(2)}x</div>
+                </div>
+                <div class="tabular" style="text-align:right">
+                  <div style="font-weight:700">$${fmtPrice(d.price)}</div>
+                  <span class="grade-pill ${d.bias==='LONG'?'bull':(d.bias==='SHORT'?'bear':'neutral')}" style="padding:2px 8px;font-size:10.5px">${d.grade} ${d.bias}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+      } else {
+        // Stage 2: Live Autocomplete
+        const matches = getFilteredAssets();
+        body.innerHTML = `
+          <div class="spot-sec-hdr"><span>Matching Instruments (${matches.length})</span></div>
+          ${matches.length ? matches.map(d => `
+            <div class="spot-res-item" onclick="closeSpotlight(); openDetailModal('${d.sym}')">
+              <div>
+                <div style="font-weight:700">${d.displaySym}</div>
+                <div style="font-size:12px;color:var(--text-muted)">${d.name}</div>
+              </div>
+              <div class="tabular" style="text-align:right">
+                <div style="font-weight:700">$${fmtPrice(d.price)}</div>
+                <span class="grade-pill ${d.bias==='LONG'?'bull':(d.bias==='SHORT'?'bear':'neutral')}" style="padding:2px 8px;font-size:10.5px">${d.grade} ${d.bias}</span>
+              </div>
+            </div>
+          `).join('') : `<div style="padding:18px;text-align:center;color:var(--text-muted)">No symbols matching "${q}"</div>`}
+        `;
+      }
+    }
+
+    /* =========================================================================
+       DETAIL SHEET — CANVAS CHART, LAYER 1 (4-PILLAR), LAYER 2 (S/R) & SIZING
+       ========================================================================= */
+    function openDetailModal(sym) {
+      activeDetailSym = sym;
+      renderDetailModalContent(sym);
+      openSheet('detailSheet');
+      setTimeout(() => drawDetailCanvas(sym), 40);
+    }
+
+    function setDetailTf(tf) {
+      activeDetailTf = tf;
+      document.querySelectorAll('#detTfButtons .tf-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent === tf);
+      });
+      if (activeDetailSym) drawDetailCanvas(activeDetailSym);
+    }
+
+    function renderDetailModalContent(sym) {
+      const d = marketData[sym];
+      if (!d) return;
+      document.getElementById('detSymTitle').textContent = `${d.displaySym} · ${d.grade} ${d.bias}`;
+      const srcName = state.demoMode ? 'Demo Sim' : (state.market === 'crypto' ? state.exchange.toUpperCase() : state.stockProvider.toUpperCase());
+      document.getElementById('detSubInfo').textContent = `${d.name} · ${srcName}`;
+      document.getElementById('detLivePriceBadge').textContent = '$' + fmtPrice(d.price);
+
+      // Layer 1: 4 Non-Overlapping Indicator Pillars
+      const rsiZone = d.rsi15 > 70 ? 'Overbought' : (d.rsi15 < 30 ? 'Oversold' : (d.rsi15 >= 50 ? 'Bullish Speed' : 'Bearish Speed'));
+      const volStatus = d.rvol >= 1.25 ? 'High Participation' : (d.rvol >= 0.9 ? 'Normal Flow' : 'Thin Volume');
+
+      document.getElementById('detPillarsGrid').innerHTML = `
+        <div class="pillar-card">
+          <div class="pillar-hdr"><span>1. Trend</span><span class="${d.bias==='LONG'?'txt-bull':(d.bias==='SHORT'?'txt-bear':'txt-muted')}">${d.alignedCount}/5 TFs</span></div>
+          <div class="pillar-main">EMA 9 / 21 ${d.bias}</div>
+          <div class="pillar-sub">1h ${d.tfStates['1h'].dir} · 4h ${d.tfStates['4h'].dir}</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-hdr"><span>2. Momentum</span><span class="tabular">RSI ${d.rsi15.toFixed(1)}</span></div>
+          <div class="pillar-main">${rsiZone}</div>
+          <div class="pillar-sub">15m Oscillator Lead</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-hdr"><span>3. Volatility</span><span class="tabular">${state.atrMult}x ATR</span></div>
+          <div class="pillar-main tabular">ATR $${fmtPrice(d.atr15)}</div>
+          <div class="pillar-sub">Stop Room $${fmtPrice(Math.abs(d.entry - d.sl))}</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-hdr"><span>4. Volume</span><span class="${d.rvol>=1.25?'txt-bull':'txt-muted'} tabular">${d.rvol.toFixed(2)}x</span></div>
+          <div class="pillar-main">${volStatus}</div>
+          <div class="pillar-sub">Relative 20-Bar Vol</div>
+        </div>
+      `;
+
+      // Layer 2: Auto + Custom Horizontal S/R Chips
+      renderCustomSRChips(sym, d);
+
+      // Inline Position Sizing
+      const riskDollars = state.balance * (state.riskPct / 100);
+      const stopDiff = Math.max(Math.abs(d.entry - d.sl), d.entry * 0.001);
+      const rawUnits = riskDollars / stopDiff;
+      const maxLevUnits = (state.balance * state.leverage) / d.entry;
+      const finalUnits = Math.min(rawUnits, maxLevUnits);
+      const actualRisk = finalUnits * stopDiff;
+
+      document.getElementById('detSizingGrid').innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-lbl">Entry</div>
+          <div class="kpi-val tabular" style="font-size:15px">$${fmtPrice(d.entry)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Stop Loss</div>
+          <div class="kpi-val tabular txt-bear" style="font-size:15px">$${fmtPrice(d.sl)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Take Profit</div>
+          <div class="kpi-val tabular txt-bull" style="font-size:15px">$${fmtPrice(d.tp)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Size (${state.riskPct}% Risk)</div>
+          <div class="kpi-val tabular txt-accent" style="font-size:15px">${finalUnits.toFixed(3)}</div>
+          <div style="font-size:10.5px;color:var(--text-muted)" class="tabular">Risk $${actualRisk.toFixed(2)}</div>
+        </div>
+      `;
+
+      // Deep Links
+      const tvSym = state.market === 'crypto'
+        ? `${state.exchange.toUpperCase()}:${sym}USDT`
+        : sym;
+      document.getElementById('detDeepLinks').innerHTML = `
+        <a class="btn" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}">Open TradingView</a>
+        <a class="btn" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://www.okx.com/trade-spot/${sym.toLowerCase()}-usdt">OKX</a>
+        <a class="btn" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://www.bybit.com/en/trade/spot/${sym}/USDT">Bybit</a>
+        <a class="btn" style="font-size:12px;padding:7px 11px" target="_blank" rel="noopener" href="https://www.binance.com/en/trade/${sym}_USDT">Binance</a>
+      `;
+    }
+
+    function renderCustomSRChips(sym, d) {
+      const list = state.customSR[sym] || [];
+      const wrap = document.getElementById('detSrChips');
+      const autoHtml = `
+        <span class="sr-chip tabular"><strong class="txt-bear">Swing R1</strong> $${fmtPrice(d.swingR1)}</span>
+        <span class="sr-chip tabular"><strong class="txt-bull">Swing S1</strong> $${fmtPrice(d.swingS1)}</span>
+      `;
+      const userHtml = list.map((lv, idx) => `
+        <span class="sr-chip tabular">
+          <span>Level $${fmtPrice(lv.price)}</span>
+          <button class="sr-bell ${lv.armed?'armed':''}" title="Toggle Price Alert" onclick="toggleSRBell('${sym}', ${idx})">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button class="sr-bell" onclick="removeSRLevel('${sym}', ${idx})">×</button>
+        </span>
+      `).join('');
+      wrap.innerHTML = autoHtml + userHtml;
+    }
+
+    function addCustomSRLevel() {
+      if (!activeDetailSym) return;
+      const inp = document.getElementById('customSrInput');
+      const val = parseFloat(inp.value);
+      if (!val || val <= 0) return;
+      if (!state.customSR[activeDetailSym]) state.customSR[activeDetailSym] = [];
+      state.customSR[activeDetailSym].push({ price: val, armed: true, lastSide: marketData[activeDetailSym].price >= val ? 'ABOVE' : 'BELOW' });
+      inp.value = '';
+      saveState();
+      renderDetailModalContent(activeDetailSym);
+      drawDetailCanvas(activeDetailSym);
+      renderAppsTab();
+      showToast('Horizontal S/R level & alert armed');
+    }
+
+    function toggleSRBell(sym, idx) {
+      const lv = state.customSR[sym] && state.customSR[sym][idx];
+      if (!lv) return;
+      lv.armed = !lv.armed;
+      saveState();
+      renderDetailModalContent(sym);
+      renderAppsTab();
+    }
+
+    function removeSRLevel(sym, idx) {
+      if (!state.customSR[sym]) return;
+      state.customSR[sym].splice(idx, 1);
+      saveState();
+      renderDetailModalContent(sym);
+      drawDetailCanvas(sym);
+      renderAppsTab();
+    }
+
+    function checkCustomSRAlerts(sym, currentPrice) {
+      const levels = state.customSR[sym];
+      if (!levels || !levels.length) return;
+      levels.forEach(lv => {
+        const side = currentPrice >= lv.price ? 'ABOVE' : 'BELOW';
+        if (lv.armed && lv.lastSide && lv.lastSide !== side) {
+          lv.armed = false; // Trigger once cleanly
+          playChime(880);
+          const msg = `Alert: ${sym} crossed S/R level $${fmtPrice(lv.price)}`;
+          showToast(msg);
+          state.signalFeed.unshift({
+            ts: Date.now(),
+            title: `${sym} Structure Alert Crossed`,
+            sub: `Price reached $${fmtPrice(lv.price)} (Now $${fmtPrice(currentPrice)})`
+          });
+          saveState();
+        }
+        lv.lastSide = side;
+      });
+    }
+
+    function drawCandlesOnCanvas(canvasId, candles, overlays) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !candles || !candles.length) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(rect.width, 280);
+      const h = Math.max(rect.height, 210);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const isLight = state.theme === 'daylight';
+      ctx.clearRect(0, 0, w, h);
+
+      const slice = candles.slice(-48);
+      const closes = slice.map(c => c.c);
+      const ema9 = calcEMA(closes, 9);
+      const ema21 = calcEMA(closes, 21);
+
+      let minP = Math.min(...slice.map(c => c.l));
+      let maxP = Math.max(...slice.map(c => c.h));
+      if (overlays) {
+        [overlays.tp, overlays.sl, overlays.swingR1, overlays.swingS1].forEach(v => {
+          if (v) { minP = Math.min(minP, v); maxP = Math.max(maxP, v); }
+        });
+        (overlays.srList || []).forEach(lv => {
+          minP = Math.min(minP, lv.price);
+          maxP = Math.max(maxP, lv.price);
+        });
+      }
+      const pad = (maxP - minP) * 0.08 || 1;
+      minP -= pad;
+      maxP += pad;
+
+      const padRight = 58;
+      const plotW = w - padRight - 8;
+      const plotH = h - 16;
+      const yOf = p => 8 + plotH * (1 - (p - minP) / (maxP - minP));
+
+      // Subtle horizontal grid
+      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = 8 + (plotH / 4) * g;
+        ctx.beginPath(); ctx.moveTo(4, gy); ctx.lineTo(plotW, gy); ctx.stroke();
+        const gp = maxP - ((maxP - minP) / 4) * g;
+        ctx.fillStyle = isLight ? '#64748B' : '#64748B';
+        ctx.font = '10px -apple-system, sans-serif';
+        ctx.fillText(fmtPrice(gp), plotW + 5, gy + 3);
+      }
+
+      const stepX = plotW / slice.length;
+      const bodyW = Math.max(3, stepX * 0.62);
+
+      // Candles
+      slice.forEach((c, i) => {
+        const x = 6 + i * stepX + stepX / 2;
+        const bull = c.c >= c.o;
+        ctx.strokeStyle = bull ? '#10B981' : '#F43F5E';
+        ctx.fillStyle = bull ? '#10B981' : '#F43F5E';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, yOf(c.h));
+        ctx.lineTo(x, yOf(c.l));
+        ctx.stroke();
+
+        const topY = yOf(Math.max(c.o, c.c));
+        const botY = yOf(Math.min(c.o, c.c));
+        ctx.fillRect(x - bodyW / 2, topY, bodyW, Math.max(1.5, botY - topY));
+      });
+
+      // EMA 9 & EMA 21
+      const drawLine = (arr, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = 6 + i * stepX + stepX / 2;
+          const y = yOf(v);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      drawLine(ema9, '#38BDF8');
+      drawLine(ema21, '#F59E0B');
+
+      // Horizontal Level Helper
+      const drawLevel = (price, color, label, dashed = true) => {
+        if (!price || price < minP || price > maxP) return;
+        const y = yOf(price);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.15;
+        if (dashed) ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(plotW, y); ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = 'bold 9.5px -apple-system, sans-serif';
+        ctx.fillText(label, 8, y - 3);
+        ctx.restore();
+      };
+
+      if (overlays) {
+        drawLevel(overlays.tp, '#10B981', 'TP');
+        drawLevel(overlays.entry, '#38BDF8', 'ENTRY', false);
+        drawLevel(overlays.sl, '#F43F5E', 'SL');
+        drawLevel(overlays.swingR1, 'rgba(244,63,94,0.55)', 'R1');
+        drawLevel(overlays.swingS1, 'rgba(16,185,129,0.55)', 'S1');
+        (overlays.srList || []).forEach(lv => {
+          drawLevel(lv.price, '#F59E0B', `S/R $${fmtPrice(lv.price)}`, false);
+        });
+      }
+    }
+
+    function drawDetailCanvas(sym) {
+      const d = marketData[sym];
+      if (!d) return;
+      const candles = d.tfMap[activeDetailTf] || d.tfMap['15m'];
+      drawCandlesOnCanvas('detailCanvas', candles, {
+        entry: d.entry,
+        sl: d.sl,
+        tp: d.tp,
+        swingR1: d.swingR1,
+        swingS1: d.swingS1,
+        srList: state.customSR[sym] || []
+      });
+    }
+
+    /* =========================================================================
+       FORWARD-TEST REPORT, STANDALONE RISK CALC & BAR-BY-BAR REPLAY LAB
+       ========================================================================= */
+    function registerAPlusEvent(d, manual) {
+      const existsOpen = state.forwardLedger.find(x => x.sym === d.sym && x.status === 'OPEN');
+      if (!existsOpen) {
+        state.forwardLedger.unshift({
+          id: 'ft_' + Date.now() + '_' + d.sym,
+          sym: d.sym,
+          displaySym: d.displaySym,
+          bias: d.bias,
+          grade: d.grade,
+          entry: d.entry,
+          sl: d.sl,
+          tp: d.tp,
+          bestFav: 0, // MFE in R
+          worstAdv: 0, // MAE in R
+          status: 'OPEN',
+          openedAt: Date.now(),
+          expiresAt: Date.now() + state.expiryHrs * 3600e3
+        });
+      }
+      state.signalFeed.unshift({
+        ts: Date.now(),
+        title: `${d.displaySym} · ${d.grade} ${d.bias}`,
+        sub: `Entry $${fmtPrice(d.entry)} · SL $${fmtPrice(d.sl)} · TP $${fmtPrice(d.tp)}`
+      });
+      if (state.signalFeed.length > 30) state.signalFeed.pop();
+      if (manual) playChime(780);
+      saveState();
+      renderReportTab();
+      renderAppsTab();
+    }
+
+    function trackSetupForward() {
+      if (!activeDetailSym || !marketData[activeDetailSym]) return;
+      registerAPlusEvent(marketData[activeDetailSym], true);
+      showToast(`${activeDetailSym} added to Forward-Test Report`);
+    }
+
+    function evaluateForwardAndPaperTicks() {
+      const now = Date.now();
+      // 1. Forward-Test Ledger
+      state.forwardLedger.forEach(item => {
+        if (item.status !== 'OPEN') return;
+        const d = marketData[item.sym];
+        if (!d) return;
+        const p = d.price;
+        const riskUnit = Math.max(Math.abs(item.entry - item.sl), 1e-6);
+        const signedMove = item.bias === 'SHORT' ? (item.entry - p) : (p - item.entry);
+        const rMultiple = signedMove / riskUnit;
+        if (rMultiple > item.bestFav) item.bestFav = rMultiple;
+        if (rMultiple < 0 && Math.abs(rMultiple) > item.worstAdv) item.worstAdv = Math.abs(rMultiple);
+
+        if (item.bias === 'LONG') {
+          if (p >= item.tp) item.status = 'WIN';
+          else if (p <= item.sl) item.status = 'LOSS';
+        } else {
+          if (p <= item.tp) item.status = 'WIN';
+          else if (p >= item.sl) item.status = 'LOSS';
+        }
+        if (item.status === 'OPEN' && now >= item.expiresAt) {
+          item.status = 'EXPIRED';
+        }
+      });
+
+      // 2. Paper Positions Auto SL/TP check
+      state.paperPositions.forEach(pos => {
+        if (pos.status !== 'OPEN') return;
+        const d = marketData[pos.sym];
+        if (!d) return;
+        const p = d.price;
+        let hit = false;
+        if (pos.dir === 'LONG' && (p >= pos.tp || p <= pos.sl)) hit = true;
+        if (pos.dir === 'SHORT' && (p <= pos.tp || p >= pos.sl)) hit = true;
+        if (hit) closePaperPositionById(pos.id, p);
+      });
+    }
+
+    function renderReportTab() {
+      const closed = state.forwardLedger.filter(x => x.status === 'WIN' || x.status === 'LOSS');
+      const wins = closed.filter(x => x.status === 'WIN').length;
+      const winRate = closed.length ? ((wins / closed.length) * 100).toFixed(1) + '%' : '—';
+      const avgMfe = state.forwardLedger.length
+        ? (state.forwardLedger.reduce((s, x) => s + (x.bestFav || 0), 0) / state.forwardLedger.length).toFixed(2) + 'R'
+        : '0.00R';
+      const avgMae = state.forwardLedger.length
+        ? (state.forwardLedger.reduce((s, x) => s + (x.worstAdv || 0), 0) / state.forwardLedger.length).toFixed(2) + 'R'
+        : '0.00R';
+
+      document.getElementById('reportKpiGrid').innerHTML = `
+        <div class="kpi-box"><div class="kpi-lbl">Win Rate</div><div class="kpi-val tabular txt-bull">${winRate}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Tracked Setups</div><div class="kpi-val tabular">${state.forwardLedger.length}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Avg MFE (Peak)</div><div class="kpi-val tabular txt-accent">${avgMfe}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Avg MAE (Heat)</div><div class="kpi-val tabular txt-amber">${avgMae}</div></div>
+      `;
+
+      const listEl = document.getElementById('forwardLedgerList');
+      if (!state.forwardLedger.length) {
+        listEl.innerHTML = `<div class="ios-group" style="padding:20px;text-align:center;color:var(--text-muted)">No tracked setups yet. Tap "+ Force Demo A+" in Controls or "Track Report" inside any chart.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.forwardLedger.slice(0, 25).map(item => {
+        const stCls = item.status === 'WIN' ? 'bull' : (item.status === 'LOSS' ? 'bear' : 'neutral');
+        return `
+          <div class="scan-card" style="padding:12px 14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>${item.displaySym} · ${item.bias}</strong>
+              <span class="grade-pill ${stCls}">${item.status}</span>
+            </div>
+            <div class="tabular" style="font-size:12px;color:var(--text-secondary);margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+              <span>Entry $${fmtPrice(item.entry)} · SL $${fmtPrice(item.sl)} · TP $${fmtPrice(item.tp)}</span>
+              <span>MFE +${(item.bestFav||0).toFixed(2)}R / MAE -${(item.worstAdv||0).toFixed(2)}R</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function clearForwardHistory() {
+      state.forwardLedger = [];
+      saveState();
+      renderReportTab();
+      showToast('Forward-test history cleared');
+    }
+
+    function calcStandaloneRisk() {
+      const bal = parseFloat(document.getElementById('rcBalance').value) || 10000;
+      const rPct = parseFloat(document.getElementById('rcRiskPct').value) || 1;
+      const lev = Math.max(1, parseFloat(document.getElementById('rcLeverage').value) || 1);
+      const entry = parseFloat(document.getElementById('rcEntry').value) || 100;
+      const stop = parseFloat(document.getElementById('rcStop').value) || 98;
+      const rr = parseFloat(document.getElementById('rcRR').value) || 2;
+
+      const riskUsd = bal * (rPct / 100);
+      const dist = Math.max(Math.abs(entry - stop), 1e-6);
+      const dir = entry >= stop ? 1 : -1;
+      const rawUnits = riskUsd / dist;
+      const maxUnits = (bal * lev) / entry;
+      const units = Math.min(rawUnits, maxUnits);
+      const marginReq = (units * entry) / lev;
+      const tpPrice = entry + dir * dist * rr;
+
+      document.getElementById('rcOutputGrid').innerHTML = `
+        <div class="kpi-box"><div class="kpi-lbl">Position Size</div><div class="kpi-val tabular txt-accent">${units.toFixed(4)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Max Risk ($)</div><div class="kpi-val tabular txt-bear">$${(units * dist).toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Target TP (${rr}R)</div><div class="kpi-val tabular txt-bull">$${fmtPrice(tpPrice)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Margin @ ${lev}x</div><div class="kpi-val tabular">$${marginReq.toFixed(2)}</div></div>
+      `;
+    }
+
+    /* Replay & Backtest Engine */
+    function populateReplaySelect() {
+      const sel = document.getElementById('replaySymSelect');
+      if (!sel) return;
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      sel.innerHTML = list.map(x => `<option value="${x.sym}">${x.sym}</option>`).join('');
+      replayState.sym = list[0].sym;
+    }
+
+    function initReplaySession() {
+      const sel = document.getElementById('replaySymSelect');
+      if (sel && sel.value) replayState.sym = sel.value;
+      const d = marketData[replayState.sym];
+      replayState.candles = d ? JSON.parse(JSON.stringify(d.tfMap['15m'])) : generateSyntheticCandles(100, 2, 0.25);
+      replayState.idx = Math.min(40, replayState.candles.length - 1);
+      replayState.pos = null;
+      replayState.realizedPnl = 0;
+      replayState.wins = 0;
+      replayState.losses = 0;
+      renderReplayView();
+    }
+
+    function renderReplayView() {
+      const visible = replayState.candles.slice(0, replayState.idx + 1);
+      const curPrice = visible[visible.length - 1].c;
+      document.getElementById('replayBarCounter').textContent = `Bar ${replayState.idx + 1} / ${replayState.candles.length}`;
+
+      drawCandlesOnCanvas('replayCanvas', visible, {
+        entry: replayState.pos ? replayState.pos.entry : null,
+        srList: replayState.srLevels
+      });
+
+      let openPnl = 0;
+      if (replayState.pos) {
+        const diff = replayState.pos.dir === 'LONG' ? (curPrice - replayState.pos.entry) : (replayState.pos.entry - curPrice);
+        openPnl = diff * replayState.pos.units;
+      }
+
+      document.getElementById('replayStatsGrid').innerHTML = `
+        <div class="kpi-box"><div class="kpi-lbl">Replay Price</div><div class="kpi-val tabular">$${fmtPrice(curPrice)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Position</div><div class="kpi-val">${replayState.pos ? replayState.pos.dir : 'FLAT'}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Open PnL</div><div class="kpi-val tabular ${openPnl>=0?'txt-bull':'txt-bear'}">${openPnl>=0?'+':''}$${openPnl.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Realized PnL</div><div class="kpi-val tabular ${replayState.realizedPnl>=0?'txt-bull':'txt-bear'}">${replayState.realizedPnl>=0?'+':''}$${replayState.realizedPnl.toFixed(2)}</div></div>
+      `;
+    }
+
+    function replayStep(delta) {
+      const next = replayState.idx + delta;
+      if (next >= 15 && next < replayState.candles.length) {
+        replayState.idx = next;
+        renderReplayView();
+      } else if (replayState.playing) {
+        replayTogglePlay();
+      }
+    }
+
+    function replayReset() {
+      if (replayState.playing) replayTogglePlay();
+      initReplaySession();
+    }
+
+    function replayTogglePlay() {
+      replayState.playing = !replayState.playing;
+      document.getElementById('replayPlayBtn').textContent = replayState.playing ? 'Pause' : 'Play';
+      if (replayState.playing) {
+        replayState.timer = setInterval(() => replayStep(1), 650);
+      } else {
+        clearInterval(replayState.timer);
+      }
+    }
+
+    function replayTrade(dir) {
+      const cur = replayState.candles[replayState.idx].c;
+      if (replayState.pos) replayClosePos();
+      const units = (1000) / cur;
+      replayState.pos = { dir, entry: cur, units };
+      renderReplayView();
+    }
+
+    function replayClosePos() {
+      if (!replayState.pos) return;
+      const cur = replayState.candles[replayState.idx].c;
+      const diff = replayState.pos.dir === 'LONG' ? (cur - replayState.pos.entry) : (replayState.pos.entry - cur);
+      const pnl = diff * replayState.pos.units;
+      replayState.realizedPnl += pnl;
+      if (pnl >= 0) replayState.wins++; else replayState.losses++;
+      replayState.pos = null;
+      renderReplayView();
+    }
+
+    function addReplaySR() {
+      const inp = document.getElementById('replayLevelInput');
+      const v = parseFloat(inp.value);
+      if (!v || v <= 0) return;
+      replayState.srLevels.push({ price: v });
+      inp.value = '';
+      renderReplayView();
+    }
+
+    function runStrategyBacktest() {
+      const candles = replayState.candles;
+      if (candles.length < 25) return;
+      const closes = candles.map(c => c.c);
+      const e9 = calcEMA(closes, 9);
+      const e21 = calcEMA(closes, 21);
+      let wins = 0, losses = 0, netR = 0;
+      for (let i = 22; i < candles.length - 4; i++) {
+        if (e9[i - 1] <= e21[i - 1] && e9[i] > e21[i]) {
+          const out = closes[i + 4] - closes[i];
+          if (out >= 0) { wins++; netR += 1.6; } else { losses++; netR -= 1.0; }
+        } else if (e9[i - 1] >= e21[i - 1] && e9[i] < e21[i]) {
+          const out = closes[i] - closes[i + 4];
+          if (out >= 0) { wins++; netR += 1.6; } else { losses++; netR -= 1.0; }
+        }
+      }
+      const total = wins + losses;
+      const wr = total ? ((wins / total) * 100).toFixed(0) : 50;
+      replayState.idx = candles.length - 1;
+      renderReplayView();
+      showToast(`Backtest (${total} signals): ${wr}% Win · ${netR >= 0 ? '+' : ''}${netR.toFixed(1)}R`);
+    }
+
+    /* =========================================================================
+       $10,000 PAPER TRADING SANDBOX & APPS LAUNCHER
+       ========================================================================= */
+    function executePaperTrade(dir) {
+      if (!activeDetailSym || !marketData[activeDetailSym]) return;
+      const d = marketData[activeDetailSym];
+      const marginUsd = Math.min(1000, state.paperCash * 0.25);
+      if (marginUsd < 25) {
+        showToast('Insufficient virtual cash in Paper Ledger');
+        return;
+      }
+      const units = (marginUsd * state.leverage) / d.price;
+      const slDist = Math.abs(d.entry - d.sl);
+      const sign = dir === 'LONG' ? 1 : -1;
+      state.paperCash -= marginUsd;
+      state.paperPositions.unshift({
+        id: 'pp_' + Date.now(),
+        sym: d.sym,
+        displaySym: d.displaySym,
+        dir,
+        entry: d.price,
+        sl: d.price - sign * slDist,
+        tp: d.price + sign * slDist * state.rrTarget,
+        margin: marginUsd,
+        units,
+        status: 'OPEN',
+        pnl: 0
+      });
+      saveState();
+      closeSheet('detailSheet');
+      switchTab('apps');
+      renderPaperTab();
+      showToast(`Opened Paper ${dir} on ${d.displaySym}`);
+    }
+
+    function closePaperPositionById(id, exitPriceOverride) {
+      const pos = state.paperPositions.find(x => x.id === id && x.status === 'OPEN');
+      if (!pos) return;
+      const d = marketData[pos.sym];
+      const exitP = exitPriceOverride || (d ? d.price : pos.entry);
+      const diff = pos.dir === 'LONG' ? (exitP - pos.entry) : (pos.entry - exitP);
+      const pnl = diff * pos.units;
+      pos.status = 'CLOSED';
+      pos.exit = exitP;
+      pos.pnl = pnl;
+      state.paperCash = Math.max(0, state.paperCash + pos.margin + pnl);
+      saveState();
+      renderPaperTab();
+      showToast(`Closed ${pos.displaySym} (${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)})`);
+    }
+
+    function resetPaperAccount() {
+      state.paperCash = 10000;
+      state.paperPositions = [];
+      saveState();
+      renderPaperTab();
+      showToast('Paper Equity reset to $10,000.00');
+    }
+
+    function renderPaperTab() {
+      let openMargin = 0, openUnrealized = 0;
+      state.paperPositions.forEach(pos => {
+        if (pos.status !== 'OPEN') return;
+        openMargin += pos.margin;
+        const d = marketData[pos.sym];
+        const cur = d ? d.price : pos.entry;
+        const diff = pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur);
+        pos.pnl = diff * pos.units;
+        openUnrealized += pos.pnl;
+      });
+
+      const paperEquity = state.paperCash + openMargin + openUnrealized;
+      const eqCls = paperEquity >= 10000 ? 'txt-bull' : 'txt-bear';
+
+      document.getElementById('paperKpiGrid').innerHTML = `
+        <div class="kpi-box"><div class="kpi-lbl">Paper Equity</div><div class="kpi-val tabular ${eqCls}">$${paperEquity.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Virtual Cash</div><div class="kpi-val tabular">$${state.paperCash.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Unrealized PnL</div><div class="kpi-val tabular ${openUnrealized>=0?'txt-bull':'txt-bear'}">${openUnrealized>=0?'+':''}$${openUnrealized.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Open Trades</div><div class="kpi-val tabular">${state.paperPositions.filter(x=>x.status==='OPEN').length}</div></div>
+      `;
+
+      const listEl = document.getElementById('paperPositionsList');
+      if (!state.paperPositions.length) {
+        listEl.innerHTML = `<div class="ios-group" style="padding:18px;text-align:center;color:var(--text-muted)">No paper positions yet. Tap any scanner card and choose Paper Long or Paper Short.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.paperPositions.slice(0, 15).map(pos => {
+        const d = marketData[pos.sym];
+        const cur = pos.status === 'OPEN' ? (d ? d.price : pos.entry) : pos.exit;
+        const pnlCls = pos.pnl >= 0 ? 'txt-bull' : 'txt-bear';
+        return `
+          <div class="scan-card" style="padding:12px 14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>${pos.displaySym} · <span class="${pos.dir==='LONG'?'txt-bull':'txt-bear'}">${pos.dir}</span></strong>
+              ${pos.status === 'OPEN'
+                ? `<button class="btn" style="padding:4px 10px;font-size:12px" onclick="closePaperPositionById('${pos.id}')">Close</button>`
+                : `<span class="rr-tag">CLOSED</span>`}
+            </div>
+            <div class="tabular" style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--text-secondary)">
+              <span>Entry $${fmtPrice(pos.entry)} → $${fmtPrice(cur)}</span>
+              <strong class="${pnlCls}">${pos.pnl >= 0 ? '+' : ''}$${pos.pnl.toFixed(2)}</strong>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAppsTab() {
+      renderPaperTab();
+      const feedEl = document.getElementById('alertsFeedList');
+      if (!state.signalFeed.length) {
+        feedEl.innerHTML = `<div class="ios-group" style="padding:16px;text-align:center;color:var(--text-muted)">A+ Confluence setups and crossed S/R Bell Alerts appear here automatically.</div>`;
+      } else {
+        feedEl.innerHTML = state.signalFeed.slice(0, 8).map(f => `
+          <div class="scan-card" style="padding:11px 14px">
+            <div style="font-weight:700;font-size:13px">${f.title}</div>
+            <div class="tabular" style="font-size:12px;color:var(--text-secondary);margin-top:2px">${f.sub}</div>
+          </div>
+        `).join('');
+      }
+
+      const apps = [
+        { name: 'TradingView', sub: 'Supercharts', url: 'https://www.tradingview.com/chart/' },
+        { name: 'OKX Exchange', sub: 'Spot & Signal Bot', url: 'https://www.okx.com/trade-spot/btc-usdt' },
+        { name: 'Bybit', sub: 'Unified Margin', url: 'https://www.bybit.com/en/trade/spot/BTC/USDT' },
+        { name: 'Binance', sub: 'Spot & USD-M', url: 'https://www.binance.com/en/trade/BTC_USDT' }
+      ];
+      document.getElementById('appLauncherGrid').innerHTML = apps.map(a => `
+        <a class="kpi-box" style="text-decoration:none;color:inherit;display:block" target="_blank" rel="noopener" href="${a.url}">
+          <div style="font-weight:700;font-size:14px">${a.name}</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">${a.sub} ↗</div>
+        </a>
+      `).join('');
+    }
+
+    /* =========================================================================
+       SHARE MENU, PNG CARD EXPORT & MULTI-PLATFORM WEBHOOK BRIDGE
+       ========================================================================= */
+    function openShareSheet() {
+      openSheet('shareSheet');
+    }
+
+    function buildSetupShareText(d) {
+      return [
+        `MTF HUB · ${d.displaySym} (${d.grade} ${d.bias})`,
+        `Price: $${fmtPrice(d.price)} | Aligned TFs: ${d.alignedCount}/5 | RSI14: ${d.rsi15.toFixed(1)} | RVOL: ${d.rvol.toFixed(2)}x`,
+        `Entry: $${fmtPrice(d.entry)} | SL: $${fmtPrice(d.sl)} | TP: $${fmtPrice(d.tp)} (1:${state.rrTarget})`
+      ].join('\n');
+    }
+
+    function copySetupText() {
+      const d = marketData[activeDetailSym];
+      if (!d) return;
+      navigator.clipboard.writeText(buildSetupShareText(d));
+      closeSheet('shareSheet');
+      showToast('Formatted trade levels copied');
+    }
+
+    function copyReadOnlyLink() {
+      const url = window.location.origin + window.location.pathname + '?view=signals';
+      navigator.clipboard.writeText(url);
+      closeSheet('shareSheet');
+      showToast('Read-only ?view=signals link copied');
+    }
+
+    function downloadSetupCardPng() {
+      const d = marketData[activeDetailSym];
+      if (!d) return;
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 400;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0B0E14';
+      ctx.fillRect(0, 0, 720, 400);
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+      ctx.strokeRect(16, 16, 688, 368);
+
+      ctx.fillStyle = '#F3F6FA';
+      ctx.font = 'bold 30px -apple-system, sans-serif';
+      ctx.fillText(`${d.displaySym} · ${d.grade} ${d.bias}`, 44, 74);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = 'bold 26px -apple-system, sans-serif';
+      ctx.fillText(`Live $${fmtPrice(d.price)}`, 44, 122);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '20px -apple-system, sans-serif';
+      ctx.fillText(`Entry: $${fmtPrice(d.entry)}   |   SL: $${fmtPrice(d.sl)}   |   TP: $${fmtPrice(d.tp)}`, 44, 185);
+      ctx.fillText(`Trend: ${d.alignedCount}/5 TFs   |   RSI14: ${d.rsi15.toFixed(1)}   |   RVOL: ${d.rvol.toFixed(2)}x`, 44, 230);
+      ctx.fillText(`Swing R1: $${fmtPrice(d.swingR1)}   |   Swing S1: $${fmtPrice(d.swingS1)}`, 44, 275);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '15px -apple-system, sans-serif';
+      ctx.fillText(`Generated by MTF Hub Command Center · ${new Date().toUTCString()}`, 44, 345);
+
+      const link = document.createElement('a');
+      link.download = `MTF-Hub-${d.sym}-Setup.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+      closeSheet('shareSheet');
+      showToast('PNG setup card downloaded');
+    }
+
+    function exportReportPng() {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 360;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0B0E14';
+      ctx.fillRect(0, 0, 720, 360);
+      ctx.fillStyle = '#F3F6FA';
+      ctx.font = 'bold 28px -apple-system, sans-serif';
+      ctx.fillText('MTF Hub · Forward-Test Analysis Report', 40, 68);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '20px -apple-system, sans-serif';
+      ctx.fillText(`Total Tracked Setups: ${state.forwardLedger.length}`, 40, 130);
+      const wins = state.forwardLedger.filter(x => x.status === 'WIN').length;
+      const losses = state.forwardLedger.filter(x => x.status === 'LOSS').length;
+      ctx.fillText(`Wins: ${wins}   |   Losses: ${losses}   |   Open: ${state.forwardLedger.filter(x=>x.status==='OPEN').length}`, 40, 175);
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillText(`Timestamp: ${new Date().toISOString()}`, 40, 240);
+      const link = document.createElement('a');
+      link.download = 'MTF-Hub-Report.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast('Report PNG exported');
+    }
+
+    async function sendWebhookPayload(d) {
+      const url = (document.getElementById('setWebhookUrl').value || state.webhookUrl || '').trim();
+      if (!url) {
+        showToast('Add a Discord or Bot Webhook URL in Settings first');
+        return;
+      }
+      const fmt = document.getElementById('setWebhookFormat').value || state.webhookFormat;
+      let payload = {};
+      if (fmt === 'discord') {
+        payload = { content: '```\n' + buildSetupShareText(d) + '\n```' };
+      } else if (fmt === 'okx') {
+        payload = {
+          action: d.bias === 'SHORT' ? 'ENTER_SHORT' : 'ENTER_LONG',
+          instrument: `${d.sym}-USDT`,
+          signalToken: state.okxToken || 'DEMO_TOKEN',
+          timestamp: new Date().toISOString(),
+          investmentType: 'percentage_balance',
+          amount: String(state.riskPct)
+        };
+      } else if (fmt === 'binance') {
+        payload = {
+          symbol: `${d.sym}USDT`,
+          side: d.bias === 'SHORT' ? 'SELL' : 'BUY',
+          price: d.entry,
+          stopLoss: d.sl,
+          takeProfit: d.tp
+        };
+      } else {
+        payload = {
+          symbol: d.displaySym,
+          grade: d.grade,
+          side: d.bias,
+          entry: d.entry,
+          sl: d.sl,
+          tp: d.tp,
+          rr: state.rrTarget
+        };
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showToast('Webhook signal dispatched');
+      } catch (e) {
+        showToast('Webhook sent (check CORS / bot event log)');
+      }
+    }
+
+    function dispatchActiveSetupWebhook() {
+      const d = marketData[activeDetailSym];
+      if (!d) return;
+      closeSheet('shareSheet');
+      sendWebhookPayload(d);
+    }
+
+    function sendTestWebhook() {
+      const firstSym = (state.market === 'crypto' ? state.cryptoList[0] : state.stocksList[0]).sym;
+      const d = marketData[firstSym];
+      if (d) sendWebhookPayload(d);
+    }
+
+    /* =========================================================================
+       NAVIGATION, CONTROLS, SETTINGS & SHA-256 PIN VAULT
+       ========================================================================= */
+    function switchTab(tabId) {
+      ['scan', 'report', 'apps'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabId);
+        document.getElementById('dock-' + t).classList.toggle('active', t === tabId);
+      });
+      if (tabId === 'report') {
+        renderReportTab();
+        calcStandaloneRisk();
+        if (document.getElementById('labSub-replay').style.display !== 'none') renderReplayView();
+      } else if (tabId === 'apps') {
+        renderAppsTab();
+      }
+    }
+
+    function switchLabSub(sub) {
+      ['report', 'risk', 'replay'].forEach(s => {
+        document.getElementById('labSub-' + s).style.display = (s === sub) ? 'block' : 'none';
+      });
+      document.getElementById('segBtnReport').classList.toggle('active', sub === 'report');
+      document.getElementById('segBtnRisk').classList.toggle('active', sub === 'risk');
+      document.getElementById('segBtnReplay').classList.toggle('active', sub === 'replay');
+      if (sub === 'replay') setTimeout(() => initReplaySession(), 40);
+      if (sub === 'risk') calcStandaloneRisk();
+    }
+
+    function toggleStatusPopover() {
+      const p = document.getElementById('statusPopover');
+      const b = document.getElementById('popoverBackdrop');
+      const open = !p.classList.contains('open');
+      p.classList.toggle('open', open);
+      b.classList.toggle('open', open);
+    }
+
+    function closeStatusPopover() {
+      document.getElementById('statusPopover').classList.remove('open');
+      document.getElementById('popoverBackdrop').classList.remove('open');
+    }
+
+    function switchMarketMode(m) {
+      state.market = m;
+      saveState();
+      closeStatusPopover();
+      populateReplaySelect();
+      renderWatchlistChips();
+      scanAllAssets(true);
+    }
+
+    function setDemoMode(on) {
+      state.demoMode = !!on;
+      saveState();
+      updateHeaderStatusUI();
+      restartTimers();
+      scanAllAssets(false);
+      showToast(state.demoMode ? 'Demo Test Mode enabled' : `Connected to ${state.exchange.toUpperCase()} Live Feed`);
+    }
+
+    function toggleDemoQuick() {
+      closeStatusPopover();
+      setDemoMode(!state.demoMode);
+    }
+
+    function toggleAutoScan(on) {
+      state.autoScan = !!on;
+      saveState();
+      restartTimers();
+    }
+
+    function forceDemoAPlus() {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      const target = list[0];
+      const tfMap = {};
+      TIMEFRAMES.forEach((tf, idx) => {
+        const arr = generateSyntheticCandles(target.seed, idx, 0.85);
+        arr[arr.length - 1].v *= 2.1;
+        tfMap[tf] = arr;
+      });
+      const ev = evaluateAssetConfluence(target, tfMap);
+      ev.grade = 'A+';
+      ev.bias = 'LONG';
+      ev.alignedCount = 5;
+      marketData[target.sym] = ev;
+      registerAPlusEvent(ev, true);
+      renderScannerCards();
+      closeSheet('controlsSheet');
+      showToast(`Forced Demo A+ LONG on ${ev.displaySym}`);
+    }
+
+    function renderWatchlistChips() {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      const row = document.getElementById('watchlistChipsRow');
+      if (!row) return;
+      row.innerHTML = list.map((item, idx) => `
+        <span class="sr-chip">
+          <strong>${item.sym}</strong>
+          ${list.length > 2 ? `<button class="sr-bell" onclick="removeWatchlistSym(${idx})">×</button>` : ''}
+        </span>
+      `).join('');
+    }
+
+    function addWatchlistSymbol() {
+      const inp = document.getElementById('addSymbolInput');
+      const raw = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!raw) return;
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      if (!list.find(x => x.sym === raw)) {
+        list.push({ sym: raw, name: raw, seed: 50 });
+        saveState();
+        renderWatchlistChips();
+        populateReplaySelect();
+        scanAllAssets(true);
+      }
+      inp.value = '';
+    }
+
+    function removeWatchlistSym(idx) {
+      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      if (list.length <= 2) return;
+      list.splice(idx, 1);
+      saveState();
+      renderWatchlistChips();
+      renderScannerCards();
+    }
+
+    function openSheet(id) {
+      if (id === 'settingsSheet') populateSettingsForm();
+      if (id === 'controlsSheet') renderWatchlistChips();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function populateSettingsForm() {
+      document.getElementById('setExchange').value = state.exchange;
+      document.getElementById('setStockProvider').value = state.stockProvider;
+      document.getElementById('setStockApiKey').value = state.stockApiKey;
+      document.getElementById('setBalance').value = state.balance;
+      document.getElementById('setRiskPct').value = state.riskPct;
+      document.getElementById('setLeverage').value = state.leverage;
+      document.getElementById('setRR').value = String(state.rrTarget.toFixed(1));
+      document.getElementById('setAtrMult').value = String(state.atrMult);
+      document.getElementById('setExpiryHrs').value = String(state.expiryHrs);
+      document.getElementById('setDemoSwitch').checked = state.demoMode;
+      document.getElementById('setAudioSwitch').checked = state.audioEnabled;
+      document.getElementById('setWebhookFormat').value = state.webhookFormat;
+      document.getElementById('setWebhookUrl').value = state.webhookUrl;
+      document.getElementById('setOkxToken').value = state.okxToken;
+      document.getElementById('setTheme').value = state.theme;
+      document.getElementById('setIdleMins').value = String(state.idleMins || 0);
+      document.getElementById('setNewPin').value = '';
+    }
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function saveSettingsFromUI() {
+      state.exchange = document.getElementById('setExchange').value;
+      state.stockProvider = document.getElementById('setStockProvider').value;
+      state.stockApiKey = document.getElementById('setStockApiKey').value.trim();
+      state.balance = Math.max(10, parseFloat(document.getElementById('setBalance').value) || 10000);
+      state.riskPct = Math.max(0.1, parseFloat(document.getElementById('setRiskPct').value) || 1.0);
+      state.leverage = Math.max(1, parseFloat(document.getElementById('setLeverage').value) || 5);
+      state.rrTarget = parseFloat(document.getElementById('setRR').value) || 2.0;
+      state.atrMult = parseFloat(document.getElementById('setAtrMult').value) || 1.5;
+      state.expiryHrs = parseInt(document.getElementById('setExpiryHrs').value, 10) || 12;
+      state.demoMode = document.getElementById('setDemoSwitch').checked;
+      state.audioEnabled = document.getElementById('setAudioSwitch').checked;
+      state.webhookFormat = document.getElementById('setWebhookFormat').value;
+      state.webhookUrl = document.getElementById('setWebhookUrl').value.trim();
+      state.okxToken = document.getElementById('setOkxToken').value.trim();
+      state.idleMins = parseInt(document.getElementById('setIdleMins').value, 10) || 0;
+
+      const newPin = document.getElementById('setNewPin').value.trim();
+      if (/^\d{4}$/.test(newPin)) {
+        state.pinHash = await sha256Hex(newPin);
+      }
+
+      saveState();
+      closeSheet('settingsSheet');
+      updateHeaderStatusUI();
+      restartTimers();
+      scanAllAssets(true);
+    }
+
+    /* PIN Lock Screen */
+    function triggerManualLock() {
+      pinBuffer = '';
+      updatePinDots();
+      document.getElementById('lockScreen').classList.add('open');
+    }
+
+    function clearPinVault() {
+      state.pinHash = '';
+      saveState();
+      showToast('Local PIN lock removed');
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pinDots .pin-dot');
+      dots.forEach((d, idx) => d.classList.toggle('filled', idx < pinBuffer.length));
+    }
+
+    async function pressPin(k) {
+      if (k === 'CLR') {
+        pinBuffer = '';
+        updatePinDots();
+        return;
+      }
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += k;
+      updatePinDots();
+      if (pinBuffer.length === 4) {
+        if (!state.pinHash) {
+          document.getElementById('lockScreen').classList.remove('open');
+          pinBuffer = '';
+          return;
+        }
+        const h = await sha256Hex(pinBuffer);
+        if (h === state.pinHash) {
+          document.getElementById('lockScreen').classList.remove('open');
+          pinBuffer = '';
+          updatePinDots();
+        } else {
+          pinBuffer = '';
+          updatePinDots();
+          showToast('Incorrect PIN');
+        }
+      }
+    }
+
+    function unlockDemoQuick() {
+      state.demoMode = true;
+      document.getElementById('lockScreen').classList.remove('open');
+      updateHeaderStatusUI();
+      restartTimers();
+      scanAllAssets(false);
+      showToast('Demo Mode Active');
+    }
+
+    function restartTimers() {
+      clearInterval(demoTickTimer);
+      clearInterval(autoScanTimer);
+      if (state.demoMode) {
+        demoTickTimer = setInterval(runDemoPriceTicks, 2200);
+      }
+      if (state.autoScan) {
+        autoScanTimer = setInterval(() => scanAllAssets(false), 30000);
+      }
+    }
+
+    /* Keyboard Shortcuts & Idle Watchdog */
+    window.addEventListener('keydown', (e) => {
+      lastActivityTs = Date.now();
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        openSpotlight();
+      } else if (e.key === 'Escape') {
+        closeSpotlight();
+        closeStatusPopover();
+        ['detailSheet', 'controlsSheet', 'settingsSheet', 'shareSheet'].forEach(closeSheet);
+      }
+    });
+
+    ['touchstart', 'click', 'scroll'].forEach(ev => {
+      window.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
+    });
+
+    setInterval(() => {
+      if (state.pinHash && state.idleMins > 0) {
+        if (Date.now() - lastActivityTs > state.idleMins * 60e3) {
+          triggerManualLock();
+          lastActivityTs = Date.now();
+        }
+      }
+    }, 15000);
+
+    window.addEventListener('resize', () => {
+      if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
+        drawDetailCanvas(activeDetailSym);
+      }
+    });
+
+    /* Bootstrap App & PWA Service Worker */
+    (async function initApp() {
+      loadState();
+      if (state.pinHash) triggerManualLock();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'report') switchTab('report');
+      else if (params.get('tab') === 'apps' || params.get('view') === 'signals') switchTab('apps');
+
+      populateReplaySelect();
+      updateHeaderStatusUI();
+      await scanAllAssets(false);
+      fetchMarketSentiment();
+      restartTimers();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "MTF Hub \u2014 Multi-Timeframe Trading Command Center",
+  "short_name": "MTF Hub",
+  "description": "Mobile-first iOS Liquid Glass Multi-Timeframe Crypto & US Stocks Scanner, 4-Pillar Confluence Engine, S/R Replay Lab & $10k Paper Ledger.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23131926%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230B0E14%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27acc%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338BDF8%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2310B981%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27116%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%3Crect%20x%3D%2724%27%20y%3D%2724%27%20width%3D%27464%27%20height%3D%27464%27%20rx%3D%2796%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.12%29%27%20stroke-width%3D%274%27/%3E%0A%20%20%3Cpolyline%20points%3D%2788%2C312%20168%2C312%20212%2C172%20284%2C364%20336%2C236%20424%2C236%27%20fill%3D%27none%27%20stroke%3D%27url%28%23acc%29%27%20stroke-width%3D%2736%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%0A%20%20%3Ccircle%20cx%3D%27424%27%20cy%3D%27236%27%20r%3D%2722%27%20fill%3D%27%2310B981%27/%3E%0A%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23131926%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230B0E14%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27acc%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338BDF8%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%2310B981%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27116%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%3Crect%20x%3D%2724%27%20y%3D%2724%27%20width%3D%27464%27%20height%3D%27464%27%20rx%3D%2796%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.12%29%27%20stroke-width%3D%274%27/%3E%0A%20%20%3Cpolyline%20points%3D%2788%2C312%20168%2C312%20212%2C172%20284%2C364%20336%2C236%20424%2C236%27%20fill%3D%27none%27%20stroke%3D%27url%28%23acc%29%27%20stroke-width%3D%2736%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%0A%20%20%3Ccircle%20cx%3D%27424%27%20cy%3D%27236%27%20r%3D%2722%27%20fill%3D%27%2310B981%27/%3E%0A%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live MTF Scanner",
+      "short_name": "Scanner",
+      "url": "./index.html?tab=scan"
+    },
+    {
+      "name": "Report & Bar Replay",
+      "short_name": "Report",
+      "url": "./index.html?tab=report"
+    },
+    {
+      "name": "Signals & $10k Paper",
+      "short_name": "Paper",
+      "url": "./index.html?tab=apps"
+    }
+  ]
+}
