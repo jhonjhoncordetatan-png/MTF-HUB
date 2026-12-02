@@ -1,28 +1,19 @@
-const CACHE_NAME = 'mtf-hub-liquid-v3';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json'
-];
+const CACHE_NAME = 'mtf-hub-v3';
+const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) return caches.delete(key);
-        })
-      )
-    )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -30,40 +21,19 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  const isApiCall =
-    url.hostname.includes('okx.com') ||
-    url.hostname.includes('bybit.com') ||
-    url.hostname.includes('binance.com') ||
-    url.hostname.includes('finnhub.io') ||
-    url.hostname.includes('twelvedata.com') ||
-    url.hostname.includes('alternative.me');
+  // Never intercept external exchange APIs, WebSockets, or TradingView scripts
+  if (url.origin !== self.location.origin) return;
 
-  // Always network-only for live market endpoints so candles are never stale
-  if (isApiCall) {
-    event.respondWith(
-      fetch(req).catch(() =>
-        new Response(JSON.stringify({ offline: true }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' }
-        })
-      )
-    );
-    return;
-  }
-
-  // Stale-while-revalidate for app shell assets
+  // Network-First for HTML navigations & app shell so new GitHub Pages deploys load immediately
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
-          return res;
-        })
-        .catch(() => cached || caches.match('./index.html'));
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });
