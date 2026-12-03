@@ -1,11 +1,12 @@
 {
   "name": "MTF Hub \u2014 Multi-Timeframe Command Center",
   "short_name": "MTF Hub",
-  "description": "Mobile iOS Liquid Glass Multi-Timeframe Crypto, US & PH (PSE) Stocks Scanner, Pro S/R Zone Engine, Dual Demo/Real Portfolio & Live News.",
-  "start_url": "./",
+  "version": "5.3",
+  "description": "Top-down multi-timeframe scanner, unified A+ Insights hub, live WebSockets, and Demo/Real trading co-pilot.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "background_color": "#0B0E14",
   "theme_color": "#0B0E14",
   "icons": [
@@ -26,24 +27,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Unified Scanner",
-      "url": "./"
-    },
-    {
-      "name": "Crypto & PH News",
-      "url": "./?tab=news"
-    },
-    {
-      "name": "Report & Excel History",
-      "url": "./?tab=report"
-    },
-    {
-      "name": "Demo & Real Portfolio",
-      "url": "./?tab=apps"
     }
   ]
 }
