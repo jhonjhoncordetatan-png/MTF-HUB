@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "MTF Hub \u2014 Multi-Timeframe Command Center",
   "short_name": "MTF Hub",
-  "description": "Mobile-first iOS Liquid Glass Multi-Timeframe Crypto & US Stocks Scanner, 4-Pillar Confluence Engine, Live TradingView Charts, S/R Replay Lab & $10k Paper Ledger.",
+  "description": "Mobile iOS Liquid Glass Multi-Timeframe Crypto, US & PH (PSE) Stocks Scanner, Pro S/R Zone Engine, Dual Demo/Real Portfolio & Live News.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,33 +11,39 @@
   "theme_color": "#0B0E14",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230B0E14%27/%3E%3Cpolyline%20points%3D%2710%2C39%2021%2C39%2027%2C21%2036%2C45%2042%2C29%2054%2C29%27%20fill%3D%27none%27%20stroke%3D%27%2338BDF8%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%2729%27%20r%3D%274%27%20fill%3D%27%2310B981%27/%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/png;base64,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",
-      "sizes": "180x180",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Live Scanner",
+      "name": "Unified Scanner",
       "url": "./index.html"
     },
     {
-      "name": "Crypto & Macro News",
+      "name": "Crypto & PH News",
       "url": "./index.html?tab=news"
     },
     {
-      "name": "Forward-Test Report",
+      "name": "Report & Excel History",
       "url": "./index.html?tab=report"
     },
     {
-      "name": "$10k Paper Ledger",
+      "name": "Demo & Real Portfolio",
       "url": "./index.html?tab=apps"
     }
   ]
