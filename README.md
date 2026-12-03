@@ -1,19 +1,15 @@
-# MTF Hub v5.3 — Top-Down Multi-Timeframe Co-Pilot
+# MTF Hub v5.4 — Top-Down Co-Pilot & Full Execution Engine
 
-## What's New in v5.3
-- **5-Icon Smart-Device Pill Dock (`Scan · News · Report · Apps · Insights`):** Responsive floating Liquid Glass dock tuned for compact phones (`320px+`), standard smartphones, and desktop viewports.
-- **Unified `Insights` Hub (Coins + US + PH):**
-  - **Linked Glass Lens:** Switch between **Scalp** (`1H → 15M → 5M`), **Intraday** (`1D → 1H → 15M`), and **Swing** (`1D → 4H → 1H`), or tap `5m · 15m · 1h · 4h · 1D` directly on the rail to sync timeframes live across **Insights**, **Scan**, **Bento Widgets**, **Detail Chart**, and **Desk Mode**.
-  - **Signal Bands:** `A+ Ready Now` (with 3-line Top-Down Story, `Entry / SL / TP1 / TP2`, 1-tap Trade, Chart & Share), `PRE-A+ Forming` (showing exact next checks), and collapsible `Blocked by S/R or Chop`.
-  - **Insights Share Digest:** Header Share button generates a `1200×675` Liquid Glass Digest PNG via native Web Share or download.
-- **Paper-to-Report Auto-Sync:** Every **Demo Practice** and **Real Portfolio** trade automatically syncs into **Report & History** (with instant auto-save on close for CSV export).
-- **Smartphone & Desk Mode Layout Polish:** Single-line Desk Mode header (`Live WS`, `● Awake`, `Pop-Out ↗`, `Exit`) and mobile-safe spacing across all tabs.
+## What's New in v5.4
+- **Full-Blown Execution Engine (Demo Practice & Real Portfolio):**
+  - **Unified Execution Ticket:** Both **Demo Practice** and **Real Portfolio** use the same pro ticket with **Market**, **Limit**, and **Stop-Trigger** order types, **Risk-% Auto-Sizing** (`0.5%`, `1%`, `2%`), **1-Tap Structure Snap Chips** (`SL: Swing`, `TP1: 24h H/L`, `TP2: S/R Zone`), and live **Est. Fee & Liquidation** calculations.
+  - **Pending Orders Queue:** Queues Limit & Stop orders in **Apps** and fills them automatically on the exact millisecond WebSocket tick.
+  - **Split `TP1 / TP2` + Auto-Breakeven Shield (`BE LOCKED`) & `+1.0R` Trailing Stop:** Automatically banks 50% at `TP1` and locks `SL` at Entry (`0R` risk), with optional `+1.0R` trailing stop protection.
+  - **Upgraded Exchange Signal Bridge:** Fires structured `Entry / SL / TP1 / TP2` JSON payloads to OKX Signal Bot, 3Commas, Binance Webhook, or Google Apps Script.
+- **Universal Smooth Momentum Scrolling & 5-Tab Drag-Down Refresh:**
+  - Fixed `html, body` overflow clipping (`overflow-x: clip` + `overscroll-behavior-y: contain`) and added non-passive pull handoff so dragging down refreshes **Scan**, **News**, **Report**, **Apps**, and **Insights** smoothly on iOS & Android.
 
 ## Deploy to GitHub Pages
-1. Extract all files from `mtf-hub-v5.3.zip` into the root of your GitHub repository (`index.html`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`).
-2. Commit and push to your `main` branch.
-3. Open **Settings → Pages** in GitHub and select `Deploy from a branch` (`main` / `/ (root)`).
-4. Open your GitHub Pages URL on your phone and tap **Add to Home Screen** (iOS Safari) or **Install App** (Android Chrome).
-
-## v5.3.2 Patch Notes
-- **Universal 5-Tab Drag-Down Refresh:** Pull down from the top of **Scan**, **News**, **Report**, **Apps**, or **Insights** to trigger a smart tab-aware refresh without reloading the page or dropping live WebSockets.
+1. Extract all 8 files from `mtf-hub-v5.4.zip` into the root folder of your GitHub repository (`index.html`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `README.md`).
+2. Commit and push to `main`.
+3. Open your GitHub Pages URL on your phone and reload once (or tap **Settings → Clear Cache** in the app) to activate `mtf-hub-v5.4`.
