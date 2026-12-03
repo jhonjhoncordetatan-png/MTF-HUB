@@ -1,18 +1,16 @@
-# MTF Hub v5 — All-in-One Crypto, US & PH (PSE) Trading PWA
+# MTF Hub v5.2 — Liquid Glass Widget Suite & A+ Execution Update
 
-Mobile-first iOS Liquid Glass trading terminal with millisecond Crypto WebSockets, unified US & Philippine (PSE) Stocks, Pro Multi-Timeframe S/R Zones, Dual Demo/Real Portfolio with tappable Live Position Cockpit, Share Moment PNGs, Outside A+ Notifications, and true standalone Android WebAPK installation (zero Chrome badge).
+## What's New in v5.2
+1. **3-Layer Liquid Glass Widget Suite:**
+   - **Collapsible Bento Widget Strip (Top of Scan):** 4 swipeable frosted-glass tiles — **A+ Radar**, **Active Trade** (live PnL, ROE %, and hairline SL→TP bar), **Pinned Sparkline** (live-ticking mini chart; tap symbol to cycle coins), and **Market Pulse** (Fear & Greed + Manila PSE session + USD/PHP FX). Collapsible in 1 tap.
+   - **Floating "Dynamic Glass" Mini-Widget Pill:** Hovers cleanly above the bottom dock across every tab showing your running trade PnL or a live **A+ READY** alert — 1 tap jumps straight to the cockpit or trade ticket.
+   - **Desk Stand & PC Pop-Out Widget Mode:** Dedicated top-bar button opens a fullscreen, always-awake Liquid Glass Desk Dashboard on smartphones, plus a true **Always-On-Top Pop-Out Window** (`Document Picture-in-Picture`) on desktop Chrome/Edge.
+2. **Front-and-Center A+ Experience (Inside & Outside):**
+   - **1-Tap `A+` Filter Pill** with live count directly on the Scan strip.
+   - **Live In-App `A+` Drop Banner** across all tabs with 1-tap jump to trade.
+   - **Inside-Chart `A+` Readiness Checklist** (`4/5 TFs`, `ADX`, `24h VWAP`, `24h Range`, `S/R Room`) showing exact pass/fail criteria.
+   - **Demo Mode Auto-`A+` Firing:** Natural `A+` triggers in Demo Mode now fire chimes, in-app banners, outside OS notifications, and Forward-Test logging identically to Live Mode.
+   - **Keep Screen Awake (Screen Wake Lock):** Toggle in Controls (and auto-enabled in Desk Widget Mode) so your phone never sleeps and pauses WebSockets while watching setups.
 
-## What's New in v5
-1. **True Standalone App Icons (Zero Chrome Badge):** Includes hosted `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, and `apple-touch-icon.png` plus an in-app **Install App** button (`beforeinstallprompt`).
-2. **Unified Compact Scanner (`All · Crypto · US · PH`):** Resized cards fit 6–8 assets on a phone screen with live **USD ↔ PHP** auto-conversion, PH PSE hours awareness, and `PSE:` TradingView chart embeds.
-3. **Universal 4-Layer Auto-Matching Logos:** Auto-matches Crypto (`SHIB`, `PEPE`, etc.), US Stocks, and ~35 PSE blue chips (`SM`, `BDO`, `BPI`, `JFC`, `ALI`, `ICT`, etc.) with zero symbol collisions and crisp fallback badges.
-4. **Pro Multi-Timeframe S/R Zone Engine:** Clusters 5-bar swing fractals across `15m`/`1h`/`4h`, plots shaded Demand/Supply bands + **24h Volume Profile POC**, tags `SWEEP` & `S/R FLIP`, and blocks false `A+` grades when Resistance/Support sits right in front of entry.
-5. **Dual Account (`Demo Practice $10k` vs. `Real Portfolio`) + Tappable Position Cockpit:** Tap any trade row for live PnL (`$` / `₱`), animated `SL → Entry → TP` progress bar, live mini chart with your exact levels, **SL → BE**, **Share Moment PNG** (`navigator.share`), per-coin history, and Real Placement Confirm Ticket.
-6. **Zero-Scroll Smartphone Excel Tables:** Fits 9–10 trades cleanly on mobile with `Today / All / Open / Closed` filters and 1-tap per-row delete (`×`) + CSV export.
-7. **Outside A+ Notifications + Storage/Cache Clear:** OS alerts with tap-to-chart (`?sym=`), 15-min cooldown, optional `ntfy.sh` topic, and a dedicated **Storage, Cache & Reset** section in Settings.
-
-## Deploy on GitHub Pages (Important for Zero Chrome Badge!)
-1. Extract **`mtf-hub-v5.zip`**.
-2. Upload **all 8 files** (`index.html`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `README.md`) to your GitHub repo root and commit.
-3. Wait 1–2 minutes for GitHub Pages to publish.
-4. On Android, **delete the old Chrome-badged shortcut first**, open MTF Hub in Chrome, wait ~3 seconds, and tap **Install** (either in Controls or Chrome's menu → **Install app**).
+## Deploy on GitHub Pages
+Unzip **`mtf-hub-v5.2.zip`** and upload all 8 root files (`index.html`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `README.md`) to your GitHub repository root and commit.

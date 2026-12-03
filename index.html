@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0E14" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MTF Hub" />
@@ -93,7 +94,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
       line-height: 1.4;
-      overscroll-behavior-y: contain;
+      overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -1766,12 +1767,442 @@
     .zone-badge.supply { background: var(--bear-soft); color: var(--bear); border-color: rgba(244,63,94,0.3); }
     .zone-badge.poc { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.3); }
 
+
+    /* v5.1 In-App Pull-to-Refresh Indicator */
+    .ptr-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-bottom: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      transition: height 0.18s ease, opacity 0.18s ease, margin-bottom 0.18s ease;
+    }
+    .ptr-bar.pulling {
+      transition: none;
+    }
+    .ptr-bar.refreshing {
+      height: 36px;
+      opacity: 1;
+      margin-bottom: 8px;
+    }
+    .ptr-spin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-soft);
+      border-top-color: var(--accent);
+    }
+    .ptr-bar.refreshing .ptr-spin {
+      animation: ptrSpin 0.7s linear infinite;
+    }
+    @keyframes ptrSpin {
+      to { transform: rotate(360deg); }
+    }
+
+
+    /* =====================================================================
+       v5.2 A+ EXPERIENCE & 3-LAYER LIQUID GLASS WIDGET SUITE
+       ===================================================================== */
+    /* 1-Tap A+ Filter Pill on Scan Strip */
+    .mkt-pill.aplus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-color: rgba(16, 185, 129, 0.34);
+      color: var(--bull);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .mkt-pill.aplus-pill.active {
+      background: var(--bull);
+      border-color: var(--bull);
+      color: #051610;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    .aplus-pill-cnt {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+    }
+
+    /* Live In-App A+ Drop Banner (Across All Tabs) */
+    .aplus-drop-banner {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 60px);
+      left: 50%;
+      transform: translate(-50%, -18px);
+      width: min(calc(100vw - 28px), 520px);
+      z-index: 240;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      box-shadow: var(--shadow-lg), 0 0 22px rgba(16, 185, 129, 0.2), inset 0 1px 0 var(--glass-spec);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+      cursor: pointer;
+    }
+    .aplus-drop-banner.short {
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: var(--shadow-lg), 0 0 22px rgba(244, 63, 94, 0.2), inset 0 1px 0 var(--glass-spec);
+    }
+    .aplus-drop-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .aplus-drop-cta {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: var(--bull);
+      color: #04150E;
+      flex-shrink: 0;
+    }
+    .aplus-drop-banner.short .aplus-drop-cta {
+      background: var(--bear);
+      color: #fff;
+    }
+
+    /* Inside-Chart A+ Readiness Checklist */
+    .aplus-check-box {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .aplus-check-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .aplus-check-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .aplus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 0.5px solid var(--hairline);
+    }
+    .aplus-chip.pass {
+      background: var(--bull-soft);
+      color: var(--bull);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .aplus-chip.fail {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    /* Layer 1: Collapsible Swipeable Liquid Glass Bento Widget Strip */
+    .bento-wrap {
+      margin-bottom: 10px;
+    }
+    .bento-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .bento-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bento-toggle-btn {
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bento-row {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+    }
+    .bento-row::-webkit-scrollbar { display: none; }
+    .bento-wrap.collapsed .bento-row {
+      display: none;
+    }
+    .bento-tile {
+      flex: 0 0 162px;
+      min-height: 88px;
+      scroll-snap-align: start;
+      border-radius: 16px;
+      padding: 10px 11px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.065), rgba(255,255,255,0.015)), var(--bg-card);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 8px 20px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .bento-tile:active { transform: scale(0.975); }
+    .bento-tile.aplus-hot {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), var(--bg-card));
+    }
+    .bento-tile.aplus-hot.short {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), var(--bg-card));
+    }
+    .bento-k {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .bento-v {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bento-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bento-mini-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--hairline);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bento-mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--bull);
+      transition: width 0.25s ease;
+    }
+    .bento-spark {
+      width: 100%;
+      height: 28px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Layer 2: Floating Dynamic Glass Mini-Widget Pill (Across All Tabs) */
+    .dyn-pill-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 59;
+    }
+    .dyn-pill {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: min(calc(100vw - 28px), 370px);
+      padding: 6px 10px 6px 8px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      cursor: pointer;
+      animation: popIn 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .dyn-pill.show {
+      display: inline-flex;
+    }
+    .dyn-pill.aplus-glow {
+      border-color: rgba(16, 185, 129, 0.52);
+    }
+    .dyn-pill-txt {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dyn-pill-x {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: var(--hairline);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Layer 3: Fullscreen Desk Stand Widget Mode Overlay */
+    .desk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: radial-gradient(circle at 18% 8%, rgba(56,189,248,0.14), transparent 44%),
+                  radial-gradient(circle at 86% 18%, rgba(16,185,129,0.12), transparent 46%),
+                  var(--bg-canvas);
+      display: none;
+      flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+      overflow-y: auto;
+    }
+    .desk-overlay.open {
+      display: flex;
+      animation: fadeTab 0.2s ease;
+    }
+    .desk-inner {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .desk-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .desk-clock {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    @media (min-width: 560px) {
+      .desk-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .desk-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      border-radius: 20px;
+      padding: 14px 15px;
+    }
+    .desk-card.aplus-lit {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.14), inset 0 1px 0 var(--glass-spec);
+    }
+    .desk-card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .desk-ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 0.5px solid var(--hairline);
+      cursor: pointer;
+    }
+    .desk-ticker-row:last-child { border-bottom: none; }
+    .awake-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--bull-soft);
+      color: var(--bull);
+    }
+
   </style>
 </head>
 <body>
 
   <!-- Toast Notification -->
   <div id="toastBox" class="toast-box"></div>
+
+  <!-- Live In-App A+ Alert Drop Banner (Works Across All Tabs) -->
+  <div id="aplusDropBanner" class="aplus-drop-banner" onclick="openAPlusBannerTarget()">
+    <div style="display:flex;align-items:center;gap:9px;min-width:0">
+      <div id="aplusDropLogo"></div>
+      <div style="min-width:0">
+        <div id="aplusDropTitle" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A+ LONG · BTC/USDT</div>
+        <div id="aplusDropSub" class="tabular" style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Entry $95,000 · Tap to practice or trade</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <span class="aplus-drop-cta">Trade</span>
+      <button class="dyn-pill-x" onclick="dismissAPlusBanner(event)" title="Dismiss">×</button>
+    </div>
+  </div>
 
   <!-- PIN Vault Lock Screen -->
   <div id="lockScreen" class="lock-screen">
@@ -1809,6 +2240,9 @@
       </button>
 
       <div class="header-actions">
+        <button id="topWidgetBtn" class="circle-glass-btn" title="Desk & Pop-Out Widget Mode" onclick="openDeskWidgetMode()">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+        </button>
         <button id="topSearchBtn" class="circle-glass-btn" title="Search (/)" onclick="openSpotlight()">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
         </button>
@@ -1861,8 +2295,71 @@
   <main class="app-main">
     <!-- TAB 1: SCANNER -->
     <section id="tab-scan" class="tab-pane active">
+      <div id="ptrBar" class="ptr-bar" aria-live="polite">
+        <span class="ptr-spin"></span>
+        <span id="ptrText">Pull down to scan…</span>
+      </div>
+      <!-- Layer 1: Collapsible Swipeable Liquid Glass Bento Widgets -->
+      <div id="bentoWidgetsWrap" class="bento-wrap">
+        <div class="bento-hdr">
+          <span class="bento-title">Live Widgets</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="bento-toggle-btn" onclick="openDeskWidgetMode()">Desk Mode ↗</button>
+            <button class="bento-toggle-btn" id="bentoCollapseBtn" onclick="toggleBentoWidgets()">Hide ▴</button>
+          </div>
+        </div>
+        <div class="bento-row" id="bentoWidgetsRow">
+          <!-- Tile 1: A+ Radar -->
+          <div class="bento-tile" id="bentoAPlusTile" onclick="handleBentoAPlusTap()">
+            <div class="bento-k">
+              <span>A+ Radar</span>
+              <span id="bentoAPlusCount" class="txt-bull tabular">0</span>
+            </div>
+            <div>
+              <div class="bento-v" id="bentoAPlusMain">Scanning…</div>
+              <div class="bento-sub tabular" id="bentoAPlusSub">Waiting for 4/5 TFs + S/R</div>
+            </div>
+          </div>
+          <!-- Tile 2: Active Trade -->
+          <div class="bento-tile" id="bentoTradeTile" onclick="handleBentoTradeTap()">
+            <div class="bento-k">
+              <span id="bentoTradeAcct">Demo Trade</span>
+              <span id="bentoTradeRoe" class="tabular">—</span>
+            </div>
+            <div>
+              <div class="bento-v tabular" id="bentoTradePnl">Flat · $0.00</div>
+              <div class="bento-sub" id="bentoTradeSub">Tap any coin to practice</div>
+              <div class="bento-mini-bar"><div class="bento-mini-fill" id="bentoTradeBar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <!-- Tile 3: Pinned Mini-Chart Sparkline -->
+          <div class="bento-tile" id="bentoSparkTile" onclick="handleBentoSparkTap()">
+            <div class="bento-k">
+              <span id="bentoSparkSym" onclick="cyclePinnedWidgetSym(event)" title="Tap to switch coin">BTC ↻</span>
+              <span id="bentoSparkChg" class="tabular">0.00%</span>
+            </div>
+            <div class="bento-v tabular" id="bentoSparkPrice">$0.00</div>
+            <canvas id="bentoSparkCanvas" class="bento-spark"></canvas>
+          </div>
+          <!-- Tile 4: Market Pulse (F&G + PSE + USD/PHP) -->
+          <div class="bento-tile" onclick="switchTab('news')">
+            <div class="bento-k">
+              <span>Market Pulse</span>
+              <span id="bentoPseDot" class="txt-accent">PSE</span>
+            </div>
+            <div>
+              <div class="bento-v" id="bentoFgVal" style="font-size:13.5px">F&G —</div>
+              <div class="bento-sub tabular" id="bentoFxLine">$1 = ₱64.12 · News ↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="mkt-strip">
         <div class="mkt-pills" id="mktFilterPills">
+          <button class="mkt-pill aplus-pill" id="aplusQuickPill" onclick="toggleAPlusQuickPill()">
+            <span>A+</span><span class="aplus-pill-cnt tabular" id="aplusQuickCnt">0</span>
+          </button>
           <button class="mkt-pill active" data-mkt="all" onclick="setScannerMarketTab('all')">All</button>
           <button class="mkt-pill" data-mkt="crypto" onclick="setScannerMarketTab('crypto')">Crypto</button>
           <button class="mkt-pill" data-mkt="us" onclick="setScannerMarketTab('us')">US</button>
@@ -2045,7 +2542,16 @@
     </section>
   </main>
 
-  <!-- Bottom Fade + 3-Circle iOS Liquid Glass Floating Dock -->
+  <!-- Layer 2: Floating Dynamic Glass Mini-Widget Pill (Across All Tabs) -->
+  <div class="dyn-pill-wrap">
+    <div id="dynGlassPill" class="dyn-pill" onclick="handleDynPillTap()">
+      <div id="dynPillLogo"></div>
+      <span id="dynPillText" class="dyn-pill-txt tabular">BTC L +$0.00</span>
+      <button class="dyn-pill-x" onclick="dismissDynPill(event)" title="Hide Pill">×</button>
+    </div>
+  </div>
+
+  <!-- Bottom Fade + 4-Circle iOS Liquid Glass Floating Dock -->
   <div class="bottom-fade-mask"></div>
   <nav class="liquid-dock-wrap" aria-label="Primary Navigation">
     <div class="liquid-dock">
@@ -2129,8 +2635,9 @@
           <div id="tvWidgetHost" class="tv-embed-box"></div>
         </div>
 
-        <!-- Layer 1: 24h Baseline & 6-Pillar Indicator Confluence -->
-        <div class="ios-group-label">Layer 1 · 24h Baseline & 6-Pillar Confluence</div>
+        <!-- Layer 1: A+ Readiness Checklist, 24h Baseline & 6-Pillar Confluence -->
+        <div class="ios-group-label">Layer 1 · A+ Readiness & 6-Pillar Confluence</div>
+        <div class="aplus-check-box" id="detAPlusCheckBox"></div>
         <div class="range24-box" id="detRange24Box"></div>
         <div class="pillars-grid" id="detPillarsGrid"></div>
 
@@ -2201,6 +2708,16 @@
             </div>
             <label class="ios-switch">
               <input type="checkbox" id="ctrlNotifyToggle" onchange="toggleOutsideNotifications(this.checked)" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Keep Screen Awake</div>
+              <div class="ios-row-sub">Prevents phone lock so live WS & A+ alerts stay active</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="ctrlWakeToggle" onchange="toggleWakeLock(this.checked)" />
               <span class="ios-slider"></span>
             </label>
           </div>
@@ -2588,6 +3105,64 @@
     </div>
   </div>
 
+
+  <!-- LAYER 3: FULLSCREEN DESK STAND & PC POP-OUT WIDGET MODE -->
+  <div id="deskWidgetOverlay" class="desk-overlay">
+    <div class="desk-inner">
+      <div class="desk-topbar">
+        <div>
+          <div class="desk-clock tabular" id="deskClock">00:00:00</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
+            <span style="font-size:11px;color:var(--text-muted);font-weight:600" id="deskSessionInfo">MTF Hub Desk Widget</span>
+            <span class="awake-badge" id="deskAwakeBadge" style="display:none">● Screen Awake</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center">
+          <button class="btn btn-accent" id="deskPipBtn" style="padding:7px 11px;font-size:12px;display:none" onclick="launchDesktopPopOutWidget()">Pop-Out ↗</button>
+          <button class="btn" style="padding:7px 11px;font-size:12px" onclick="closeDeskWidgetMode()">Exit</button>
+        </div>
+      </div>
+
+      <div class="desk-grid">
+        <!-- Desk Tile 1: A+ Alert Light -->
+        <div class="desk-card" id="deskAPlusCard">
+          <div class="desk-card-hdr">
+            <span>A+ Setup Radar</span>
+            <span id="deskAPlusBadge" class="grade-mini neutral">0 ACTIVE</span>
+          </div>
+          <div id="deskAPlusList"></div>
+        </div>
+
+        <!-- Desk Tile 2: Active Running Position -->
+        <div class="desk-card" id="deskTradeCard">
+          <div class="desk-card-hdr">
+            <span id="deskTradeTitle">Active Position</span>
+            <span id="deskTradeStatus" class="tabular txt-muted">FLAT</span>
+          </div>
+          <div id="deskTradeBody"></div>
+        </div>
+
+        <!-- Desk Tile 3: Pinned Live Watchlist -->
+        <div class="desk-card">
+          <div class="desk-card-hdr">
+            <span>Live Tickers</span>
+            <span class="txt-accent" id="deskFeedTag">LIVE</span>
+          </div>
+          <div id="deskTickersList"></div>
+        </div>
+
+        <!-- Desk Tile 4: Macro & PSE Session -->
+        <div class="desk-card">
+          <div class="desk-card-hdr">
+            <span>Market Pulse & FX</span>
+            <span id="deskPsePill" class="mkt-tag ph">PSE</span>
+          </div>
+          <div id="deskPulseBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        MTF HUB v3 — MILLISECOND WEBSOCKETS, EMBEDDED TRADINGVIEW & LIQUID GLASS PNG
@@ -2670,6 +3245,9 @@
       audioEnabled: true,
       notifyEnabled: false,
       ntfyTopic: '',
+      wakeLockEnabled: false,
+      widgetsCollapsed: false,
+      pinnedWidgetSym: 'BTC',
       exchange: 'auto',        // Auto: Binance -> OKX -> Bybit -> Coinbase
       stockProvider: 'twelvedata',
       stockApiKey: '',
@@ -2710,6 +3288,15 @@
     let acctFilter = 'TODAY';
     let notifyCooldownMap = {};
     let logoCache = {};
+    let isUserTouching = false;
+    let pendingScannerRebuild = false;
+    let wakeLockSentinel = null;
+    let aplusBannerSym = null;
+    let aplusBannerTimer = null;
+    let dynPillDismissed = false;
+    let dynPillTarget = null;
+    let deskClockTimer = null;
+    let pipWindowRef = null;
 
     let marketData = {};
     let liveProviderUsed = '';      // 'BINANCE' | 'OKX' | 'BYBIT' | 'COINBASE' | 'FINNHUB'
@@ -2814,9 +3401,13 @@
         const j = await fetchWithTimeout(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(S)}`, 5000);
         const match = (j && j.coins || []).find(c => (c.symbol || '').toUpperCase() === S) || (j && j.coins && j.coins[0]);
         if (match && (match.large || match.thumb)) {
-          logoCache[key] = match.large || match.thumb;
+          const resolvedUrl = match.large || match.thumb;
+          logoCache[key] = resolvedUrl;
           saveLogoCache();
-          renderScannerCards();
+          document.querySelectorAll(`img.logo-img[data-sym="${S}"][data-mkt="crypto"]`).forEach(el => {
+            el.src = resolvedUrl;
+            el.style.display = 'block';
+          });
         }
       } catch (e) {}
     }
@@ -2928,8 +3519,9 @@
           if (!Array.isArray(state.phList) || !state.phList.length) {
             state.phList = JSON.parse(JSON.stringify(DEFAULT_PH_STOCKS));
           }
-          if (!state.cryptoList.some(x => x.sym === 'SHIB')) {
+          if (!parsed.v5Migrated && !state.cryptoList.some(x => x.sym === 'SHIB')) {
             state.cryptoList.push({ sym: 'SHIB', name: 'Shiba Inu', seed: 0.000024, mkt: 'crypto' });
+            state.v5Migrated = true;
           }
           if (!Array.isArray(state.realPositions)) state.realPositions = [];
           if (!state.usdPhpRate || state.usdPhpRate < 20) state.usdPhpRate = 64.12;
@@ -3449,12 +4041,14 @@
       }
 
       if (activeCockpitPosId && document.getElementById('positionSheet').classList.contains('open')) {
-        renderPositionCockpit();
+        updatePositionCockpitTicksInPlace();
       }
 
       if (document.getElementById('tab-apps').classList.contains('active')) {
-        renderPaperTab();
+        updatePaperTabTicksInPlace();
       }
+
+      updateWidgetsTicksInPlace();
     }
 
     function resolveActiveWsProvider() {
@@ -3752,6 +4346,15 @@
       const qLabel = quoteUnit || (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
       const existingOpen24 = marketData[item.sym] ? marketData[item.sym].open24h : open24;
 
+      const aplusChecks = {
+        tfPass: alignedCount >= 4,
+        adxPass: !chopMarket,
+        vwapPass: vwapAligned,
+        rangePass: !extendedRange,
+        srPass: !srRoomBlocked,
+        scorePass: score >= 82
+      };
+
       return {
         sym: item.sym,
         mkt,
@@ -3764,6 +4367,7 @@
         bias,
         grade,
         score,
+        aplusChecks,
         bullCount,
         bearCount,
         alignedCount,
@@ -3796,19 +4400,46 @@
       if (state.demoMode) {
         feedStatus = 'DEMO';
         errBanner.classList.remove('show');
-        allItems.forEach((item, i) => {
-          const tfMap = {};
-          const drift = (i === 0) ? 0.62 : ((i === 2) ? -0.58 : ((i % 2 === 0) ? 0.32 : -0.15));
-          TIMEFRAMES.forEach((tf, idx) => {
-            tfMap[tf] = generateSyntheticCandles(item.seed, idx, drift);
+        const hasExisting = allItems.every(it => !!marketData[it.sym]);
+        // Only regenerate full Demo candles on first load or explicit user rescan/pull-to-refresh
+        if (!hasExisting || manualToast) {
+          let demoNotifiedOne = false;
+          allItems.forEach((item, i) => {
+            const prevGrade = marketData[item.sym] ? marketData[item.sym].grade : null;
+            const tfMap = {};
+            const drift = (i === 0) ? 0.62 : ((i === 2) ? -0.58 : ((i % 2 === 0) ? 0.32 : -0.15));
+            const baseSeed = marketData[item.sym] ? marketData[item.sym].price : item.seed;
+            TIMEFRAMES.forEach((tf, idx) => {
+              tfMap[tf] = generateSyntheticCandles(baseSeed, idx, drift);
+            });
+            const evaluated = evaluateAssetConfluence(item, tfMap, undefined, item.mkt === 'ph' ? 'PHP' : 'USDT');
+            marketData[item.sym] = evaluated;
+            item.seed = evaluated.price;
+            if (evaluated.grade === 'A+' && prevGrade !== 'A+' && !demoNotifiedOne) {
+              demoNotifiedOne = true;
+              registerAPlusEvent(evaluated, false);
+            }
           });
-          const evaluated = evaluateAssetConfluence(item, tfMap, undefined, item.mkt === 'ph' ? 'PHP' : 'USDT');
-          marketData[item.sym] = evaluated;
-          item.seed = evaluated.price;
-        });
-        updateHeaderStatusUI();
-        renderScannerCards();
-        if (manualToast) showToast('Demo setups refreshed');
+          updateHeaderStatusUI();
+          renderScannerCards(true);
+          renderAllWidgets();
+          if (manualToast) showToast('Demo setups scanned');
+        } else {
+          // On passive 30s loop, re-evaluate existing candles in-place without snapping scroll
+          allItems.forEach(item => {
+            const cur = marketData[item.sym];
+            if (cur && cur.tfMap) {
+              const prevGrade = cur.grade;
+              const evaluated = evaluateAssetConfluence(item, cur.tfMap, cur.chg24h, item.mkt === 'ph' ? 'PHP' : 'USDT');
+              marketData[item.sym] = evaluated;
+              if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
+                registerAPlusEvent(evaluated, false);
+              }
+            }
+          });
+          renderScannerCards(false);
+          renderAllWidgets();
+        }
         return;
       }
 
@@ -3854,6 +4485,7 @@
 
       updateHeaderStatusUI();
       renderScannerCards();
+      renderAllWidgets();
       evaluateForwardAndPaperTicks();
       if (activeDetailSym && marketData[activeDetailSym]) {
         renderDetailModalContent(activeDetailSym);
@@ -3968,6 +4600,14 @@
       });
       const nT = document.getElementById('ctrlNotifyToggle');
       if (nT) nT.checked = !!state.notifyEnabled;
+      const wT = document.getElementById('ctrlWakeToggle');
+      if (wT) wT.checked = !!state.wakeLockEnabled;
+      const aPill = document.getElementById('aplusQuickPill');
+      if (aPill) aPill.classList.toggle('active', activeFilter === 'APLUS');
+      const bWrap = document.getElementById('bentoWidgetsWrap');
+      const bBtn = document.getElementById('bentoCollapseBtn');
+      if (bWrap) bWrap.classList.toggle('collapsed', !!state.widgetsCollapsed);
+      if (bBtn) bBtn.textContent = state.widgetsCollapsed ? 'Show ▾' : 'Hide ▴';
       updateFxBadgeUI();
       const dEl = document.getElementById('popDemoState');
       dEl.textContent = state.demoMode ? 'ON' : 'OFF';
@@ -4003,7 +4643,13 @@
       return items.sort((a, b) => b.score - a.score);
     }
 
-    function renderScannerCards() {
+    function renderScannerCards(forceRebuild = true) {
+      if (!forceRebuild && isUserTouching) {
+        pendingScannerRebuild = true;
+        return;
+      }
+      pendingScannerRebuild = false;
+      const savedScrollY = window.scrollY;
       const container = document.getElementById('scannerCardsContainer');
       const allItems = getAllWatchlistItems().map(x => marketData[x.sym]).filter(Boolean);
       const aplusTotal = allItems.filter(d => d.grade === 'A+').length;
@@ -4015,6 +4661,10 @@
       } else {
         badge.classList.remove('show');
       }
+      const qCnt = document.getElementById('aplusQuickCnt');
+      if (qCnt) qCnt.textContent = aplusTotal;
+      const qPill = document.getElementById('aplusQuickPill');
+      if (qPill) qPill.classList.toggle('active', activeFilter === 'APLUS');
 
       const searchBtn = document.getElementById('topSearchBtn');
       const banner = document.getElementById('activeFilterBanner');
@@ -4099,6 +4749,9 @@
             </div>
           </article>`;
       }).join('');
+      if (savedScrollY > 0 && Math.abs(window.scrollY - savedScrollY) > 4) {
+        window.scrollTo(0, savedScrollY);
+      }
     }
 
     /* Two-Stage Spotlight Search */
@@ -4330,6 +4983,29 @@
       const vwapPos = d.price >= (d.vwap24 || d.price) ? 'Above VWAP' : 'Below VWAP';
       const rPct = typeof d.rangePct === 'number' ? d.rangePct : 50;
 
+      const chk = d.aplusChecks || {
+        tfPass: d.alignedCount >= 4,
+        adxPass: (d.adx14 || 22) >= 20,
+        vwapPass: !!d.vwapAligned,
+        rangePass: true,
+        srPass: true,
+        scorePass: d.score >= 82
+      };
+      const mkChip = (ok, lbl) => `<span class="aplus-chip ${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✕'} ${lbl}</span>`;
+      document.getElementById('detAPlusCheckBox').innerHTML = `
+        <div class="aplus-check-hdr">
+          <span>A+ Setup Readiness</span>
+          <span class="tabular ${d.grade === 'A+' ? 'txt-bull' : 'txt-amber'}">${d.grade === 'A+' ? 'A+ READY' : 'Score ' + d.score + '/100 (Need 82+)'}</span>
+        </div>
+        <div class="aplus-check-chips">
+          ${mkChip(chk.tfPass, `${d.alignedCount}/5 TFs`)}
+          ${mkChip(chk.adxPass, `ADX ${(d.adx14||22).toFixed(0)}`)}
+          ${mkChip(chk.vwapPass, '24h VWAP')}
+          ${mkChip(chk.rangePass, `Range ${rPct.toFixed(0)}%`)}
+          ${mkChip(chk.srPass, 'S/R Room')}
+        </div>
+      `;
+
       document.getElementById('detRange24Box').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700">
           <span>24h Range Baseline</span>
@@ -4340,9 +5016,9 @@
           <div class="range24-dot" style="left:${rPct.toFixed(1)}%"></div>
         </div>
         <div class="tabular" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted)">
-          <span>24h Low $${fmtPrice(d.low24 || d.swingS1)}</span>
-          <span style="color:#A855F7;font-weight:700">24h VWAP $${fmtPrice(d.vwap24 || d.price)}</span>
-          <span>24h High $${fmtPrice(d.high24 || d.swingR1)}</span>
+          <span>24h Low ${curSign}${fmtPrice(d.low24 || d.swingS1)}</span>
+          <span style="color:#A855F7;font-weight:700">24h VWAP ${curSign}${fmtPrice(d.vwap24 || d.price)}</span>
+          <span>24h High ${curSign}${fmtPrice(d.high24 || d.swingR1)}</span>
         </div>
         <div class="tp-warn-banner ${d.tpWallWarning ? 'show' : ''}">${d.tpWallWarning || ''}</div>
       `;
@@ -4360,8 +5036,8 @@
         </div>
         <div class="pillar-card">
           <div class="pillar-hdr"><span>3. Volatility</span><span class="tabular">${state.atrMult}x ATR</span></div>
-          <div class="pillar-main tabular">ATR $${fmtPrice(d.atr15)}</div>
-          <div class="pillar-sub">Stop Room $${fmtPrice(Math.abs(d.entry - d.sl))}</div>
+          <div class="pillar-main tabular">ATR ${curSign}${fmtPrice(d.atr15)}</div>
+          <div class="pillar-sub">Stop Room ${curSign}${fmtPrice(Math.abs(d.entry - d.sl))}</div>
         </div>
         <div class="pillar-card">
           <div class="pillar-hdr"><span>4. Volume</span><span class="${d.rvol>=1.25?'txt-bull':'txt-muted'} tabular">${d.rvol.toFixed(2)}x</span></div>
@@ -4370,7 +5046,7 @@
         </div>
         <div class="pillar-card">
           <div class="pillar-hdr"><span>5. 24h VWAP</span><span class="${d.vwapAligned?'txt-bull':'txt-amber'}">${d.vwapAligned?'Aligned':'Counter'}</span></div>
-          <div class="pillar-main tabular">$${fmtPrice(d.vwap24 || d.price)}</div>
+          <div class="pillar-main tabular">${curSign}${fmtPrice(d.vwap24 || d.price)}</div>
           <div class="pillar-sub">${vwapPos} (Fair Value)</div>
         </div>
         <div class="pillar-card">
@@ -4812,9 +5488,11 @@
         d.sym,
         manual
       );
+      showAPlusDropBanner(d);
       saveState();
       renderReportTab();
       renderAppsTab();
+      renderAllWidgets();
     }
 
     function trackSetupForward() {
@@ -5455,15 +6133,18 @@
       const eqCls = equity >= baseCap ? 'txt-bull' : 'txt-bear';
       const fx = state.usdPhpRate || 64.12;
 
+      const prevScrollEl = document.querySelector('#paperPositionsList .excel-scroll');
+      const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
+
       document.getElementById('paperKpiGrid').innerHTML = `
         <div class="kpi-box">
           <div class="kpi-lbl">${mode === 'real' ? 'Real Equity' : 'Demo Equity'}</div>
-          <div class="kpi-val tabular ${eqCls}" style="font-size:16px">$${equity.toFixed(2)}</div>
-          <div style="font-size:9.5px;color:var(--text-muted)" class="tabular">≈ ₱${Math.round(equity * fx).toLocaleString()}</div>
+          <div class="kpi-val tabular ${eqCls}" id="kpiAcctEq" style="font-size:16px">$${equity.toFixed(2)}</div>
+          <div style="font-size:9.5px;color:var(--text-muted)" id="kpiAcctPhp" class="tabular">≈ ₱${Math.round(equity * fx).toLocaleString()}</div>
         </div>
-        <div class="kpi-box"><div class="kpi-lbl">Avail Cash</div><div class="kpi-val tabular" style="font-size:16px">$${cash.toFixed(2)}</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Open PnL</div><div class="kpi-val tabular ${openUnrealized>=0?'txt-bull':'txt-bear'}" style="font-size:16px">${openUnrealized>=0?'+':''}$${openUnrealized.toFixed(2)}</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Open / All</div><div class="kpi-val tabular" style="font-size:16px">${list.filter(x=>x.status==='OPEN').length} / ${list.length}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Avail Cash</div><div class="kpi-val tabular" id="kpiAcctCash" style="font-size:16px">$${cash.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Open PnL</div><div class="kpi-val tabular ${openUnrealized>=0?'txt-bull':'txt-bear'}" id="kpiAcctPnl" style="font-size:16px">${openUnrealized>=0?'+':''}$${openUnrealized.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Open / All</div><div class="kpi-val tabular" id="kpiAcctCnt" style="font-size:16px">${list.filter(x=>x.status==='OPEN').length} / ${list.length}</div></div>
       `;
 
       let filtered = list.slice();
@@ -5502,13 +6183,13 @@
             <td>
               <div class="cell-stack">
                 <span>${cs}${fmtPrice(pos.entry)}</span>
-                <span class="txt-muted" style="font-size:9px">${cs}${fmtPrice(cur)}</span>
+                <span class="txt-muted" id="posNow_${pos.id}" style="font-size:9px">${cs}${fmtPrice(cur)}</span>
               </div>
             </td>
             <td>
               <div class="cell-stack">
-                <strong class="${pnlCls}">${pos.pnl>=0?'+':''}$${pos.pnl.toFixed(2)}</strong>
-                <span class="${pnlCls}" style="font-size:9px">${roe>=0?'+':''}${roe.toFixed(1)}%</span>
+                <strong class="${pnlCls}" id="posPnl_${pos.id}">${pos.pnl>=0?'+':''}$${pos.pnl.toFixed(2)}</strong>
+                <span class="${pnlCls}" id="posRoe_${pos.id}" style="font-size:9px">${roe>=0?'+':''}${roe.toFixed(1)}%</span>
               </div>
             </td>
             <td>${stPill}</td>
@@ -5520,7 +6201,7 @@
 
       listEl.innerHTML = `
         <div class="excel-wrap">
-          <div class="excel-scroll zero-move">
+          <div class="excel-scroll zero-move" id="acctExcelScroll">
             <table class="excel-table fixed-fit">
               <colgroup>
                 <col style="width:28%">
@@ -5543,6 +6224,55 @@
           </div>
         </div>
         <div style="font-size:10.5px;color:var(--text-muted);text-align:center;margin-top:5px">Tap any trade row for live SL→TP cockpit, chart & Share Moment</div>`;
+      const newScrollEl = document.getElementById('acctExcelScroll');
+      if (newScrollEl && prevScrollTop > 0) newScrollEl.scrollTop = prevScrollTop;
+      renderAllWidgets();
+    }
+
+    function updatePaperTabTicksInPlace() {
+      const mode = state.accountMode || 'demo';
+      const list = getActivePositionsArray(mode);
+      const baseCap = mode === 'real' ? (state.realCapital || 1000) : 10000;
+      const cash = mode === 'real' ? (state.realCash || 0) : state.paperCash;
+      const fx = state.usdPhpRate || 64.12;
+
+      let openMargin = 0, openUnrealized = 0;
+      list.forEach(pos => {
+        if (pos.status !== 'OPEN') return;
+        openMargin += pos.margin;
+        const d = marketData[pos.sym];
+        const cur = d ? d.price : pos.entry;
+        pos.pnl = calcPositionPnlUsd(pos, cur);
+        const rUnit = Math.max(Math.abs(pos.entry - pos.sl), 1e-8);
+        const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
+        if (curR > (pos.bestR || 0)) pos.bestR = curR;
+        if (curR < 0 && Math.abs(curR) > (pos.worstR || 0)) pos.worstR = Math.abs(curR);
+        openUnrealized += pos.pnl;
+
+        const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
+        const roe = pos.margin > 0 ? (pos.pnl / pos.margin) * 100 : 0;
+        const pnlCls = pos.pnl >= 0 ? 'txt-bull' : 'txt-bear';
+        const nowEl = document.getElementById('posNow_' + pos.id);
+        if (nowEl) nowEl.textContent = cs + fmtPrice(cur);
+        const pnlEl = document.getElementById('posPnl_' + pos.id);
+        if (pnlEl) { pnlEl.textContent = `${pos.pnl>=0?'+':''}$${pos.pnl.toFixed(2)}`; pnlEl.className = pnlCls; }
+        const roeEl = document.getElementById('posRoe_' + pos.id);
+        if (roeEl) { roeEl.textContent = `${roe>=0?'+':''}${roe.toFixed(1)}%`; roeEl.className = pnlCls; }
+      });
+
+      const equity = cash + openMargin + openUnrealized;
+      const eqEl = document.getElementById('kpiAcctEq');
+      if (eqEl) {
+        eqEl.textContent = '$' + equity.toFixed(2);
+        eqEl.className = 'kpi-val tabular ' + (equity >= baseCap ? 'txt-bull' : 'txt-bear');
+      }
+      const phpEl = document.getElementById('kpiAcctPhp');
+      if (phpEl) phpEl.textContent = '≈ ₱' + Math.round(equity * fx).toLocaleString();
+      const pnlKpi = document.getElementById('kpiAcctPnl');
+      if (pnlKpi) {
+        pnlKpi.textContent = `${openUnrealized>=0?'+':''}$${openUnrealized.toFixed(2)}`;
+        pnlKpi.className = 'kpi-val tabular ' + (openUnrealized >= 0 ? 'txt-bull' : 'txt-bear');
+      }
     }
 
     /* Tappable Live Position Cockpit */
@@ -5622,16 +6352,16 @@
       document.getElementById('posRaceBox').innerHTML = `
         <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700">
           <span class="txt-bear">SL ${cs}${fmtPrice(pos.sl)}</span>
-          <span class="txt-accent">${pos.status === 'OPEN' ? distTpPct.toFixed(2) + '% to TP' : (pnl >= 0 ? 'TARGET HIT' : 'STOPPED')}</span>
+          <span class="txt-accent" id="cockpitDistTp">${pos.status === 'OPEN' ? distTpPct.toFixed(2) + '% to TP' : (pnl >= 0 ? 'TARGET HIT' : 'STOPPED')}</span>
           <span class="txt-bull">TP ${cs}${fmtPrice(pos.tp)}</span>
         </div>
         <div class="race-track">
           <div class="race-entry-tick" style="left:${entryPct.toFixed(1)}%"></div>
-          <div class="race-dot" style="left:${progressPct.toFixed(1)}%"></div>
+          <div class="race-dot" id="cockpitRaceDot" style="left:${progressPct.toFixed(1)}%"></div>
         </div>
         <div class="tabular" style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted)">
           <span>Entry ${cs}${fmtPrice(pos.entry)}</span>
-          <span>Now ${cs}${fmtPrice(cur)}</span>
+          <span id="cockpitNowLbl">Now ${cs}${fmtPrice(cur)}</span>
         </div>
       `;
 
@@ -5686,6 +6416,51 @@
             </tbody>
           </table>
         </div>`;
+    }
+
+
+    function updatePositionCockpitTicksInPlace() {
+      const list = getActivePositionsArray(activeCockpitAcct);
+      const pos = list.find(x => x.id === activeCockpitPosId);
+      if (!pos || pos.status !== 'OPEN') return;
+      const d = marketData[pos.sym];
+      const cur = d ? d.price : pos.entry;
+      const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
+      const pnl = calcPositionPnlUsd(pos, cur);
+      const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+      const rUnit = Math.max(Math.abs(pos.entry - pos.sl), pos.entry * 0.001);
+      const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
+      const fx = state.usdPhpRate || 64.12;
+      const elapsed = formatElapsed(Date.now() - (pos.openedAt || Date.now()));
+
+      const subEl = document.getElementById('posCockpitSub');
+      if (subEl) subEl.textContent = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · Live ${elapsed}`;
+      const pnlEl = document.getElementById('posCockpitPnl');
+      if (pnlEl) {
+        pnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
+        pnlEl.className = 'cockpit-pnl tabular ' + (pnl >= 0 ? 'txt-bull' : 'txt-bear');
+      }
+      const roeEl = document.getElementById('posCockpitRoe');
+      if (roeEl) roeEl.textContent = `ROE ${roe >= 0 ? '+' : ''}${roe.toFixed(2)}% · ${curR >= 0 ? '+' : ''}${curR.toFixed(2)}R${pos.mkt === 'ph' ? ' · ₱' + Math.round(pnl * fx).toLocaleString() : ''}`;
+
+      const totalSpan = Math.max(Math.abs(pos.tp - pos.sl), 1e-8);
+      const progressPct = pos.dir === 'LONG'
+        ? Math.max(0, Math.min(100, ((cur - pos.sl) / totalSpan) * 100))
+        : Math.max(0, Math.min(100, ((pos.sl - cur) / totalSpan) * 100));
+      const distTpPct = Math.abs((pos.tp - cur) / cur) * 100;
+
+      const dotEl = document.getElementById('cockpitRaceDot');
+      if (dotEl) dotEl.style.left = progressPct.toFixed(1) + '%';
+      const distEl = document.getElementById('cockpitDistTp');
+      if (distEl) distEl.textContent = distTpPct.toFixed(2) + '% to TP';
+      const nowEl = document.getElementById('cockpitNowLbl');
+      if (nowEl) nowEl.textContent = `Now ${cs}${fmtPrice(cur)}`;
+
+      if (d && d.tfMap && d.tfMap['15m']) {
+        drawCandlesOnCanvas('posMiniCanvas', d.tfMap['15m'], {
+          entry: pos.entry, sl: pos.sl, tp: pos.tp, vwap24: d.vwap24
+        });
+      }
     }
 
     async function sharePositionMoment() {
@@ -6395,7 +7170,7 @@
     }
 
     function sendTestWebhook() {
-      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
+      const list = getAllWatchlistItems();
       const d = marketData[list[0].sym] || {
         sym: list[0].sym, displaySym: list[0].sym + '/USDT', grade: 'A+', bias: 'LONG',
         price: list[0].seed, entry: list[0].seed, sl: list[0].seed * 0.99, tp: list[0].seed * 1.02,
@@ -6617,6 +7392,584 @@
       }
     }
 
+
+    /* =========================================================================
+       v5.2 A+ QUICK PILL, IN-APP BANNER, WAKE LOCK & 3-LAYER LIQUID GLASS WIDGETS
+       ========================================================================= */
+    function toggleAPlusQuickPill() {
+      activeFilter = (activeFilter === 'APLUS') ? 'ALL' : 'APLUS';
+      updateHeaderStatusUI();
+      renderScannerCards(true);
+    }
+
+    function showAPlusDropBanner(d) {
+      if (!d) return;
+      aplusBannerSym = d.sym;
+      const cs = d.curSign || getCurrencySign(d.mkt);
+      const el = document.getElementById('aplusDropBanner');
+      if (!el) return;
+      el.classList.toggle('short', d.bias === 'SHORT');
+      document.getElementById('aplusDropLogo').innerHTML = renderCoinLogo(d.sym, '', d.mkt);
+      document.getElementById('aplusDropTitle').textContent = `A+ ${d.bias} · ${d.displaySym}`;
+      document.getElementById('aplusDropSub').textContent = `Entry ${cs}${fmtPrice(d.entry)} → TP ${cs}${fmtPrice(d.tp)} · Tap to open`;
+      el.classList.add('show');
+      dynPillDismissed = false;
+      clearTimeout(aplusBannerTimer);
+      aplusBannerTimer = setTimeout(() => el.classList.remove('show'), 9500);
+    }
+
+    function dismissAPlusBanner(evt) {
+      if (evt) evt.stopPropagation();
+      const el = document.getElementById('aplusDropBanner');
+      if (el) el.classList.remove('show');
+    }
+
+    function openAPlusBannerTarget() {
+      dismissAPlusBanner();
+      if (aplusBannerSym && marketData[aplusBannerSym]) {
+        openDetailModal(aplusBannerSym);
+      }
+    }
+
+    /* Screen Wake Lock API (Keeps phone awake so live WS & A+ alerts never sleep) */
+    async function acquireWakeLock(silent = false) {
+      if (!('wakeLock' in navigator)) {
+        if (!silent) showToast('Screen Wake Lock not supported on this browser');
+        return false;
+      }
+      try {
+        if (wakeLockSentinel) return true;
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+          updateDeskAwakeUI();
+        });
+        updateDeskAwakeUI();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+      updateDeskAwakeUI();
+    }
+
+    function updateDeskAwakeUI() {
+      const b = document.getElementById('deskAwakeBadge');
+      if (b) b.style.display = wakeLockSentinel ? 'inline-flex' : 'none';
+    }
+
+    async function toggleWakeLock(on) {
+      state.wakeLockEnabled = !!on;
+      saveState();
+      if (state.wakeLockEnabled) {
+        const ok = await acquireWakeLock(false);
+        if (ok) showToast('Keep Screen Awake active');
+      } else {
+        await releaseWakeLock();
+        showToast('Screen Awake disabled');
+      }
+      updateHeaderStatusUI();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      const deskOpen = document.getElementById('deskWidgetOverlay') && document.getElementById('deskWidgetOverlay').classList.contains('open');
+      if (document.visibilityState === 'visible' && (state.wakeLockEnabled || deskOpen)) {
+        acquireWakeLock(true);
+      }
+    });
+
+    /* Layer 1: Collapsible Bento Widget Strip */
+    function toggleBentoWidgets() {
+      state.widgetsCollapsed = !state.widgetsCollapsed;
+      saveState();
+      updateHeaderStatusUI();
+    }
+
+    function getPrimaryOpenTrade() {
+      const acct = state.accountMode || 'demo';
+      const activeArr = getActivePositionsArray(acct);
+      const openHere = activeArr.find(x => x.status === 'OPEN');
+      if (openHere) return { pos: openHere, acct };
+      const otherAcct = acct === 'real' ? 'demo' : 'real';
+      const openOther = getActivePositionsArray(otherAcct).find(x => x.status === 'OPEN');
+      if (openOther) return { pos: openOther, acct: otherAcct };
+      return null;
+    }
+
+    function getSortedAssetsAll() {
+      return getAllWatchlistItems().map(x => marketData[x.sym]).filter(Boolean).sort((a, b) => b.score - a.score);
+    }
+
+    function drawSparklineCanvas(canvasId, candles, isBull) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !candles || candles.length < 2) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(rect.width, 130);
+      const h = Math.max(rect.height, 26);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const pts = candles.slice(-28).map(c => c.c);
+      const minP = Math.min(...pts);
+      const maxP = Math.max(...pts);
+      const span = Math.max(maxP - minP, 1e-8);
+      const col = isBull ? '#10B981' : '#F43F5E';
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isBull ? 'rgba(16,185,129,0.28)' : 'rgba(244,63,94,0.28)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+      ctx.beginPath();
+      pts.forEach((v, i) => {
+        const x = (i / (pts.length - 1)) * (w - 4) + 2;
+        const y = h - 3 - ((v - minP) / span) * (h - 6);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      ctx.lineTo(w - 2, h);
+      ctx.lineTo(2, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    function renderAllWidgets() {
+      const sorted = getSortedAssetsAll();
+      const aplusList = sorted.filter(d => d.grade === 'A+');
+      const topAPlus = aplusList[0] || null;
+      const runnerUp = sorted[0] || null;
+
+      // 1. Bento A+ Radar Tile
+      const aTile = document.getElementById('bentoAPlusTile');
+      if (aTile) {
+        aTile.classList.toggle('aplus-hot', !!topAPlus);
+        aTile.classList.toggle('short', !!(topAPlus && topAPlus.bias === 'SHORT'));
+        document.getElementById('bentoAPlusCount').textContent = String(aplusList.length);
+        if (topAPlus) {
+          document.getElementById('bentoAPlusMain').textContent = `${topAPlus.sym} · ${topAPlus.bias}`;
+          document.getElementById('bentoAPlusSub').textContent = `A+ Ready · Score ${topAPlus.score} · Tap`;
+        } else if (runnerUp) {
+          document.getElementById('bentoAPlusMain').textContent = `Next: ${runnerUp.sym}`;
+          document.getElementById('bentoAPlusSub').textContent = `${runnerUp.grade} (${runnerUp.score}/100) · ${runnerUp.alignedCount}/5 TFs`;
+        }
+      }
+
+      // 2. Bento Market Pulse Tile
+      const fgEl = document.getElementById('bentoFgVal');
+      const fxLine = document.getElementById('bentoFxLine');
+      const pseDot = document.getElementById('bentoPseDot');
+      const pse = isPseMarketOpen();
+      if (fgEl) fgEl.textContent = sentimentInfo.label || 'F&G —';
+      if (fxLine) fxLine.textContent = `$1 = ₱${(state.usdPhpRate || 64.12).toFixed(2)} · ${pse.label}`;
+      if (pseDot) {
+        pseDot.textContent = pse.open ? '● PSE' : 'PSE';
+        pseDot.className = pse.open ? 'txt-bull' : 'txt-muted';
+      }
+
+      // 3. Bento Active Trade + Pinned Sparkline + Dynamic Glass Pill + Desk + PiP
+      updateWidgetsTicksInPlace();
+
+      if (document.getElementById('deskWidgetOverlay') && document.getElementById('deskWidgetOverlay').classList.contains('open')) {
+        renderDeskWidgetMode();
+      }
+    }
+
+    function updateWidgetsTicksInPlace() {
+      const sorted = getSortedAssetsAll();
+      const aplusList = sorted.filter(d => d.grade === 'A+');
+      const activeObj = getPrimaryOpenTrade();
+
+      // Bento Active Trade Tile
+      const acctLbl = document.getElementById('bentoTradeAcct');
+      const roeEl = document.getElementById('bentoTradeRoe');
+      const pnlEl = document.getElementById('bentoTradePnl');
+      const subEl = document.getElementById('bentoTradeSub');
+      const barEl = document.getElementById('bentoTradeBar');
+      if (pnlEl) {
+        if (activeObj) {
+          const { pos, acct } = activeObj;
+          const d = marketData[pos.sym];
+          const cur = d ? d.price : pos.entry;
+          const pnl = calcPositionPnlUsd(pos, cur);
+          const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+          const span = Math.max(Math.abs(pos.tp - pos.sl), 1e-8);
+          const prog = pos.dir === 'LONG'
+            ? Math.max(0, Math.min(100, ((cur - pos.sl) / span) * 100))
+            : Math.max(0, Math.min(100, ((pos.sl - cur) / span) * 100));
+          acctLbl.textContent = acct === 'real' ? 'Real Trade' : 'Demo Trade';
+          roeEl.textContent = `${roe >= 0 ? '+' : ''}${roe.toFixed(1)}%`;
+          roeEl.className = 'tabular ' + (pnl >= 0 ? 'txt-bull' : 'txt-bear');
+          pnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
+          pnlEl.className = 'bento-v tabular ' + (pnl >= 0 ? 'txt-bull' : 'txt-bear');
+          subEl.textContent = `${pos.sym} ${pos.dir} ${pos.lev||1}x · Tap cockpit`;
+          barEl.style.width = prog.toFixed(1) + '%';
+          barEl.style.background = pnl >= 0 ? 'var(--bull)' : 'var(--bear)';
+        } else {
+          acctLbl.textContent = state.accountMode === 'real' ? 'Real Portfolio' : 'Demo Practice';
+          roeEl.textContent = 'FLAT';
+          roeEl.className = 'tabular txt-muted';
+          pnlEl.textContent = 'No Open Trade';
+          pnlEl.className = 'bento-v';
+          subEl.textContent = 'Tap any coin to practice';
+          barEl.style.width = '0%';
+        }
+      }
+
+      // Bento Pinned Mini-Chart Sparkline Tile
+      const pinSym = state.pinnedWidgetSym || 'BTC';
+      const pinD = marketData[pinSym] || sorted[0];
+      if (pinD && document.getElementById('bentoSparkPrice')) {
+        const cs = pinD.curSign || getCurrencySign(pinD.mkt);
+        const chgSign = pinD.chg24h >= 0 ? '+' : '';
+        document.getElementById('bentoSparkSym').textContent = `${pinD.sym} ↻`;
+        const cEl = document.getElementById('bentoSparkChg');
+        cEl.textContent = `${chgSign}${pinD.chg24h.toFixed(2)}%`;
+        cEl.className = 'tabular ' + (pinD.chg24h >= 0 ? 'txt-bull' : 'txt-bear');
+        document.getElementById('bentoSparkPrice').textContent = cs + fmtPrice(pinD.price);
+        if (pinD.tfMap && pinD.tfMap['15m']) {
+          drawSparklineCanvas('bentoSparkCanvas', pinD.tfMap['15m'], pinD.chg24h >= 0);
+        }
+      }
+
+      // Layer 2: Floating Dynamic Glass Mini-Widget Pill (shown on non-Scan tabs or when trade/A+ active)
+      const dynPill = document.getElementById('dynGlassPill');
+      if (dynPill) {
+        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .desk-overlay.open');
+        const scanActive = document.getElementById('tab-scan').classList.contains('active');
+        if (dynPillDismissed || anyModalOpen) {
+          dynPill.classList.remove('show');
+        } else if (activeObj) {
+          const { pos, acct } = activeObj;
+          const d = marketData[pos.sym];
+          const cur = d ? d.price : pos.entry;
+          const pnl = calcPositionPnlUsd(pos, cur);
+          const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+          dynPillTarget = { type: 'pos', id: pos.id, acct };
+          dynPill.classList.remove('aplus-glow');
+          document.getElementById('dynPillLogo').innerHTML = renderCoinLogo(pos.sym, 'sm', pos.mkt);
+          const tEl = document.getElementById('dynPillText');
+          tEl.innerHTML = `${pos.sym} <span class="${pos.dir==='LONG'?'txt-bull':'txt-bear'}">${pos.dir[0]}</span> <strong class="${pnl>=0?'txt-bull':'txt-bear'}">${pnl>=0?'+':''}$${pnl.toFixed(2)}</strong> <span class="txt-muted">(${roe>=0?'+':''}${roe.toFixed(1)}%)</span>`;
+          dynPill.classList.add('show');
+        } else if (aplusList.length && !scanActive) {
+          const a = aplusList[0];
+          dynPillTarget = { type: 'aplus', sym: a.sym };
+          dynPill.classList.add('aplus-glow');
+          document.getElementById('dynPillLogo').innerHTML = renderCoinLogo(a.sym, 'sm', a.mkt);
+          document.getElementById('dynPillText').innerHTML = `<span class="txt-bull">A+ READY</span> · ${a.sym} ${a.bias} · Tap to Trade`;
+          dynPill.classList.add('show');
+        } else {
+          dynPill.classList.remove('show');
+        }
+      }
+
+      // Layer 3: Update Fullscreen Desk Widget Mode & PC PiP Window in-place
+      if (document.getElementById('deskWidgetOverlay') && document.getElementById('deskWidgetOverlay').classList.contains('open')) {
+        updateDeskWidgetInPlace();
+      }
+      if (pipWindowRef && !pipWindowRef.closed) {
+        updateDesktopPopOutInPlace();
+      }
+    }
+
+    function handleBentoAPlusTap() {
+      const aplus = getSortedAssetsAll().find(d => d.grade === 'A+');
+      if (aplus) openDetailModal(aplus.sym);
+      else toggleAPlusQuickPill();
+    }
+
+    function handleBentoTradeTap() {
+      const activeObj = getPrimaryOpenTrade();
+      if (activeObj) openPositionCockpit(activeObj.pos.id, activeObj.acct);
+      else switchTab('apps');
+    }
+
+    function handleBentoSparkTap() {
+      const pinSym = state.pinnedWidgetSym || 'BTC';
+      const d = marketData[pinSym] || getSortedAssetsAll()[0];
+      if (d) openDetailModal(d.sym);
+    }
+
+    function cyclePinnedWidgetSym(evt) {
+      if (evt) evt.stopPropagation();
+      const all = getAllWatchlistItems();
+      if (!all.length) return;
+      const idx = all.findIndex(x => x.sym === (state.pinnedWidgetSym || 'BTC'));
+      const next = all[(idx + 1) % all.length];
+      state.pinnedWidgetSym = next.sym;
+      saveState();
+      updateWidgetsTicksInPlace();
+      showToast(`Pinned widget: ${next.sym}`);
+    }
+
+    function handleDynPillTap() {
+      if (!dynPillTarget) return;
+      if (dynPillTarget.type === 'pos') openPositionCockpit(dynPillTarget.id, dynPillTarget.acct);
+      else if (dynPillTarget.type === 'aplus' && marketData[dynPillTarget.sym]) openDetailModal(dynPillTarget.sym);
+    }
+
+    function dismissDynPill(evt) {
+      if (evt) evt.stopPropagation();
+      dynPillDismissed = true;
+      const el = document.getElementById('dynGlassPill');
+      if (el) el.classList.remove('show');
+    }
+
+    /* Layer 3: Fullscreen Desk Stand Widget Mode + PC Always-On-Top Document PiP */
+    function openDeskWidgetMode() {
+      const ov = document.getElementById('deskWidgetOverlay');
+      if (!ov) return;
+      ov.classList.add('open');
+      const pipBtn = document.getElementById('deskPipBtn');
+      if (pipBtn) pipBtn.style.display = ('documentPictureInPicture' in window) ? 'inline-flex' : 'none';
+      acquireWakeLock(true);
+      renderDeskWidgetMode();
+      clearInterval(deskClockTimer);
+      deskClockTimer = setInterval(updateDeskClock, 1000);
+      updateDeskClock();
+    }
+
+    function closeDeskWidgetMode() {
+      const ov = document.getElementById('deskWidgetOverlay');
+      if (ov) ov.classList.remove('open');
+      clearInterval(deskClockTimer);
+      if (!state.wakeLockEnabled) releaseWakeLock();
+      updateWidgetsTicksInPlace();
+    }
+
+    function updateDeskClock() {
+      const el = document.getElementById('deskClock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function openCoinFromDesk(sym) {
+      closeDeskWidgetMode();
+      openDetailModal(sym);
+    }
+
+    function openPosFromDesk(id, acct) {
+      closeDeskWidgetMode();
+      openPositionCockpit(id, acct);
+    }
+
+    function renderDeskWidgetMode() {
+      const sorted = getSortedAssetsAll();
+      const aplusList = sorted.filter(d => d.grade === 'A+');
+      const activeObj = getPrimaryOpenTrade();
+      const pse = isPseMarketOpen();
+
+      document.getElementById('deskSessionInfo').textContent = state.demoMode
+        ? 'Demo Practice Desk · Live Ticks'
+        : `${liveProviderUsed || 'LIVE'} · ${wsLiveConnected ? 'Millisecond WS' : 'Live Sync'}`;
+      document.getElementById('deskFeedTag').textContent = state.demoMode ? 'DEMO' : (wsLiveConnected ? 'LIVE WS' : 'LIVE');
+      document.getElementById('deskPsePill').textContent = pse.label;
+
+      // Desk Tile 1: A+ Radar
+      const aCard = document.getElementById('deskAPlusCard');
+      const aBadge = document.getElementById('deskAPlusBadge');
+      aCard.classList.toggle('aplus-lit', aplusList.length > 0);
+      aBadge.textContent = `${aplusList.length} ACTIVE`;
+      aBadge.className = 'grade-mini ' + (aplusList.length > 0 ? 'bull' : 'neutral');
+      document.getElementById('deskAPlusList').innerHTML = aplusList.length
+        ? aplusList.slice(0, 3).map(d => `
+            <div class="desk-ticker-row" onclick="openCoinFromDesk('${d.sym}')">
+              <div style="display:flex;align-items:center;gap:8px">
+                ${renderCoinLogo(d.sym, '', d.mkt)}
+                <div>
+                  <div style="font-weight:800;font-size:14px">${d.displaySym}</div>
+                  <div class="tabular" style="font-size:11px;color:var(--text-secondary)">Entry ${d.curSign}${fmtPrice(d.entry)} → TP ${d.curSign}${fmtPrice(d.tp)}</div>
+                </div>
+              </div>
+              <span class="grade-pill ${d.bias==='LONG'?'bull':'bear'}">A+ ${d.bias}</span>
+            </div>`).join('')
+        : `<div style="padding:12px 0;color:var(--text-muted);font-size:12.5px">No A+ setup right now. Top contender: <strong>${sorted[0] ? sorted[0].sym + ' (' + sorted[0].score + '/100)' : '—'}</strong></div>`;
+
+      // Desk Tile 2: Active Position
+      const tTitle = document.getElementById('deskTradeTitle');
+      const tStat = document.getElementById('deskTradeStatus');
+      const tBody = document.getElementById('deskTradeBody');
+      if (activeObj) {
+        const { pos, acct } = activeObj;
+        const d = marketData[pos.sym];
+        const cur = d ? d.price : pos.entry;
+        const pnl = calcPositionPnlUsd(pos, cur);
+        const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+        const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
+        const span = Math.max(Math.abs(pos.tp - pos.sl), 1e-8);
+        const prog = pos.dir === 'LONG'
+          ? Math.max(0, Math.min(100, ((cur - pos.sl) / span) * 100))
+          : Math.max(0, Math.min(100, ((pos.sl - cur) / span) * 100));
+        tTitle.textContent = `${acct === 'real' ? 'Real' : 'Demo'} · ${pos.displaySym}`;
+        tStat.textContent = `${pos.dir} ${pos.lev||1}x`;
+        tStat.className = 'tabular ' + (pos.dir === 'LONG' ? 'txt-bull' : 'txt-bear');
+        tBody.innerHTML = `
+          <div style="cursor:pointer" onclick="openPosFromDesk('${pos.id}','${acct}')">
+            <div class="tabular ${pnl>=0?'txt-bull':'txt-bear'}" id="deskPosPnl" style="font-size:28px;font-weight:800;letter-spacing:-0.03em">${pnl>=0?'+':''}$${pnl.toFixed(2)}</div>
+            <div class="tabular" id="deskPosRoe" style="font-size:12px;color:var(--text-secondary);margin-top:2px">ROE ${roe>=0?'+':''}${roe.toFixed(2)}% · Now ${cs}${fmtPrice(cur)}</div>
+            <div class="race-track" style="margin:12px 0 6px"><div class="race-dot" id="deskPosDot" style="left:${prog.toFixed(1)}%"></div></div>
+            <div class="tabular" style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted)">
+              <span>SL ${cs}${fmtPrice(pos.sl)}</span><span>TP ${cs}${fmtPrice(pos.tp)}</span>
+            </div>
+          </div>`;
+      } else {
+        tTitle.textContent = 'Active Position';
+        tStat.textContent = 'FLAT';
+        tStat.className = 'tabular txt-muted';
+        tBody.innerHTML = `<div style="padding:14px 0;color:var(--text-muted);font-size:12.5px">No running trades. Tap any ticker to open a Demo Practice or Real trade.</div>`;
+      }
+
+      // Desk Tile 3: Live Tickers
+      document.getElementById('deskTickersList').innerHTML = sorted.slice(0, 4).map(d => {
+        const chgSign = d.chg24h >= 0 ? '+' : '';
+        return `
+          <div class="desk-ticker-row" onclick="openCoinFromDesk('${d.sym}')">
+            <div style="display:flex;align-items:center;gap:8px">
+              ${renderCoinLogo(d.sym, '', d.mkt)}
+              <div>
+                <div style="font-weight:800;font-size:13.5px">${d.displaySym}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${d.grade} ${d.bias} · ${d.alignedCount}/5 TFs</div>
+              </div>
+            </div>
+            <div class="tabular" style="text-align:right">
+              <div id="deskP_${d.sym}" style="font-weight:800;font-size:14px">${d.curSign}${fmtPrice(d.price)}</div>
+              <div id="deskC_${d.sym}" class="${d.chg24h>=0?'txt-bull':'txt-bear'}" style="font-size:11px;font-weight:700">${chgSign}${d.chg24h.toFixed(2)}%</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Desk Tile 4: Macro & FX
+      document.getElementById('deskPulseBody').innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi-box" style="padding:10px">
+            <div class="kpi-lbl">USD / PHP</div>
+            <div class="kpi-val tabular txt-accent" style="font-size:16px">₱${(state.usdPhpRate||64.12).toFixed(2)}</div>
+          </div>
+          <div class="kpi-box" style="padding:10px">
+            <div class="kpi-lbl">Crypto Sentiment</div>
+            <div class="kpi-val" style="font-size:13px">${sentimentInfo.label}</div>
+          </div>
+        </div>`;
+    }
+
+    function updateDeskWidgetInPlace() {
+      const sorted = getSortedAssetsAll();
+      sorted.slice(0, 4).forEach(d => {
+        const pEl = document.getElementById('deskP_' + d.sym);
+        if (pEl) pEl.textContent = d.curSign + fmtPrice(d.price);
+        const cEl = document.getElementById('deskC_' + d.sym);
+        if (cEl) {
+          const s = d.chg24h >= 0 ? '+' : '';
+          cEl.textContent = `${s}${d.chg24h.toFixed(2)}%`;
+          cEl.className = d.chg24h >= 0 ? 'txt-bull' : 'txt-bear';
+        }
+      });
+      const activeObj = getPrimaryOpenTrade();
+      if (activeObj) {
+        const { pos } = activeObj;
+        const d = marketData[pos.sym];
+        const cur = d ? d.price : pos.entry;
+        const pnl = calcPositionPnlUsd(pos, cur);
+        const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+        const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
+        const span = Math.max(Math.abs(pos.tp - pos.sl), 1e-8);
+        const prog = pos.dir === 'LONG'
+          ? Math.max(0, Math.min(100, ((cur - pos.sl) / span) * 100))
+          : Math.max(0, Math.min(100, ((pos.sl - cur) / span) * 100));
+        const pEl = document.getElementById('deskPosPnl');
+        if (pEl) {
+          pEl.textContent = `${pnl>=0?'+':''}$${pnl.toFixed(2)}`;
+          pEl.className = 'tabular ' + (pnl>=0?'txt-bull':'txt-bear');
+        }
+        const rEl = document.getElementById('deskPosRoe');
+        if (rEl) rEl.textContent = `ROE ${roe>=0?'+':''}${roe.toFixed(2)}% · Now ${cs}${fmtPrice(cur)}`;
+        const dotEl = document.getElementById('deskPosDot');
+        if (dotEl) dotEl.style.left = prog.toFixed(1) + '%';
+      }
+    }
+
+    async function launchDesktopPopOutWidget() {
+      if (!('documentPictureInPicture' in window)) {
+        showToast('Pop-Out Widget is supported on Desktop Chrome & Edge');
+        return;
+      }
+      try {
+        if (pipWindowRef && !pipWindowRef.closed) {
+          pipWindowRef.focus();
+          return;
+        }
+        pipWindowRef = await window.documentPictureInPicture.requestWindow({ width: 340, height: 245 });
+        const doc = pipWindowRef.document;
+        doc.head.innerHTML = `<title>MTF Hub Live Widget</title><style>
+          body{margin:0;padding:12px;background:#0B0E14;color:#F3F6FA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;}
+          .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#94A3B8;}
+          .badge{padding:2px 8px;border-radius:99px;background:rgba(16,185,129,.18);color:#10B981;}
+          .card{background:rgba(21,26,35,.9);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px 11px;margin-bottom:8px;}
+          .row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.06);}
+          .row:last-child{border-bottom:none;}
+          .bull{color:#10B981}.bear{color:#F43F5E}.muted{color:#64748B}
+        </style>`;
+        doc.body.innerHTML = `
+          <div class="hdr"><span>MTF HUB · WIDGET</span><span id="pipAPlus" class="badge">0 A+</span></div>
+          <div class="card" id="pipTradeCard"><div style="font-size:11px;color:#94A3B8">No Open Trade</div></div>
+          <div class="card" id="pipPricesCard"></div>
+        `;
+        updateDesktopPopOutInPlace();
+        showToast('Always-on-top Pop-Out Widget opened');
+      } catch (e) {
+        showToast('Could not open Pop-Out window');
+      }
+    }
+
+    function updateDesktopPopOutInPlace() {
+      if (!pipWindowRef || pipWindowRef.closed) return;
+      const doc = pipWindowRef.document;
+      const sorted = getSortedAssetsAll();
+      const aplusCnt = sorted.filter(d => d.grade === 'A+').length;
+      const aEl = doc.getElementById('pipAPlus');
+      if (aEl) aEl.textContent = `${aplusCnt} A+ READY`;
+
+      const tEl = doc.getElementById('pipTradeCard');
+      const activeObj = getPrimaryOpenTrade();
+      if (tEl) {
+        if (activeObj) {
+          const { pos } = activeObj;
+          const d = marketData[pos.sym];
+          const cur = d ? d.price : pos.entry;
+          const pnl = calcPositionPnlUsd(pos, cur);
+          const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+          tEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:13px">${pos.sym} ${pos.dir} ${pos.lev||1}x</strong>
+            <strong class="${pnl>=0?'bull':'bear'}" style="font-size:15px">${pnl>=0?'+':''}$${pnl.toFixed(2)} (${roe>=0?'+':''}${roe.toFixed(1)}%)</strong>
+          </div>`;
+        } else {
+          tEl.innerHTML = `<div class="muted" style="font-size:11.5px">Flat · Waiting for A+ setup</div>`;
+        }
+      }
+
+      const pEl = doc.getElementById('pipPricesCard');
+      if (pEl) {
+        pEl.innerHTML = sorted.slice(0, 3).map(d => `
+          <div class="row">
+            <strong>${d.sym} <span class="${d.grade==='A+'?'bull':'muted'}" style="font-size:10px">${d.grade}</span></strong>
+            <span><strong>${d.curSign}${fmtPrice(d.price)}</strong> <span class="${d.chg24h>=0?'bull':'bear'}" style="font-size:11px">${d.chg24h>=0?'+':''}${d.chg24h.toFixed(2)}%</span></span>
+          </div>`).join('');
+      }
+    }
+
     function switchTab(tabId) {
       ['scan', 'news', 'report', 'apps'].forEach(t => {
         const pane = document.getElementById('tab-' + t);
@@ -6636,6 +7989,7 @@
       } else if (tabId === 'apps') {
         renderAppsTab();
       }
+      updateWidgetsTicksInPlace();
     }
 
     function switchLabSub(sub) {
@@ -6698,8 +8052,10 @@
     }
 
     function forceDemoAPlus() {
-      const list = state.market === 'crypto' ? state.cryptoList : state.stocksList;
-      const target = list[0];
+      const list = state.market === 'ph'
+        ? state.phList
+        : (state.market === 'us' ? state.stocksList : state.cryptoList);
+      const target = list[0] || getAllWatchlistItems()[0];
       const baseP = marketData[target.sym] ? marketData[target.sym].price : target.seed;
       const tfMap = {};
       TIMEFRAMES.forEach((tf, idx) => {
@@ -6992,13 +8348,90 @@
         closeStatusPopover();
         closeDetailSheet();
         closePositionCockpit();
+        closeDeskWidgetMode();
         ['controlsSheet', 'settingsSheet', 'shareSheet', 'realOrderSheet'].forEach(closeSheet);
       }
     });
 
-    ['touchstart', 'click', 'scroll'].forEach(ev => {
+    ['click', 'scroll'].forEach(ev => {
       window.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
     });
+
+    /* v5.1 Touch Scroll Guard & Smooth In-App Pull-to-Refresh on Scan Tab */
+    (function setupPullToRefreshAndTouchGuard() {
+      let startY = 0;
+      let pulling = false;
+      let pullDist = 0;
+      const THRESHOLD = 58;
+
+      window.addEventListener('touchstart', (e) => {
+        isUserTouching = true;
+        lastActivityTs = Date.now();
+        const scanActive = document.getElementById('tab-scan').classList.contains('active');
+        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .status-popover.open');
+        if (scanActive && !anyModalOpen && window.scrollY <= 2 && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+          pullDist = 0;
+        } else {
+          pulling = false;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!pulling || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy > 6 && window.scrollY <= 2) {
+          pullDist = Math.min(82, dy * 0.52);
+          const bar = document.getElementById('ptrBar');
+          const txt = document.getElementById('ptrText');
+          if (bar) {
+            bar.classList.add('pulling');
+            bar.style.height = Math.round(pullDist) + 'px';
+            bar.style.opacity = Math.min(1, pullDist / THRESHOLD).toFixed(2);
+            bar.style.marginBottom = pullDist > 12 ? '6px' : '0px';
+          }
+          if (txt) {
+            txt.textContent = pullDist >= THRESHOLD ? 'Release to scan…' : 'Pull down to scan…';
+          }
+        } else if (dy < 0) {
+          pulling = false;
+        }
+      }, { passive: true });
+
+      async function finishTouch() {
+        isUserTouching = false;
+        const bar = document.getElementById('ptrBar');
+        const txt = document.getElementById('ptrText');
+        if (pulling && pullDist >= THRESHOLD) {
+          pulling = false;
+          if (bar) {
+            bar.classList.remove('pulling');
+            bar.classList.add('refreshing');
+            bar.style.height = '';
+            bar.style.opacity = '';
+            bar.style.marginBottom = '';
+          }
+          if (txt) txt.textContent = state.demoMode ? 'Scanning Demo setups…' : 'Scanning live markets…';
+          try { await scanAllAssets(true); } catch (e) {}
+          if (bar) bar.classList.remove('refreshing');
+        } else if (bar) {
+          pulling = false;
+          bar.classList.remove('pulling');
+          bar.style.height = '0px';
+          bar.style.opacity = '0';
+          bar.style.marginBottom = '0px';
+        }
+        pullDist = 0;
+        if (pendingScannerRebuild) {
+          renderScannerCards(true);
+        }
+      }
+
+      window.addEventListener('touchend', finishTouch, { passive: true });
+      window.addEventListener('touchcancel', finishTouch, { passive: true });
+    })();
+
 
     setInterval(() => {
       if (state.pinHash && state.idleMins > 0) {
@@ -7030,8 +8463,10 @@
       renderScannerCards();
       fetchUsdPhpRate();
       await scanAllAssets(false);
-      fetchMarketSentiment();
+      await fetchMarketSentiment();
+      renderAllWidgets();
       loadGlassNews(false);
+      if (state.wakeLockEnabled) acquireWakeLock(true);
       restartTimers();
 
       const deepSym = params.get('sym');
