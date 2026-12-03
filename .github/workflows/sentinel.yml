@@ -1,0 +1,46 @@
+name: MTF Hub 24/7 A+ Sentinel
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: mtf-hub-sentinel
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Restore cooldown state
+        uses: actions/cache/restore@v4
+        with:
+          path: .sentinel-state.json
+          key: mtf-sentinel-state-${{ github.run_id }}
+          restore-keys: |
+            mtf-sentinel-state-
+
+      - name: Run Grimes A+ Sentinel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MTF_HUB_URL: ${{ secrets.MTF_HUB_URL }}
+          WATCHLIST: 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI'
+          ALERT_COOLDOWN_MIN: '120'
+        run: node sentinel.mjs
+
+      - name: Save cooldown state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .sentinel-state.json
+          key: mtf-sentinel-state-${{ github.run_id }}
