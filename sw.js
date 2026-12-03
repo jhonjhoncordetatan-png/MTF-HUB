@@ -1,10 +1,11 @@
-const CACHE_NAME = 'mtf-hub-v5.6';
+const CACHE_NAME = 'mtf-hub-v5.6.1-r2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-192.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png'
 ];
