@@ -28,6 +28,10 @@
       "url": "./index.html"
     },
     {
+      "name": "Crypto & Macro News",
+      "url": "./index.html?tab=news"
+    },
+    {
       "name": "Forward-Test Report",
       "url": "./index.html?tab=report"
     },

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mtf-hub-v3';
+const CACHE_NAME = 'mtf-hub-v4';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -21,10 +21,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Never intercept external exchange APIs, WebSockets, or TradingView scripts
   if (url.origin !== self.location.origin) return;
 
-  // Network-First for HTML navigations & app shell so new GitHub Pages deploys load immediately
   event.respondWith(
     fetch(req)
       .then((res) => {
