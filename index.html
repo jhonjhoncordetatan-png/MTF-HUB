@@ -2791,12 +2791,14 @@
 
   <!-- Main Content Area -->
   <main class="app-main">
+    <!-- Universal Pull-to-Refresh Indicator (Works Across All 5 Tabs) -->
+    <div id="ptrBar" class="ptr-bar" aria-live="polite">
+      <span class="ptr-spin"></span>
+      <span id="ptrText">Pull down to refresh…</span>
+    </div>
+
     <!-- TAB 1: SCANNER -->
     <section id="tab-scan" class="tab-pane active">
-      <div id="ptrBar" class="ptr-bar" aria-live="polite">
-        <span class="ptr-spin"></span>
-        <span id="ptrText">Pull down to scan…</span>
-      </div>
       <!-- Layer 1: Collapsible Swipeable Liquid Glass Bento Widgets -->
       <div id="bentoWidgetsWrap" class="bento-wrap">
         <div class="bento-hdr">
@@ -9586,20 +9588,77 @@
       window.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
     });
 
-    /* v5.1 Touch Scroll Guard & Smooth In-App Pull-to-Refresh on Scan Tab */
+    /* v5.3.2 Universal 5-Tab Pull-to-Refresh & Inner-Scroll Guard */
     (function setupPullToRefreshAndTouchGuard() {
       let startY = 0;
+      let startX = 0;
       let pulling = false;
       let pullDist = 0;
       const THRESHOLD = 58;
 
+      const PTR_LABELS = {
+        scan:     { pull: 'Pull down to scan…',             rel: 'Release to scan…',             busy: () => state.demoMode ? 'Scanning Demo setups…' : 'Scanning live markets…' },
+        insights: { pull: 'Pull down to refresh Insights…', rel: 'Release to refresh Insights…', busy: () => 'Syncing Top-Down Insights…' },
+        news:     { pull: 'Pull down to refresh News…',     rel: 'Release to refresh News…',     busy: () => 'Loading fresh headlines…' },
+        report:   { pull: 'Pull down to sync Report…',      rel: 'Release to sync Report…',      busy: () => 'Syncing Report & Ledger…' },
+        apps:     { pull: 'Pull down to sync Portfolio…',   rel: 'Release to sync Portfolio…',   busy: () => 'Syncing Portfolio & FX…' }
+      };
+
+      function getActiveMainTab() {
+        const activePane = document.querySelector('.tab-pane.active');
+        if (!activePane || !activePane.id) return 'scan';
+        return activePane.id.replace('tab-', '') || 'scan';
+      }
+
+      function hasScrolledInnerParent(target) {
+        let el = target && target.nodeType === 1 ? target : null;
+        while (el && el !== document.body && el !== document.documentElement) {
+          if (el.scrollTop > 2) return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      async function executeTabPullRefresh(tabId) {
+        if (tabId === 'insights') {
+          await scanAllAssets(false);
+          reEvaluateAllWithActiveLens();
+          showToast(`Insights synced (${(state.lensTriggerTf || '15m').toUpperCase()})`);
+        } else if (tabId === 'news') {
+          if (newsMode === 'tv') {
+            mountTradingViewNewsWidget();
+            showToast('TV Wire reloaded');
+          } else {
+            await loadGlassNews(true);
+          }
+        } else if (tabId === 'report') {
+          evaluateForwardAndPaperTicks();
+          saveState();
+          renderReportTab();
+          calcStandaloneRisk();
+          const repSub = document.getElementById('labSub-replay');
+          if (repSub && repSub.style.display !== 'none') renderReplayView();
+          showToast('Report & History synced');
+        } else if (tabId === 'apps') {
+          await fetchUsdPhpRate();
+          evaluateForwardAndPaperTicks();
+          saveState();
+          renderAppsTab();
+          showToast('Portfolio & FX synced');
+        } else {
+          await fetchUsdPhpRate();
+          await scanAllAssets(true);
+        }
+      }
+
       window.addEventListener('touchstart', (e) => {
         isUserTouching = true;
         lastActivityTs = Date.now();
-        const scanActive = document.getElementById('tab-scan').classList.contains('active');
-        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .status-popover.open');
-        if (scanActive && !anyModalOpen && window.scrollY <= 2 && e.touches.length === 1) {
+        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .status-popover.open, .desk-overlay.open, .lock-screen.open');
+        const topScroll = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
+        if (!anyModalOpen && topScroll <= 2 && e.touches.length === 1 && !hasScrolledInnerParent(e.target)) {
           startY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
           pulling = true;
           pullDist = 0;
         } else {
@@ -9610,8 +9669,16 @@
       window.addEventListener('touchmove', (e) => {
         if (!pulling || e.touches.length !== 1) return;
         const dy = e.touches[0].clientY - startY;
-        if (dy > 6 && window.scrollY <= 2) {
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        if (dx > 28 && dy < 24) {
+          pulling = false;
+          return;
+        }
+        const topScroll = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
+        if (dy > 6 && topScroll <= 2) {
           pullDist = Math.min(82, dy * 0.52);
+          const tabId = getActiveMainTab();
+          const lbl = PTR_LABELS[tabId] || PTR_LABELS.scan;
           const bar = document.getElementById('ptrBar');
           const txt = document.getElementById('ptrText');
           if (bar) {
@@ -9621,7 +9688,7 @@
             bar.style.marginBottom = pullDist > 12 ? '6px' : '0px';
           }
           if (txt) {
-            txt.textContent = pullDist >= THRESHOLD ? 'Release to scan…' : 'Pull down to scan…';
+            txt.textContent = pullDist >= THRESHOLD ? lbl.rel : lbl.pull;
           }
         } else if (dy < 0) {
           pulling = false;
@@ -9632,6 +9699,8 @@
         isUserTouching = false;
         const bar = document.getElementById('ptrBar');
         const txt = document.getElementById('ptrText');
+        const tabId = getActiveMainTab();
+        const lbl = PTR_LABELS[tabId] || PTR_LABELS.scan;
         if (pulling && pullDist >= THRESHOLD) {
           pulling = false;
           if (bar) {
@@ -9641,8 +9710,8 @@
             bar.style.opacity = '';
             bar.style.marginBottom = '';
           }
-          if (txt) txt.textContent = state.demoMode ? 'Scanning Demo setups…' : 'Scanning live markets…';
-          try { await scanAllAssets(true); } catch (e) {}
+          if (txt) txt.textContent = lbl.busy();
+          try { await executeTabPullRefresh(tabId); } catch (e) {}
           if (bar) bar.classList.remove('refreshing');
         } else if (bar) {
           pulling = false;

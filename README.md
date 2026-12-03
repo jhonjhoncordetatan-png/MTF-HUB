@@ -14,3 +14,6 @@
 2. Commit and push to your `main` branch.
 3. Open **Settings → Pages** in GitHub and select `Deploy from a branch` (`main` / `/ (root)`).
 4. Open your GitHub Pages URL on your phone and tap **Add to Home Screen** (iOS Safari) or **Install App** (Android Chrome).
+
+## v5.3.2 Patch Notes
+- **Universal 5-Tab Drag-Down Refresh:** Pull down from the top of **Scan**, **News**, **Report**, **Apps**, or **Insights** to trigger a smart tab-aware refresh without reloading the page or dropping live WebSockets.
