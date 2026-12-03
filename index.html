@@ -2830,6 +2830,55 @@
       border-color: rgba(245, 158, 11, 0.35);
     }
 
+
+    /* =====================================================================
+       v5.5 GRIMES PLAYBOOK TEMPLATE BADGES & TIME-STOP ALERTS
+       ===================================================================== */
+    .tpl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 0.5px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+    }
+    .tpl-badge.anti {
+      background: rgba(168, 85, 247, 0.16);
+      color: #C084FC;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+    .tpl-badge.failtest {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+    .tpl-badge.coiled {
+      background: var(--bull-soft);
+      color: var(--bull);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .timestop-banner {
+      margin-bottom: 10px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--amber-soft);
+      border: 0.5px solid rgba(245, 158, 11, 0.42);
+      color: var(--amber);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -3222,7 +3271,7 @@
             <button class="lens-preset-btn active" data-preset="intraday" onclick="setLensPreset('intraday')">Intraday</button>
             <button class="lens-preset-btn" data-preset="swing" onclick="setLensPreset('swing')">Swing</button>
           </div>
-          <span id="lensModeBadge" class="lens-mode-tag">1D → 1H → 15M</span>
+          <span id="lensModeBadge" class="lens-mode-tag">4H → 1H → 15M</span>
         </div>
         <div class="lens-tf-rail" id="lensTfRail">
           <button class="lens-tf-pill" data-tf="5m" onclick="selectLensTriggerTf('5m')">
@@ -3783,6 +3832,9 @@
           <div class="cockpit-sub tabular" id="posCockpitRoe">ROE +0.00% · 0.00R</div>
         </div>
 
+        <!-- Grimes 1-3 Bar Time-Stop Alert for Failure Tests -->
+        <div id="posTimeStopBox" style="display:none"></div>
+
         <!-- Live SL -> Entry -> TP Progress Track -->
         <div class="race-box" id="posRaceBox"></div>
 
@@ -3842,12 +3894,13 @@
           <span class="tabular txt-accent" id="execTriggerDistTag">Live Fill</span>
         </div>
 
-        <!-- 1-Tap Structure Snap Chips -->
+        <!-- 1-Tap Grimes Structure & Measured Move Snap Chips -->
         <div class="snap-chips-row">
-          <button class="snap-chip" onclick="snapExecLevel('SL_SWING')">SL: Swing</button>
-          <button class="snap-chip" onclick="snapExecLevel('TP1_24H')">TP1: 24h H/L</button>
+          <button class="snap-chip" onclick="snapExecLevel('SL_SWING')">SL: Pivot + Jitter</button>
+          <button class="snap-chip" onclick="snapExecLevel('TP1_PIVOT')">TP1: Setup Pivot</button>
+          <button class="snap-chip" onclick="snapExecLevel('TP2_MMO')">TP2: AB=CD MMO</button>
           <button class="snap-chip" onclick="snapExecLevel('TP2_SR')">TP2: S/R Zone</button>
-          <button class="snap-chip" onclick="snapExecLevel('RESET_ATR')">Reset ATR</button>
+          <button class="snap-chip" onclick="snapExecLevel('RESET_ATR')">Reset Grimes</button>
         </div>
 
         <!-- 4-Cell Live Risk, Size, Fee & Liquidation Summary -->
@@ -3991,7 +4044,7 @@
     const TV_INTERVAL = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240', '1d': 'D' };
     const LENS_PRESETS = {
       scalp:    { label: 'Scalp',    bias: '1h', zone: '15m', trigger: '5m' },
-      intraday: { label: 'Intraday', bias: '1d', zone: '1h',  trigger: '15m' },
+      intraday: { label: 'Intraday', bias: '4h', zone: '1h',  trigger: '15m' },
       swing:    { label: 'Swing',    bias: '1d', zone: '4h',  trigger: '1h' }
     };
 
@@ -4076,7 +4129,7 @@
       usdPhpRate: 64.08,
       usdPhpUpdatedAt: 0,
       lensPreset: 'intraday',
-      lensBiasTf: '1d',
+      lensBiasTf: '4h',
       lensZoneTf: '1h',
       lensTriggerTf: '15m',
       insightsMarket: 'all',
@@ -4357,7 +4410,13 @@
           }
           if (!Array.isArray(state.realPositions)) state.realPositions = [];
           if (!Array.isArray(state.pendingOrders)) state.pendingOrders = [];
-          if (!state.usdPhpRate || state.usdPhpRate < 20) state.usdPhpRate = 64.12;
+          if (!parsed.v55Migrated) {
+            if (state.lensPreset === 'intraday' && state.lensBiasTf === '1d') {
+              state.lensBiasTf = '4h';
+            }
+            state.v55Migrated = true;
+          }
+          if (!state.usdPhpRate || state.usdPhpRate < 20) state.usdPhpRate = 64.08;
           if (!['all', 'crypto', 'us', 'ph'].includes(state.market)) state.market = 'all';
         }
       } catch (e) {}
@@ -4480,6 +4539,258 @@
     /* =========================================================================
        v5 PRO MULTI-TIMEFRAME S/R ZONE ENGINE (FRACTALS + 24H VOLUME POC + SWEEP)
        ========================================================================= */
+
+    /* =========================================================================
+       v5.5 GRIMES PLAYBOOK ENGINE — KELTNER (20/2.25), MODIFIED MACD (3,10,16),
+       SWING LENGTH, MEASURED MOVE (AB=CD), 5 SETUP TEMPLATES & 4 HARD VETOES
+       ========================================================================= */
+    function calcSMA(values, period) {
+      if (!values || !values.length) return [];
+      const out = [];
+      let sum = 0;
+      for (let i = 0; i < values.length; i++) {
+        sum += values[i];
+        if (i >= period) sum -= values[i - period];
+        const denom = Math.min(i + 1, period);
+        out.push(sum / denom);
+      }
+      return out;
+    }
+
+    function calcKeltnerChannels(candles, emaPeriod = 20, atrPeriod = 14, mult = 2.25) {
+      if (!candles || candles.length < 5) {
+        const p = candles && candles[0] ? candles[0].c : 100;
+        return { midArr: [p], upArr: [p], loArr: [p], mid: p, upper: p, lower: p, freeBarUp: false, freeBarDown: false, pctPos: 50, slopePct: 0 };
+      }
+      const closes = candles.map(c => c.c);
+      const midArr = calcEMA(closes, emaPeriod);
+      const trs = [candles[0].h - candles[0].l];
+      for (let i = 1; i < candles.length; i++) {
+        const c = candles[i], p = candles[i - 1];
+        trs.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
+      }
+      const atrArr = calcSMA(trs, atrPeriod);
+      const upArr = midArr.map((m, i) => m + mult * atrArr[i]);
+      const loArr = midArr.map((m, i) => m - mult * atrArr[i]);
+      const lastIdx = candles.length - 1;
+      const lastC = candles[lastIdx];
+      const prevC = candles[Math.max(0, lastIdx - 1)];
+      const mid = midArr[lastIdx];
+      const upper = upArr[lastIdx];
+      const lower = loArr[lastIdx];
+      const span = Math.max(upper - lower, 1e-8);
+      const pctPos = Math.max(-25, Math.min(125, ((lastC.c - lower) / span) * 100));
+      const freeBarUp = (lastC.l > upper) || (prevC.l > upArr[Math.max(0, lastIdx - 1)]);
+      const freeBarDown = (lastC.h < lower) || (prevC.h < loArr[Math.max(0, lastIdx - 1)]);
+      const lookIdx = Math.max(0, lastIdx - 6);
+      const slopePct = midArr[lookIdx] ? ((mid - midArr[lookIdx]) / midArr[lookIdx]) * 100 : 0;
+      return { midArr, upArr, loArr, mid, upper, lower, freeBarUp, freeBarDown, pctPos, slopePct };
+    }
+
+    function calcModifiedMACD(closes) {
+      // Exact Grimes Appendix B spec: Fast = SMA(3) - SMA(10), Slow = SMA(16) of Fast
+      if (!closes || closes.length < 20) {
+        return { fast: 0, slow: 0, fastPopUp: false, fastPopDown: false, bullDiv: false, bearDiv: false, antiLong: false, antiShort: false, fastHookUp: false, fastHookDown: false };
+      }
+      const sma3 = calcSMA(closes, 3);
+      const sma10 = calcSMA(closes, 10);
+      const fastArr = sma3.map((v, i) => v - sma10[i]);
+      const slowArr = calcSMA(fastArr, 16);
+      const n = fastArr.length;
+      const fast = fastArr[n - 1];
+      const fastPrev = fastArr[n - 2];
+      const fastPrev2 = fastArr[Math.max(0, n - 3)];
+      const slow = slowArr[n - 1];
+      const slowPrev = slowArr[n - 2];
+      const slowPrev4 = slowArr[Math.max(0, n - 5)];
+
+      // 40-bar Fast Line Pop (momentum impulse confirmation)
+      const winStart = Math.max(0, n - 40);
+      const recentFast = fastArr.slice(winStart, n - 1);
+      const recentMax = Math.max(...recentFast);
+      const recentMin = Math.min(...recentFast);
+      const peakLast8 = Math.max(...fastArr.slice(Math.max(0, n - 8)));
+      const troughLast8 = Math.min(...fastArr.slice(Math.max(0, n - 8)));
+      const fastPopUp = peakLast8 >= recentMax * 0.92 && peakLast8 > 0;
+      const fastPopDown = troughLast8 <= recentMin * 0.92 && troughLast8 < 0;
+
+      // Divergence check comparing recent half vs earlier half of 28-bar window
+      const half = Math.max(6, Math.min(14, Math.floor(n / 3)));
+      const p1Hi = Math.max(...closes.slice(n - half * 2, n - half));
+      const p2Hi = Math.max(...closes.slice(n - half));
+      const m1Hi = Math.max(...fastArr.slice(n - half * 2, n - half));
+      const m2Hi = Math.max(...fastArr.slice(n - half));
+      const bearDiv = (p2Hi > p1Hi * 1.001) && (m2Hi < m1Hi * 0.85) && m1Hi > 0;
+
+      const p1Lo = Math.min(...closes.slice(n - half * 2, n - half));
+      const p2Lo = Math.min(...closes.slice(n - half));
+      const m1Lo = Math.min(...fastArr.slice(n - half * 2, n - half));
+      const m2Lo = Math.min(...fastArr.slice(n - half));
+      const bullDiv = (p2Lo < p1Lo * 0.999) && (m2Lo > m1Lo * 0.85) && m1Lo < 0;
+
+      const fastHookUp = fast > fastPrev && fastPrev <= fastPrev2;
+      const fastHookDown = fast < fastPrev && fastPrev >= fastPrev2;
+      const slowRising = slow > slowPrev && slow > slowPrev4;
+      const slowFalling = slow < slowPrev && slow < slowPrev4;
+
+      // Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
+      const antiLong = slowRising && fastHookUp && fast < slow * 1.15;
+      const antiShort = slowFalling && fastHookDown && fast > slow * 1.15;
+
+      return { fast, slow, fastPopUp, fastPopDown, bullDiv, bearDiv, antiLong, antiShort, fastHookUp, fastHookDown, slowRising, slowFalling };
+    }
+
+    function analyzeGrimesStructure(candles, keltner, macd, sr, bias, pdh, pdl, atr) {
+      const n = candles.length;
+      const last = candles[n - 1];
+      const prev = candles[Math.max(0, n - 2)];
+      const range = Math.max(last.h - last.l, 1e-8);
+      const clv = (last.c - last.l) / range; // Close Location Value 0..1
+
+      // Exhaustion: 3+ consecutive bars closing near exact extremes (Ch. 1 & 3)
+      const tail3 = candles.slice(-3);
+      const threeExtremeHighs = tail3.length === 3 && tail3.every(b => ((b.c - b.l) / Math.max(b.h - b.l, 1e-8)) > 0.86 && b.c > b.o);
+      const threeExtremeLows = tail3.length === 3 && tail3.every(b => ((b.c - b.l) / Math.max(b.h - b.l, 1e-8)) < 0.14 && b.c < b.o);
+
+      // Inside-bar volatility contraction count (last 4 bars)
+      let insideBars = 0;
+      for (let i = Math.max(1, n - 4); i < n; i++) {
+        if (candles[i].h <= candles[i - 1].h * 1.0008 && candles[i].l >= candles[i - 1].l * 0.9992) insideBars++;
+      }
+
+      // First-order pivots & Swing Legs (A -> B -> C) for Pullback, Complex ABC & Measured Move (AB = CD)
+      const pivHighs = [];
+      const pivLows = [];
+      for (let i = 1; i < n - 1; i++) {
+        if (candles[i].h > candles[i - 1].h && candles[i].h >= candles[i + 1].h) pivHighs.push({ idx: i, price: candles[i].h });
+        if (candles[i].l < candles[i - 1].l && candles[i].l <= candles[i + 1].l) pivLows.push({ idx: i, price: candles[i].l });
+      }
+
+      const recentHi = pivHighs.length ? pivHighs[pivHighs.length - 1].price : Math.max(...candles.slice(-20).map(c => c.h));
+      const prevHi = pivHighs.length >= 2 ? pivHighs[pivHighs.length - 2].price : recentHi;
+      const recentLo = pivLows.length ? pivLows[pivLows.length - 1].price : Math.min(...candles.slice(-20).map(c => c.l));
+      const prevLo = pivLows.length >= 2 ? pivLows[pivLows.length - 2].price : recentLo;
+
+      // Setup-leg impulse (AB) & retracement (BC) + AB=CD Measured Move Objective
+      const isLong = bias !== 'SHORT';
+      const look24 = candles.slice(-28);
+      const legHigh = Math.max(...look24.map(c => c.h));
+      const legLow = Math.min(...look24.map(c => c.l));
+      const legSpan = Math.max(legHigh - legLow, atr * 2);
+
+      // Pullback retracement depth (0 to 1)
+      const retracementRatio = isLong
+        ? (legHigh - last.c) / legSpan
+        : (last.c - legLow) / legSpan;
+
+      // Setup-Leg Pivot Target (TP1 — slightly inside extreme per Ch. 8) & Measured Move Objective (TP2 — AB=CD)
+      const tickTrim = Math.max(atr * 0.12, last.c * 0.0005);
+      const tp1Pivot = isLong
+        ? Math.max(last.c + atr * 1.1, legHigh - tickTrim)
+        : Math.min(last.c - atr * 1.1, legLow + tickTrim);
+      const tp2MMO = isLong
+        ? recentLo + legSpan
+        : recentHi - legSpan;
+
+      // Swing length equilibrium check (random sideways range)
+      const upSwing = Math.abs(recentHi - prevLo);
+      const dnSwing = Math.abs(prevHi - recentLo);
+      const swingRatio = Math.max(upSwing, dnSwing) / Math.max(Math.min(upSwing, dnSwing), 1e-8);
+      const equilibriumRange = Math.abs(keltner.slopePct) < 0.09 && swingRatio < 1.28 && Math.abs(keltner.pctPos - 50) < 22;
+
+      // Climax / Blow-Off Veto (Free Bars outside 2.25 ATR Keltner or 3 consecutive extreme closes)
+      const climaxVeto = (isLong && (keltner.freeBarUp || threeExtremeHighs)) || (!isLong && (keltner.freeBarDown || threeExtremeLows));
+
+      // Momentum Divergence Veto
+      const divVeto = (isLong && macd.bearDiv) || (!isLong && macd.bullDiv);
+
+      // S/R 3+ Tests Decay Warning (Ch. 4: 3+ touches weaken a level)
+      const nearZone = isLong ? (sr && sr.nearestDemand) : (sr && sr.nearestSupply);
+      const srDecayWarn = !!(nearZone && nearZone.count >= 3);
+
+      // Detect Failure Test (Spring / Upthrust / 2B) — quick probe past swing/PDH/PDL closing back inside
+      const refRes = pdh && pdh > last.c * 0.985 ? pdh : prevHi;
+      const refSup = pdl && pdl < last.c * 1.015 ? pdl : prevLo;
+      const failTestLong = (last.l < refSup && last.c > refSup) || (prev.l < refSup && prev.c < refSup && last.c > refSup);
+      const failTestShort = (last.h > refRes && last.c < refRes) || (prev.h > refRes && prev.c > refRes && last.c < refRes);
+
+      // Higher Lows pressing against resistance / Lower Highs pressing against support (Coiled Base)
+      const coiledLong = (insideBars >= 2 || (recentLo > prevLo && last.c >= recentHi - atr * 0.8)) && keltner.pctPos >= 45 && keltner.pctPos <= 88;
+      const coiledShort = (insideBars >= 2 || (recentHi < prevHi && last.c <= recentLo + atr * 0.8)) && keltner.pctPos <= 55 && keltner.pctPos >= 12;
+
+      // Complex 2-Leg Pullback (ABC) detection
+      const complexLong = isLong && retracementRatio >= 0.22 && retracementRatio <= 0.78 && pivLows.length >= 2 && recentLo <= prevLo * 1.003 && last.c > last.o && clv > 0.55;
+      const complexShort = !isLong && retracementRatio >= 0.22 && retracementRatio <= 0.78 && pivHighs.length >= 2 && recentHi >= prevHi * 0.997 && last.c < last.o && clv < 0.45;
+
+      // Classify exact Grimes Template
+      let template = 'WATCHING';
+      let templateCode = 'NONE';
+      let templateReason = 'Waiting for clean Grimes structure';
+
+      if ((isLong && failTestLong) || (!isLong && failTestShort)) {
+        template = 'Failure Test (2B)';
+        templateCode = 'FAILURE_TEST';
+        templateReason = isLong ? 'Wyckoff Spring rejection back above support' : 'Upthrust failure closing back under resistance';
+      } else if ((isLong && macd.antiLong) || (!isLong && macd.antiShort)) {
+        template = 'The Anti';
+        templateCode = 'THE_ANTI';
+        templateReason = 'First pullback after trend shift · MACD 3/10/16 Fast Hook';
+      } else if (complexLong || complexShort) {
+        template = 'Complex Pullback (ABC)';
+        templateCode = 'COMPLEX_ABC';
+        templateReason = '2-legged ABC consolidation resuming with trend';
+      } else if ((isLong && macd.fastPopUp && retracementRatio >= 0.18 && retracementRatio <= 0.75) ||
+                 (!isLong && macd.fastPopDown && retracementRatio >= 0.18 && retracementRatio <= 0.75)) {
+        template = 'Pullback Continuation';
+        templateCode = 'PULLBACK';
+        templateReason = `${Math.round(retracementRatio * 100)}% pullback after MACD Fast-Line Pop`;
+      } else if ((isLong && coiledLong) || (!isLong && coiledShort)) {
+        template = 'Coiled Base Breakout';
+        templateCode = 'COILED_BASE';
+        templateReason = insideBars >= 2 ? `${insideBars} inside bars compressing volatility` : 'Higher lows pressing tightly against boundary';
+      } else if (retracementRatio >= 0.15 && retracementRatio <= 0.75) {
+        template = 'Pullback Forming';
+        templateCode = 'PULLBACK_PRE';
+        templateReason = `${Math.round(retracementRatio * 100)}% retracement near 20 EMA still center`;
+      }
+
+      // Grimes Structural Stop with Anti-Cluster ATR Jitter (never tighter than 1.0x ATR noise floor, Ch. 6 & 8)
+      const jitter = atr * 0.22;
+      let structSl = isLong ? (recentLo - jitter) : (recentHi + jitter);
+      if (templateCode === 'FAILURE_TEST') {
+        structSl = isLong ? (Math.min(last.l, prev.l) - jitter) : (Math.max(last.h, prev.h) + jitter);
+      }
+      const distToStruct = Math.abs(last.c - structSl);
+      if (distToStruct < atr * 1.05 || distToStruct > atr * 4.2) {
+        structSl = isLong ? (last.c - atr * Math.max(1.25, state.atrMult)) : (last.c + atr * Math.max(1.25, state.atrMult));
+      }
+
+      return {
+        clv,
+        insideBars,
+        retracementRatio,
+        equilibriumRange,
+        climaxVeto,
+        divVeto,
+        srDecayWarn,
+        template,
+        templateCode,
+        templateReason,
+        tp1Pivot,
+        tp2MMO,
+        structSl,
+        recentHi,
+        recentLo,
+        legSpan
+      };
+    }
+
+    function calcTimeframeSqrtScale(fromTf, toTf) {
+      const t1 = TF_SECONDS[fromTf] || 900;
+      const t2 = TF_SECONDS[toTf] || 900;
+      return Math.sqrt(t2 / t1);
+    }
+
     function computeVolumeProfilePOC(candles, bins = 20) {
       if (!candles || !candles.length) return 0;
       const hi = Math.max(...candles.map(c => c.h));
@@ -5147,7 +5458,7 @@
       const pdl = prevDay ? prevDay.l : 0;
 
       const trigTf = (state.lensTriggerTf && tfMap[state.lensTriggerTf]) ? state.lensTriggerTf : '15m';
-      const biasTf = (state.lensBiasTf && tfStates[state.lensBiasTf]) ? state.lensBiasTf : '1d';
+      const biasTf = (state.lensBiasTf && tfStates[state.lensBiasTf]) ? state.lensBiasTf : '4h';
       const zoneTf = (state.lensZoneTf && tfStates[state.lensZoneTf]) ? state.lensZoneTf : '1h';
 
       const refCandles = tfMap[trigTf] || tfMap['15m'];
@@ -5249,62 +5560,113 @@
       const qLabel = quoteUnit || (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
       const existingOpen24 = marketData[item.sym] ? marketData[item.sym].open24h : open24;
 
-      const biasTfState = tfStates[biasTf] || tfStates['1h'];
+      // v5.5 Grimes Playbook Layer (Keltner 20/2.25, Modified MACD 3/10/16, 5 Templates & 4 Vetoes)
+      const keltner = calcKeltnerChannels(refCandles, 20, 14, 2.25);
+      const macd = calcModifiedMACD(closes15);
+      const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
+
+      // Apply Grimes bonus / veto adjustments to score & grade
+      if (grimes.templateCode === 'PULLBACK' || grimes.templateCode === 'COMPLEX_ABC' || grimes.templateCode === 'COILED_BASE') {
+        score = Math.min(100, score + 6);
+      } else if (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST') {
+        score = Math.min(100, score + 4);
+      }
+      if (grimes.climaxVeto) score = Math.max(0, score - 18);
+      if (grimes.divVeto) score = Math.max(0, score - 14);
+      if (grimes.equilibriumRange) score = Math.max(0, score - 12);
+
+      const biasTfState = tfStates[biasTf] || tfStates['4h'] || tfStates['1h'];
       const zoneTfState = tfStates[zoneTf] || tfStates['1h'];
+      const macro1dState = tfStates['1d'] || biasTfState;
       const counterHigherBias = (bias === 'LONG' && biasTfState.dir === 'BEAR') || (bias === 'SHORT' && biasTfState.dir === 'BULL');
-      if (counterHigherBias && grade === 'A+') {
-        grade = 'B';
-        if (!tpWallWarning) tpWallWarning = `Counter-trend against ${biasTf.toUpperCase()} Bias (${biasTfState.dir}) — A+ capped.`;
+
+      // Allow Anti & Failure Test as deliberate counter-trend templates; cap standard trend trades against HTF bias
+      const isCounterTemplate = (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST');
+      const blockedByHtf = counterHigherBias && !isCounterTemplate;
+
+      if (grimes.climaxVeto || grimes.divVeto || grimes.equilibriumRange || blockedByHtf || srRoomBlocked || chopMarket) {
+        if (grade === 'A+') grade = 'B';
+      } else if (score >= 82 && alignedCount >= 4 && !extendedRange) {
+        grade = 'A+';
+      }
+
+      if (grimes.climaxVeto && !tpWallWarning) {
+        tpWallWarning = 'Grimes Climax Veto: Free bar outside 2.25× ATR Keltner or 3 extreme closes — avoid chasing.';
+      } else if (grimes.divVeto && !tpWallWarning) {
+        tpWallWarning = 'Momentum Divergence Veto: New price extreme not confirmed by Modified MACD (3,10,16).';
+      } else if (grimes.equilibriumRange && !tpWallWarning) {
+        tpWallWarning = 'Equilibrium Range: Flat 20 EMA & equal swings — wait for imbalance outside range.';
+      } else if (grimes.srDecayWarn && !tpWallWarning) {
+        tpWallWarning = 'S/R Decay Warning: Level tested 3+ times without sharp rejection — elevated break risk.';
+      } else if (blockedByHtf && !tpWallWarning) {
+        tpWallWarning = `Counter-trend against ${biasTf.toUpperCase()} Bias (${biasTfState.dir}) — A+ capped.`;
       }
 
       const candleSig = detectCandleSignal(refCandles, bias);
       const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
 
-      // Split Targets: TP1 (1.5R or nearest safe structure) & TP2 (full target)
-      const tp1 = entry + dirSign * slDist * Math.min(1.5, Math.max(1.2, state.rrTarget * 0.65));
-      const tp2 = tp;
+      // Grimes Structural SL (anti-cluster jitter, >= 1.0x ATR noise floor) + TP1 (Setup Pivot) + TP2 (AB=CD MMO)
+      const grimesSl = grimes.structSl;
+      const gSlDist = Math.max(Math.abs(entry - grimesSl), atr15 * 1.05);
+      const finalSl = entry - dirSign * gSlDist;
+      const tp1Candidate = grimes.tp1Pivot;
+      const tp1Dist = dirSign * (tp1Candidate - entry);
+      const tp1 = (tp1Dist >= gSlDist * 0.85 && tp1Dist <= gSlDist * 2.5)
+        ? tp1Candidate
+        : (entry + dirSign * gSlDist * 1.25);
+      const tp2Candidate = grimes.tp2MMO;
+      const tp2Dist = dirSign * (tp2Candidate - entry);
+      const tp2 = (tp2Dist >= gSlDist * 1.5 && tp2Dist <= gSlDist * 4.5)
+        ? tp2Candidate
+        : (entry + dirSign * gSlDist * state.rrTarget);
 
       const aplusChecks = {
         tfPass: alignedCount >= 4,
-        adxPass: !chopMarket,
+        adxPass: !chopMarket && !grimes.equilibriumRange,
         vwapPass: vwapAligned,
-        rangePass: !extendedRange,
+        rangePass: !extendedRange && !grimes.climaxVeto,
         srPass: !srRoomBlocked,
-        biasPass: !counterHigherBias,
+        biasPass: !blockedByHtf,
+        macdPass: !grimes.divVeto,
         scorePass: score >= 82
       };
 
-      // Build human-readable missing checks & block reasons for Insights Tab
+      // Build human-readable missing checks & Grimes veto explanations for Insights Tab
       const missingList = [];
+      if (grimes.climaxVeto) missingList.push('Climax Veto (Keltner Free Bar / 3 extreme closes)');
+      if (grimes.divVeto) missingList.push('MACD (3,10,16) Momentum Divergence');
+      if (grimes.equilibriumRange) missingList.push('Flat 20 EMA Equilibrium Chop');
       if (!aplusChecks.tfPass) missingList.push(`Need 4/5 TFs (now ${alignedCount}/5)`);
-      if (!aplusChecks.adxPass) missingList.push(`ADX ${adx14.toFixed(0)} (< 20 chop)`);
+      if (!aplusChecks.adxPass && !grimes.equilibriumRange) missingList.push(`ADX ${adx14.toFixed(0)} (< 20 chop)`);
       if (!aplusChecks.vwapPass) missingList.push(bias === 'LONG' ? 'Close above 24h VWAP' : 'Close below 24h VWAP');
-      if (!aplusChecks.rangePass) missingList.push(`Overextended (${rangePct.toFixed(0)}% 24h range)`);
+      if (!aplusChecks.rangePass && !grimes.climaxVeto) missingList.push(`Overextended (${rangePct.toFixed(0)}% 24h range)`);
       if (!aplusChecks.srPass) missingList.push('Opposing S/R wall overhead');
       if (!aplusChecks.biasPass) missingList.push(`Fighting ${biasTf.toUpperCase()} ${biasTfState.dir} bias`);
-      if (aplusChecks.tfPass && aplusChecks.adxPass && aplusChecks.srPass && score < 82) {
-        missingList.push(`Volume/RSI lift (Score ${score} → 82+)`);
+      if (grimes.srDecayWarn) missingList.push('S/R tested 3+ times (decay caution)');
+      if (!missingList.length && score < 82) {
+        missingList.push(`Wait for CLV/MACD confirmation (Score ${score} → 82+)`);
       }
 
       let insightTier = 'BLOCKED';
       if (grade === 'A+') {
         insightTier = 'APLUS';
-      } else if (!srRoomBlocked && !counterHigherBias && !extendedRange && (score >= 60 || alignedCount >= 3)) {
+      } else if (!grimes.climaxVeto && !grimes.divVeto && !grimes.equilibriumRange && !srRoomBlocked && !blockedByHtf && !extendedRange && (score >= 58 || alignedCount >= 3 || isCounterTemplate)) {
         insightTier = 'PRE_APLUS';
       }
 
       const pdhNote = pdh ? (price > pdh ? `above PDH ${curSign}${fmtPrice(pdh)}` : (price < pdl ? `below PDL ${curSign}${fmtPrice(pdl)}` : `inside prior day range`)) : 'trend active';
       const nearZoneTxt = bias === 'LONG'
-        ? (sr.nearestDemand ? `Holding ${sr.nearestDemand.topTf} Demand (${curSign}${fmtPrice(sr.nearestDemand.low)})` : `Near 24h VWAP (${curSign}${fmtPrice(vwap24)})`)
-        : (sr.nearestSupply ? `Pressing ${sr.nearestSupply.topTf} Supply (${curSign}${fmtPrice(sr.nearestSupply.high)})` : `Near 24h VWAP (${curSign}${fmtPrice(vwap24)})`);
+        ? (sr.nearestDemand ? `Holding ${sr.nearestDemand.topTf} Demand (${curSign}${fmtPrice(sr.nearestDemand.low)})` : `Near 20 EMA (${curSign}${fmtPrice(keltner.mid)})`)
+        : (sr.nearestSupply ? `Pressing ${sr.nearestSupply.topTf} Supply (${curSign}${fmtPrice(sr.nearestSupply.high)})` : `Near 20 EMA (${curSign}${fmtPrice(keltner.mid)})`);
 
+      const macdNote = macd.fastPopUp ? 'MACD Pop ↑' : (macd.fastPopDown ? 'MACD Pop ↓' : (macd.antiLong || macd.antiShort ? 'MACD Hook' : 'MACD Steady'));
       const topDownStory = {
         biasTf: biasTf.toUpperCase(),
         zoneTf: zoneTf.toUpperCase(),
         trigTf: trigTf.toUpperCase(),
-        biasText: `${biasTfState.dir} · ${pdhNote}`,
+        biasText: `${biasTfState.dir} (1D ${macro1dState.dir}) · ${pdhNote}`,
         zoneText: `${zoneTfState.dir} · ${nearZoneTxt}`,
-        triggerText: `${candleSig.name} · RSI ${rsi15.toFixed(0)} · RVOL ${rvol.toFixed(2)}x · ADX ${adx14.toFixed(0)}`
+        triggerText: `${grimes.template} · CLV ${Math.round(grimes.clv * 100)}% · ${macdNote} · Keltner ${Math.round(keltner.pctPos)}%`
       };
 
       return {
@@ -5325,6 +5687,9 @@
         topDownStory,
         candleSig,
         candleAligned,
+        keltner,
+        macd,
+        grimes,
         pdh,
         pdl,
         tp1,
@@ -5347,8 +5712,8 @@
         swingR1,
         swingS1,
         entry,
-        sl,
-        tp,
+        sl: finalSl,
+        tp: tp2,
         tfStates,
         tfMap
       };
@@ -5960,17 +6325,18 @@
         scorePass: d.score >= 82
       };
       const mkChip = (ok, lbl) => `<span class="aplus-chip ${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✕'} ${lbl}</span>`;
+      const gInfo = d.grimes || { template: 'Structure Watch', clv: 0.5, climaxVeto: false, divVeto: false };
       document.getElementById('detAPlusCheckBox').innerHTML = `
         <div class="aplus-check-hdr">
-          <span>A+ Setup Readiness</span>
+          <span>Grimes Edge · <strong class="txt-accent">${gInfo.template}</strong></span>
           <span class="tabular ${d.grade === 'A+' ? 'txt-bull' : 'txt-amber'}">${d.grade === 'A+' ? 'A+ READY' : 'Score ' + d.score + '/100 (Need 82+)'}</span>
         </div>
         <div class="aplus-check-chips">
           ${mkChip(chk.tfPass, `${d.alignedCount}/5 TFs`)}
+          ${mkChip(chk.macdPass !== false, d.macd && d.macd.fastPopUp ? 'MACD Pop ↑' : (d.macd && d.macd.fastPopDown ? 'MACD Pop ↓' : 'MACD 3/10/16'))}
+          ${mkChip(chk.rangePass, gInfo.climaxVeto ? 'Climax Veto' : 'No Climax')}
           ${mkChip(chk.adxPass, `ADX ${(d.adx14||22).toFixed(0)}`)}
-          ${mkChip(chk.vwapPass, '24h VWAP')}
-          ${mkChip(chk.rangePass, `Range ${rPct.toFixed(0)}%`)}
-          ${mkChip(chk.srPass, 'S/R Room')}
+          ${mkChip(chk.srPass, gInfo.srDecayWarn ? 'S/R 3+ Decay' : 'S/R Room')}
         </div>
       `;
 
@@ -5991,43 +6357,47 @@
         <div class="tp-warn-banner ${d.tpWallWarning ? 'show' : ''}">${d.tpWallWarning || ''}</div>
       `;
 
+      const kInfo = d.keltner || { mid: d.price, pctPos: 50, freeBarUp: false, freeBarDown: false };
+      const mInfo = d.macd || { fastPopUp: false, fastPopDown: false, bullDiv: false, bearDiv: false, antiLong: false, antiShort: false };
+      const macdMain = mInfo.bearDiv || mInfo.bullDiv ? 'Divergence Veto' : (mInfo.fastPopUp ? 'Fast-Line Pop ↑' : (mInfo.fastPopDown ? 'Fast-Line Pop ↓' : (mInfo.antiLong || mInfo.antiShort ? 'Anti Fast Hook' : 'Balanced Flow')));
+      const keltMain = kInfo.freeBarUp || kInfo.freeBarDown ? 'Free Bar Climax' : `${Math.round(kInfo.pctPos)}% Band Pos`;
       document.getElementById('detPillarsGrid').innerHTML = `
         <div class="pillar-card">
-          <div class="pillar-hdr"><span>1. Trend</span><span class="${d.bias==='LONG'?'txt-bull':(d.bias==='SHORT'?'txt-bear':'txt-muted')}">${d.alignedCount}/5 TFs</span></div>
-          <div class="pillar-main">EMA 9 / 21 ${d.bias}</div>
-          <div class="pillar-sub">1h ${d.tfStates['1h'].dir} · 4h ${d.tfStates['4h'].dir}</div>
+          <div class="pillar-hdr"><span>1. Structure</span><span class="${d.bias==='LONG'?'txt-bull':(d.bias==='SHORT'?'txt-bear':'txt-muted')}">${d.alignedCount}/5 TFs</span></div>
+          <div class="pillar-main">${gInfo.template}</div>
+          <div class="pillar-sub">4H ${d.tfStates['4h'].dir} · 1H ${d.tfStates['1h'].dir} · 1D ${(d.tfStates['1d']||{}).dir||'—'}</div>
         </div>
         <div class="pillar-card">
-          <div class="pillar-hdr"><span>2. Momentum</span><span class="tabular">RSI ${d.rsi15.toFixed(1)}</span></div>
-          <div class="pillar-main">${rsiZone}</div>
-          <div class="pillar-sub">15m Oscillator Lead</div>
+          <div class="pillar-hdr"><span>2. MACD 3/10/16</span><span class="${mInfo.bearDiv||mInfo.bullDiv?'txt-amber':'txt-accent'}">${mInfo.bearDiv||mInfo.bullDiv?'Div':'Clean'}</span></div>
+          <div class="pillar-main">${macdMain}</div>
+          <div class="pillar-sub">RSI ${d.rsi15.toFixed(1)} · CLV ${Math.round((gInfo.clv||0.5)*100)}%</div>
         </div>
         <div class="pillar-card">
-          <div class="pillar-hdr"><span>3. Volatility</span><span class="tabular">${state.atrMult}x ATR</span></div>
-          <div class="pillar-main tabular">ATR ${curSign}${fmtPrice(d.atr15)}</div>
-          <div class="pillar-sub">Stop Room ${curSign}${fmtPrice(Math.abs(d.entry - d.sl))}</div>
+          <div class="pillar-hdr"><span>3. Keltner 2.25</span><span class="${kInfo.freeBarUp||kInfo.freeBarDown?'txt-amber':'txt-bull'} tabular">20 EMA</span></div>
+          <div class="pillar-main tabular">${keltMain}</div>
+          <div class="pillar-sub">Center ${curSign}${fmtPrice(kInfo.mid)} · ATR ${curSign}${fmtPrice(d.atr15)}</div>
         </div>
         <div class="pillar-card">
-          <div class="pillar-hdr"><span>4. Volume</span><span class="${d.rvol>=1.25?'txt-bull':'txt-muted'} tabular">${d.rvol.toFixed(2)}x</span></div>
-          <div class="pillar-main">${volStatus}</div>
-          <div class="pillar-sub">Relative 20-Bar Vol</div>
+          <div class="pillar-hdr"><span>4. Targets</span><span class="txt-bull tabular">AB=CD</span></div>
+          <div class="pillar-main tabular">TP1 ${curSign}${fmtPrice(d.tp1 || d.tp)}</div>
+          <div class="pillar-sub">MMO TP2 ${curSign}${fmtPrice(d.tp2 || d.tp)}</div>
         </div>
         <div class="pillar-card">
           <div class="pillar-hdr"><span>5. 24h VWAP</span><span class="${d.vwapAligned?'txt-bull':'txt-amber'}">${d.vwapAligned?'Aligned':'Counter'}</span></div>
           <div class="pillar-main tabular">${curSign}${fmtPrice(d.vwap24 || d.price)}</div>
-          <div class="pillar-sub">${vwapPos} (Fair Value)</div>
+          <div class="pillar-sub">${vwapPos} · RVOL ${d.rvol.toFixed(2)}x</div>
         </div>
         <div class="pillar-card">
-          <div class="pillar-hdr"><span>6. Strength</span><span class="${adxVal>=25?'txt-bull':(adxVal<20?'txt-amber':'txt-muted')} tabular">ADX ${adxVal.toFixed(1)}</span></div>
-          <div class="pillar-main">${adxLbl}</div>
-          <div class="pillar-sub">${adxVal < 20 ? 'Blocks false A+ chop' : 'Trend confirmed'}</div>
+          <div class="pillar-hdr"><span>6. Regime</span><span class="${adxVal>=25?'txt-bull':(adxVal<20?'txt-amber':'txt-muted')} tabular">ADX ${adxVal.toFixed(1)}</span></div>
+          <div class="pillar-main">${gInfo.equilibriumRange ? 'Equilibrium Chop' : adxLbl}</div>
+          <div class="pillar-sub">${gInfo.insideBars ? gInfo.insideBars + ' Inside Bar(s)' : (adxVal < 20 ? 'Blocks false A+ chop' : 'Imbalance active')}</div>
         </div>
       `;
 
       renderCustomSRChips(sym, d);
 
       const activeBalUsd = state.accountMode === 'real' ? Math.max(10, state.realCapital || 1000) : state.balance;
-      const fx = d.mkt === 'ph' ? (state.usdPhpRate || 64.12) : 1;
+      const fx = d.mkt === 'ph' ? (state.usdPhpRate || 64.08) : 1;
       const riskNative = activeBalUsd * (state.riskPct / 100) * fx;
       const stopDiff = Math.max(Math.abs(d.entry - d.sl), d.entry * 0.001);
       const rawUnits = riskNative / stopDiff;
@@ -6175,13 +6545,12 @@
 
       const slice = candles.slice(-48);
       const closes = slice.map(c => c.c);
-      const ema9 = calcEMA(closes, 9);
-      const ema21 = calcEMA(closes, 21);
+      const kelt = calcKeltnerChannels(slice, 20, 14, 2.25);
 
-      let minP = Math.min(...slice.map(c => c.l));
-      let maxP = Math.max(...slice.map(c => c.h));
+      let minP = Math.min(...slice.map(c => c.l), ...kelt.loArr);
+      let maxP = Math.max(...slice.map(c => c.h), ...kelt.upArr);
       if (overlays) {
-        [overlays.tp, overlays.sl, overlays.swingR1, overlays.swingS1].forEach(v => {
+        [overlays.tp, overlays.tp1, overlays.tp2, overlays.sl, overlays.swingR1, overlays.swingS1].forEach(v => {
           if (v) { minP = Math.min(minP, v); maxP = Math.max(maxP, v); }
         });
         (overlays.srList || []).forEach(lv => {
@@ -6228,9 +6597,11 @@
         ctx.fillRect(x - bodyW / 2, topY, bodyW, Math.max(1.5, botY - topY));
       });
 
-      const drawLine = (arr, color) => {
+      const drawLine = (arr, color, width = 1.4, dashed = false) => {
+        ctx.save();
         ctx.strokeStyle = color;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([4, 4]);
         ctx.beginPath();
         arr.forEach((v, i) => {
           const x = 6 + i * stepX + stepX / 2;
@@ -6238,9 +6609,28 @@
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
         ctx.stroke();
+        ctx.restore();
       };
-      drawLine(ema9, '#38BDF8');
-      drawLine(ema21, '#F59E0B');
+
+      // Shaded Grimes Keltner Envelope (20 EMA ± 2.25× ATR)
+      ctx.save();
+      ctx.beginPath();
+      kelt.upArr.forEach((v, i) => {
+        const x = 6 + i * stepX + stepX / 2;
+        if (i === 0) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v));
+      });
+      for (let i = kelt.loArr.length - 1; i >= 0; i--) {
+        const x = 6 + i * stepX + stepX / 2;
+        ctx.lineTo(x, yOf(kelt.loArr[i]));
+      }
+      ctx.closePath();
+      ctx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.06)' : 'rgba(56, 189, 248, 0.06)';
+      ctx.fill();
+      ctx.restore();
+
+      drawLine(kelt.upArr, 'rgba(56, 189, 248, 0.48)', 1.1, false);
+      drawLine(kelt.midArr, '#F59E0B', 1.45, true);
+      drawLine(kelt.loArr, 'rgba(56, 189, 248, 0.48)', 1.1, false);
 
       const drawLevel = (price, color, label, dashed = true) => {
         if (!price || price < minP || price > maxP) return;
@@ -6274,7 +6664,8 @@
           (overlays.srZones.demandZones || []).forEach(z => drawZoneBand(z, 'rgba(16,185,129,0.13)', 'rgba(16,185,129,0.85)', 'DEM'));
           if (overlays.srZones.poc24) drawLevel(overlays.srZones.poc24, '#F59E0B', 'POC 24h', true);
         }
-        drawLevel(overlays.tp, '#10B981', 'TP');
+        if (overlays.tp1) drawLevel(overlays.tp1, '#34D399', 'TP1 PIVOT', true);
+        drawLevel(overlays.tp2 || overlays.tp, '#10B981', overlays.tp1 ? 'TP2 MMO' : 'TP', true);
         drawLevel(overlays.vwap24, '#A855F7', 'VWAP 24h', true);
         drawLevel(overlays.entry, '#38BDF8', 'ENTRY', false);
         drawLevel(overlays.sl, '#F43F5E', 'SL');
@@ -6310,6 +6701,8 @@
         vwap24: d.vwap24,
         entry: d.entry,
         sl: d.sl,
+        tp1: d.tp1,
+        tp2: d.tp2,
         tp: d.tp,
         swingR1: d.swingR1,
         swingS1: d.swingS1,
@@ -6956,12 +7349,16 @@
       document.getElementById('execOrdLogo').innerHTML = renderCoinLogo(d.sym, 'lg', d.mkt);
       document.getElementById('execOrdLev').value = d.mkt === 'ph' ? 1 : (state.leverage || 5);
       document.getElementById('execOrdLev').disabled = (d.mkt === 'ph');
+      const dec = d.price < 0.01 ? 6 : 4;
       document.getElementById('execOrdEntry').value = d.price;
-      document.getElementById('execOrdSL').value = +(d.price - sign * slDist).toFixed(d.price < 0.01 ? 6 : 4);
-      const tp1Val = d.price + sign * slDist * Math.min(1.5, Math.max(1.2, state.rrTarget * 0.65));
-      const tp2Val = d.price + sign * slDist * state.rrTarget;
-      document.getElementById('execOrdTP1').value = +tp1Val.toFixed(d.price < 0.01 ? 6 : 4);
-      document.getElementById('execOrdTP2').value = +tp2Val.toFixed(d.price < 0.01 ? 6 : 4);
+      const initSl = (dir === d.bias && d.sl) ? d.sl : (d.price - sign * Math.max(slDist, d.atr15 * 1.1));
+      const initTp1 = (dir === d.bias && d.tp1) ? d.tp1 : (d.price + sign * slDist * 1.25);
+      const initTp2 = (dir === d.bias && d.tp2) ? d.tp2 : (d.price + sign * slDist * state.rrTarget);
+      document.getElementById('execOrdSL').value = +initSl.toFixed(dec);
+      document.getElementById('execOrdTP1').value = +initTp1.toFixed(dec);
+      document.getElementById('execOrdTP2').value = +initTp2.toFixed(dec);
+      execTicketState.templateCode = d.grimes ? d.grimes.templateCode : 'PULLBACK';
+      execTicketState.templateName = d.grimes ? d.grimes.template : 'Pullback';
 
       const note = document.getElementById('execOrdSrNote');
       if (d.tpWallWarning) { note.textContent = d.tpWallWarning; note.classList.add('show'); }
@@ -7062,22 +7459,32 @@
       const buf = Math.max(d.atr15 * 0.25, entry * 0.0012);
 
       if (kind === 'SL_SWING') {
-        const sr = d.srZones || {};
-        let lvl = isLong
-          ? (sr.nearestDemand ? sr.nearestDemand.low - buf : d.swingS1 - buf)
-          : (sr.nearestSupply ? sr.nearestSupply.high + buf : d.swingR1 + buf);
-        if (isLong && lvl >= entry) lvl = entry - Math.abs(d.entry - d.sl);
-        if (!isLong && lvl <= entry) lvl = entry + Math.abs(d.entry - d.sl);
+        const g = d.grimes || {};
+        let lvl = g.structSl || (isLong ? d.swingS1 - buf : d.swingR1 + buf);
+        // Enforce Grimes >= 1.0x ATR noise floor
+        if (Math.abs(entry - lvl) < d.atr15 * 1.05 || (isLong && lvl >= entry) || (!isLong && lvl <= entry)) {
+          lvl = entry - (isLong ? 1 : -1) * Math.max(d.atr15 * 1.25, Math.abs(d.entry - d.sl));
+        }
         document.getElementById('execOrdSL').value = +lvl.toFixed(dec);
-        showToast('SL snapped to structural swing zone');
-      } else if (kind === 'TP1_24H') {
-        let lvl = isLong ? (d.high24 || d.swingR1) : (d.low24 || d.swingS1);
+        showToast('SL snapped to Grimes pivot + ATR jitter');
+      } else if (kind === 'TP1_PIVOT' || kind === 'TP1_24H') {
+        const g = d.grimes || {};
+        let lvl = g.tp1Pivot || (isLong ? (d.high24 || d.swingR1) : (d.low24 || d.swingS1));
         if ((isLong && lvl <= entry) || (!isLong && lvl >= entry)) {
           const slDist = Math.abs(entry - (parseFloat(document.getElementById('execOrdSL').value) || d.sl));
-          lvl = entry + (isLong ? 1 : -1) * slDist * 1.5;
+          lvl = entry + (isLong ? 1 : -1) * slDist * 1.25;
         }
         document.getElementById('execOrdTP1').value = +lvl.toFixed(dec);
-        showToast('TP1 snapped to 24h High/Low boundary');
+        showToast('TP1 snapped inside setup-leg pivot');
+      } else if (kind === 'TP2_MMO') {
+        const g = d.grimes || {};
+        let lvl = g.tp2MMO || d.tp2 || d.tp;
+        if ((isLong && lvl <= entry) || (!isLong && lvl >= entry)) {
+          const slDist = Math.abs(entry - (parseFloat(document.getElementById('execOrdSL').value) || d.sl));
+          lvl = entry + (isLong ? 1 : -1) * slDist * state.rrTarget;
+        }
+        document.getElementById('execOrdTP2').value = +lvl.toFixed(dec);
+        showToast('TP2 snapped to Grimes AB=CD Measured Move');
       } else if (kind === 'TP2_SR') {
         const sr = d.srZones || {};
         let lvl = isLong
@@ -7156,6 +7563,19 @@
         : (execTicketState.dir === 'LONG' ? entry * (1 - 0.92 / lev) : entry * (1 + 0.92 / lev));
 
       const distPct = ((entry - d.price) / d.price) * 100;
+      const noteEl = document.getElementById('execOrdSrNote');
+      if (noteEl) {
+        if (stopDist < d.atr15 * 0.95) {
+          noteEl.textContent = `Grimes Noise Floor Warning: SL is tighter than 1.0× ATR (${cs}${fmtPrice(d.atr15)}) — high stop-out risk in normal noise.`;
+          noteEl.classList.add('show');
+        } else if (d.tpWallWarning) {
+          noteEl.textContent = d.tpWallWarning;
+          noteEl.classList.add('show');
+        } else {
+          noteEl.classList.remove('show');
+        }
+      }
+
       const distBadge = document.getElementById('execTriggerDistTag');
       if (distBadge) {
         distBadge.textContent = execTicketState.orderType === 'MARKET'
@@ -7214,6 +7634,9 @@
         beLocked: false,
         splitTpEnabled: !!ord.splitTpEnabled,
         trailingEnabled: !!ord.trailingEnabled,
+        templateCode: ord.templateCode || 'PULLBACK',
+        templateName: ord.templateName || 'Pullback',
+        trigTf: ord.trigTf || state.lensTriggerTf || '15m',
         realizedPartialUsd: 0,
         margin: ord.margin,
         initialMargin: ord.margin,
@@ -7304,6 +7727,9 @@
         feeUsd,
         splitTpEnabled,
         trailingEnabled,
+        templateCode: execTicketState.templateCode || (d.grimes ? d.grimes.templateCode : 'PULLBACK'),
+        templateName: execTicketState.templateName || (d.grimes ? d.grimes.template : 'Pullback'),
+        trigTf: state.lensTriggerTf || '15m',
         grade: d.grade,
         status: 'OPEN',
         createdAt: Date.now()
@@ -7472,7 +7898,7 @@
 
       const equity = cash + openMargin + openUnrealized;
       const eqCls = equity >= baseCap ? 'txt-bull' : 'txt-bear';
-      const fx = state.usdPhpRate || 64.12;
+      const fx = state.usdPhpRate || 64.08;
 
       const prevScrollEl = document.querySelector('#paperPositionsList .excel-scroll');
       const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
@@ -7608,7 +8034,7 @@
       const list = getActivePositionsArray(mode);
       const baseCap = mode === 'real' ? (state.realCapital || 1000) : 10000;
       const cash = mode === 'real' ? (state.realCash || 0) : state.paperCash;
-      const fx = state.usdPhpRate || 64.12;
+      const fx = state.usdPhpRate || 64.08;
 
       let openMargin = 0, openUnrealized = 0;
       list.forEach(pos => {
@@ -7712,7 +8138,7 @@
       const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
       const rUnit = Math.max(Math.abs(pos.entry - pos.sl), pos.entry * 0.001);
       const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
-      const fx = state.usdPhpRate || 64.12;
+      const fx = state.usdPhpRate || 64.08;
       const elapsed = formatElapsed((pos.closedAt || Date.now()) - (pos.openedAt || Date.now()));
 
       document.getElementById('posCockpitLogo').innerHTML = renderCoinLogo(pos.sym, 'lg', pos.mkt);
@@ -7729,6 +8155,21 @@
       const refMargin = pos.initialMargin || pos.margin || 1;
       const trueRoe = (pnl / refMargin) * 100;
       document.getElementById('posCockpitRoe').textContent = `ROE ${trueRoe >= 0 ? '+' : ''}${trueRoe.toFixed(2)}% · ${curR >= 0 ? '+' : ''}${curR.toFixed(2)}R${pos.mkt === 'ph' ? ' · ₱' + Math.round(pnl * fx).toLocaleString() : ''}`;
+
+      // Grimes Chapter 6 Failure Test 1-3 Bar Time-Stop Alert
+      const tsBox = document.getElementById('posTimeStopBox');
+      if (tsBox) {
+        const tfSec = TF_SECONDS[pos.trigTf || '15m'] || 900;
+        const barsHeld = ((Date.now() - (pos.openedAt || Date.now())) / 1000) / tfSec;
+        const showTimeStop = pos.status === 'OPEN' && pos.templateCode === 'FAILURE_TEST' && barsHeld >= 3 && curR < 0.5 && !pos.tp1Hit;
+        if (showTimeStop) {
+          tsBox.style.display = 'block';
+          tsBox.innerHTML = `<div class="timestop-banner"><span>⏱ Time-Stop (${Math.floor(barsHeld)} bars): Failure Test stalled without quick rejection. Consider scratching.</span><button class="btn" style="padding:4px 8px;font-size:10.5px;flex-shrink:0" onclick="closePaperPositionById('${pos.id}', null, '${activeCockpitAcct}')">Scratch</button></div>`;
+        } else {
+          tsBox.style.display = 'none';
+          tsBox.innerHTML = '';
+        }
+      }
 
       // Live SL -> Entry -> TP1 -> TP2 Progress Bar
       const tp2Target = pos.tp2 || pos.tp;
@@ -7761,10 +8202,12 @@
       // Draw Live Mini Candlestick Chart with User's Exact Entry / SL / TP
       if (d && d.tfMap && d.tfMap['15m']) {
         setTimeout(() => {
-          drawCandlesOnCanvas('posMiniCanvas', d.tfMap['15m'], {
+          drawCandlesOnCanvas('posMiniCanvas', d.tfMap[pos.trigTf || '15m'] || d.tfMap['15m'], {
             entry: pos.entry,
             sl: pos.sl,
-            tp: pos.tp,
+            tp1: pos.tp1,
+            tp2: pos.tp2 || pos.tp,
+            tp: pos.tp2 || pos.tp,
             vwap24: d.vwap24
           });
         }, 30);
@@ -7825,7 +8268,7 @@
       const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
       const rUnit = Math.max(Math.abs(pos.entry - pos.sl), pos.entry * 0.001);
       const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
-      const fx = state.usdPhpRate || 64.12;
+      const fx = state.usdPhpRate || 64.08;
       const elapsed = formatElapsed(Date.now() - (pos.openedAt || Date.now()));
 
       const subEl = document.getElementById('posCockpitSub');
@@ -8974,7 +9417,7 @@
       const pseDot = document.getElementById('bentoPseDot');
       const pse = isPseMarketOpen();
       if (fgEl) fgEl.textContent = sentimentInfo.label || 'F&G —';
-      if (fxLine) fxLine.textContent = `$1 = ₱${(state.usdPhpRate || 64.12).toFixed(2)} · ${pse.label}`;
+      if (fxLine) fxLine.textContent = `$1 = ₱${(state.usdPhpRate || 64.08).toFixed(2)} · ${pse.label}`;
       if (pseDot) {
         pseDot.textContent = pse.open ? '● PSE' : 'PSE';
         pseDot.className = pse.open ? 'txt-bull' : 'txt-muted';
@@ -9257,7 +9700,7 @@
         <div class="kpi-grid" style="margin-bottom:0">
           <div class="kpi-box" style="padding:10px">
             <div class="kpi-lbl">USD / PHP</div>
-            <div class="kpi-val tabular txt-accent" style="font-size:16px">₱${(state.usdPhpRate||64.12).toFixed(2)}</div>
+            <div class="kpi-val tabular txt-accent" style="font-size:16px">₱${(state.usdPhpRate||64.08).toFixed(2)}</div>
           </div>
           <div class="kpi-box" style="padding:10px">
             <div class="kpi-lbl">Crypto Sentiment</div>
@@ -9406,7 +9849,7 @@
         state.lensTriggerTf = '5m';
       } else if (tf === '15m') {
         state.lensPreset = 'intraday';
-        state.lensBiasTf = '1d';
+        state.lensBiasTf = '4h';
         state.lensZoneTf = '1h';
         state.lensTriggerTf = '15m';
       } else if (tf === '1h') {
@@ -9458,7 +9901,7 @@
 
     function updateLensUI() {
       const preset = state.lensPreset || 'intraday';
-      const bTf = (state.lensBiasTf || '1d').toLowerCase();
+      const bTf = (state.lensBiasTf || '4h').toLowerCase();
       const zTf = (state.lensZoneTf || '1h').toLowerCase();
       const tTf = (state.lensTriggerTf || '15m').toLowerCase();
 
@@ -9607,7 +10050,10 @@
                         ${renderMktPill(d.mkt)}
                         <span class="grade-mini ${isShort ? 'bear' : 'bull'}">A+ ${d.bias} · ${d.score}</span>
                       </div>
-                      <div class="compact-sub">${d.name} · ${d.alignedCount}/5 TFs</div>
+                      <div class="compact-sub" style="display:flex;align-items:center;gap:5px;margin-top:3px">
+                        <span class="tpl-badge ${d.grimes && d.grimes.templateCode==='THE_ANTI'?'anti':(d.grimes && d.grimes.templateCode==='FAILURE_TEST'?'failtest':(d.grimes && d.grimes.templateCode==='COILED_BASE'?'coiled':''))}">${d.grimes ? d.grimes.template : 'Pullback'}</span>
+                        <span>${d.alignedCount}/5 TFs</span>
+                      </div>
                     </div>
                   </div>
                   <div class="compact-price-col tabular">
@@ -9623,8 +10069,8 @@
                 <div class="ins-levels-strip tabular">
                   <div class="ins-lvl-cell"><div class="ins-lvl-k">Entry</div><div class="ins-lvl-v">${cs}${fmtPrice(d.entry)}</div></div>
                   <div class="ins-lvl-cell"><div class="ins-lvl-k">Stop</div><div class="ins-lvl-v txt-bear">${cs}${fmtPrice(d.sl)}</div></div>
-                  <div class="ins-lvl-cell"><div class="ins-lvl-k">TP 1</div><div class="ins-lvl-v txt-bull">${cs}${fmtPrice(d.tp1 || d.tp)}</div></div>
-                  <div class="ins-lvl-cell"><div class="ins-lvl-k">TP 2</div><div class="ins-lvl-v txt-bull">${cs}${fmtPrice(d.tp2 || d.tp)}</div></div>
+                  <div class="ins-lvl-cell"><div class="ins-lvl-k">TP1 Pivot</div><div class="ins-lvl-v txt-bull">${cs}${fmtPrice(d.tp1 || d.tp)}</div></div>
+                  <div class="ins-lvl-cell"><div class="ins-lvl-k">TP2 MMO</div><div class="ins-lvl-v txt-bull">${cs}${fmtPrice(d.tp2 || d.tp)}</div></div>
                 </div>
                 <div class="ins-actions">
                   <button class="btn ${isShort ? 'btn-bear' : 'btn-bull'}" style="flex:1" onclick="quickTradeFromInsights('${d.sym}','${d.bias}')">${tradeLbl}</button>
@@ -9658,7 +10104,10 @@
                         ${renderMktPill(d.mkt)}
                         <span class="grade-mini" style="background:var(--amber-soft);color:var(--amber)">PRE-A+ ${d.bias} · ${d.score}</span>
                       </div>
-                      <div class="compact-sub">${d.name} · ${d.alignedCount}/5 TFs</div>
+                      <div class="compact-sub" style="display:flex;align-items:center;gap:5px;margin-top:3px">
+                        <span class="tpl-badge ${d.grimes && d.grimes.templateCode==='THE_ANTI'?'anti':(d.grimes && d.grimes.templateCode==='FAILURE_TEST'?'failtest':'')}">${d.grimes ? d.grimes.template : 'Forming'}</span>
+                        <span>${d.alignedCount}/5 TFs</span>
+                      </div>
                     </div>
                   </div>
                   <div class="compact-price-col tabular">
@@ -9797,7 +10246,7 @@
 
       ctx.fillStyle = pal.muted;
       ctx.font = '600 16px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(`MTF Hub v5.3 · Top-Down Insights · $1 = ₱${(state.usdPhpRate || 64.08).toFixed(2)}`, 56, 646);
+      ctx.fillText(`MTF Hub v5.5 · Grimes Playbook Insights · $1 = ₱${(state.usdPhpRate || 64.08).toFixed(2)}`, 56, 646);
 
       c.toBlob(async (blob) => {
         if (!blob) return;
@@ -9994,7 +10443,7 @@
       document.getElementById('setExchange').value = state.exchange;
       document.getElementById('setStockProvider').value = state.stockProvider;
       document.getElementById('setStockApiKey').value = state.stockApiKey;
-      document.getElementById('setUsdPhp').value = state.usdPhpRate || 64.12;
+      document.getElementById('setUsdPhp').value = state.usdPhpRate || 64.08;
       document.getElementById('setRealCapital').value = state.realCapital || 1000;
       document.getElementById('setFeePct').value = state.feePct || 0.10;
       document.getElementById('setNotifySwitch').checked = !!state.notifyEnabled;
@@ -10025,7 +10474,7 @@
       state.exchange = document.getElementById('setExchange').value;
       state.stockProvider = document.getElementById('setStockProvider').value;
       state.stockApiKey = document.getElementById('setStockApiKey').value.trim();
-      state.usdPhpRate = Math.max(20, parseFloat(document.getElementById('setUsdPhp').value) || 64.12);
+      state.usdPhpRate = Math.max(20, parseFloat(document.getElementById('setUsdPhp').value) || 64.08);
       state.usdPhpUpdatedAt = Date.now();
       const newRealCap = Math.max(10, parseFloat(document.getElementById('setRealCapital').value) || 1000);
       if (newRealCap !== state.realCapital) {

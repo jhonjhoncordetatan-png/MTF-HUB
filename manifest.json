@@ -1,8 +1,8 @@
 {
   "name": "MTF Hub \u2014 Multi-Timeframe Command Center",
   "short_name": "MTF Hub",
-  "version": "5.4",
-  "description": "Top-down multi-timeframe scanner, unified A+ Insights hub, live WebSockets, and Demo/Real trading co-pilot.",
+  "version": "5.5",
+  "description": "MTF Hub v5.5 \u2014 Grimes Market Structure Playbook, Linked Glass Lens (3x-5x MTF), Unified A+ Insights, and Full Execution Engine.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
