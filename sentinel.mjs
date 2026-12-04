@@ -1,4 +1,4 @@
-// MTF Hub v5.6.7 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v5.6.8 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -94,7 +94,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.6' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.8' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -676,7 +676,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.6.7', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '5.6.8', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 function getTimeStopMsForTf(tf) {
@@ -881,11 +881,10 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.6.7';
+    ledger.version = '5.6.8';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
-    fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '
-');
+    fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
   }
 
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));

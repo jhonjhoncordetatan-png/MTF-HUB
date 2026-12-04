@@ -3536,7 +3536,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.7</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.8</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -6177,7 +6177,7 @@
       }
     }
 
-    function ingestRealTimeTick(sym, newPrice, open24h, eventTs = null) {
+    function ingestRealTimeTick(sym, newPrice, open24h, eventTs = null, tradeQty = 0) {
       const nowMs = Date.now();
       wsLastTickTs = nowMs;
       wsTickCounter++;
@@ -6200,14 +6200,24 @@
         d.chg24h = ((newPrice - d.open24h) / d.open24h) * 100;
       }
 
-      // Live update the active tip of every timeframe candle in memory (including 1D)
+      const qty = (tradeQty && !isNaN(tradeQty) && tradeQty > 0) ? tradeQty : 0;
+      const tickTs = (eventTs && eventTs > 1e12) ? eventTs : nowMs;
+
+      // Live update price, accumulate live trade volume (RVOL), and auto-roll new candle bars at exact bar boundaries
       ['1m', '5m', '15m', '1h', '4h', '1d'].forEach(tf => {
         const arr = d.tfMap && d.tfMap[tf];
-        if (arr && arr.length) {
-          const last = arr[arr.length - 1];
+        if (!arr || !arr.length) return;
+        const tfMs = (TF_SECONDS[tf] || 900) * 1000;
+        const barBucket = Math.floor(tickTs / tfMs) * tfMs;
+        const last = arr[arr.length - 1];
+        if (last.t && barBucket >= last.t + tfMs) {
+          arr.push({ t: barBucket, o: newPrice, h: newPrice, l: newPrice, c: newPrice, v: qty });
+          if (arr.length > 96) arr.shift();
+        } else {
           last.c = newPrice;
           if (newPrice > last.h) last.h = newPrice;
           if (newPrice < last.l) last.l = newPrice;
+          if (qty > 0) last.v = (last.v || 0) + qty;
         }
       });
 
@@ -6463,7 +6473,7 @@
               if (!d || !d.s) return;
               const sym = d.s.replace(/USDT$/, '');
               if ((d.e === 'trade' || d.e === 'aggTrade') && d.p) {
-                ingestRealTimeTick(sym, parseFloat(d.p), null, d.E || d.T || null);
+                ingestRealTimeTick(sym, parseFloat(d.p), null, d.E || d.T || null, parseFloat(d.q) || 0);
               } else if (!d.e && d.b && d.a) {
                 // Real-time millisecond @bookTicker best bid/ask midpoint
                 const mid = (parseFloat(d.b) + parseFloat(d.a)) * 0.5;
@@ -6501,7 +6511,7 @@
                 const sym = (t.instId || msg.arg.instId || '').split('-')[0];
                 const evTs = t.ts ? parseInt(t.ts, 10) : null;
                 if (ch === 'trades' && t.px) {
-                  ingestRealTimeTick(sym, parseFloat(t.px), null, evTs);
+                  ingestRealTimeTick(sym, parseFloat(t.px), null, evTs, parseFloat(t.sz) || 0);
                 } else if (ch === 'tickers' && t.last) {
                   ingestRealTimeTick(sym, parseFloat(t.last), parseFloat(t.open24h), evTs);
                 }
@@ -6536,7 +6546,7 @@
               if (msg.topic.startsWith('publicTrade.') && Array.isArray(msg.data)) {
                 const lastTrade = msg.data[msg.data.length - 1];
                 if (lastTrade && lastTrade.s && lastTrade.p) {
-                  ingestRealTimeTick(lastTrade.s.replace(/USDT$/, ''), parseFloat(lastTrade.p), null, lastTrade.T || evTs);
+                  ingestRealTimeTick(lastTrade.s.replace(/USDT$/, ''), parseFloat(lastTrade.p), null, lastTrade.T || evTs, parseFloat(lastTrade.v) || 0);
                 }
               } else if (msg.topic.startsWith('tickers.') && msg.data.symbol && msg.data.lastPrice) {
                 ingestRealTimeTick(msg.data.symbol.replace(/USDT$/, ''), parseFloat(msg.data.lastPrice), parseFloat(msg.data.prevPrice24h), evTs);
@@ -6566,7 +6576,7 @@
               const evTs = msg.time ? Date.parse(msg.time) : null;
               if ((msg.type === 'ticker' || msg.type === 'match' || msg.type === 'last_match') && msg.product_id && msg.price) {
                 const sym = msg.product_id.split('-')[0];
-                ingestRealTimeTick(sym, parseFloat(msg.price), msg.open_24h ? parseFloat(msg.open_24h) : null, evTs);
+                ingestRealTimeTick(sym, parseFloat(msg.price), msg.open_24h ? parseFloat(msg.open_24h) : null, evTs, (msg.type === 'match' || msg.type === 'last_match') ? (parseFloat(msg.size) || 0) : 0);
               }
             } catch (e) {}
           };
@@ -7238,7 +7248,6 @@
       const el = document.getElementById('toastBox');
       if (!el) return;
       el.textContent = msg;
-      dismissToastNow();
       el.classList.add('show');
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
@@ -10777,7 +10786,7 @@
         { ok: !!chk.tfPass, lbl: `${d.alignedCount}/5 TFs${d.htfLensAligned ? ' + HTF' : ''}` },
         { ok: !g.climaxVeto, lbl: g.climaxVeto ? 'Climax Veto' : 'No Climax' },
         { ok: !g.divVeto, lbl: g.divVeto ? 'MACD Div Veto' : 'MACD 3/10/16 OK' },
-        { ok: (d.adx14 || 22) >= 18 && !g.equilibriumRange, lbl: `ADX ${(d.adx14 || 22).toFixed(0)}` },
+        { ok: (d.adx14 || 22) >= ((d.activePreset === 'scalp' || state.lensPreset === 'scalp') ? 16 : 18) && !g.equilibriumRange, lbl: `ADX ${(d.adx14 || 22).toFixed(0)}` },
         { ok: !!chk.srPass, lbl: chk.srPass ? 'S/R Room OK' : 'S/R Wall Close' }
       ];
       const blockers = checks.filter(c => !c.ok).map(c => c.lbl);
@@ -10797,6 +10806,7 @@
       document.getElementById('aplusDropTitle').textContent = `${val.ok ? '✓ A+' : '◐ Setup'} ${d.bias} · ${d.displaySym} (${d.score})`;
       document.getElementById('aplusDropSub').textContent = `${d.grimes ? d.grimes.template : 'Grimes'} · Entry ${cs}${fmtPrice(d.entry)} → TP1 ${cs}${fmtPrice(d.tp1 || d.tp)}`;
       if (btn) btn.textContent = val.ok ? 'Confirm Trade' : 'Validate';
+      dismissToastNow();
       el.classList.add('show');
       dynPillDismissed = false;
       clearTimeout(aplusBannerTimer);

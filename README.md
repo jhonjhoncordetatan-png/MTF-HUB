@@ -1,3 +1,14 @@
+# MTF Hub v5.6.8 — Grimes A+ Verification Hotfix, Live WS Volume/Rollover & Off-Peak Sentinel
+
+## What's Fixed & Upgraded in v5.6.8
+- **CRITICAL Fix (`sentinel.mjs`):** Fixed the literal newline syntax bug on line 887 (`fs.writeFileSync(LEDGER_FILE, ... + '\n')`) so the 24/7 Telegram Sentinel and Continuous Learning ledger run cleanly on Node 20.
+- **Zero-Delay In-App Live Volume (`RVOL`) & Candle Rollover (`index.html`):** WebSocket trades (`@trade`, OKX `trades`, Bybit `publicTrade`, Coinbase `matches`) now accumulate live tick volume directly into active candles and roll over new bars at exact timeframe boundaries—so sudden breakout volume spikes trigger A+ within `2.5s` without waiting for the 30-second REST poll.
+- **Scalp ADX Checklist Sync (`index.html`):** `validateGrimesSetup()` now respects Scalp's `ADX >= 16` threshold (matching `evaluateAssetConfluence()`), eliminating false red `ADX 16–17` chips on Scalp setups.
+- **Clean Notification Priority (`index.html`):** Moved `dismissToastNow()` into `showAPlusDropBanner()` so active micro-toasts clear the instant a live A+ banner drops.
+- **Off-Peak GitHub Actions Schedule (`sentinel.yml` & `pse-sync.yml`):** Shifted crons off peak `:00/:15/:30/:45` queue bursts (`3,18,33,48 * * * *` for Sentinel, `4,19,34,49 1-7 * * 1-5` for PSE sync) while keeping `workflow_dispatch` ready for instant external triggers (such as cron-job.org).
+
+---
+
 # MTF Hub v5.6.7 — 60–120fps Scroll Flow, Continuous Learning, Auto Time-Stop & 6 Color Palettes
 
 ## What's New in v5.6.7
