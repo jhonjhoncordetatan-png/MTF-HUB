@@ -1,3 +1,33 @@
+# MTF Hub v5.6.9 — Active-Trade Awareness, Occupied Slots, Dual Telegram Sync, Multi-Exchange Mirror & Fintech Palettes
+
+## What's New in v5.6.9
+- **Working Now Strip & Occupied-Slot Duplicate Guard (`index.html`):**
+  - Slim frosted **Working Now** bar docked at the top of **Scan** and **Insights** whenever a trade or limit order is active (`Working · BTC LONG +$24.10 (+0.6R) · Cockpit ↗`), disappearing cleanly when flat.
+  - Confirmed symbols move automatically out of **A+ Ready Now** into **Band 0: Active / Occupied** in **Insights** and show an **`IN TRADE`** / **`QUEUED`** badge on **Scan** cards.
+  - Double-tap lock + duplicate entry prevention across Confirm Trade and Edit Full Ticket (with an explicit **Allow Scale-In** override only inside Edit Full Ticket), plus duplicate-safe Telegram deep-link routing that jumps straight to your **Position Cockpit** if already working.
+- **Uniform Smartphone Notification Rail & Zero-Scroll Confirm Sheet (`index.html`):**
+  - Unified notification rail (`safe-area + 64px` with `8px` breathing gap below the header), smooth `translate3d` toast motion, `30px` dismiss target, and **swipe-up to dismiss** on A+ drop banners.
+  - Pinned frosted Confirm footer (`✓ Confirm Trade`, inline `Post to TG` pill, `OKX/BYBIT ARMED` badge, `Edit Full Ticket / Inspect Chart`) that never scrolls off-screen, compact 4-column tabular strips (`Entry · SL · TP1 · TP2` & `Margin · Size · Risk · R:R`), and a **tucked Exit Mode pill** (`Exit: Split + Trail ⇄` / `Exit: Full 100% ⇄`).
+- **Action-Priority Notification Sounds & Haptics (`index.html`):**
+  - Persistent gesture-unlocked Web Audio synthesizer with distinct calm tones strictly for tap-needed events (A+ Ready, S/R Bell, Confirm/Fill, TP1/Win, Time-Stop/SL), Android haptic pulses, and a **Sound Profile (`Glass Chime / Subtle Desk / Muted`) + Test** row in Settings.
+- **Dual Telegram Sync with Delivery Receipts & Threaded Replies (`index.html`, `sentinel.mjs`):**
+  - Two opt-in Settings toggles (OFF by default): **Auto-Sync on Grimes A+** and **Broadcast on Confirm Trade**, with a subtle **`TG`** badge in the top status pill when armed and automatic suppression in **Demo Test Mode**.
+  - Captures Telegram's `message_id` for real delivery receipts (`✓ TG Sent · HH:MM` or `✕ TG Retry`), avoids duplicate spam by replying to active A+ threads on Confirm, sends **silent threaded replies** on TP1 Hit and Close, and embeds snapshot params (`dir`, `entry`, `sl`, `tp1`, `tp2`, `ts`) in the button URL with a **stale-price guard** (`>0.5R` slippage switches to 20 EMA Limit).
+- **Multi-Exchange Real Mirroring + Free Cloudflare Worker Relay (`index.html`, `cloudflare-worker.js`):**
+  - Preferred Execution App selector (**OKX**, **Bybit**, **Binance**, **Coinbase Advanced**, **PSE / Investagrams**) with **1-tap copy pills** (`Entry`, `SL`, `TP1`, `TP2`, `Qty`) + direct pair jump in **Real Portfolio** mode.
+  - Fixed **OKX Signal Bot 2.0** (`-USDT-SWAP`, `margin` sizing, `maxLag: "60"`, Entry + Exit sync), **Bybit Webhook Signal**, **Binance Futures**, per-symbol webhook overrides, and a hard **Real-Only** safety lockout.
+  - Included ready-to-paste **`cloudflare-worker.js`** (Free Tier: 100k req/day) for zero-CORS mobile webhooks, hidden bot tokens, and exact-minute GitHub `workflow_dispatch` cron triggers.
+- **Refined Fintech Psychology Palettes (`index.html`, `sentinel.mjs`):**
+  - Updated **Nordic Slate** (Trust Blue + Brushed Gold), **Institutional Navy** (Royal Navy + Gold), **Charcoal Teal** (Wealth Teal UI chrome distinct from Emerald profits), **OLED Midnight**, **Night Amber**, and crisper **Soft Daylight**—all synced into Share PNGs and Telegram cards.
+
+## One-Place GitHub Upload (16 Files)
+1. Unzip `mtf-hub-v5.6.9-complete-github.zip`.
+2. Upload the root web & bot files (`index.html`, `manifest.json`, `sw.js`, `sentinel.mjs`, `sentinel-ledger.json`, `pse-sync.mjs`, `pse-data.json`, `README.md`, and the 5 `.png` icons) to your GitHub repo root. *(Keep `cloudflare-worker.js` on your PC/phone to paste into Cloudflare Workers when you set up your free relay — do not store secrets inside GitHub!)*
+3. Ensure `.github/workflows/sentinel.yml` and `.github/workflows/pse-sync.yml` match the files in `.github/workflows/`.
+4. Open MTF Hub on your phone and tap **Settings → Clear Cache** once so **`v5.6.9`** activates.
+
+---
+
 # MTF Hub v5.6.8 — Grimes A+ Verification Hotfix, Live WS Volume/Rollover & Off-Peak Sentinel
 
 ## What's Fixed & Upgraded in v5.6.8

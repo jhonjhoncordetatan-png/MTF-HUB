@@ -1,4 +1,4 @@
-// MTF Hub v5.6.8 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v5.6.9 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -94,7 +94,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.8' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.9' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -307,9 +307,9 @@ function buildLiquidGlassCardSvg(sig) {
     muted: '#64748B',
     bull: '#10B981',
     bullSoft: '#34D399',
-    bear: '#F43F5E',
+    bear: '#FB7185',
     accent: '#38BDF8',
-    amber: '#F59E0B'
+    amber: '#EAB308'
   };
   const dirCol = isBear ? pal.bear : pal.bull;
   const dirFill = isBear ? 'rgba(244, 63, 94, 0.17)' : 'rgba(16, 185, 129, 0.17)';
@@ -317,7 +317,7 @@ function buildLiquidGlassCardSvg(sig) {
   const glowCol = isBear ? '#F43F5E' : '#10B981';
 
   const statusText = sig.isTest ? 'SENTINEL · TEST CARD' : 'SENTINEL · LIVE A+';
-  const statusDot = sig.isTest ? pal.amber : pal.bull;
+  const statusDot = sig.isTest ? pal.amber : '#EAB308';
   const statusW = sig.isTest ? 256 : 238;
   const statusX = W - 56 - statusW;
 
@@ -605,18 +605,52 @@ async function renderCardPng(sig) {
   }
 }
 
+async function sendTelegramReply(replyToMessageId, htmlText, silent = true) {
+  if (!BOT_TOKEN || !CHAT_ID || !replyToMessageId) return false;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: htmlText,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        disable_notification: !!silent,
+        reply_to_message_id: replyToMessageId
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 async function sendTelegram(sig) {
   const emoji = sig.isTest ? '🧪' : (sig.dir === 'LONG' ? '🟢' : '🔴');
   const tag = sig.isTest ? 'TEST CARD' : `A+ ${sig.dir}`;
-  const deepLink = APP_URL ? `${APP_URL}/?sym=${sig.sym}&tab=insights&confirm=1` : '';
+  const dec = sig.price < 0.01 ? 6 : 4;
+  const qs = new URLSearchParams({
+    sym: sig.sym,
+    tab: 'insights',
+    confirm: '1',
+    dir: sig.dir,
+    entry: String(Number(sig.price.toFixed(dec))),
+    sl: String(Number(sig.sl.toFixed(dec))),
+    tp1: String(Number(sig.tp1.toFixed(dec))),
+    tp2: String(Number(sig.tp2.toFixed(dec))),
+    ts: String(Date.now())
+  });
+  const deepLink = APP_URL ? `${APP_URL}/?${qs.toString()}` : '';
   const replyMarkup = deepLink
     ? { inline_keyboard: [[{ text: `⚡ Validate & Confirm ${sig.sym} Trade`, url: deepLink }]] }
     : null;
 
-  // Compact copy-friendly caption (fits comfortably under Telegram's 1024-char photo caption limit)
+  const phtTime = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false }) + ' PHT';
   const caption = [
-    `${emoji} <b>MTF HUB ${tag} — ${sig.sym}/USDT</b>`,
-    `<b>${sig.template}</b> · ${sig.shortLens}`,
+    `${emoji} <b>${tag} · ${sig.sym}/USDT</b>`,
+    `<b>${sig.template}</b> · ${sig.shortLens} · ${phtTime}`,
     `Entry <code>$${fmt(sig.price)}</code> | SL <code>$${fmt(sig.sl)}</code>`,
     `TP1 <code>$${fmt(sig.tp1)}</code> | TP2 <code>$${fmt(sig.tp2)}</code> (1:${sig.rr.toFixed(1)})`,
     ...(sig.edgeLesson ? [`<i>✦ ${sig.edgeLesson}</i>`] : [])
@@ -626,7 +660,7 @@ async function sendTelegram(sig) {
 
   if (!BOT_TOKEN || !CHAT_ID) {
     console.log('[DRY RUN]', { sym: sig.sym, dir: sig.dir, template: sig.template, pngBytes: pngBuf ? pngBuf.length : 0 });
-    return;
+    return null;
   }
 
   // 1. Primary: Uniform 1200x675 Liquid Glass Image Card + Compact Copy-Friendly Caption + Confirm Button
@@ -644,7 +678,10 @@ async function sendTelegram(sig) {
         body: form,
         signal: AbortSignal.timeout(15000)
       });
-      if (res.ok) return;
+      if (res.ok) {
+        const j = await res.json().catch(() => ({}));
+        return j?.result?.message_id || null;
+      }
       console.warn(`sendPhoto HTTP ${res.status}: ${await res.text()} — falling back to sendMessage.`);
     } catch (err) {
       console.warn('sendPhoto failed — falling back to sendMessage:', err.message);
@@ -666,6 +703,8 @@ async function sendTelegram(sig) {
     signal: AbortSignal.timeout(12000)
   });
   if (!res2.ok) throw new Error(`Telegram error ${res2.status}: ${await res2.text()}`);
+  const j2 = await res2.json().catch(() => ({}));
+  return j2?.result?.message_id || null;
 }
 
 // --- Continuous Learning Ledger (Audits past signals & computes rolling expectancy/lessons) ---
@@ -676,7 +715,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.6.8', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '5.6.9', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 function getTimeStopMsForTf(tf) {
@@ -685,7 +724,7 @@ function getTimeStopMsForTf(tf) {
   return 6 * 900_000; // 15m -> 90 minutes
 }
 
-function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
+async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
   let changed = false;
   for (const e of ledger.entries) {
     if (e.status !== 'OPEN') continue;
@@ -713,6 +752,9 @@ function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
     if (!e.tp1Hit && ((isLong && hi >= e.tp1) || (!isLong && lo <= e.tp1))) {
       e.tp1Hit = true;
       changed = true;
+      if (e.tgMsgId) {
+        await sendTelegramReply(e.tgMsgId, `✅ <b>TP1 HIT (50% Banked)</b> · ${e.sym}/USDT\nTP1 <code>$${fmt(e.tp1)}</code> reached · SL locked at Breakeven.`, true);
+      }
     }
 
     if ((isLong && hi >= e.tp2) || (!isLong && lo <= e.tp2)) {
@@ -736,6 +778,11 @@ function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
       e.rResult = +Math.max(-1.0, Math.min(2.0, curR)).toFixed(2);
       e.closedAt = now;
       changed = true;
+    }
+    if (e.status !== 'OPEN' && e.tgMsgId && !e.tgClosedNotified) {
+      e.tgClosedNotified = true;
+      const lbl = e.status === 'TP2_WIN' ? '🏆 TP2 TARGET HIT' : (e.status === 'TP1_BE' ? '🛡️ CLOSED AT BREAKEVEN (TP1 BANKED)' : (e.status === 'TIME_STOP' ? '⏱ TIME-STOP CLOSED' : '🛑 STOP LOSS HIT'));
+      await sendTelegramReply(e.tgMsgId, `${lbl} · <b>${e.sym}/USDT</b>\nOutcome: <b>${e.rResult >= 0 ? '+' : ''}${e.rResult}R</b> (Peak +${e.mfeR || 0}R)`, true);
     }
   }
   return changed;
@@ -827,7 +874,7 @@ async function main() {
       candleCacheBySym[sym] = tfMap;
 
       // Audit open trades for this symbol first so rolling stats are fresh before firing next alert
-      if (auditOpenLedgerEntries(ledger, candleCacheBySym, now)) ledgerChanged = true;
+      if (await auditOpenLedgerEntries(ledger, candleCacheBySym, now)) ledgerChanged = true;
 
       for (const lensKey of activeLenses) {
         const cfg = LENS_CONFIG[lensKey];
@@ -841,7 +888,7 @@ async function main() {
         }
 
         Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
-        await sendTelegram(sig);
+        const tgMsgId = await sendTelegram(sig);
         sentLog[key] = now;
         alertsSent++;
 
@@ -867,6 +914,8 @@ async function main() {
           status: 'OPEN',
           openedAt: now,
           timeStopAt: now + getTimeStopMsForTf(sig.trigTf),
+          tgMsgId: tgMsgId || null,
+          tgClosedNotified: false,
           closedAt: null
         });
         if (ledger.entries.length > 120) ledger.entries = ledger.entries.slice(0, 120);
@@ -881,7 +930,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.6.8';
+    ledger.version = '5.6.9';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');

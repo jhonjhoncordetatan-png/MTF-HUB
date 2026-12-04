@@ -14,37 +14,39 @@
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root, [data-theme="nordic"] {
-      --bg-canvas: #0B0E14;
-      --bg-card: #151A23;
-      --bg-card-elev: #1C2330;
-      --bg-input: #10141C;
-      --glass-bg: rgba(21, 26, 35, 0.72);
-      --glass-dock: rgba(24, 30, 42, 0.68);
+      --bg-canvas: #0B0F17;
+      --bg-card: #131924;
+      --bg-card-elev: #1B2332;
+      --bg-input: #0F141E;
+      --glass-bg: rgba(19, 25, 36, 0.78);
+      --glass-dock: rgba(22, 29, 42, 0.74);
       --glass-border: rgba(255, 255, 255, 0.11);
       --glass-spec: rgba(255, 255, 255, 0.16);
-      --hairline: rgba(255, 255, 255, 0.07);
-      --text-primary: #F3F6FA;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
+      --hairline: rgba(255, 255, 255, 0.075);
+      --text-primary: #F4F7FB;
+      --text-secondary: #98A6BC;
+      --text-muted: #66758C;
       --accent: #38BDF8;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
       --bull: #10B981;
       --bull-soft: rgba(16, 185, 129, 0.14);
-      --bear: #F43F5E;
-      --bear-soft: rgba(244, 63, 94, 0.14);
+      --bear: #FB7185;
+      --bear-soft: rgba(251, 113, 133, 0.14);
       --amber: #F59E0B;
       --amber-soft: rgba(245, 158, 11, 0.15);
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.52);
-      --fade-bottom: linear-gradient(to top, rgba(11, 14, 20, 0.96) 15%, rgba(11, 14, 20, 0) 100%);
+      --fade-bottom: linear-gradient(to top, rgba(11, 15, 23, 0.96) 15%, rgba(11, 15, 23, 0) 100%);
     }
 
     [data-theme="oled"] {
       --bg-canvas: #000000;
       --bg-card: #0D1016;
-      --bg-card-elev: #151922;
-      --bg-input: #080A0E;
-      --glass-bg: rgba(14, 17, 24, 0.76);
-      --glass-dock: rgba(18, 22, 30, 0.74);
+      --bg-card-elev: #151A24;
+      --bg-input: #080A0F;
+      --glass-bg: rgba(13, 16, 22, 0.80);
+      --glass-dock: rgba(17, 21, 29, 0.76);
       --glass-border: rgba(255, 255, 255, 0.13);
       --glass-spec: rgba(255, 255, 255, 0.18);
       --hairline: rgba(255, 255, 255, 0.08);
@@ -53,6 +55,14 @@
       --text-muted: #6B7280;
       --accent: #38BDF8;
       --accent-soft: rgba(56, 189, 248, 0.16);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.18);
+      --bull: #10B981;
+      --bull-soft: rgba(16, 185, 129, 0.15);
+      --bear: #FB7185;
+      --bear-soft: rgba(251, 113, 133, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --fade-bottom: linear-gradient(to top, rgba(0, 0, 0, 0.96) 15%, rgba(0, 0, 0, 0) 100%);
     }
 
@@ -61,9 +71,9 @@
       --bg-card: #1B1714;
       --bg-card-elev: #241F1A;
       --bg-input: #14110F;
-      --glass-bg: rgba(27, 23, 20, 0.78);
+      --glass-bg: rgba(27, 23, 20, 0.80);
       --glass-dock: rgba(30, 25, 21, 0.76);
-      --glass-border: rgba(251, 191, 36, 0.14);
+      --glass-border: rgba(251, 191, 36, 0.15);
       --glass-spec: rgba(254, 243, 199, 0.15);
       --hairline: rgba(255, 235, 205, 0.08);
       --text-primary: #FAF4EB;
@@ -71,6 +81,8 @@
       --text-muted: #8C7D6B;
       --accent: #F59E0B;
       --accent-soft: rgba(245, 158, 11, 0.16);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.18);
       --bull: #34D399;
       --bull-soft: rgba(52, 211, 153, 0.14);
       --bear: #FB7185;
@@ -80,77 +92,85 @@
       --fade-bottom: linear-gradient(to top, rgba(18, 16, 14, 0.96) 15%, rgba(18, 16, 14, 0) 100%);
     }
 
+    /* Charcoal + Wealth Teal (UI chrome in Teal, profit signals strictly Emerald) */
     [data-theme="emerald"] {
-      --bg-canvas: #0B1110;
-      --bg-card: #121B19;
-      --bg-card-elev: #192522;
-      --bg-input: #0E1614;
-      --glass-bg: rgba(18, 27, 25, 0.78);
-      --glass-dock: rgba(20, 31, 28, 0.75);
-      --glass-border: rgba(52, 211, 153, 0.14);
-      --glass-spec: rgba(209, 250, 229, 0.14);
-      --hairline: rgba(236, 253, 245, 0.075);
-      --text-primary: #F0FDF9;
-      --text-secondary: #98B5AE;
-      --text-muted: #63827A;
-      --accent: #34D399;
-      --accent-soft: rgba(52, 211, 153, 0.15);
-      --bull: #10B981;
-      --bull-soft: rgba(16, 185, 129, 0.15);
-      --bear: #F43F5E;
-      --bear-soft: rgba(244, 63, 94, 0.14);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --fade-bottom: linear-gradient(to top, rgba(11, 17, 16, 0.96) 15%, rgba(11, 17, 16, 0) 100%);
-    }
-
-    [data-theme="indigo"] {
-      --bg-canvas: #0D1021;
-      --bg-card: #151932;
-      --bg-card-elev: #1D2345;
-      --bg-input: #101327;
-      --glass-bg: rgba(21, 25, 50, 0.78);
-      --glass-dock: rgba(25, 30, 58, 0.76);
-      --glass-border: rgba(129, 140, 248, 0.16);
-      --glass-spec: rgba(224, 231, 255, 0.16);
-      --hairline: rgba(224, 231, 255, 0.08);
-      --text-primary: #F5F7FF;
-      --text-secondary: #A5B0D6;
-      --text-muted: #6E7AA6;
-      --accent: #818CF8;
-      --accent-soft: rgba(129, 140, 248, 0.18);
+      --bg-canvas: #0D1112;
+      --bg-card: #141B1D;
+      --bg-card-elev: #1B2528;
+      --bg-input: #101618;
+      --glass-bg: rgba(20, 27, 29, 0.80);
+      --glass-dock: rgba(22, 31, 34, 0.76);
+      --glass-border: rgba(20, 184, 166, 0.16);
+      --glass-spec: rgba(204, 251, 241, 0.14);
+      --hairline: rgba(240, 253, 250, 0.075);
+      --text-primary: #F2FAF9;
+      --text-secondary: #97B0AE;
+      --text-muted: #647F7D;
+      --accent: #14B8A6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
       --bull: #10B981;
       --bull-soft: rgba(16, 185, 129, 0.15);
       --bear: #FB7185;
+      --bear-soft: rgba(251, 113, 133, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --fade-bottom: linear-gradient(to top, rgba(13, 17, 18, 0.96) 15%, rgba(13, 17, 18, 0) 100%);
+    }
+
+    /* Institutional Navy + Brushed Gold (High-Trust Private Banking Desk) */
+    [data-theme="indigo"] {
+      --bg-canvas: #0A1628;
+      --bg-card: #112240;
+      --bg-card-elev: #182F54;
+      --bg-input: #0D1B32;
+      --glass-bg: rgba(17, 34, 64, 0.80);
+      --glass-dock: rgba(20, 40, 74, 0.78);
+      --glass-border: rgba(234, 179, 8, 0.18);
+      --glass-spec: rgba(254, 249, 195, 0.15);
+      --hairline: rgba(226, 232, 240, 0.09);
+      --text-primary: #F8FAFC;
+      --text-secondary: #A6B8D4;
+      --text-muted: #6E85A8;
+      --accent: #EAB308;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --gold: #FACC15;
+      --gold-soft: rgba(250, 204, 21, 0.18);
+      --bull: #10B981;
+      --bull-soft: rgba(16, 185, 129, 0.16);
+      --bear: #FB7185;
       --bear-soft: rgba(251, 113, 133, 0.15);
-      --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.16);
-      --fade-bottom: linear-gradient(to top, rgba(13, 16, 33, 0.96) 15%, rgba(13, 16, 33, 0) 100%);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --fade-bottom: linear-gradient(to top, rgba(10, 22, 40, 0.96) 15%, rgba(10, 22, 40, 0) 100%);
     }
 
     [data-theme="daylight"] {
-      --bg-canvas: #F2F2F7;
+      --bg-canvas: #F1F5F9;
       --bg-card: #FFFFFF;
       --bg-card-elev: #F8FAFC;
-      --bg-input: #EFEFF4;
-      --glass-bg: rgba(255, 255, 255, 0.76);
-      --glass-dock: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(15, 23, 42, 0.09);
-      --glass-spec: rgba(255, 255, 255, 0.85);
-      --hairline: rgba(15, 23, 42, 0.08);
+      --bg-input: #E9EFF6;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-dock: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(15, 23, 42, 0.12);
+      --glass-spec: rgba(255, 255, 255, 0.92);
+      --hairline: rgba(15, 23, 42, 0.10);
       --text-primary: #0F172A;
-      --text-secondary: #475569;
+      --text-secondary: #334155;
       --text-muted: #64748B;
-      --accent: #0284C7;
-      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent: #0369A1;
+      --accent-soft: rgba(3, 105, 161, 0.12);
+      --gold: #B45309;
+      --gold-soft: rgba(217, 119, 6, 0.13);
       --bull: #059669;
       --bull-soft: rgba(5, 150, 105, 0.12);
       --bear: #E11D48;
-      --bear-soft: rgba(225, 29, 72, 0.12);
+      --bear-soft: rgba(225, 29, 72, 0.11);
       --amber: #D97706;
       --amber-soft: rgba(217, 119, 6, 0.13);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
-      --fade-bottom: linear-gradient(to top, rgba(242, 242, 247, 0.96) 15%, rgba(242, 242, 247, 0) 100%);
+      --fade-bottom: linear-gradient(to top, rgba(241, 245, 249, 0.96) 15%, rgba(241, 245, 249, 0) 100%);
     }
 
     * {
@@ -3515,6 +3535,340 @@
       border: 0.5px solid rgba(56, 189, 248, 0.32);
     }
 
+    /* =====================================================================
+       v5.6.9 UNIFIED NOTIFICATION RAIL, WORKING NOW, OCCUPIED SLOT & CONFIRM
+       ===================================================================== */
+    /* Unified Notification Rail (8px breathing gap below 56px sticky header) */
+    .ptr-bar {
+      top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+    }
+    .toast-box {
+      top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+      display: inline-flex !important;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-50%, -14px, 0) scale(0.96);
+      backdrop-filter: blur(16px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+      padding: 7px 14px !important;
+      font-size: 12px !important;
+      font-weight: 650;
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .toast-box.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+    .aplus-drop-banner {
+      top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+      width: min(calc(100vw - 24px), 396px) !important;
+      padding: 8px 10px !important;
+      border-radius: 16px !important;
+      transform: translate3d(-50%, -18px, 0);
+      will-change: transform, opacity;
+      touch-action: pan-y;
+    }
+    .aplus-drop-banner.show {
+      transform: translate3d(-50%, 0, 0) !important;
+    }
+    .aplus-drop-banner .dyn-pill-x {
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      margin: -2px -2px -2px 2px;
+    }
+
+    /* Subtle TG Armed Indicator Inside Top-Left Status Pill */
+    .tg-armed-chip {
+      display: none;
+      align-items: center;
+      padding: 1.5px 6px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--gold-soft, rgba(234, 179, 8, 0.18));
+      color: var(--gold, #EAB308);
+      border: 0.5px solid rgba(234, 179, 8, 0.42);
+    }
+    .tg-armed-chip.show {
+      display: inline-flex;
+    }
+
+    /* Slim Frosted "Working Now" Active-Trade Strip (Docked at Top of Scan & Insights) */
+    .working-now-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), var(--bg-card));
+      border: 0.5px solid rgba(16, 185, 129, 0.42);
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 6px 18px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .working-now-bar.show {
+      display: flex;
+    }
+    .working-now-bar.loss {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.13), var(--bg-card));
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+    .working-now-bar:active {
+      transform: scale(0.985);
+    }
+    .wn-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .wn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bull);
+      box-shadow: 0 0 8px var(--bull);
+      flex-shrink: 0;
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+    .working-now-bar.loss .wn-dot {
+      background: var(--bear);
+      box-shadow: 0 0 8px var(--bear);
+    }
+    .wn-main {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wn-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wn-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Occupied Slot Badges (Scan & Insights) */
+    .occupied-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--gold-soft, rgba(234, 179, 8, 0.18));
+      color: var(--gold, #EAB308);
+      border: 0.5px solid rgba(234, 179, 8, 0.4);
+      white-space: nowrap;
+    }
+    .tg-receipt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 800;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card-elev);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .tg-receipt-pill.sent {
+      background: var(--bull-soft);
+      color: var(--bull);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .tg-receipt-pill.failed {
+      background: var(--bear-soft);
+      color: var(--bear);
+      border-color: rgba(251, 113, 133, 0.4);
+      cursor: pointer;
+    }
+    .tg-receipt-pill.sending {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Zero-Scroll Confirm Trade Sheet: 4-Col Strips, Tucked Exit Pill & Pinned Footer */
+    #grimesConfirmSheet .ios-sheet {
+      max-height: 92dvh;
+    }
+    #grimesConfirmSheet .sheet-content {
+      padding: 11px 16px 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .sheet-footer {
+      flex-shrink: 0;
+      padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 12px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-top: 0.5px solid var(--glass-border);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .gval-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .gval-cell {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 10px;
+      padding: 6px 5px;
+      text-align: center;
+      min-width: 0;
+    }
+    .gval-cell-k {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gval-cell-v {
+      font-size: clamp(10.5px, 3vw, 12.5px);
+      font-weight: 800;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gval-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .gval-exit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .gval-exit-pill:active { transform: scale(0.97); }
+    .gval-exit-pill.full {
+      background: var(--gold-soft, rgba(234, 179, 8, 0.16));
+      border-color: rgba(234, 179, 8, 0.42);
+      color: var(--gold, #EAB308);
+    }
+
+    /* Confirm Footer Inline TG Toggle & Exchange Mirror Copy Bar */
+    .gval-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tg-post-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tg-post-pill.on {
+      background: var(--gold-soft, rgba(234, 179, 8, 0.18));
+      border-color: rgba(234, 179, 8, 0.45);
+      color: var(--gold, #EAB308);
+    }
+    .tg-post-pill.locked {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .armed-ex-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--bull-soft);
+      color: var(--bull);
+      border: 0.5px solid rgba(16, 185, 129, 0.4);
+    }
+    .mirror-copy-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 9px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--glass-border);
+    }
+    .mirror-copy-bar.show {
+      display: flex;
+    }
+    .mirror-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mirror-pills-row::-webkit-scrollbar { display: none; }
+    .copy-mini-pill {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-mini-pill:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .png-action-btn {
       display: inline-flex;
       align-items: center;
@@ -3536,7 +3890,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.8</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.6.9</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -3548,16 +3902,16 @@
 
   <!-- Live In-App A+ Alert Drop Banner (Sticky + Direct Validate & Confirm Trade) -->
   <div id="aplusDropBanner" class="aplus-drop-banner" onclick="openAPlusBannerTarget()">
-    <div style="display:flex;align-items:center;gap:9px;min-width:0">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
       <div id="aplusDropLogo"></div>
       <div style="min-width:0">
-        <div id="aplusDropTitle" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">✓ A+ LONG · BTC/USDT</div>
-        <div id="aplusDropSub" class="tabular" style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Validated · Tap Confirm Trade</div>
+        <div id="aplusDropTitle" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">✓ A+ LONG · BTC/USDT</div>
+        <div id="aplusDropSub" class="tabular" style="color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Validated · Tap Confirm Trade</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-      <button type="button" id="aplusConfirmBtn" class="aplus-drop-cta" style="border:none;cursor:pointer" onclick="confirmAPlusBannerTrade(event)">Confirm Trade</button>
-      <button type="button" class="dyn-pill-x" onclick="dismissAPlusBanner(event)" title="Dismiss">×</button>
+      <button type="button" id="aplusConfirmBtn" class="aplus-drop-cta" style="border:none;cursor:pointer" onclick="confirmAPlusBannerTrade(event)">Confirm</button>
+      <button type="button" class="dyn-pill-x" onclick="dismissAPlusBanner(event)" aria-label="Dismiss alert" title="Dismiss">×</button>
     </div>
   </div>
 
@@ -3657,6 +4011,7 @@
       <button id="statusPillBtn" class="status-pill-btn live-mode" onclick="toggleStatusPopover()">
         <span class="status-dot"></span>
         <span id="statusPillText">Connecting…</span>
+        <span id="statusTgChip" class="tg-armed-chip" title="Live Telegram Sync Armed">TG</span>
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
 
@@ -3719,6 +4074,7 @@
 
     <!-- TAB 1: SCANNER -->
     <section id="tab-scan" class="tab-pane active">
+      <div id="workingNowScan" class="working-now-bar" onclick="openPrimaryWorkingCockpit()"></div>
       <!-- Layer 1: Collapsible Swipeable Liquid Glass Bento Widgets -->
       <div id="bentoWidgetsWrap" class="bento-wrap">
         <div class="bento-hdr">
@@ -3969,6 +4325,7 @@
 
     <!-- TAB 5: UNIFIED COINS & STOCKS A+ INSIGHTS HUB -->
     <section id="tab-insights" class="tab-pane">
+      <div id="workingNowInsights" class="working-now-bar" onclick="openPrimaryWorkingCockpit()"></div>
       <!-- Top Utility Bar: Market Filter + Live Sync + Header Share Button -->
       <div class="ins-topbar">
         <div class="mkt-pills" id="insMktPills">
@@ -4020,6 +4377,15 @@
 
       <!-- Continuous Learning Quick Highlight & Lesson -->
       <div id="insightsLearningCard"></div>
+
+      <!-- Band 0: Active / Occupied Slots (Prevents Duplicate Triggers) -->
+      <div class="ins-band" id="insOccupiedBand" style="display:none">
+        <div class="ins-band-hdr">
+          <span class="ins-band-title" style="color:var(--gold,#EAB308)">● Active / Occupied</span>
+          <span class="ins-cnt-pill tabular" id="insOccupiedCnt" style="background:var(--gold-soft,rgba(234,179,8,0.16));color:var(--gold,#EAB308)">0</span>
+        </div>
+        <div id="insOccupiedList"></div>
+      </div>
 
       <!-- Band 1: Active A+ Ready Now -->
       <div class="ins-band">
@@ -4369,7 +4735,7 @@
           </div>
         </div>
 
-        <div class="ios-group-label">Simulation & Webhook / Apps Script Bridge</div>
+        <div class="ios-group-label">Audio Alerts &amp; Simulation</div>
         <div class="ios-group">
           <div class="ios-row">
             <span>Demo Test Mode</span>
@@ -4379,11 +4745,21 @@
             </label>
           </div>
           <div class="ios-row">
-            <span>Audio Chime on A+ / Alert</span>
-            <label class="ios-switch">
-              <input type="checkbox" id="setAudioSwitch" checked />
-              <span class="ios-slider"></span>
-            </label>
+            <div>
+              <div>Action Notification Sound</div>
+              <div class="ios-row-sub">Calm tones only on tap-needed events</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="btn" style="padding:4px 8px;font-size:11px" onclick="testActionSoundPreview()">Test</button>
+              <select id="setSoundProfile" class="ios-select" style="max-width:118px">
+                <option value="glass">Glass Chime</option>
+                <option value="subtle">Subtle Desk</option>
+                <option value="muted">Muted</option>
+              </select>
+            </div>
+          </div>
+          <div class="ios-row" style="display:none">
+            <input type="checkbox" id="setAudioSwitch" checked />
           </div>
           <div class="ios-row">
             <div>
@@ -4391,7 +4767,7 @@
               <div class="ios-row-sub">Tap banner to open chart immediately</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
-              <button class="btn" style="padding:4px 8px;font-size:11px" onclick="sendTestOutsideNotification()">Test</button>
+              <button type="button" class="btn" style="padding:4px 8px;font-size:11px" onclick="sendTestOutsideNotification()">Test</button>
               <label class="ios-switch">
                 <input type="checkbox" id="setNotifySwitch" />
                 <span class="ios-slider"></span>
@@ -4405,59 +4781,148 @@
             </div>
             <input type="text" id="setNtfyTopic" class="ios-input" placeholder="e.g. mtf-hub-private99" />
           </div>
+        </div>
+
+        <div class="ios-group-label">Telegram Live Sync (Opt-In · Demo-Safe)</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <div>
+              <div>Auto-Sync on Grimes A+</div>
+              <div class="ios-row-sub">Instant Telegram card when A+ triggers in-app</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="setTgAutoAPlus" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Broadcast on Confirm Trade</div>
+              <div class="ios-row-sub">Posts confirmed call + silent TP1/Exit replies</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="setTgOnConfirm" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="ios-row" style="flex-direction:column;align-items:stretch">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span>Cloudflare Worker / Relay URL (Recommended)</span>
+              <button type="button" class="btn" style="padding:3px 9px;font-size:11px" onclick="sendTestTelegramSync()">Test TG</button>
+            </div>
+            <input type="url" id="setRelayUrl" class="ios-input full" placeholder="https://mtf-hub-relay.yourname.workers.dev" />
+            <div class="ios-row-sub" style="margin-top:4px">Keeps bot &amp; exchange tokens hidden off-device; unblocks CORS.</div>
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Relay Secret Key (Optional)</div>
+              <div class="ios-row-sub">Matches WORKER_SECRET in Cloudflare</div>
+            </div>
+            <input type="password" id="setRelaySecret" class="ios-input" placeholder="Optional header key" />
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Local Bot Token (No Relay)</div>
+              <div class="ios-row-sub">Stored only on this phone</div>
+            </div>
+            <input type="password" id="setTgBotToken" class="ios-input" placeholder="123456:ABC..." />
+          </div>
+          <div class="ios-row">
+            <span>Telegram Chat ID</span>
+            <input type="text" id="setTgChatId" class="ios-input tabular" placeholder="-1001234567890" />
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Public App URL (For TG Button)</div>
+              <div class="ios-row-sub">Defaults to current GitHub Pages URL</div>
+            </div>
+            <input type="url" id="setPublicAppUrl" class="ios-input" placeholder="https://user.github.io/repo" />
+          </div>
+        </div>
+
+        <div class="ios-group-label">Real Execution &amp; Multi-Exchange Mirroring</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <div>
+              <div>Preferred Execution App</div>
+              <div class="ios-row-sub">Sets 1-tap jump button in Real Portfolio</div>
+            </div>
+            <select id="setPrefExchange" class="ios-select">
+              <option value="okx">OKX (Perps / Spot)</option>
+              <option value="bybit">Bybit (Perps / Spot)</option>
+              <option value="binance">Binance (Futures / Spot)</option>
+              <option value="coinbase">Coinbase Advanced</option>
+              <option value="ph">PSE / Investagrams</option>
+            </select>
+          </div>
+          <div class="ios-row">
+            <span>OKX Region Domain</span>
+            <select id="setOkxDomain" class="ios-select">
+              <option value="www.okx.com">Global (www.okx.com)</option>
+              <option value="us.okx.com">US / AU (us.okx.com)</option>
+            </select>
+          </div>
           <div class="ios-row">
             <span>Webhook Payload Format</span>
             <select id="setWebhookFormat" class="ios-select">
-              <option value="bot">3Commas / Apps Script JSON</option>
+              <option value="okx">OKX Signal Bot 2.0 (-SWAP)</option>
+              <option value="bybit">Bybit Webhook Signal</option>
+              <option value="binance">Binance Futures Webhook</option>
+              <option value="bot">Bridge JSON (Coinbase/n8n/3Commas)</option>
               <option value="discord">Discord Channel Alert</option>
-              <option value="okx">OKX Signal Bot JSON</option>
-              <option value="binance">Binance Webhook JSON</option>
             </select>
           </div>
           <div class="ios-row" style="flex-direction:column;align-items:stretch">
             <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-              <span>Apps Script / Discord / Bot Webhook URL</span>
-              <button class="btn" style="padding:3px 9px;font-size:11.5px" onclick="sendTestWebhook()">Test Ping</button>
+              <span>Default Execution Webhook URL</span>
+              <button type="button" class="btn" style="padding:3px 9px;font-size:11.5px" onclick="sendTestWebhook()">Test Ping</button>
             </div>
-            <input type="url" id="setWebhookUrl" class="ios-input full" placeholder="https://script.google.com/macros/s/.../exec or Discord URL" />
+            <input type="url" id="setWebhookUrl" class="ios-input full" placeholder="OKX Signal Bot / Bybit / Bridge Webhook URL" />
           </div>
           <div class="ios-row">
-            <span>OKX Signal Token (Optional)</span>
-            <input type="password" id="setOkxToken" class="ios-input" placeholder="For OKX Signal Bot" />
+            <div>
+              <div>Signal Token / Strategy ID</div>
+              <div class="ios-row-sub">OKX signalToken or Bybit strategy_id</div>
+            </div>
+            <input type="password" id="setOkxToken" class="ios-input" placeholder="Signal Token / UUID" />
+          </div>
+          <div class="ios-row" style="flex-direction:column;align-items:stretch">
+            <div style="margin-bottom:5px">Per-Symbol Webhook Overrides (Bybit / Binance)</div>
+            <input type="text" id="setSymbolWebhooks" class="ios-input full" placeholder="BTC=https://..., SOL=https://..." />
           </div>
         </div>
 
-        <div class="ios-group-label">Appearance & SHA-256 PIN Vault</div>
+        <div class="ios-group-label">Fintech Color Palette &amp; SHA-256 PIN Vault</div>
         <div class="ios-group">
           <div class="ios-row" style="flex-direction:column;align-items:stretch;padding:0">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px 2px">
-              <span style="font-weight:600">Color Palette</span>
+              <span style="font-weight:600">Fintech Palette</span>
               <span id="activePaletteLabel" style="font-size:11.5px;color:var(--accent);font-weight:700">Nordic Slate</span>
             </div>
             <div class="palette-grid" id="paletteSwatchGrid">
               <button type="button" class="palette-swatch" data-pal="nordic" onclick="applyTheme('nordic')">
-                <div><div class="pal-name">Nordic Slate</div><div class="pal-sub">Crisp dark</div></div>
-                <span class="pal-dots"><span class="pal-dot" style="background:#0B0E14"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
+                <div><div class="pal-name">Nordic Slate</div><div class="pal-sub">Blue + Gold</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0B0F17"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#EAB308"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="indigo" onclick="applyTheme('indigo')">
+                <div><div class="pal-name">Institutional Navy</div><div class="pal-sub">Royal + Gold</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0A1628"></span><span class="pal-dot" style="background:#EAB308"></span><span class="pal-dot" style="background:#10B981"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="emerald" onclick="applyTheme('emerald')">
+                <div><div class="pal-name">Charcoal Teal</div><div class="pal-sub">Wealth calm</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0D1112"></span><span class="pal-dot" style="background:#14B8A6"></span><span class="pal-dot" style="background:#10B981"></span></span>
               </button>
               <button type="button" class="palette-swatch" data-pal="oled" onclick="applyTheme('oled')">
                 <div><div class="pal-name">OLED Midnight</div><div class="pal-sub">Pure black</div></div>
-                <span class="pal-dots"><span class="pal-dot" style="background:#000000"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
+                <span class="pal-dots"><span class="pal-dot" style="background:#000000"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#EAB308"></span></span>
               </button>
               <button type="button" class="palette-swatch" data-pal="amber" onclick="applyTheme('amber')">
                 <div><div class="pal-name">Night Amber</div><div class="pal-sub">Low blue-light</div></div>
                 <span class="pal-dots"><span class="pal-dot" style="background:#12100E"></span><span class="pal-dot" style="background:#F59E0B"></span><span class="pal-dot" style="background:#34D399"></span></span>
               </button>
-              <button type="button" class="palette-swatch" data-pal="emerald" onclick="applyTheme('emerald')">
-                <div><div class="pal-name">Obsidian Mint</div><div class="pal-sub">Terminal calm</div></div>
-                <span class="pal-dots"><span class="pal-dot" style="background:#0B1110"></span><span class="pal-dot" style="background:#34D399"></span><span class="pal-dot" style="background:#F43F5E"></span></span>
-              </button>
-              <button type="button" class="palette-swatch" data-pal="indigo" onclick="applyTheme('indigo')">
-                <div><div class="pal-name">Nocturne Navy</div><div class="pal-sub">Soft indigo</div></div>
-                <span class="pal-dots"><span class="pal-dot" style="background:#0D1021"></span><span class="pal-dot" style="background:#818CF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
-              </button>
               <button type="button" class="palette-swatch" data-pal="daylight" onclick="applyTheme('daylight')">
-                <div><div class="pal-name">Soft Daylight</div><div class="pal-sub">Bright PSE</div></div>
-                <span class="pal-dots"><span class="pal-dot" style="background:#F2F2F7;border-color:#CBD5E1"></span><span class="pal-dot" style="background:#0284C7"></span><span class="pal-dot" style="background:#059669"></span></span>
+                <div><div class="pal-name">Soft Daylight</div><div class="pal-sub">Crisp white</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#FFFFFF;border-color:#CBD5E1"></span><span class="pal-dot" style="background:#0369A1"></span><span class="pal-dot" style="background:#059669"></span></span>
               </button>
             </div>
           </div>
@@ -4476,8 +4941,8 @@
           <div class="ios-row">
             <span>Vault Actions</span>
             <div style="display:flex;gap:8px">
-              <button class="btn" style="padding:6px 10px;font-size:12px" onclick="clearPinVault()">Remove PIN</button>
-              <button class="btn" style="padding:6px 10px;font-size:12px" onclick="closeSheet('settingsSheet'); triggerManualLock()">Lock Now</button>
+              <button type="button" class="btn" style="padding:6px 10px;font-size:12px" onclick="clearPinVault()">Remove PIN</button>
+              <button type="button" class="btn" style="padding:6px 10px;font-size:12px" onclick="closeSheet('settingsSheet'); triggerManualLock()">Lock Now</button>
             </div>
           </div>
         </div>
@@ -4759,6 +5224,16 @@
               <span class="ios-slider"></span>
             </label>
           </div>
+          <div class="ios-row" id="execScaleInRow" style="display:none">
+            <div>
+              <div>Allow Scale-In (Add to Existing)</div>
+              <div class="ios-row-sub">Override occupied-slot guard on this symbol</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="execScaleInToggle" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
         </div>
 
         <div id="execOrdSrNote" class="tp-warn-banner" style="margin-bottom:12px"></div>
@@ -4769,7 +5244,7 @@
   </div>
 
 
-  <!-- SHEET 7: GRIMES VALIDATION & 1-TAP CONFIRM TRADE SHEET (FROZEN SNAPSHOT) -->
+  <!-- SHEET 7: GRIMES VALIDATION & 1-TAP CONFIRM TRADE SHEET (ZERO-SCROLL UNIFORM UI) -->
   <div id="grimesConfirmSheet" class="sheet-backdrop" onclick="if(event.target===this) closeGrimesConfirmSheet()">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -4786,18 +5261,18 @@
         </button>
       </div>
       <div class="sheet-content">
-        <!-- Validation Status & Pre-Flight Grimes Checklist -->
-        <div id="gvalHeroBox" class="gval-hero pass">
+        <!-- Validation Status & Compact Pre-Flight Grimes Checklist -->
+        <div id="gvalHeroBox" class="gval-hero pass" style="padding:10px 11px;margin-bottom:9px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <span id="gvalVerdict" style="font-size:12.5px;font-weight:800">✓ Grimes Setup Validated</span>
+            <span id="gvalVerdict" style="font-size:12px;font-weight:800">✓ Grimes Setup Validated</span>
             <span id="gvalLatchBadge" class="latch-pill tabular">LOCKED · 3m 00s</span>
           </div>
-          <div id="gvalTemplateLine" style="font-size:11.5px;color:var(--text-secondary);margin-top:4px">Pullback Continuation · 4H → 1H → 15M</div>
+          <div id="gvalTemplateLine" style="font-size:11px;color:var(--text-secondary);margin-top:3px">Pullback Continuation · 4H → 1H → 15M</div>
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- Account Mode + Order Entry Type + Risk % -->
-        <div class="exec-mode-bar">
+        <!-- Account Mode + Risk % -->
+        <div class="exec-mode-bar" style="margin-bottom:8px">
           <div class="exec-acct-pill">
             <button type="button" class="exec-acct-btn active demo" id="gvalAcctDemo" onclick="setGvalAccount('demo')">Demo $10k</button>
             <button type="button" class="exec-acct-btn" id="gvalAcctReal" onclick="setGvalAccount('real')">Real Portfolio</button>
@@ -4809,29 +5284,42 @@
           </div>
         </div>
 
-        <div class="segmented-ctrl compact">
-          <button type="button" class="seg-btn active" id="gvalTypeMarket" onclick="setGvalOrderType('MARKET')">Market (Instant)</button>
-          <button type="button" class="seg-btn" id="gvalTypeLimit" onclick="setGvalOrderType('LIMIT')">Limit (20 EMA Pullback)</button>
-        </div>
-        <div class="segmented-ctrl compact">
-          <button type="button" class="seg-btn active" id="gvalExitSplit" onclick="setGvalExitMode('split')">Split TP1 + Auto-Trail</button>
-          <button type="button" class="seg-btn" id="gvalExitFull" onclick="setGvalExitMode('full')">Full Exit 100% (Fast)</button>
-        </div>
-        <div id="gvalLearningLine" style="display:none;font-size:11px;padding:6px 9px;border-radius:10px;background:var(--accent-soft);border:0.5px solid rgba(56,189,248,0.28);color:var(--text-primary);margin-bottom:10px"></div>
-
-        <!-- Frozen Levels & Auto-Sized Plan -->
-        <div class="kpi-grid cols-4" id="gvalLevelsGrid" style="margin-bottom:10px"></div>
-        <div class="kpi-grid cols-4" id="gvalSizingGrid" style="margin-bottom:12px"></div>
-
-        <div id="gvalWarnBanner" class="tp-warn-banner" style="margin-bottom:12px"></div>
-
-        <!-- 1-Tap Confirm Trade + Secondary Actions -->
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" id="gvalConfirmExecBtn" class="btn btn-bull gval-confirm-btn" onclick="executeGrimesConfirmedTrade()">✓ Confirm &amp; Place Trade Now</button>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <button type="button" class="btn" onclick="openTicketFromGval()">Edit Full Ticket</button>
-            <button type="button" class="btn" onclick="openChartFromGval()">Inspect Chart</button>
+        <!-- Entry Type + Tucked Exit Mode Pill (Saves ~42px vertical space!) -->
+        <div class="gval-ctrl-row">
+          <div class="segmented-ctrl compact" style="flex:1;margin-bottom:0">
+            <button type="button" class="seg-btn active" id="gvalTypeMarket" onclick="setGvalOrderType('MARKET')">Market</button>
+            <button type="button" class="seg-btn" id="gvalTypeLimit" onclick="setGvalOrderType('LIMIT')">Limit (20 EMA)</button>
           </div>
+          <button type="button" id="gvalExitPill" class="gval-exit-pill" onclick="toggleGvalExitMode()" title="Tap to switch Exit Mode">Exit: Split + Trail ⇄</button>
+        </div>
+
+        <!-- Compact 4-Column Frozen Levels & Sizing Strips -->
+        <div class="gval-strip-4" id="gvalLevelsGrid"></div>
+        <div class="gval-strip-4" id="gvalSizingGrid"></div>
+
+        <!-- Real-Mode Fast Manual Mirror (1-Tap Copy Pills + Preferred Exchange Jump) -->
+        <div id="gvalMirrorBar" class="mirror-copy-bar">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted)">Fast Mirror · Tap to Copy</span>
+            <a id="gvalExchangeJump" class="txt-accent" style="font-size:10.5px;font-weight:800;text-decoration:none" target="_blank" rel="noopener" href="#">Open OKX ↗</a>
+          </div>
+          <div class="mirror-pills-row" id="gvalMirrorPills"></div>
+        </div>
+
+        <div id="gvalLearningLine" style="display:none;font-size:10.5px;padding:6px 9px;border-radius:10px;background:var(--accent-soft);border:0.5px solid rgba(56,189,248,0.28);color:var(--text-primary);margin-bottom:8px"></div>
+        <div id="gvalWarnBanner" class="tp-warn-banner" style="margin-top:0;margin-bottom:4px"></div>
+      </div>
+
+      <!-- Pinned Frosted Action Footer (Zero-Scroll Confirm on Every Smartphone) -->
+      <div class="sheet-footer">
+        <div class="gval-footer-top">
+          <button type="button" id="gvalPostTgPill" class="tg-post-pill" onclick="toggleGvalPostTg()">TG: Off</button>
+          <span id="gvalArmedExBadge" class="armed-ex-badge" style="display:none">OKX ARMED</span>
+        </div>
+        <button type="button" id="gvalConfirmExecBtn" class="btn btn-bull gval-confirm-btn" onclick="executeGrimesConfirmedTrade()">✓ Confirm &amp; Place Trade Now</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn" style="padding:8px 10px;font-size:12px" onclick="openTicketFromGval()">Edit Full Ticket</button>
+          <button type="button" class="btn" style="padding:8px 10px;font-size:12px" onclick="openChartFromGval()">Inspect Chart</button>
         </div>
       </div>
     </div>
@@ -5019,7 +5507,18 @@
       realPositions: [],
       pendingOrders: [],
       execRiskPct: 1.0,
-      webhookFormat: 'bot',
+      soundProfile: 'glass',
+      tgAutoAPlus: false,
+      tgOnConfirm: false,
+      relayUrl: '',
+      relaySecret: '',
+      tgBotToken: '',
+      tgChatId: '',
+      publicAppUrl: '',
+      prefExchange: 'okx',
+      okxDomain: 'www.okx.com',
+      symbolWebhooks: '',
+      webhookFormat: 'okx',
       webhookUrl: '',
       okxToken: '',
       theme: 'nordic',
@@ -5061,6 +5560,10 @@
     let tabScrollMemory = { scan: 0, news: 0, report: 0, apps: 0, insights: 0 };
     let activeMainTabId = 'scan';
     let demoMomentumWaves = {};     // Smooth directional waves for offline Demo Test Mode
+    let sharedAudioCtx = null;      // Persistent gesture-unlocked Web Audio synthesizer
+    let isConfirmSubmitting = false;
+    let tgThreadMap = {};           // { [sym]: { msgId, ts, dir } } prevents duplicate TG cards & enables reply threads
+    let tgAutoCooldownMap = {};     // { [sym]: ts } 15m cooldown for in-app auto TG sync
     let pseFeedCache = null;        // Loaded from ./pse-data.json (GitHub Actions 18-stock PSE sync)
     let pseFeedFetchedAt = 0;
     let liveEvalTimers = {};        // 2.5s throttled live WS confluence re-evaluator per symbol
@@ -5369,12 +5872,12 @@
     }
 
     const PALETTE_META = {
-      nordic:   { name: 'Nordic Slate',  bg: '#0B0E14' },
-      oled:     { name: 'OLED Midnight', bg: '#000000' },
-      amber:    { name: 'Night Amber',   bg: '#12100E' },
-      emerald:  { name: 'Obsidian Mint', bg: '#0B1110' },
-      indigo:   { name: 'Nocturne Navy', bg: '#0D1021' },
-      daylight: { name: 'Soft Daylight', bg: '#F2F2F7' }
+      nordic:   { name: 'Nordic Slate',       bg: '#0B0F17' },
+      oled:     { name: 'OLED Midnight',      bg: '#000000' },
+      amber:    { name: 'Night Amber',        bg: '#12100E' },
+      emerald:  { name: 'Charcoal Teal',      bg: '#0D1112' },
+      indigo:   { name: 'Institutional Navy', bg: '#0A1628' },
+      daylight: { name: 'Soft Daylight',      bg: '#F1F5F9' }
     };
 
     function syncPaletteSwatchUI(theme) {
@@ -7153,6 +7656,7 @@
       renderScannerCards();
       renderAllWidgets();
       renderInsightsTab();
+      updateWorkingNowStrip();
       evaluateForwardAndPaperTicks();
       if (activeDetailSym && marketData[activeDetailSym]) {
         renderDetailModalContent(activeDetailSym);
@@ -7217,22 +7721,80 @@
         : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    function playChime(freq = 740) {
-      if (!state.audioEnabled) return;
+    function ensureAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => {
+        if (state.soundProfile !== 'muted') ensureAudioCtx();
+      }, { passive: true, once: true });
+    });
+
+    function triggerHaptic(pattern) {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.32, ctx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.29);
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
       } catch (e) {}
+    }
+
+    function playActionSound(kind = 'aplus') {
+      const profile = state.soundProfile || (state.audioEnabled === false ? 'muted' : 'glass');
+      if (profile === 'muted') return;
+      const volScale = profile === 'subtle' ? 0.45 : 1.0;
+
+      // Feature-detected Android haptic pulse (silent no-op on iOS Safari)
+      const vibMap = { aplus: [18, 45, 22], bell: [16, 40, 18], confirm: [14], win: [22], stop: [28] };
+      if (vibMap[kind]) triggerHaptic(vibMap[kind]);
+
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const sequences = {
+          aplus:   [{ f: 523.25, t: 0,    d: 0.13, g: 0.075 }, { f: 783.99, t: 0.10, d: 0.20, g: 0.085 }], // C5 -> G5
+          bell:    [{ f: 880.00, t: 0,    d: 0.10, g: 0.070 }, { f: 880.00, t: 0.13, d: 0.14, g: 0.075 }], // A5 x 2
+          confirm: [{ f: 659.25, t: 0,    d: 0.09, g: 0.065 }, { f: 880.00, t: 0.07, d: 0.14, g: 0.070 }], // E5 -> A5
+          win:     [{ f: 523.25, t: 0,    d: 0.10, g: 0.065 }, { f: 659.25, t: 0.09, d: 0.11, g: 0.070 }, { f: 783.99, t: 0.18, d: 0.22, g: 0.080 }], // C5->E5->G5
+          stop:    [{ f: 329.63, t: 0,    d: 0.14, g: 0.060 }, { f: 261.63, t: 0.12, d: 0.22, g: 0.055 }]  // E4 -> C4
+        };
+        const notes = sequences[kind] || sequences.aplus;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = kind === 'stop' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.linearRampToValueAtTime(n.g * volScale, now + n.t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function playChime(freq = 740) {
+      if (freq >= 900) playActionSound('win');
+      else if (freq >= 860) playActionSound('bell');
+      else if (freq >= 800) playActionSound('confirm');
+      else playActionSound('aplus');
+    }
+
+    function testActionSoundPreview() {
+      const sel = document.getElementById('setSoundProfile');
+      const prev = state.soundProfile;
+      if (sel) state.soundProfile = sel.value;
+      playActionSound('aplus');
+      state.soundProfile = prev;
     }
 
     let toastTimeout = null;
@@ -7298,6 +7860,11 @@
       document.getElementById('ctrlDemoToggle').checked = state.demoMode;
       document.getElementById('setDemoSwitch').checked = state.demoMode;
       document.getElementById('ctrlAutoScanToggle').checked = state.autoScan;
+      const tgChip = document.getElementById('statusTgChip');
+      if (tgChip) {
+        const tgArmed = !state.demoMode && (state.tgAutoAPlus || state.tgOnConfirm) && isTelegramTransportConfigured();
+        tgChip.classList.toggle('show', tgArmed);
+      }
     }
 
     function getFilteredAssets() {
@@ -7414,6 +7981,11 @@
                     <span class="compact-sym">${d.displaySym}</span>
                     ${mktTag}
                     <span class="grade-mini ${pillCls}">${d.grade} ${sideShort}</span>
+                    ${(() => {
+                      const sl = findActiveSlot(d.sym, state.accountMode);
+                      if (!sl) return '';
+                      return `<span class="occupied-pill">${sl.type === 'POS' ? 'IN TRADE' : 'QUEUED'}</span>`;
+                    })()}
                   </div>
                   <div class="compact-sub">TP <strong class="${isBear?'txt-bear':'txt-bull'}">${d.curSign}${fmtPrice(d.tp)}</strong> · ADX ${(d.adx14||22).toFixed(0)}</div>
                 </div>
@@ -8207,7 +8779,12 @@
         d.sym,
         manual
       );
-      showAPlusDropBanner(d);
+      if (!findActiveSlot(d.sym, state.accountMode)) {
+        showAPlusDropBanner(d);
+      }
+      if (!manual && !state.demoMode && state.tgAutoAPlus && isTelegramTransportConfigured()) {
+        broadcastAutoAPlusToTelegram(d);
+      }
       saveState();
       renderReportTab();
       renderAppsTab();
@@ -8279,6 +8856,9 @@
       if (pendingFilledAny) {
         state.pendingOrders = (state.pendingOrders || []).filter(x => x.status === 'OPEN');
         saveState();
+        updateWorkingNowStrip();
+        renderScannerCards(false);
+        renderInsightsTab();
         if (document.getElementById('tab-apps') && document.getElementById('tab-apps').classList.contains('active')) {
           renderPaperTab();
         }
@@ -8339,8 +8919,11 @@
               if (acct === 'real') state.realCash = Math.max(0, state.realCash + halfMargin + partialPnlUsd);
               else state.paperCash = Math.max(0, state.paperCash + halfMargin + partialPnlUsd);
               posMutated = true;
-              playChime(920);
+              playActionSound('win');
               showToast(`TP1 Hit · ${pos.sym} (+$${partialPnlUsd.toFixed(2)}) · BE + Trail Active`);
+              if (pos.tgMsgId && !state.demoMode) {
+                sendTelegramLifecycleReply(pos, `✅ <b>TP1 HIT (50% Banked)</b> · ${pos.displaySym}\nLocked <code>+$${partialPnlUsd.toFixed(2)}</code> · SL moved to <b>Breakeven</b> + Auto-Trail active.`);
+              }
               if (activeCockpitPosId === pos.id) renderPositionCockpit();
             }
           }
@@ -8710,6 +9293,9 @@
       document.getElementById('acctFundBtn').style.display = state.accountMode === 'real' ? 'inline-flex' : 'none';
       document.getElementById('acctResetBtn').textContent = state.accountMode === 'real' ? 'Clear All' : 'Reset $10k';
       renderPaperTab();
+      updateWorkingNowStrip();
+      renderScannerCards(false);
+      renderInsightsTab();
       if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
         renderDetailModalContent(activeDetailSym);
       }
@@ -8761,6 +9347,13 @@
       if (d.tpWallWarning) { note.textContent = d.tpWallWarning; note.classList.add('show'); }
       else { note.classList.remove('show'); }
 
+      const scRow = document.getElementById('execScaleInRow');
+      const scTog = document.getElementById('execScaleInToggle');
+      if (scRow && scTog) {
+        const occ = !!findActiveSlot(d.sym, state.accountMode);
+        scRow.style.display = occ ? 'flex' : 'none';
+        scTog.checked = false;
+      }
       syncExecTicketModeUI();
       applyExecRiskPct(execTicketState.riskPct, true);
       openSheet('execOrderSheet');
@@ -9054,6 +9647,11 @@
         bestR: 0,
         worstR: 0,
         volRegime: (d && d.grimes && d.grimes.volRegime) ? d.grimes.volRegime : 'NORMAL',
+        riskPct: ord.riskPct || state.riskPct || 1.0,
+        webhookFired: !!ord.webhookFired,
+        tgMsgId: ord.tgMsgId || null,
+        tgStatus: ord.tgStatus || null,
+        tgSentAt: ord.tgSentAt || null,
         timeStopAt: Date.now() + getGrimesTimeStopMs(ord.trigTf || state.lensTriggerTf || '15m'),
         openedAt: Date.now(),
         closedAt: null,
@@ -9093,6 +9691,12 @@
       const d = marketData[execTicketState.sym];
       if (!d) return;
       const mode = state.accountMode === 'real' ? 'real' : 'demo';
+      const existingSlot = findActiveSlot(d.sym, mode);
+      const scaleOk = document.getElementById('execScaleInToggle') && document.getElementById('execScaleInToggle').checked;
+      if (existingSlot && !scaleOk) {
+        showToast(`${d.sym} already active — enable Scale-In to add another`, true);
+        return;
+      }
       const availCash = mode === 'real' ? (state.realCash || 0) : (state.paperCash || 0);
       const marginUsd = Math.max(1, parseFloat(document.getElementById('execOrdMargin').value) || 100);
       const lev = d.mkt === 'ph' ? 1 : Math.max(1, parseFloat(document.getElementById('execOrdLev').value) || 1);
@@ -9138,6 +9742,8 @@
         templateName: execTicketState.templateName || (d.grimes ? d.grimes.template : 'Pullback'),
         trigTf: state.lensTriggerTf || '15m',
         grade: d.grade,
+        riskPct: execTicketState.riskPct || state.riskPct || 1.0,
+        webhookFired: mode === 'real' && !!fireWebhook && !state.demoMode,
         status: 'OPEN',
         createdAt: Date.now()
       };
@@ -9147,30 +9753,40 @@
         const units = (marginUsd * fx * lev) / Math.max(entry, 1e-8);
         const copyTxt = `REAL ${ord.orderType} ${ord.dir} ${d.displaySym} | Entry ${cs}${fmtPrice(entry)} | SL ${cs}${fmtPrice(sl)} | TP1 ${cs}${fmtPrice(tp1)} | TP2 ${cs}${fmtPrice(tp2)} | Size ${d.mkt === 'ph' ? Math.floor(units) : units.toFixed(4)}`;
         try { navigator.clipboard.writeText(copyTxt); } catch (e) {}
-        if (fireWebhook) {
+        if (fireWebhook && !state.demoMode) {
           sendWebhookPayload(Object.assign({}, d, {
             entry, sl, tp: tp2, tp1, tp2,
             bias: ord.dir,
             orderType: ord.orderType,
+            margin: marginUsd,
+            units,
             splitTp: splitTpEnabled,
             trailingStop: trailingEnabled
-          }));
+          }), { action: 'ENTER' });
         }
       }
 
       closeSheet('execOrderSheet');
       closeDetailSheet();
+      dismissAPlusBanner();
       switchTab('apps');
 
       if (ord.orderType === 'MARKET') {
         const pos = activatePositionFromOrder(ord, d.price);
         saveState();
         renderPaperTab();
+        updateWorkingNowStrip();
+        renderScannerCards(false);
+        renderInsightsTab();
         openPositionCockpit(pos.id, mode);
       } else {
         state.pendingOrders.unshift(ord);
+        playActionSound('confirm');
         saveState();
         renderPaperTab();
+        updateWorkingNowStrip();
+        renderScannerCards(false);
+        renderInsightsTab();
         showToast(`${ord.orderType} ${ord.dir} queued @ ${cs}${fmtPrice(entry)}`);
       }
     }
@@ -9183,6 +9799,9 @@
       else state.paperCash += ord.margin;
       saveState();
       renderPaperTab();
+      updateWorkingNowStrip();
+      renderScannerCards(false);
+      renderInsightsTab();
       showToast(`Cancelled ${ord.orderType} order on ${ord.sym}`);
     }
 
@@ -9227,9 +9846,21 @@
       if (linkedRep) {
         linkedRep.status = pnl >= 0 ? 'WIN' : 'LOSS';
       }
+      playActionSound(pnl >= 0 ? 'win' : 'stop');
+      if (mode === 'real' && pos.webhookFired && !state.demoMode) {
+        sendWebhookPayload(Object.assign({}, d || pos, { sym: pos.sym, displaySym: pos.displaySym, bias: pos.dir, exit: exitP, margin: pos.margin, units: pos.units }), { action: 'EXIT' });
+      }
+      if (pos.tgMsgId && !state.demoMode) {
+        const rTag = pos.exitReason === 'TIME_STOP' ? '⏱ TIME-STOP CLOSED' : (pnl >= 0 ? '🏆 TRADE CLOSED (WIN)' : '🛑 STOP HIT (CLOSED)');
+        const cs = getCurrencySign(pos.mkt);
+        sendTelegramLifecycleReply(pos, `${rTag} · <b>${pos.displaySym}</b>\nExit <code>${cs}${fmtPrice(exitP)}</code> · Net <b>${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</b>`);
+      }
       saveState();
       renderReportTab();
       renderPaperTab();
+      renderScannerCards(false);
+      renderInsightsTab();
+      updateWorkingNowStrip();
       if (activeCockpitPosId === id) renderPositionCockpit();
       showToast(`Closed ${pos.displaySym} (${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)})`);
     }
@@ -9248,6 +9879,9 @@
       saveState();
       if (activeCockpitPosId === id) closePositionCockpit();
       renderPaperTab();
+      updateWorkingNowStrip();
+      renderScannerCards(false);
+      renderInsightsTab();
       showToast('Trade removed from history');
     }
 
@@ -9269,6 +9903,9 @@
         state.realCash = state.realCapital || 1000;
         saveState();
         renderPaperTab();
+        updateWorkingNowStrip();
+        renderScannerCards(false);
+        renderInsightsTab();
         showToast('Real Portfolio cleared');
       } else {
         resetPaperAccount();
@@ -9280,6 +9917,9 @@
       state.paperPositions = [];
       saveState();
       renderPaperTab();
+      updateWorkingNowStrip();
+      renderScannerCards(false);
+      renderInsightsTab();
       showToast('Demo Equity reset to $10,000.00');
     }
 
@@ -9556,9 +10196,17 @@
       if (pos.trailingEnabled) shields.push('<span class="shield-badge">TRAIL ON</span>');
       if (pos.status === 'OPEN' && pos.timeStopAt && !pos.tp1Hit) {
         const remTs = Math.max(0, pos.timeStopAt - Date.now());
-        shields.push(`<span class="timestop-chip tabular">⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}</span>`);
+        shields.push(`<span class="timestop-chip tabular" id="posCockpitTsLbl">⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}</span>`);
       }
-      document.getElementById('posCockpitSub').innerHTML = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · ${pos.status === 'OPEN' ? 'Live ' + elapsed : 'Closed (' + elapsed + ')'} ${shields.join(' ')}`;
+      if (pos.tgStatus === 'sent') {
+        const tm = pos.tgSentAt ? new Date(pos.tgSentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+        shields.push(`<span class="tg-receipt-pill sent">✓ TG Sent${tm ? ' · ' + tm : ''}</span>`);
+      } else if (pos.tgStatus === 'sending') {
+        shields.push('<span class="tg-receipt-pill sending">TG Sending…</span>');
+      } else if (pos.tgStatus === 'failed') {
+        shields.push(`<button type="button" class="tg-receipt-pill failed" onclick="retryTelegramBroadcast('${pos.id}','${activeCockpitAcct}')">✕ TG Retry</button>`);
+      }
+      document.getElementById('posCockpitSub').innerHTML = `<span id="posCockpitTimeLbl">${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · ${pos.status === 'OPEN' ? 'Live ' + elapsed : 'Closed (' + elapsed + ')'}</span> ${shields.join(' ')}`;
 
       const pnlEl = document.getElementById('posCockpitPnl');
       pnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
@@ -9682,8 +10330,13 @@
       const fx = state.usdPhpRate || 64.08;
       const elapsed = formatElapsed(Date.now() - (pos.openedAt || Date.now()));
 
-      const subEl = document.getElementById('posCockpitSub');
-      if (subEl) subEl.textContent = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · Live ${elapsed}`;
+      const timeEl = document.getElementById('posCockpitTimeLbl');
+      if (timeEl) timeEl.textContent = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · Live ${elapsed}`;
+      const tsEl = document.getElementById('posCockpitTsLbl');
+      if (tsEl && pos.timeStopAt && !pos.tp1Hit) {
+        const remTs = Math.max(0, pos.timeStopAt - Date.now());
+        tsEl.textContent = `⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}`;
+      }
       const pnlEl = document.getElementById('posCockpitPnl');
       if (pnlEl) {
         pnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
@@ -10026,22 +10679,22 @@
       }
       if (state.theme === 'emerald') {
         return {
-          bgTop: '#0F1816', bgBot: '#080E0D', panel: 'rgba(18, 28, 26, 0.84)', pill: 'rgba(24, 37, 34, 0.88)',
-          border: 'rgba(52, 211, 153, 0.18)', spec: 'rgba(209, 250, 229, 0.24)', hairline: 'rgba(236, 253, 245, 0.08)',
-          text: '#F0FDF9', sub: '#98B5AE', muted: '#63827A', bull: '#10B981', bear: '#F43F5E', accent: '#34D399', amber: '#F59E0B'
+          bgTop: '#11181A', bgBot: '#0A0F10', panel: 'rgba(20, 27, 29, 0.86)', pill: 'rgba(27, 37, 40, 0.88)',
+          border: 'rgba(20, 184, 166, 0.20)', spec: 'rgba(204, 251, 241, 0.22)', hairline: 'rgba(240, 253, 250, 0.08)',
+          text: '#F2FAF9', sub: '#97B0AE', muted: '#647F7D', bull: '#10B981', bear: '#FB7185', accent: '#14B8A6', amber: '#EAB308'
         };
       }
       if (state.theme === 'indigo') {
         return {
-          bgTop: '#131730', bgBot: '#090C1C', panel: 'rgba(22, 27, 54, 0.84)', pill: 'rgba(29, 36, 70, 0.88)',
-          border: 'rgba(129, 140, 248, 0.20)', spec: 'rgba(224, 231, 255, 0.26)', hairline: 'rgba(224, 231, 255, 0.09)',
-          text: '#F5F7FF', sub: '#A5B0D6', muted: '#6E7AA6', bull: '#10B981', bear: '#FB7185', accent: '#818CF8', amber: '#FBBF24'
+          bgTop: '#102240', bgBot: '#081324', panel: 'rgba(17, 34, 64, 0.86)', pill: 'rgba(24, 47, 84, 0.90)',
+          border: 'rgba(234, 179, 8, 0.24)', spec: 'rgba(254, 249, 195, 0.24)', hairline: 'rgba(226, 232, 240, 0.09)',
+          text: '#F8FAFC', sub: '#A6B8D4', muted: '#6E85A8', bull: '#10B981', bear: '#FB7185', accent: '#EAB308', amber: '#FACC15'
         };
       }
       return {
-        bgTop: '#0E141F', bgBot: '#090D14', panel: 'rgba(21, 27, 39, 0.80)', pill: 'rgba(26, 34, 48, 0.84)',
+        bgTop: '#0F1624', bgBot: '#090D16', panel: 'rgba(19, 25, 36, 0.84)', pill: 'rgba(27, 35, 50, 0.88)',
         border: 'rgba(255, 255, 255, 0.14)', spec: 'rgba(255, 255, 255, 0.28)', hairline: 'rgba(255, 255, 255, 0.08)',
-        text: '#F8FAFC', sub: '#94A3B8', muted: '#64748B', bull: '#10B981', bear: '#F43F5E', accent: '#38BDF8', amber: '#F59E0B'
+        text: '#F4F7FB', sub: '#98A6BC', muted: '#66758C', bull: '#10B981', bear: '#FB7185', accent: '#38BDF8', amber: '#EAB308'
       };
     }
 
@@ -10115,11 +10768,8 @@
       ctx.fillText(badgeText, px + 42, 72);
     }
 
-    function downloadSetupCardPng(symOverride = null, customTextOverride = null) {
-      const targetSym = symOverride || activeDetailSym;
-      const d = marketData[targetSym];
-      if (!d) return;
-
+    function buildSetupCardCanvas(d) {
+      if (!d) return null;
       const W = 1200, H = 675;
       const c = document.createElement('canvas');
       c.width = W;
@@ -10381,6 +11031,15 @@
         cx += cap.w + capGap;
       });
 
+      return c;
+    }
+
+    function downloadSetupCardPng(symOverride = null, customTextOverride = null) {
+      const targetSym = symOverride || activeDetailSym;
+      const d = marketData[targetSym];
+      if (!d) return;
+      const c = buildSetupCardCanvas(d);
+      if (!c) return;
       closeSheet('shareSheet');
       openPngPreviewSheet(c, {
         filename: `MTF-Hub-${d.sym}-Setup.png`,
@@ -10477,62 +11136,161 @@
       });
     }
 
-    async function sendWebhookPayload(d) {
-      const url = (document.getElementById('setWebhookUrl').value || state.webhookUrl || '').trim();
-      if (!url) {
-        showToast('Add an Apps Script, Discord, or Bot Webhook URL in Settings first');
-        return;
+    function parseSymbolWebhookMap() {
+      const out = {};
+      const raw = (state.symbolWebhooks || '').trim();
+      if (!raw) return out;
+      raw.split(/[,\n]+/).forEach(pair => {
+        const idx = pair.indexOf('=');
+        if (idx > 0) {
+          const k = pair.slice(0, idx).trim().toUpperCase();
+          const v = pair.slice(idx + 1).trim();
+          if (k && v.startsWith('http')) out[k] = v;
+        }
+      });
+      return out;
+    }
+
+    function resolveExecutionWebhookUrl(sym) {
+      const map = parseSymbolWebhookMap();
+      const s = (sym || '').toUpperCase();
+      if (map[s]) return map[s];
+      const inp = document.getElementById('setWebhookUrl');
+      return ((inp && inp.value) || state.webhookUrl || '').trim();
+    }
+
+    function getExchangeDeepLink(sym, mkt) {
+      const s = (sym || 'BTC').toUpperCase();
+      const pref = mkt === 'ph' ? 'ph' : (state.prefExchange || 'okx');
+      const okxHost = state.okxDomain || 'www.okx.com';
+      if (pref === 'ph' || mkt === 'ph') {
+        return { label: 'Open Investagrams PSE ↗', url: `https://www.investagrams.com/Stock/PSE:${s}` };
       }
-      const fmt = document.getElementById('setWebhookFormat').value || state.webhookFormat;
+      if (pref === 'bybit') {
+        return { label: 'Open Bybit Perps ↗', url: `https://www.bybit.com/trade/usdt/${s}USDT` };
+      }
+      if (pref === 'binance') {
+        return { label: 'Open Binance Futures ↗', url: `https://www.binance.com/en/futures/${s}USDT` };
+      }
+      if (pref === 'coinbase') {
+        return { label: 'Open Coinbase Adv ↗', url: `https://www.coinbase.com/advanced-trade/spot/${s}-USD` };
+      }
+      return { label: 'Open OKX Perps ↗', url: `https://${okxHost}/trade-swap/${s.toLowerCase()}-usdt-swap` };
+    }
+
+    async function sendWebhookPayload(d, opts = {}) {
+      const isTest = !!opts.isTest;
+      // Hard Real-Only Lockout: NEVER fire real exchange execution webhooks from Demo Test Mode or Demo $10k account
+      if (!isTest && (state.demoMode || state.accountMode !== 'real')) {
+        return { ok: false, skipped: true, reason: 'Demo safety lock active' };
+      }
+      const targetUrl = resolveExecutionWebhookUrl(d.sym);
+      if (!targetUrl) {
+        if (isTest) showToast('Add an Execution Webhook URL in Settings first');
+        return { ok: false, reason: 'No webhook URL' };
+      }
+      const fmtSel = document.getElementById('setWebhookFormat');
+      const fmt = (fmtSel && fmtSel.value) || state.webhookFormat || 'okx';
+      const isExit = opts.action === 'EXIT';
+      const dir = (d.bias || d.dir || 'LONG').toUpperCase();
+      const sideAction = isExit
+        ? (dir === 'SHORT' ? 'EXIT_SHORT' : 'EXIT_LONG')
+        : (dir === 'SHORT' ? 'ENTER_SHORT' : 'ENTER_LONG');
+      const tokenVal = ((document.getElementById('setOkxToken') && document.getElementById('setOkxToken').value) || state.okxToken || '').trim();
+      const marginUsd = Math.max(5, Number(d.margin || 10));
+      const qtyVal = Number(d.units || 0);
+      const isoNow = new Date().toISOString();
+
       let payload = {};
       if (fmt === 'discord') {
-        payload = { content: '```\n' + buildSetupShareText(d) + '\n```' };
+        payload = { content: '```\n' + (isExit ? `EXIT ${dir} ${d.displaySym} @ ${d.exit || d.price}` : buildSetupShareText(d)) + '\n```' };
       } else if (fmt === 'okx') {
+        // OKX Signal Bot 2.0 exact schema (perpetual -USDT-SWAP, maxLag, margin / percentage_position)
         payload = {
-          action: d.bias === 'SHORT' ? 'ENTER_SHORT' : 'ENTER_LONG',
-          instrument: `${d.sym}-USDT`,
-          signalToken: state.okxToken || 'DEMO_TOKEN',
-          timestamp: new Date().toISOString(),
-          investmentType: 'percentage_balance',
-          amount: String(state.riskPct)
+          action: sideAction,
+          instrument: `${d.sym.toUpperCase()}-USDT-SWAP`,
+          signalToken: tokenVal || 'SET_OKX_SIGNAL_TOKEN',
+          timestamp: isoNow,
+          maxLag: '60',
+          orderType: (d.orderType || 'MARKET').toLowerCase() === 'limit' ? 'limit' : 'market',
+          investmentType: isExit ? 'percentage_position' : 'margin',
+          amount: isExit ? '100' : String(Number(marginUsd.toFixed(2)))
+        };
+      } else if (fmt === 'bybit') {
+        // Bybit Webhook Signal Trading schema
+        payload = {
+          symbol: `${d.sym.toUpperCase()}USDT`,
+          side: sideAction,
+          qty: isExit ? '100' : String(qtyVal > 0 ? Number(qtyVal.toFixed(5)) : Number((marginUsd / Math.max(d.entry || d.price || 1, 1e-8)).toFixed(5))),
+          amount_type: isExit ? 'position.percentage' : 'absolute.quantity',
+          price: String(d.entry || d.price || 0),
+          trigger_time: isoNow,
+          max_lag: '60',
+          strategy_id: tokenVal || 'SET_BYBIT_STRATEGY_ID'
         };
       } else if (fmt === 'binance') {
         payload = {
-          symbol: `${d.sym}USDT`,
+          symbol: `${d.sym.toUpperCase()}USDT`,
+          action: sideAction,
           orderType: d.orderType || 'MARKET',
-          side: d.bias === 'SHORT' ? 'SELL' : 'BUY',
-          price: d.entry,
+          side: isExit ? (dir === 'SHORT' ? 'BUY' : 'SELL') : (dir === 'SHORT' ? 'SELL' : 'BUY'),
+          price: d.entry || d.price,
           stopLoss: d.sl,
           takeProfit1: d.tp1 || d.tp,
-          takeProfit2: d.tp2 || d.tp
+          takeProfit2: d.tp2 || d.tp,
+          marginUsd: Number(marginUsd.toFixed(2)),
+          qty: qtyVal,
+          timestamp: isoNow
         };
       } else {
+        // Standardized Bridge JSON (Coinbase Advanced via n8n / 3Commas / Altrady / Apps Script)
         payload = {
-          symbol: d.displaySym,
+          exchange: state.prefExchange || 'coinbase',
+          action: sideAction,
+          symbol: d.displaySym || `${d.sym}/USDT`,
+          base: d.sym.toUpperCase(),
           orderType: d.orderType || 'MARKET',
-          grade: d.grade,
-          side: d.bias,
-          entry: d.entry,
+          grade: d.grade || 'A+',
+          side: dir,
+          entry: d.entry || d.price,
           sl: d.sl,
           tp1: d.tp1 || d.tp,
           tp2: d.tp2 || d.tp,
+          marginUsd: Number(marginUsd.toFixed(2)),
+          qty: qtyVal,
           splitTp: !!d.splitTp,
           trailingStop: !!d.trailingStop,
-          rr: state.rrTarget
+          rr: state.rrTarget,
+          timestamp: isoNow
         };
       }
 
-      const isGas = url.includes('script.google.com');
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      const isGas = targetUrl.includes('script.google.com');
       try {
-        await fetch(url, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': isGas ? 'text/plain;charset=utf-8' : 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        showToast(isGas ? 'Sent to Google Apps Script Sheet' : 'Webhook signal dispatched');
+        let res;
+        if (relayBase) {
+          const headers = { 'Content-Type': 'application/json' };
+          if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+          res = await fetch(`${relayBase}/webhook`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ targetUrl, payload })
+          });
+        } else {
+          res = await fetch(targetUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': isGas ? 'text/plain;charset=utf-8' : 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+        const ok = res && (res.ok || res.type === 'opaque');
+        showToast(ok ? (isExit ? `${fmt.toUpperCase()} Exit Signal Sent` : `${fmt.toUpperCase()} Signal Dispatched`) : `Webhook HTTP ${res ? res.status : 'ERR'}`, true);
+        return { ok, status: res ? res.status : 0 };
       } catch (e) {
-        showToast('Webhook dispatched (check Sheet or bot log)');
+        showToast('Webhook blocked by CORS — add free Cloudflare Worker URL in Settings', true);
+        return { ok: false, error: e.message };
       }
     }
 
@@ -10540,7 +11298,7 @@
       const d = marketData[activeDetailSym];
       if (!d) return;
       closeSheet('shareSheet');
-      sendWebhookPayload(d);
+      sendWebhookPayload(d, { isTest: true });
     }
 
     function sendTestWebhook() {
@@ -10795,6 +11553,7 @@
 
     function showAPlusDropBanner(d) {
       if (!d) return;
+      if (findActiveSlot(d.sym, state.accountMode)) return;
       aplusBannerSym = d.sym;
       const cs = d.curSign || getCurrencySign(d.mkt);
       const val = validateGrimesSetup(d);
@@ -10844,14 +11603,22 @@
     /* =========================================================================
        v5.6.2 GRIMES VALIDATION & 1-TAP CONFIRM TRADE SHEET (FROZEN SNAPSHOT)
        ========================================================================= */
-    function openGrimesConfirmSheet(sym, dirOverride = null) {
+    function openGrimesConfirmSheet(sym, dirOverride = null, deepLinkHint = null) {
       const live = marketData[sym];
       if (!live) {
         showToast('Waiting for live market data on ' + sym);
         return;
       }
-      const bias = dirOverride || (live.bias === 'SHORT' ? 'SHORT' : 'LONG');
-      // Freeze a snapshot of the setup so live candle flicker cannot make it disappear mid-confirmation
+      // Duplicate-safe routing: if symbol already working in active account, jump straight to Cockpit when coming from Telegram
+      const existing = findActiveSlot(sym, state.accountMode);
+      if (deepLinkHint && existing && existing.type === 'POS') {
+        switchTab('apps');
+        openPositionCockpit(existing.item.id, state.accountMode);
+        showToast(`${sym} is already active — opened Position Cockpit`, true);
+        return;
+      }
+
+      const bias = dirOverride || (deepLinkHint && deepLinkHint.dir) || (live.bias === 'SHORT' ? 'SHORT' : 'LONG');
       const snapshot = {
         sym: live.sym,
         mkt: live.mkt,
@@ -10865,9 +11632,9 @@
         htfLensAligned: !!live.htfLensAligned,
         entry: live.price,
         ema20: (live.keltner && live.keltner.mid) ? live.keltner.mid : live.price,
-        sl: live.sl,
-        tp1: live.tp1 || live.tp,
-        tp2: live.tp2 || live.tp,
+        sl: (deepLinkHint && deepLinkHint.sl > 0) ? deepLinkHint.sl : live.sl,
+        tp1: (deepLinkHint && deepLinkHint.tp1 > 0) ? deepLinkHint.tp1 : (live.tp1 || live.tp),
+        tp2: (deepLinkHint && deepLinkHint.tp2 > 0) ? deepLinkHint.tp2 : (live.tp2 || live.tp),
         atr15: live.atr15,
         adx14: live.adx14,
         tpWallWarning: live.tpWallWarning,
@@ -10876,7 +11643,7 @@
         latchedUntil: Math.max(live.latchedUntil || 0, Date.now() + GRIMES_LATCH_MS),
         topDownStory: live.topDownStory ? Object.assign({}, live.topDownStory) : {}
       };
-      // Ensure SL/TP match direction if user chose override
+
       const sign = bias === 'SHORT' ? -1 : 1;
       const dist = Math.max(Math.abs(snapshot.entry - snapshot.sl), snapshot.atr15 * 1.05);
       if ((bias === 'LONG' && snapshot.sl >= snapshot.entry) || (bias === 'SHORT' && snapshot.sl <= snapshot.entry)) {
@@ -10885,20 +11652,39 @@
         snapshot.tp2 = snapshot.entry + sign * dist * state.rrTarget;
       }
 
+      // Stale-Price Guard for Telegram deep-links (>0.5R slippage or already hit TP1/SL)
+      let staleWarn = '';
+      let defaultOrderType = 'MARKET';
+      if (deepLinkHint && deepLinkHint.entry > 0) {
+        const sigR = Math.max(Math.abs(deepLinkHint.entry - snapshot.sl), deepLinkHint.entry * 0.001);
+        const moveR = ((bias === 'SHORT' ? (deepLinkHint.entry - live.price) : (live.price - deepLinkHint.entry)) / sigR);
+        if (moveR >= 0.5) {
+          staleWarn = `⚠ Price moved +${moveR.toFixed(1)}R since TG signal — switched to 20 EMA Limit to avoid chasing.`;
+          defaultOrderType = 'LIMIT';
+        } else if (moveR <= -0.85) {
+          staleWarn = `⚠ Price pulled back near Stop Loss (${moveR.toFixed(1)}R) — verify chart before confirming.`;
+        }
+      }
+
       const isCounterTpl = snapshot.grimes && (snapshot.grimes.templateCode === 'FAILURE_TEST' || snapshot.grimes.templateCode === 'THE_ANTI');
       const clAdvice = getContinuousLearningAdvice(snapshot.grimes ? snapshot.grimes.templateCode : 'PULLBACK', snapshot.grimes ? snapshot.grimes.volRegime : 'NORMAL');
       const autoReduced = isCounterTpl || clAdvice.caution;
       const suggestedRisk = autoReduced ? 0.5 : (state.execRiskPct || state.riskPct || 1.0);
+      const tgCanPost = !state.demoMode && !!state.tgOnConfirm && isTelegramTransportConfigured();
+
       gvalState = {
         sym,
         snapshot,
-        orderType: 'MARKET',
+        orderType: defaultOrderType,
         exitMode: 'split',
         riskPct: suggestedRisk,
         autoReduced,
         clAdvice,
+        staleWarn,
+        postToTg: tgCanPost,
         timer: null
       };
+      isConfirmSubmitting = false;
       activeDetailSym = sym;
       renderGrimesConfirmSheet();
       openSheet('grimesConfirmSheet');
@@ -10909,6 +11695,7 @@
     function closeGrimesConfirmSheet() {
       clearInterval(gvalState.timer);
       gvalState.timer = null;
+      isConfirmSubmitting = false;
       closeSheet('grimesConfirmSheet');
     }
 
@@ -10944,9 +11731,23 @@
       renderGrimesConfirmSheet();
     }
 
-    function setGvalExitMode(mode) {
-      gvalState.exitMode = mode === 'full' ? 'full' : 'split';
+    function toggleGvalExitMode() {
+      gvalState.exitMode = gvalState.exitMode === 'full' ? 'split' : 'full';
       renderGrimesConfirmSheet();
+    }
+
+    function toggleGvalPostTg() {
+      if (state.demoMode || !isTelegramTransportConfigured()) {
+        showToast(state.demoMode ? 'Telegram broadcast muted in Demo Mode' : 'Configure Telegram Sync in Settings first', true);
+        return;
+      }
+      gvalState.postToTg = !gvalState.postToTg;
+      renderGrimesConfirmSheet();
+    }
+
+    function copyMirrorValue(label, valStr) {
+      try { navigator.clipboard.writeText(valStr); } catch (e) {}
+      showToast(`Copied ${label}: ${valStr}`, true);
     }
 
     function computeGvalPlan() {
@@ -10961,7 +11762,6 @@
       let entry = livePrice;
       if (gvalState.orderType === 'LIMIT') {
         const isLong = snap.bias === 'LONG';
-        // Pullback Limit toward 20 EMA if favorable, else 0.35 ATR pullback
         if (isLong && snap.ema20 < livePrice && snap.ema20 > snap.sl) entry = snap.ema20;
         else if (!isLong && snap.ema20 > livePrice && snap.ema20 < snap.sl) entry = snap.ema20;
         else entry = livePrice - (isLong ? 1 : -1) * Math.max(snap.atr15 * 0.35, livePrice * 0.0015);
@@ -10987,18 +11787,20 @@
       const isShort = snap.bias === 'SHORT';
       const val = validateGrimesSetup(snap);
       const plan = computeGvalPlan();
+      const mode = plan.isReal ? 'real' : 'demo';
+      const activeSlot = findActiveSlot(snap.sym, mode);
 
       document.getElementById('gvalLogo').innerHTML = renderCoinLogo(snap.sym, 'lg', snap.mkt);
       document.getElementById('gvalTitle').textContent = `${snap.displaySym} · ${snap.grade} ${snap.bias}`;
-      document.getElementById('gvalSub').innerHTML = `<span>${plan.isReal ? 'Real Portfolio' : 'Demo $10k'} · Avail $${plan.availCash.toFixed(0)}${gvalState.autoReduced ? ' · 0.5% Counter-Trend Size' : ''}</span>`;
+      document.getElementById('gvalSub').innerHTML = `<span>${plan.isReal ? 'Real Portfolio' : 'Demo $10k'} · Avail $${plan.availCash.toFixed(0)}${gvalState.autoReduced ? ' · 0.5% Size' : ''}</span>`;
 
       const hero = document.getElementById('gvalHeroBox');
       hero.className = 'gval-hero ' + (val.ok ? 'pass' : 'warn');
-      document.getElementById('gvalVerdict').textContent = val.ok
-        ? `✓ Grimes Setup Validated (Score ${snap.score})`
-        : `⚠ Pre-A+ / Review Needed (Score ${snap.score})`;
+      document.getElementById('gvalVerdict').textContent = activeSlot
+        ? `● Slot Occupied (${activeSlot.type === 'POS' ? 'Live Trade Active' : 'Limit Queued'})`
+        : (val.ok ? `✓ Grimes Setup Validated (Score ${snap.score})` : `⚠ Pre-A+ / Review Needed (Score ${snap.score})`);
       const st = snap.topDownStory || {};
-      document.getElementById('gvalTemplateLine').textContent = `${snap.grimes.template} · Lens ${st.biasTf || '4H'} → ${st.zoneTf || '1H'} → ${st.trigTf || '15M'}`;
+      document.getElementById('gvalTemplateLine').textContent = `${snap.grimes.template} · ${st.biasTf || '4H'} → ${st.zoneTf || '1H'} → ${st.trigTf || '15M'}`;
       document.getElementById('gvalChecklist').innerHTML = val.checks.map(c =>
         `<span class="aplus-chip ${c.ok ? 'pass' : 'fail'}">${c.ok ? '✓' : '✕'} ${c.lbl}</span>`
       ).join('');
@@ -11011,10 +11813,58 @@
       document.getElementById('gvalRisk20').classList.toggle('active', gvalState.riskPct === 2.0);
       document.getElementById('gvalTypeMarket').classList.toggle('active', gvalState.orderType === 'MARKET');
       document.getElementById('gvalTypeLimit').classList.toggle('active', gvalState.orderType === 'LIMIT');
-      const exS = document.getElementById('gvalExitSplit');
-      const exF = document.getElementById('gvalExitFull');
-      if (exS) exS.classList.toggle('active', gvalState.exitMode !== 'full');
-      if (exF) exF.classList.toggle('active', gvalState.exitMode === 'full');
+
+      const exitPill = document.getElementById('gvalExitPill');
+      if (exitPill) {
+        const isFull = gvalState.exitMode === 'full';
+        exitPill.classList.toggle('full', isFull);
+        exitPill.textContent = isFull ? 'Exit: Full 100% ⇄' : 'Exit: Split + Trail ⇄';
+      }
+
+      // Compact 4-Column Strips (Zero-Scroll Smartphone Fit)
+      document.getElementById('gvalLevelsGrid').innerHTML = `
+        <div class="gval-cell"><div class="gval-cell-k">${gvalState.orderType === 'LIMIT' ? 'Limit' : 'Entry'}</div><div class="gval-cell-v tabular">${cs}${fmtPrice(plan.entry)}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">Stop Loss</div><div class="gval-cell-v tabular txt-bear">${cs}${fmtPrice(plan.sl)}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">TP1 Pivot</div><div class="gval-cell-v tabular txt-bull">${cs}${fmtPrice(plan.tp1)}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">TP2 MMO</div><div class="gval-cell-v tabular txt-bull">${cs}${fmtPrice(plan.tp2)}</div></div>
+      `;
+
+      const qtyStr = snap.mkt === 'ph' ? String(Math.floor(plan.units)) : plan.units.toFixed(4);
+      document.getElementById('gvalSizingGrid').innerHTML = `
+        <div class="gval-cell"><div class="gval-cell-k">Margin (${plan.lev}x)</div><div class="gval-cell-v tabular">$${plan.marginUsd.toFixed(0)}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">Size</div><div class="gval-cell-v tabular txt-accent">${snap.mkt === 'ph' ? qtyStr + ' sh' : qtyStr}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">Max Risk</div><div class="gval-cell-v tabular txt-bear">$${plan.actualRiskUsd.toFixed(2)}</div></div>
+        <div class="gval-cell"><div class="gval-cell-k">Reward</div><div class="gval-cell-v tabular txt-bull">1:${plan.rr.toFixed(1)}</div></div>
+      `;
+
+      // Real-Mode 1-Tap Mirror Copy Pills + Preferred Exchange Jump
+      const mBar = document.getElementById('gvalMirrorBar');
+      if (mBar) {
+        if (plan.isReal) {
+          mBar.classList.add('show');
+          const link = getExchangeDeepLink(snap.sym, snap.mkt);
+          const jEl = document.getElementById('gvalExchangeJump');
+          if (jEl) { jEl.textContent = link.label; jEl.href = link.url; }
+          const pRow = document.getElementById('gvalMirrorPills');
+          if (pRow) {
+            const dec = plan.entry < 0.01 ? 6 : 4;
+            const eVal = Number(plan.entry.toFixed(dec));
+            const sVal = Number(plan.sl.toFixed(dec));
+            const t1Val = Number(plan.tp1.toFixed(dec));
+            const t2Val = Number(plan.tp2.toFixed(dec));
+            pRow.innerHTML = `
+              <button type="button" class="copy-mini-pill tabular" onclick="copyMirrorValue('Entry','${eVal}')">Entry ${eVal}</button>
+              <button type="button" class="copy-mini-pill tabular" onclick="copyMirrorValue('SL','${sVal}')">SL ${sVal}</button>
+              <button type="button" class="copy-mini-pill tabular" onclick="copyMirrorValue('TP1','${t1Val}')">TP1 ${t1Val}</button>
+              <button type="button" class="copy-mini-pill tabular" onclick="copyMirrorValue('TP2','${t2Val}')">TP2 ${t2Val}</button>
+              <button type="button" class="copy-mini-pill tabular" onclick="copyMirrorValue('Qty','${qtyStr}')">Qty ${qtyStr}</button>
+            `;
+          }
+        } else {
+          mBar.classList.remove('show');
+        }
+      }
+
       const clEl = document.getElementById('gvalLearningLine');
       if (clEl) {
         if (gvalState.clAdvice && gvalState.clAdvice.summary) {
@@ -11025,23 +11875,12 @@
         }
       }
 
-      document.getElementById('gvalLevelsGrid').innerHTML = `
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">${gvalState.orderType === 'LIMIT' ? 'Limit Entry' : 'Entry'}</div><div class="kpi-val tabular" style="font-size:13.5px">${cs}${fmtPrice(plan.entry)}</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">Stop Loss</div><div class="kpi-val tabular txt-bear" style="font-size:13.5px">${cs}${fmtPrice(plan.sl)}</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">TP1 (50%+BE)</div><div class="kpi-val tabular txt-bull" style="font-size:13.5px">${cs}${fmtPrice(plan.tp1)}</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">TP2 (AB=CD)</div><div class="kpi-val tabular txt-bull" style="font-size:13.5px">${cs}${fmtPrice(plan.tp2)}</div></div>
-      `;
-
-      document.getElementById('gvalSizingGrid').innerHTML = `
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">Margin</div><div class="kpi-val tabular" style="font-size:13.5px">$${plan.marginUsd.toFixed(0)}</div><div style="font-size:9.5px;color:var(--text-muted)">${plan.lev}x Lev</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">Size</div><div class="kpi-val tabular txt-accent" style="font-size:13.5px">${snap.mkt === 'ph' ? Math.floor(plan.units) + ' sh' : plan.units.toFixed(4)}</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">Max Risk</div><div class="kpi-val tabular txt-bear" style="font-size:13.5px">$${plan.actualRiskUsd.toFixed(2)}</div></div>
-        <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">Reward</div><div class="kpi-val tabular txt-bull" style="font-size:13.5px">1:${plan.rr.toFixed(1)}</div></div>
-      `;
-
       const warnEl = document.getElementById('gvalWarnBanner');
-      if (!val.ok && val.blockers.length) {
-        warnEl.textContent = `Validation heads-up: ${val.blockers.join(' · ')}. You can still confirm if price action looks clean.`;
+      if (gvalState.staleWarn) {
+        warnEl.textContent = gvalState.staleWarn;
+        warnEl.classList.add('show');
+      } else if (!val.ok && val.blockers.length) {
+        warnEl.textContent = `Validation heads-up: ${val.blockers.join(' · ')}.`;
         warnEl.classList.add('show');
       } else if (snap.tpWallWarning) {
         warnEl.textContent = snap.tpWallWarning;
@@ -11050,28 +11889,77 @@
         warnEl.classList.remove('show');
       }
 
+      // Footer TG Post Pill + Real Exchange Armed Badge
+      const tgPill = document.getElementById('gvalPostTgPill');
+      if (tgPill) {
+        if (state.demoMode) {
+          tgPill.className = 'tg-post-pill locked';
+          tgPill.textContent = 'Demo · TG Muted';
+        } else if (!isTelegramTransportConfigured()) {
+          tgPill.className = 'tg-post-pill';
+          tgPill.textContent = 'TG: Not Configured';
+        } else if (gvalState.postToTg) {
+          tgPill.className = 'tg-post-pill on';
+          tgPill.textContent = '✓ Post to Telegram';
+        } else {
+          tgPill.className = 'tg-post-pill';
+          tgPill.textContent = 'TG: Muted (Private)';
+        }
+      }
+
+      const exBadge = document.getElementById('gvalArmedExBadge');
+      const hasWh = plan.isReal && !state.demoMode && !!resolveExecutionWebhookUrl(snap.sym);
+      if (exBadge) {
+        exBadge.style.display = hasWh ? 'inline-flex' : 'none';
+        exBadge.textContent = `${(state.webhookFormat || 'OKX').toUpperCase()} ARMED`;
+      }
+
       const execBtn = document.getElementById('gvalConfirmExecBtn');
-      execBtn.className = 'btn gval-confirm-btn ' + (isShort ? 'btn-bear' : 'btn-bull');
-      const acctTxt = plan.isReal ? 'Real' : 'Demo';
-      const ordTxt = gvalState.orderType === 'LIMIT' ? 'Limit' : 'Market';
-      execBtn.textContent = `✓ Confirm ${acctTxt} ${ordTxt} ${snap.bias} · ${snap.sym}`;
+      execBtn.disabled = false;
+      if (activeSlot) {
+        execBtn.className = 'btn btn-accent gval-confirm-btn';
+        execBtn.textContent = activeSlot.type === 'POS'
+          ? `Already Working · Open ${snap.sym} Cockpit ↗`
+          : `Limit Already Queued · View in Apps ↗`;
+      } else {
+        execBtn.className = 'btn gval-confirm-btn ' + (isShort ? 'btn-bear' : 'btn-bull');
+        const acctTxt = plan.isReal ? 'Real' : 'Demo';
+        const ordTxt = gvalState.orderType === 'LIMIT' ? 'Limit' : 'Market';
+        execBtn.textContent = `✓ Confirm ${acctTxt} ${ordTxt} ${snap.bias} · ${snap.sym}`;
+      }
     }
 
-    function executeGrimesConfirmedTrade() {
+    async function executeGrimesConfirmedTrade() {
       const snap = gvalState.snapshot;
-      if (!snap) return;
+      if (!snap || isConfirmSubmitting) return;
       const plan = computeGvalPlan();
       const mode = plan.isReal ? 'real' : 'demo';
-      const feeUsd = mode === 'real' ? (plan.marginUsd * plan.lev) * ((state.feePct || 0.1) / 100) : 0;
 
-      if (plan.marginUsd + feeUsd > plan.availCash) {
-        showToast(`Insufficient ${mode === 'real' ? 'Real' : 'Demo'} cash ($${plan.availCash.toFixed(2)} avail)`);
+      // Hard Duplicate / Occupied Slot Guard
+      const activeSlot = findActiveSlot(snap.sym, mode);
+      if (activeSlot) {
+        closeGrimesConfirmSheet();
+        switchTab('apps');
+        if (activeSlot.type === 'POS') openPositionCockpit(activeSlot.item.id, mode);
+        showToast(`${snap.sym} slot is already occupied — no duplicate placed`, true);
         return;
       }
+
+      const feeUsd = mode === 'real' ? (plan.marginUsd * plan.lev) * ((state.feePct || 0.1) / 100) : 0;
+      if (plan.marginUsd + feeUsd > plan.availCash) {
+        showToast(`Insufficient ${mode === 'real' ? 'Real' : 'Demo'} cash ($${plan.availCash.toFixed(2)} avail)`, true);
+        return;
+      }
+
+      // Instant double-tap lock
+      isConfirmSubmitting = true;
+      const execBtn = document.getElementById('gvalConfirmExecBtn');
+      if (execBtn) { execBtn.disabled = true; execBtn.textContent = 'Confirming…'; }
 
       if (mode === 'real') state.realCash = Math.max(0, state.realCash - plan.marginUsd - feeUsd);
       else state.paperCash = Math.max(0, state.paperCash - plan.marginUsd);
 
+      const shouldFireWh = (mode === 'real' && !state.demoMode && !!resolveExecutionWebhookUrl(snap.sym));
       const ord = {
         id: 'ord_' + Date.now(),
         acct: mode,
@@ -11094,6 +11982,8 @@
         templateName: snap.grimes.template || 'Pullback',
         trigTf: state.lensTriggerTf || '15m',
         grade: snap.grade,
+        riskPct: gvalState.riskPct,
+        webhookFired: shouldFireWh,
         status: 'OPEN',
         createdAt: Date.now()
       };
@@ -11102,22 +11992,46 @@
         const cs = snap.curSign;
         const copyTxt = `REAL ${ord.orderType} ${ord.dir} ${snap.displaySym} | Entry ${cs}${fmtPrice(ord.entry)} | SL ${cs}${fmtPrice(ord.sl)} | TP1 ${cs}${fmtPrice(ord.tp1)} | TP2 ${cs}${fmtPrice(ord.tp2)} | Size ${snap.mkt === 'ph' ? Math.floor(plan.units) : plan.units.toFixed(4)}`;
         try { navigator.clipboard.writeText(copyTxt); } catch (e) {}
+        if (shouldFireWh) {
+          sendWebhookPayload(Object.assign({}, snap, {
+            entry: ord.entry, sl: ord.sl, tp1: ord.tp1, tp2: ord.tp2, tp: ord.tp2,
+            bias: ord.dir, orderType: ord.orderType, margin: ord.margin, units: plan.units,
+            splitTp: ord.splitTpEnabled, trailingStop: ord.trailingEnabled
+          }), { action: 'ENTER' });
+        }
       }
 
+      const wantTgBroadcast = !state.demoMode && !!gvalState.postToTg && isTelegramTransportConfigured();
       closeGrimesConfirmSheet();
       closeDetailSheet();
+      dismissAPlusBanner();
       switchTab('apps');
 
       if (ord.orderType === 'MARKET') {
         const pos = activatePositionFromOrder(ord, plan.livePrice);
+        pos.webhookFired = shouldFireWh;
+        pos.riskPct = gvalState.riskPct;
         saveState();
         renderPaperTab();
+        renderScannerCards(false);
+        renderInsightsTab();
+        updateWorkingNowStrip();
         openPositionCockpit(pos.id, mode);
+        if (wantTgBroadcast) {
+          broadcastConfirmedTradeToTelegram(pos, snap);
+        }
       } else {
         state.pendingOrders.unshift(ord);
+        playActionSound('confirm');
         saveState();
         renderPaperTab();
-        showToast(`Confirmed ${ord.orderType} ${ord.dir} queued @ ${snap.curSign}${fmtPrice(ord.entry)}`);
+        renderScannerCards(false);
+        renderInsightsTab();
+        updateWorkingNowStrip();
+        showToast(`Confirmed ${ord.orderType} ${ord.dir} queued @ ${snap.curSign}${fmtPrice(ord.entry)}`, true);
+        if (wantTgBroadcast) {
+          broadcastConfirmedTradeToTelegram(ord, snap);
+        }
       }
     }
 
@@ -11297,6 +12211,7 @@
     }
 
     function updateWidgetsTicksInPlace() {
+      updateWorkingNowStrip();
       const sorted = getSortedAssetsAll();
       const aplusList = sorted.filter(d => d.grade === 'A+');
       const activeObj = getPrimaryOpenTrade();
@@ -11856,9 +12771,12 @@
       const mktFilter = state.insightsMarket || 'all';
       const scoped = mktFilter === 'all' ? all : all.filter(d => d.mkt === mktFilter);
 
-      const aplusArr = scoped.filter(d => d.insightTier === 'APLUS');
-      const preArr = scoped.filter(d => d.insightTier === 'PRE_APLUS');
-      const blockedArr = scoped.filter(d => d.insightTier !== 'APLUS' && d.insightTier !== 'PRE_APLUS');
+      const modeNow = state.accountMode || 'demo';
+      const occupiedSyms = new Set(getAllOccupiedSlots(modeNow).map(s => s.sym));
+      const aplusArr = scoped.filter(d => d.insightTier === 'APLUS' && !occupiedSyms.has(d.sym));
+      const preArr = scoped.filter(d => d.insightTier === 'PRE_APLUS' && !occupiedSyms.has(d.sym));
+      const blockedArr = scoped.filter(d => d.insightTier !== 'APLUS' && d.insightTier !== 'PRE_APLUS' && !occupiedSyms.has(d.sym));
+      renderInsightsOccupiedBand(modeNow);
 
       // Update global 5th Dock Badge (across all markets so user never misses an A+)
       const totalAPlus = all.filter(d => d.insightTier === 'APLUS').length;
@@ -12338,9 +13256,31 @@
       document.getElementById('setExpiryHrs').value = String(state.expiryHrs);
       document.getElementById('setDemoSwitch').checked = state.demoMode;
       document.getElementById('setAudioSwitch').checked = state.audioEnabled;
-      document.getElementById('setWebhookFormat').value = state.webhookFormat;
-      document.getElementById('setWebhookUrl').value = state.webhookUrl;
-      document.getElementById('setOkxToken').value = state.okxToken;
+      const sp = document.getElementById('setSoundProfile');
+      if (sp) sp.value = state.soundProfile || (state.audioEnabled === false ? 'muted' : 'glass');
+      const tga = document.getElementById('setTgAutoAPlus');
+      if (tga) tga.checked = !!state.tgAutoAPlus;
+      const tgc = document.getElementById('setTgOnConfirm');
+      if (tgc) tgc.checked = !!state.tgOnConfirm;
+      const rUrl = document.getElementById('setRelayUrl');
+      if (rUrl) rUrl.value = state.relayUrl || '';
+      const rSec = document.getElementById('setRelaySecret');
+      if (rSec) rSec.value = state.relaySecret || '';
+      const tTok = document.getElementById('setTgBotToken');
+      if (tTok) tTok.value = state.tgBotToken || '';
+      const tCid = document.getElementById('setTgChatId');
+      if (tCid) tCid.value = state.tgChatId || '';
+      const pUrl = document.getElementById('setPublicAppUrl');
+      if (pUrl) pUrl.value = state.publicAppUrl || '';
+      const pEx = document.getElementById('setPrefExchange');
+      if (pEx) pEx.value = state.prefExchange || 'okx';
+      const okD = document.getElementById('setOkxDomain');
+      if (okD) okD.value = state.okxDomain || 'www.okx.com';
+      const sWh = document.getElementById('setSymbolWebhooks');
+      if (sWh) sWh.value = state.symbolWebhooks || '';
+      document.getElementById('setWebhookFormat').value = state.webhookFormat || 'okx';
+      document.getElementById('setWebhookUrl').value = state.webhookUrl || '';
+      document.getElementById('setOkxToken').value = state.okxToken || '';
       syncPaletteSwatchUI(state.theme || 'nordic');
       document.getElementById('setIdleMins').value = String(state.idleMins || 0);
       document.getElementById('setNewPin').value = '';
@@ -12375,7 +13315,29 @@
       state.atrMult = parseFloat(document.getElementById('setAtrMult').value) || 1.5;
       state.expiryHrs = parseInt(document.getElementById('setExpiryHrs').value, 10) || 12;
       state.demoMode = document.getElementById('setDemoSwitch').checked;
-      state.audioEnabled = document.getElementById('setAudioSwitch').checked;
+      const spEl = document.getElementById('setSoundProfile');
+      state.soundProfile = spEl ? spEl.value : 'glass';
+      state.audioEnabled = state.soundProfile !== 'muted';
+      const tgaEl = document.getElementById('setTgAutoAPlus');
+      state.tgAutoAPlus = tgaEl ? tgaEl.checked : false;
+      const tgcEl = document.getElementById('setTgOnConfirm');
+      state.tgOnConfirm = tgcEl ? tgcEl.checked : false;
+      const rUrlEl = document.getElementById('setRelayUrl');
+      state.relayUrl = rUrlEl ? rUrlEl.value.trim() : '';
+      const rSecEl = document.getElementById('setRelaySecret');
+      state.relaySecret = rSecEl ? rSecEl.value.trim() : '';
+      const tTokEl = document.getElementById('setTgBotToken');
+      state.tgBotToken = tTokEl ? tTokEl.value.trim() : '';
+      const tCidEl = document.getElementById('setTgChatId');
+      state.tgChatId = tCidEl ? tCidEl.value.trim() : '';
+      const pUrlEl = document.getElementById('setPublicAppUrl');
+      state.publicAppUrl = pUrlEl ? pUrlEl.value.trim().replace(/\/+$/, '') : '';
+      const pExEl = document.getElementById('setPrefExchange');
+      state.prefExchange = pExEl ? pExEl.value : 'okx';
+      const okDEl = document.getElementById('setOkxDomain');
+      state.okxDomain = okDEl ? okDEl.value : 'www.okx.com';
+      const sWhEl = document.getElementById('setSymbolWebhooks');
+      state.symbolWebhooks = sWhEl ? sWhEl.value.trim() : '';
       state.webhookFormat = document.getElementById('setWebhookFormat').value;
       state.webhookUrl = document.getElementById('setWebhookUrl').value.trim();
       state.okxToken = document.getElementById('setOkxToken').value.trim();
@@ -13178,6 +14140,437 @@
       });
     }
 
+    /* =========================================================================
+       v5.6.9 OCCUPIED-SLOT GUARD, WORKING NOW STRIP & DUAL TELEGRAM SYNC ENGINE
+       ========================================================================= */
+    function getAllOccupiedSlots(acctMode = null) {
+      const mode = acctMode || state.accountMode || 'demo';
+      const out = [];
+      const posList = getActivePositionsArray(mode) || [];
+      posList.forEach(p => {
+        if (p.status === 'OPEN') out.push({ type: 'POS', sym: p.sym, item: p, acct: mode });
+      });
+      (state.pendingOrders || []).forEach(o => {
+        if (o.status === 'OPEN' && o.acct === mode) out.push({ type: 'ORD', sym: o.sym, item: o, acct: mode });
+      });
+      return out;
+    }
+
+    function findActiveSlot(sym, acctMode = null) {
+      if (!sym) return null;
+      const S = sym.toUpperCase();
+      return getAllOccupiedSlots(acctMode).find(x => (x.sym || '').toUpperCase() === S) || null;
+    }
+
+    function openPrimaryWorkingCockpit() {
+      const mode = state.accountMode || 'demo';
+      const slots = getAllOccupiedSlots(mode);
+      if (!slots.length) return;
+      const firstPos = slots.find(s => s.type === 'POS');
+      if (firstPos) {
+        openPositionCockpit(firstPos.item.id, mode);
+      } else {
+        switchTab('apps');
+      }
+    }
+
+    function updateWorkingNowStrip() {
+      const mode = state.accountMode || 'demo';
+      const slots = getAllOccupiedSlots(mode);
+      ['workingNowScan', 'workingNowInsights'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!slots.length) {
+          el.classList.remove('show', 'loss');
+          return;
+        }
+        const firstPos = slots.find(s => s.type === 'POS');
+        const extra = slots.length > 1 ? ` +${slots.length - 1}` : '';
+        if (firstPos) {
+          const pos = firstPos.item;
+          const d = marketData[pos.sym];
+          const cur = d ? d.price : pos.entry;
+          const pnl = calcPositionPnlUsd(pos, cur);
+          const rUnit = Math.max(Math.abs(pos.entry - (pos.origSl || pos.sl)), pos.entry * 0.001);
+          const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
+          const isLoss = pnl < 0;
+          el.classList.add('show');
+          el.classList.toggle('loss', isLoss);
+          const tgTag = pos.tgStatus === 'sent'
+            ? '<span class="tg-receipt-pill sent">✓ TG</span>'
+            : (pos.tgStatus === 'failed' ? '<span class="tg-receipt-pill failed">TG !</span>' : '');
+          el.innerHTML = `
+            <div class="wn-left">
+              <span class="wn-dot"></span>
+              <div style="min-width:0">
+                <div class="wn-main tabular">Working · ${pos.sym} ${pos.dir} <span class="${isLoss ? 'txt-bear' : 'txt-bull'}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)} (${curR >= 0 ? '+' : ''}${curR.toFixed(1)}R)</span>${extra}</div>
+                <div class="wn-sub">${mode === 'real' ? 'Real Portfolio' : 'Demo $10k'} · Tap for Position Cockpit</div>
+              </div>
+            </div>
+            <div class="wn-right">
+              ${tgTag}
+              <span class="rr-tag" style="font-size:10px">Cockpit ↗</span>
+            </div>`;
+        } else {
+          const ord = slots[0].item;
+          const cs = getCurrencySign(ord.mkt);
+          el.classList.add('show');
+          el.classList.remove('loss');
+          el.innerHTML = `
+            <div class="wn-left">
+              <span class="wn-dot"></span>
+              <div style="min-width:0">
+                <div class="wn-main tabular">Queued · ${ord.sym} ${ord.dir} ${ord.orderType} @ ${cs}${fmtPrice(ord.entry)}${extra}</div>
+                <div class="wn-sub">Waiting for pullback trigger · Tap to view</div>
+              </div>
+            </div>
+            <div class="wn-right"><span class="rr-tag" style="font-size:10px">Apps ↗</span></div>`;
+        }
+      });
+    }
+
+    function renderInsightsOccupiedBand(mode) {
+      const band = document.getElementById('insOccupiedBand');
+      const cntEl = document.getElementById('insOccupiedCnt');
+      const listEl = document.getElementById('insOccupiedList');
+      if (!band || !listEl) return;
+      const slots = getAllOccupiedSlots(mode);
+      if (!slots.length) {
+        band.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+      band.style.display = 'block';
+      if (cntEl) cntEl.textContent = String(slots.length);
+      listEl.innerHTML = slots.map(sl => {
+        const it = sl.item;
+        const d = marketData[it.sym];
+        const cur = d ? d.price : it.entry;
+        const cs = getCurrencySign(it.mkt || inferMarketForSym(it.sym));
+        if (sl.type === 'POS') {
+          const pnl = calcPositionPnlUsd(it, cur);
+          const rUnit = Math.max(Math.abs(it.entry - (it.origSl || it.sl)), it.entry * 0.001);
+          const curR = (it.dir === 'LONG' ? (cur - it.entry) : (it.entry - cur)) / rUnit;
+          const pnlCls = pnl >= 0 ? 'txt-bull' : 'txt-bear';
+          const tgPill = it.tgStatus === 'sent'
+            ? `<span class="tg-receipt-pill sent">✓ TG Sent</span>`
+            : (it.tgStatus === 'failed'
+              ? `<button type="button" class="tg-receipt-pill failed" onclick="retryTelegramBroadcast('${it.id}','${mode}')">✕ Retry TG</button>`
+              : (it.tgStatus === 'sending' ? '<span class="tg-receipt-pill sending">TG Sending…</span>' : ''));
+          return `
+            <article class="ins-card" style="border-color:rgba(234,179,8,0.45)">
+              <div class="ins-card-head" style="margin-bottom:7px">
+                <div class="compact-id">
+                  ${renderCoinLogo(it.sym, '', it.mkt)}
+                  <div>
+                    <div class="compact-sym-line">
+                      <span class="compact-sym">${it.displaySym}</span>
+                      <span class="occupied-pill">IN TRADE · ${it.dir}</span>
+                      ${tgPill}
+                    </div>
+                    <div class="compact-sub tabular">Entry ${cs}${fmtPrice(it.entry)} · SL ${cs}${fmtPrice(it.sl)} · TP2 ${cs}${fmtPrice(it.tp2 || it.tp)}</div>
+                  </div>
+                </div>
+                <div class="compact-price-col tabular">
+                  <div class="compact-price ${pnlCls}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</div>
+                  <div class="compact-chg ${pnlCls}">${curR >= 0 ? '+' : ''}${curR.toFixed(2)}R</div>
+                </div>
+              </div>
+              <div class="ins-actions">
+                <button class="btn btn-accent" style="flex:1" onclick="openPositionCockpit('${it.id}','${mode}')">Open Position Cockpit ↗</button>
+                <button class="btn" onclick="openDetailModal('${it.sym}')">Chart</button>
+              </div>
+            </article>`;
+        }
+        return `
+          <article class="ins-card" style="border-color:rgba(245,158,11,0.42)">
+            <div class="ins-card-head" style="margin-bottom:7px">
+              <div class="compact-id">
+                ${renderCoinLogo(it.sym, '', it.mkt)}
+                <div>
+                  <div class="compact-sym-line">
+                    <span class="compact-sym">${it.displaySym}</span>
+                    <span class="occupied-pill">${it.orderType} QUEUED · ${it.dir}</span>
+                  </div>
+                  <div class="compact-sub tabular">Trigger ${cs}${fmtPrice(it.entry)} (Now ${cs}${fmtPrice(cur)})</div>
+                </div>
+              </div>
+            </div>
+            <div class="ins-actions">
+              <button class="btn" style="flex:1" onclick="switchTab('apps')">Manage Queued Order ↗</button>
+              <button class="btn" onclick="cancelPendingOrder('${it.id}')">Cancel</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // --- Dual Telegram Sync Engine (1200x675 PNG, Delivery Receipts & Threaded Replies) ---
+    function isTelegramTransportConfigured() {
+      const hasRelay = !!(state.relayUrl && state.relayUrl.trim().startsWith('http'));
+      const hasDirect = !!(state.tgBotToken && state.tgBotToken.trim() && state.tgChatId && state.tgChatId.trim());
+      return hasRelay || hasDirect;
+    }
+
+    function buildTelegramDeepLink(sym, dir, entry, sl, tp1, tp2) {
+      const base = (state.publicAppUrl || (location.origin + location.pathname)).replace(/\/+$/, '');
+      const dec = entry < 0.01 ? 6 : 4;
+      const qs = new URLSearchParams({
+        sym: String(sym).toUpperCase(),
+        tab: 'insights',
+        confirm: '1',
+        dir: dir || 'LONG',
+        entry: String(Number((entry || 0).toFixed(dec))),
+        sl: String(Number((sl || 0).toFixed(dec))),
+        tp1: String(Number((tp1 || 0).toFixed(dec))),
+        tp2: String(Number((tp2 || 0).toFixed(dec))),
+        ts: String(Date.now())
+      });
+      return `${base}?${qs.toString()}`;
+    }
+
+    function getFreshnessStamp() {
+      const now = new Date();
+      try {
+        const pht = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false });
+        return `${pht} PHT`;
+      } catch (e) {
+        return now.toISOString().slice(11, 16) + ' UTC';
+      }
+    }
+
+    async function canvasToPngBlob(canvas) {
+      return new Promise(resolve => {
+        try { canvas.toBlob(b => resolve(b), 'image/png'); } catch (e) { resolve(null); }
+      });
+    }
+
+    async function sendTelegramPacket({ caption, text, pngBlob, replyMarkup, replyToMessageId, silent = false }) {
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      const botToken = (state.tgBotToken || '').trim();
+      const chatId = (state.tgChatId || '').trim();
+
+      try {
+        if (relayBase) {
+          const headers = {};
+          if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+          let res;
+          if (pngBlob) {
+            const form = new FormData();
+            if (chatId) form.append('chat_id', chatId);
+            form.append('photo', pngBlob, 'mtf-hub-card.png');
+            form.append('caption', caption || text || '');
+            form.append('parse_mode', 'HTML');
+            form.append('disable_notification', silent ? 'true' : 'false');
+            if (replyToMessageId) form.append('reply_to_message_id', String(replyToMessageId));
+            if (replyMarkup) form.append('reply_markup', JSON.stringify(replyMarkup));
+            res = await fetch(`${relayBase}/telegram`, { method: 'POST', headers, body: form });
+          } else {
+            headers['Content-Type'] = 'application/json';
+            res = await fetch(`${relayBase}/telegram`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                chat_id: chatId || undefined,
+                text: text || caption || '',
+                parse_mode: 'HTML',
+                disable_web_page_preview: true,
+                disable_notification: !!silent,
+                reply_to_message_id: replyToMessageId || undefined,
+                reply_markup: replyMarkup || undefined
+              })
+            });
+          }
+          const json = await res.json().catch(() => ({}));
+          if (res.ok && json && json.ok !== false) {
+            const mid = (json.result && json.result.message_id) || json.message_id || null;
+            return { ok: true, messageId: mid };
+          }
+          return { ok: false, error: (json && json.description) || `HTTP ${res.status}` };
+        }
+
+        if (!botToken || !chatId) return { ok: false, error: 'Missing Telegram credentials' };
+
+        if (pngBlob) {
+          const form = new FormData();
+          form.append('chat_id', chatId);
+          form.append('photo', pngBlob, 'mtf-hub-card.png');
+          form.append('caption', caption || text || '');
+          form.append('parse_mode', 'HTML');
+          form.append('disable_notification', silent ? 'true' : 'false');
+          if (replyToMessageId) form.append('reply_to_message_id', String(replyToMessageId));
+          if (replyMarkup) form.append('reply_markup', JSON.stringify(replyMarkup));
+          const res = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, { method: 'POST', body: form });
+          const json = await res.json().catch(() => ({}));
+          if (res.ok && json.ok) return { ok: true, messageId: json.result && json.result.message_id };
+        }
+
+        const res2 = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text || caption || '',
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+            disable_notification: !!silent,
+            ...(replyToMessageId ? { reply_to_message_id: replyToMessageId } : {}),
+            ...(replyMarkup ? { reply_markup: replyMarkup } : {})
+          })
+        });
+        const json2 = await res2.json().catch(() => ({}));
+        if (res2.ok && json2.ok) return { ok: true, messageId: json2.result && json2.result.message_id };
+        return { ok: false, error: (json2 && json2.description) || `HTTP ${res2.status}` };
+      } catch (e) {
+        return { ok: false, error: e.message || 'Network error' };
+      }
+    }
+
+    async function broadcastAutoAPlusToTelegram(d) {
+      if (!d || state.demoMode) return;
+      const now = Date.now();
+      if (tgAutoCooldownMap[d.sym] && (now - tgAutoCooldownMap[d.sym]) < 15 * 60e3) return;
+      tgAutoCooldownMap[d.sym] = now;
+
+      const cs = d.curSign || getCurrencySign(d.mkt);
+      const emoji = d.bias === 'SHORT' ? '🔴' : '🟢';
+      const deepLink = buildTelegramDeepLink(d.sym, d.bias, d.entry, d.sl, d.tp1 || d.tp, d.tp2 || d.tp);
+      const caption = [
+        `⚡ <b>A+ WATCH ${d.bias} · ${d.displaySym}</b>`,
+        `<b>${d.grimes ? d.grimes.template : 'Grimes Setup'}</b> · ${(state.lensTriggerTf || '15m').toUpperCase()} · ${getFreshnessStamp()}`,
+        `Entry <code>${cs}${fmtPrice(d.entry)}</code> | SL <code>${cs}${fmtPrice(d.sl)}</code>`,
+        `TP1 <code>${cs}${fmtPrice(d.tp1 || d.tp)}</code> | TP2 <code>${cs}${fmtPrice(d.tp2 || d.tp)}</code>`,
+        `<i>${emoji} Live in-app A+ trigger · Tap below to validate &amp; confirm</i>`
+      ].join('\n');
+
+      const canvas = buildSetupCardCanvas(d);
+      const pngBlob = canvas ? await canvasToPngBlob(canvas) : null;
+      const res = await sendTelegramPacket({
+        caption,
+        pngBlob,
+        replyMarkup: { inline_keyboard: [[{ text: `⚡ Confirm ${d.sym} in MTF Hub`, url: deepLink }]] },
+        silent: false
+      });
+      if (res.ok && res.messageId) {
+        tgThreadMap[d.sym] = { msgId: res.messageId, ts: Date.now(), dir: d.bias };
+      }
+    }
+
+    async function broadcastConfirmedTradeToTelegram(posOrOrd, snap) {
+      if (!posOrOrd || state.demoMode) return;
+      posOrOrd.tgStatus = 'sending';
+      saveState();
+      updateWorkingNowStrip();
+      if (activeCockpitPosId === posOrOrd.id) renderPositionCockpit();
+
+      const cs = getCurrencySign(posOrOrd.mkt);
+      const emoji = posOrOrd.dir === 'SHORT' ? '🔴' : '🟢';
+      const ordKind = (posOrOrd.orderType || 'MARKET').toUpperCase();
+      const riskTxt = posOrOrd.riskPct ? `${posOrOrd.riskPct}% Risk` : `${state.riskPct || 1}% Risk`;
+      const existingThread = tgThreadMap[posOrOrd.sym];
+      const threadFresh = existingThread && existingThread.dir === posOrOrd.dir && (Date.now() - existingThread.ts) < 20 * 60e3;
+      const deepLink = buildTelegramDeepLink(posOrOrd.sym, posOrOrd.dir, posOrOrd.entry, posOrOrd.sl, posOrOrd.tp1 || posOrOrd.tp, posOrOrd.tp2 || posOrOrd.tp);
+
+      let res;
+      if (threadFresh) {
+        // Zero duplicate spam: reply cleanly to the existing A+ card thread!
+        const replyTxt = [
+          `${emoji} <b>CONFIRMED EXECUTED · ${posOrOrd.displaySym} ${posOrOrd.dir}</b>`,
+          `${ordKind} @ <code>${cs}${fmtPrice(posOrOrd.entry)}</code> · ${riskTxt} · ${getFreshnessStamp()}`,
+          `SL <code>${cs}${fmtPrice(posOrOrd.sl)}</code> | TP1 <code>${cs}${fmtPrice(posOrOrd.tp1 || posOrOrd.tp)}</code> | TP2 <code>${cs}${fmtPrice(posOrOrd.tp2 || posOrOrd.tp)}</code>`
+        ].join('\n');
+        res = await sendTelegramPacket({
+          text: replyTxt,
+          replyToMessageId: existingThread.msgId,
+          replyMarkup: { inline_keyboard: [[{ text: `⚡ Mirror ${posOrOrd.sym} in MTF Hub`, url: deepLink }]] },
+          silent: false
+        });
+        if (res.ok) posOrOrd.tgMsgId = existingThread.msgId;
+      } else {
+        const caption = [
+          `${emoji} <b>CONFIRMED ${posOrOrd.dir} · ${posOrOrd.displaySym}</b>`,
+          `<b>${posOrOrd.templateName || 'Grimes A+'}</b> · ${ordKind} · ${riskTxt} · ${getFreshnessStamp()}`,
+          `Entry <code>${cs}${fmtPrice(posOrOrd.entry)}</code> | SL <code>${cs}${fmtPrice(posOrOrd.sl)}</code>`,
+          `TP1 <code>${cs}${fmtPrice(posOrOrd.tp1 || posOrOrd.tp)}</code> | TP2 <code>${cs}${fmtPrice(posOrOrd.tp2 || posOrOrd.tp)}</code>`
+        ].join('\n');
+        const liveD = marketData[posOrOrd.sym] || snap;
+        const canvas = liveD ? buildSetupCardCanvas(liveD) : null;
+        const pngBlob = canvas ? await canvasToPngBlob(canvas) : null;
+        res = await sendTelegramPacket({
+          caption,
+          pngBlob,
+          replyMarkup: { inline_keyboard: [[{ text: `⚡ Confirm ${posOrOrd.sym} in MTF Hub`, url: deepLink }]] },
+          silent: false
+        });
+        if (res.ok && res.messageId) {
+          posOrOrd.tgMsgId = res.messageId;
+          tgThreadMap[posOrOrd.sym] = { msgId: res.messageId, ts: Date.now(), dir: posOrOrd.dir };
+        }
+      }
+
+      posOrOrd.tgStatus = res.ok ? 'sent' : 'failed';
+      posOrOrd.tgSentAt = res.ok ? Date.now() : null;
+      saveState();
+      updateWorkingNowStrip();
+      renderInsightsTab();
+      if (activeCockpitPosId === posOrOrd.id) renderPositionCockpit();
+      showToast(res.ok ? `✓ TG Signal Delivered (${posOrOrd.sym})` : `✕ TG Send Failed (${res.error || 'Retry in Cockpit'})`, true);
+    }
+
+    async function retryTelegramBroadcast(posId, acctMode) {
+      const list = getActivePositionsArray(acctMode || state.accountMode);
+      const pos = list.find(x => x.id === posId);
+      if (!pos) return;
+      await broadcastConfirmedTradeToTelegram(pos, marketData[pos.sym]);
+    }
+
+    async function sendTelegramLifecycleReply(pos, htmlText) {
+      if (!pos || !pos.tgMsgId || !isTelegramTransportConfigured()) return;
+      await sendTelegramPacket({
+        text: htmlText,
+        replyToMessageId: pos.tgMsgId,
+        silent: true
+      });
+    }
+
+    async function sendTestTelegramSync() {
+      // Pull unsaved form inputs so user can test immediately before closing Settings
+      state.relayUrl = (document.getElementById('setRelayUrl').value || '').trim();
+      state.relaySecret = (document.getElementById('setRelaySecret').value || '').trim();
+      state.tgBotToken = (document.getElementById('setTgBotToken').value || '').trim();
+      state.tgChatId = (document.getElementById('setTgChatId').value || '').trim();
+      if (!isTelegramTransportConfigured()) {
+        showToast('Enter a Cloudflare Relay URL or Bot Token + Chat ID first', true);
+        return;
+      }
+      showToast('Sending Telegram test ping…', true);
+      const res = await sendTelegramPacket({
+        text: `🧪 <b>MTF HUB v5.6.9 · LIVE SYNC READY</b>\nDelivery receipt verified · ${getFreshnessStamp()}\n<i>Dual Telegram Sync &amp; threaded trade updates are armed.</i>`,
+        silent: false
+      });
+      if (res.ok) {
+        playActionSound('confirm');
+        showToast(`✓ Telegram Verified (Msg #${res.messageId || 'OK'})`, true);
+      } else {
+        showToast(`✕ TG Test Failed: ${res.error || 'Check Token/Relay'}`, true);
+      }
+    }
+
+    // Swipe-Up Gesture to Dismiss A+ Drop Banner Cleanly
+    (function setupBannerSwipeDismiss() {
+      const el = document.getElementById('aplusDropBanner');
+      if (!el) return;
+      let sy = 0;
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) sy = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (!sy || !e.changedTouches || !e.changedTouches.length) return;
+        const dy = e.changedTouches[0].clientY - sy;
+        sy = 0;
+        if (dy < -24) dismissAPlusBanner();
+      }, { passive: true });
+    })();
+
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     (async function initApp() {
       loadState();
@@ -13223,10 +14616,20 @@
       if (state.wakeLockEnabled) acquireWakeLock(true);
       restartTimers();
 
-      // Telegram 24/7 Sentinel Deep-Link Router (?sym=BTC&tab=insights&confirm=1)
+      updateWorkingNowStrip();
+
+      // Telegram 24/7 Sentinel & Live Sync Deep-Link Router (Duplicate-Safe + Stale-Price Check)
       if (targetSym && marketData[targetSym]) {
         if (params.get('confirm') === '1') {
-          openGrimesConfirmSheet(targetSym);
+          const hint = {
+            dir: (params.get('dir') || '').toUpperCase() || null,
+            entry: parseFloat(params.get('entry') || '0') || 0,
+            sl: parseFloat(params.get('sl') || '0') || 0,
+            tp1: parseFloat(params.get('tp1') || '0') || 0,
+            tp2: parseFloat(params.get('tp2') || '0') || 0,
+            ts: parseInt(params.get('ts') || '0', 10) || 0
+          };
+          openGrimesConfirmSheet(targetSym, hint.dir, hint);
         } else {
           openDetailModal(targetSym);
         }

@@ -1,7 +1,7 @@
 {
-  "name": "MTF Hub v5.6.8 \u2014 Verified Grimes A+, Live RVOL & Continuous Audit",
+  "name": "MTF Hub v5.6.9 \u2014 Occupied Slots, Dual Telegram Sync & Multi-Exchange Mirror",
   "short_name": "MTF Hub",
-  "version": "5.6.8",
+  "version": "5.6.9",
   "description": "MTF Hub v5.6 \u2014 Adam Grimes Market Structure Playbook, Linked Glass Lens (3x-5x MTF), Unified Execution Engine, and 24/7 Sentinel.",
   "start_url": "./index.html",
   "scope": "./",
