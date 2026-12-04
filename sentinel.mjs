@@ -1,24 +1,27 @@
-// MTF Hub v5.6.3 — 24/7 Headless Adam Grimes Multi-Lens Sentinel (Node 20+, Zero Dependencies)
+// MTF Hub v5.6.7 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
   .split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
 
 // LENS_MODE: 'intraday' (4H->1H->15m) | 'scalp' (1H->15m->5m) | 'swing' (1D->4H->1H) | 'multi' (Intraday + Swing)
-const LENS_MODE = (process.env.LENS_MODE || 'intraday').trim().toLowerCase();
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const CHAT_ID   = process.env.TELEGRAM_CHAT_ID || '';
-const APP_URL   = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
+const LENS_MODE   = (process.env.LENS_MODE || 'multi').trim().toLowerCase();
+const BOT_TOKEN   = process.env.TELEGRAM_BOT_TOKEN || '';
+const CHAT_ID     = process.env.TELEGRAM_CHAT_ID || '';
+const APP_URL     = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
 const COOLDOWN_MS = Number(process.env.ALERT_COOLDOWN_MIN || 45) * 60_000;
-const STATE_FILE = '.sentinel-state.json';
+const TEST_ALERT  = String(process.env.TEST_ALERT || '').toLowerCase() === 'true';
+const SEND_IMAGES = String(process.env.TELEGRAM_IMAGE_CARDS || 'true').toLowerCase() !== 'false';
+const STATE_FILE  = '.sentinel-state.json';
+const LEDGER_FILE = 'sentinel-ledger.json';
 
 const LENS_CONFIG = {
-  scalp:    { label: 'SCALP (1H → 15m → 5m)',    biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
-  intraday: { label: 'INTRADAY (4H → 1H → 15m)', biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
-  swing:    { label: 'SWING (1D → 4H → 1H)',     biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 }
+  scalp:    { label: 'SCALP (1H → 15m → 5m)',    shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
+  intraday: { label: 'INTRADAY (4H → 1H → 15m)', shortLens: '4H → 1H → 15M',  biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
+  swing:    { label: 'SWING (1D → 4H → 1H)',     shortLens: '1D → 4H → 1H',   biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 }
 };
 
-// --- Math Helpers (Synced with MTF Hub v5.6.3 Grimes Engine) ---
+// --- Math Helpers (Synced with MTF Hub v5.6 Grimes Engine) ---
 const sma = (arr, n) => arr.map((_, i) => {
   if (i < n - 1) return null;
   let sum = 0;
@@ -91,7 +94,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.3' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.6' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -115,10 +118,25 @@ function tfTrend(candles) {
   return diff > 0.03 ? 'BULL' : (diff < -0.03 ? 'BEAR' : 'NEUTRAL');
 }
 
-// --- Grimes A+ Evaluation Engine (Synced with v5.6.3 Fixes) ---
-function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
+function compute24hChange(tfMap, fallbackCandles) {
+  const h1 = tfMap['1h'];
+  if (h1 && h1.length >= 2) {
+    const ref = h1[Math.max(0, h1.length - 25)];
+    const last = h1.at(-1);
+    if (ref && ref.o > 0) return ((last.c - ref.o) / ref.o) * 100;
+  }
+  if (fallbackCandles && fallbackCandles.length >= 2) {
+    const f = fallbackCandles[0], l = fallbackCandles.at(-1);
+    if (f.o > 0) return ((l.c - f.o) / f.o) * 100;
+  }
+  return 0;
+}
+
+// --- Grimes A+ Evaluation Engine (Synced with v5.6 Fixes) ---
+function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
+  const trigDir = tfTrend(cTrig);
 
   const slice = cTrig.slice(0, -1); // Last closed bar to avoid mid-bar repaint flicker
   const closes = slice.map(c => c.c);
@@ -142,6 +160,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
   let dir = null;
   if (biasDir === 'BULL' && zoneDir === 'BULL') dir = 'LONG';
   else if (biasDir === 'BEAR' && zoneDir === 'BEAR') dir = 'SHORT';
+  else if (forceTest) dir = (biasDir === 'BEAR' || trigDir === 'BEAR') ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
   // Hard Vetoes (Divergence Veto ONLY when pressing outer Keltner extreme — never during healthy pullbacks)
@@ -152,7 +171,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
   const divergenceVeto = (dir === 'LONG' && kcPct > 82 && last.h >= recentHigh && fNow < fMax * 0.85) ||
                          (dir === 'SHORT' && kcPct < 18 && last.l <= recentLow && fNow > fMin * 0.85);
 
-  if (chopVeto || freeBarVeto || divergenceVeto) return null;
+  if (!forceTest && (chopVeto || freeBarVeto || divergenceVeto)) return null;
 
   const barRange = Math.max(last.h - last.l, 1e-8);
   const clv = (last.c - last.l) / barRange;
@@ -160,6 +179,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
   const insidePrev = prev.h <= slice.at(-3).h && prev.l >= slice.at(-3).l;
 
   let template = null;
+  let templateShort = 'PULLBACK';
   const fastHookBull = fNow > fPrev && fPrev <= sNow && fNow > sNow;
   const fastHookBear = fNow < fPrev && fPrev >= sNow && fNow < sNow;
 
@@ -169,25 +189,40 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
   if (dir === 'LONG') {
     if (distToEma <= 1.5 && clv >= 0.56 && touchedEmaLong && last.c > last.o) {
       template = 'PULLBACK CONTINUATION';
+      templateShort = 'PULLBACK';
     } else if (fastHookBull && clv >= 0.55) {
       template = 'THE ANTI (TREND SHIFT)';
+      templateShort = 'THE ANTI';
     } else if (last.l < recentLow && last.c > recentLow && clv >= 0.58) {
       template = 'FAILURE TEST (SPRING 2B)';
+      templateShort = 'SPRING 2B';
     } else if (insidePrev && last.c > prev.h && clv >= 0.58) {
       template = 'COILED BASE BREAKOUT';
+      templateShort = 'COILED BASE';
     }
   } else {
     if (distToEma <= 1.5 && clv <= 0.44 && touchedEmaShort && last.c < last.o) {
       template = 'PULLBACK CONTINUATION';
+      templateShort = 'PULLBACK';
     } else if (fastHookBear && clv <= 0.45) {
       template = 'THE ANTI (TREND SHIFT)';
+      templateShort = 'THE ANTI';
     } else if (last.h > recentHigh && last.c < recentHigh && clv <= 0.42) {
       template = 'FAILURE TEST (UPTHRUST 2B)';
+      templateShort = 'UPTHRUST 2B';
     } else if (insidePrev && last.c < prev.l && clv <= 0.42) {
       template = 'COILED BASE BREAKOUT';
+      templateShort = 'COILED BASE';
     }
   }
-  if (!template) return null;
+  if (!template) {
+    if (forceTest) {
+      template = 'TEST PREVIEW CARD';
+      templateShort = 'TEST CARD';
+    } else {
+      return null;
+    }
+  }
 
   const swingLow = Math.min(...slice.slice(-8).map(c => c.l));
   const swingHigh = Math.max(...slice.slice(-8).map(c => c.h));
@@ -201,51 +236,574 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg) {
   const tp1 = pivotDist >= slDist * 1.1 ? pivotTarget : (price + sign * slDist * 1.35);
   const swingSpan = Math.max(recentHigh - recentLow, slDist * 2.0);
   const tp2 = price + sign * Math.max(swingSpan, slDist * 2.1);
+  const rr = Math.abs(tp2 - price) / Math.max(Math.abs(price - sl), 1e-8);
+  const chg24h = compute24hChange(tfMap, cTrig);
 
-  return { sym, dir, template, lensLabel: cfg.label, price, sl, tp1, tp2, adx14, clv };
+  return {
+    sym,
+    dir,
+    template,
+    templateShort,
+    lensLabel: cfg.label,
+    shortLens: cfg.shortLens,
+    biasTf: cfg.biasTf,
+    zoneTf: cfg.zoneTf,
+    trigTf: cfg.trigTf,
+    tfDirs: [
+      { tf: cfg.biasTf.toUpperCase(), dir: biasDir },
+      { tf: cfg.zoneTf.toUpperCase(), dir: zoneDir },
+      { tf: cfg.trigTf.toUpperCase(), dir: trigDir }
+    ],
+    candles: cTrig,
+    price,
+    chg24h,
+    sl,
+    tp1,
+    tp2,
+    rr,
+    adx14,
+    clv,
+    volRegime: (() => {
+      const a5 = atr(slice, 5).at(-1) || atr14;
+      const a20 = Math.max(atr(slice, 20).at(-1) || atr14, 1e-8);
+      const r = a5 / a20;
+      return r <= 0.74 ? 'SQUEEZE' : (r >= 1.48 ? 'SHOCK' : 'NORMAL');
+    })(),
+    templateCode: templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B'
+      ? 'FAILURE_TEST'
+      : (templateShort === 'THE ANTI' ? 'THE_ANTI' : (templateShort === 'COILED BASE' ? 'COILED_BASE' : 'PULLBACK')),
+    isTest: forceTest
+  };
 }
 
-const fmt = (n) => n >= 100 ? n.toFixed(2) : (n >= 1 ? n.toFixed(4) : n.toFixed(6));
+const fmt = (n) => {
+  if (n === undefined || n === null || Number.isNaN(n)) return '0.00';
+  const a = Math.abs(n);
+  if (a >= 1000) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (a >= 1) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  if (a >= 0.01) return n.toFixed(4);
+  return n.toFixed(6);
+};
+
+const escXml = (s) => String(s ?? '')
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;');
+
+// --- Uniform 1200x675 Liquid Glass SVG Card Builder (Mirrors In-App Share PNG) ---
+function buildLiquidGlassCardSvg(sig) {
+  const W = 1200, H = 675;
+  const isBear = sig.dir === 'SHORT';
+  const pal = {
+    bgTop: '#0E141F',
+    bgBot: '#090D14',
+    panel: 'rgba(21, 27, 39, 0.84)',
+    pill: 'rgba(26, 34, 48, 0.88)',
+    border: 'rgba(255, 255, 255, 0.14)',
+    hairline: 'rgba(255, 255, 255, 0.08)',
+    text: '#F8FAFC',
+    sub: '#94A3B8',
+    muted: '#64748B',
+    bull: '#10B981',
+    bullSoft: '#34D399',
+    bear: '#F43F5E',
+    accent: '#38BDF8',
+    amber: '#F59E0B'
+  };
+  const dirCol = isBear ? pal.bear : pal.bull;
+  const dirFill = isBear ? 'rgba(244, 63, 94, 0.17)' : 'rgba(16, 185, 129, 0.17)';
+  const dirBorder = isBear ? 'rgba(244, 63, 94, 0.50)' : 'rgba(16, 185, 129, 0.50)';
+  const glowCol = isBear ? '#F43F5E' : '#10B981';
+
+  const statusText = sig.isTest ? 'SENTINEL · TEST CARD' : 'SENTINEL · LIVE A+';
+  const statusDot = sig.isTest ? pal.amber : pal.bull;
+  const statusW = sig.isTest ? 256 : 238;
+  const statusX = W - 56 - statusW;
+
+  const pairText = `${sig.sym}/USDT`;
+  const estPairW = pairText.length * 32;
+  const gradeText = `${sig.isTest ? 'TEST' : 'A+'} · ${sig.dir}`;
+  const gradeW = gradeText.length * 13 + 42;
+  const gradeX = Math.min(58 + estPairW + 18, 560);
+
+  const chgSign = sig.chg24h >= 0 ? '+' : '';
+  const chgCol = sig.chg24h >= 0 ? pal.bull : pal.bear;
+  const chgTxt = `${chgSign}${sig.chg24h.toFixed(2)}% (24h)`;
+
+  // Chart panel geometry (mirrors in-app 1200x675 share card)
+  const panelY = 248, panelH = 310;
+  const leftX = 56, leftW = 694;
+  const rightX = 772, rightW = W - 56 - rightX; // 372
+
+  const fullCandles = sig.candles || [];
+  const fullCloses = fullCandles.map(c => c.c);
+  const fullEma20 = fullCloses.length ? ema(fullCloses, 20) : [];
+  const fullAtr14 = fullCandles.length ? atr(fullCandles, 14) : [];
+
+  const viewCount = Math.min(36, fullCandles.length);
+  const startIdx = Math.max(0, fullCandles.length - viewCount);
+  const candles = fullCandles.slice(startIdx);
+  const kMid = fullEma20.slice(startIdx);
+  const kUp = kMid.map((m, i) => m + 2.25 * (fullAtr14[startIdx + i] || 0));
+  const kLo = kMid.map((m, i) => m - 2.25 * (fullAtr14[startIdx + i] || 0));
+
+  let minP = Math.min(
+    ...(candles.length ? candles.map(c => c.l) : [sig.price]),
+    ...(kLo.length ? kLo : [sig.price]),
+    sig.sl, sig.tp1, sig.tp2, sig.price
+  );
+  let maxP = Math.max(
+    ...(candles.length ? candles.map(c => c.h) : [sig.price]),
+    ...(kUp.length ? kUp : [sig.price]),
+    sig.sl, sig.tp1, sig.tp2, sig.price
+  );
+  const padP = (maxP - minP) * 0.10 || sig.price * 0.01 || 1;
+  minP -= padP;
+  maxP += padP;
+
+  const cX0 = leftX + 22;
+  const cW = leftW - 114;
+  const cY0 = panelY + 24;
+  const cH = panelH - 48;
+  const yOf = (p) => +(cY0 + cH * (1 - (p - minP) / Math.max(maxP - minP, 1e-9))).toFixed(1);
+
+  // Horizontal subtle grid lines
+  let gridSvg = '';
+  for (let i = 0; i <= 3; i++) {
+    const gy = +(cY0 + (cH / 3) * i).toFixed(1);
+    gridSvg += `<line x1="${cX0}" y1="${gy}" x2="${cX0 + cW}" y2="${gy}" stroke="${pal.hairline}" stroke-width="1"/>`;
+  }
+
+  // Keltner Channel ribbon + curves + 20 EMA centerline
+  let keltSvg = '';
+  let candlesSvg = '';
+  if (candles.length) {
+    const stepX = cW / candles.length;
+    const bodyW = Math.max(5.5, stepX * 0.56);
+    const xOf = (i) => +(cX0 + i * stepX + stepX / 2).toFixed(1);
+
+    const upPts = kUp.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
+    const midPts = kMid.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
+    const loPtsRev = kLo.map((v, i) => `${xOf(i)},${yOf(v)}`).reverse().join(' ');
+    const loPts = kLo.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
+
+    keltSvg = `
+      <polygon points="${upPts} ${loPtsRev}" fill="rgba(56, 189, 248, 0.07)"/>
+      <polyline points="${upPts}" fill="none" stroke="rgba(56, 189, 248, 0.50)" stroke-width="1.5"/>
+      <polyline points="${loPts}" fill="none" stroke="rgba(56, 189, 248, 0.50)" stroke-width="1.5"/>
+      <polyline points="${midPts}" fill="none" stroke="${pal.amber}" stroke-width="2" stroke-dasharray="5 4"/>
+    `;
+
+    candlesSvg = candles.map((cd, i) => {
+      const cx = xOf(i);
+      const bull = cd.c >= cd.o;
+      const col = bull ? pal.bull : pal.bear;
+      const yh = yOf(cd.h), yl = yOf(cd.l);
+      const topY = yOf(Math.max(cd.o, cd.c));
+      const botY = yOf(Math.min(cd.o, cd.c));
+      const bh = Math.max(2.5, +(botY - topY).toFixed(1));
+      const bx = +(cx - bodyW / 2).toFixed(1);
+      return `<line x1="${cx}" y1="${yh}" x2="${cx}" y2="${yl}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`
+           + `<rect x="${bx}" y="${topY}" width="${bodyW.toFixed(1)}" height="${bh}" rx="1.2" fill="${col}"/>`;
+    }).join('');
+  }
+
+  // Price level lines with anti-overlap right-edge labels
+  const levelDefs = [
+    { price: sig.tp2,   col: pal.bull,     lbl: 'TP2',   dashed: true },
+    { price: sig.tp1,   col: pal.bullSoft, lbl: 'TP1',   dashed: true },
+    { price: sig.price, col: pal.accent,   lbl: 'ENTRY', dashed: false },
+    { price: sig.sl,    col: pal.bear,     lbl: 'SL',    dashed: true }
+  ].map(l => ({ ...l, y: yOf(l.price), lblY: yOf(l.price) }));
+
+  // Sort by y ascending and nudge labelY apart by at least 18px so labels never overlap
+  levelDefs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < levelDefs.length; i++) {
+    if (levelDefs[i].lblY - levelDefs[i - 1].lblY < 18) {
+      levelDefs[i].lblY = Math.min(panelY + panelH - 12, levelDefs[i - 1].lblY + 18);
+    }
+  }
+  const levelsSvg = levelDefs.map(l => {
+    const dashAttr = l.dashed ? ' stroke-dasharray="7 5"' : '';
+    return `<line x1="${cX0}" y1="${l.y}" x2="${cX0 + cW + 8}" y2="${l.y}" stroke="${l.col}" stroke-width="1.8"${dashAttr}/>`
+         + `<text x="${cX0 + cW + 15}" y="${(l.lblY + 5).toFixed(1)}" fill="${l.col}" font-size="14.5" font-weight="700">${l.lbl}</text>`;
+  }).join('');
+
+  // Right Execution Panel rows
+  const execRows = [
+    { k: 'ENTRY',       v: '$' + fmt(sig.price), col: pal.text },
+    { k: 'STOP LOSS',   v: '$' + fmt(sig.sl),    col: pal.bear },
+    { k: 'TP1 (50%+BE)',v: '$' + fmt(sig.tp1),   col: pal.bullSoft },
+    { k: 'TP2 (AB=CD)', v: '$' + fmt(sig.tp2),   col: pal.bull }
+  ];
+  const execRowsSvg = execRows.map((r, idx) => {
+    const ry = panelY + 46 + idx * 45;
+    const div = idx < execRows.length - 1
+      ? `<line x1="${rightX + 24}" y1="${ry + 15}" x2="${rightX + rightW - 24}" y2="${ry + 15}" stroke="${pal.hairline}" stroke-width="1"/>`
+      : '';
+    return `<text x="${rightX + 24}" y="${ry}" fill="${pal.sub}" font-size="15.5" font-weight="700">${escXml(r.k)}</text>`
+         + `<text x="${rightX + rightW - 24}" y="${ry}" text-anchor="end" fill="${r.col}" font-size="18.5" font-weight="700">${escXml(r.v)}</text>`
+         + div;
+  }).join('');
+
+  // 3-TF Lens Alignment Bars inside Right Panel
+  const barAreaW = rightW - 48;
+  const barGap = 14;
+  const barW = (barAreaW - barGap * 2) / 3;
+  const tfBarsSvg = (sig.tfDirs || []).map((item, idx) => {
+    const bx = rightX + 24 + idx * (barW + barGap);
+    const bCol = item.dir === 'BULL' ? pal.bull : (item.dir === 'BEAR' ? pal.bear : pal.muted);
+    const roleLbl = idx === 0 ? 'BIAS' : (idx === 1 ? 'ZONE' : 'TRIG');
+    return `<text x="${(bx + barW / 2).toFixed(1)}" y="${panelY + 266}" text-anchor="middle" fill="${pal.sub}" font-size="13.5" font-weight="700">${escXml(item.tf)} · ${roleLbl}</text>`
+         + `<rect x="${bx.toFixed(1)}" y="${panelY + 276}" width="${barW.toFixed(1)}" height="9" rx="4.5" fill="${bCol}"/>`;
+  }).join('');
+
+  // Bottom 4 Frosted Stat Capsules
+  const footY = 582, footH = 54, capGap = 16;
+  const caps = [
+    { k: 'TEMPLATE', v: sig.templateShort,            w: 310 },
+    { k: 'ADX',      v: sig.adx14.toFixed(1),         w: 196 },
+    { k: 'CLV',      v: `${Math.round(sig.clv * 100)}%`, w: 196 },
+    { k: 'LENS',     v: sig.shortLens,                w: W - 112 - (310 + 196 + 196 + capGap * 3) }
+  ];
+  let cx = 56;
+  const capsSvg = caps.map(cap => {
+    const x = cx;
+    cx += cap.w + capGap;
+    const midX = x + cap.w / 2;
+    return `
+      <rect x="${x}" y="${footY}" width="${cap.w}" height="${footH}" rx="27" fill="${pal.pill}" stroke="${pal.border}" stroke-width="1.2"/>
+      <line x1="${x + 27}" y1="${footY + 1}" x2="${x + cap.w - 27}" y2="${footY + 1}" stroke="url(#specLine)" stroke-width="1.3"/>
+      <text x="${midX}" y="${footY + 34}" text-anchor="middle" font-size="16.5">
+        <tspan fill="${pal.sub}" font-weight="600">${escXml(cap.k)}  </tspan><tspan fill="${pal.text}" font-weight="700">${escXml(cap.v)}</tspan>
+      </text>
+    `;
+  }).join('');
+
+  const rrLabel = `R:R 1:${sig.rr.toFixed(1)}`;
+  const utcStamp = new Date().toISOString().slice(11, 16) + ' UTC';
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${pal.bgTop}"/>
+      <stop offset="100%" stop-color="${pal.bgBot}"/>
+    </linearGradient>
+    <radialGradient id="dirGlow" cx="15%" cy="6%" r="44%">
+      <stop offset="0%" stop-color="${glowCol}" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="${glowCol}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="accentGlow" cx="88%" cy="10%" r="42%">
+      <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="${pal.accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${pal.accent}"/>
+      <stop offset="100%" stop-color="${pal.bull}"/>
+    </linearGradient>
+    <linearGradient id="specLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g font-family="DejaVu Sans, Liberation Sans, Noto Sans, Arial, sans-serif">
+    <!-- Background + Ambient Liquid Glass Corner Glows -->
+    <rect width="${W}" height="${H}" fill="url(#bgGrad)"/>
+    <rect width="${W}" height="${H}" fill="url(#dirGlow)"/>
+    <rect width="${W}" height="${H}" fill="url(#accentGlow)"/>
+
+    <!-- Top Brand Header (Pulse Mark + MTF HUB + Right Status Pill) -->
+    <polyline points="58,70 74,70 84,46 96,86 108,60 124,60" fill="none" stroke="url(#pulseGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="124" cy="60" r="4.5" fill="${pal.bull}"/>
+    <text x="144" y="76" fill="${pal.text}" font-size="31" font-weight="700" letter-spacing="0.5">MTF HUB</text>
+
+    <rect x="${statusX}" y="42" width="${statusW}" height="46" rx="23" fill="${pal.pill}" stroke="${pal.border}" stroke-width="1.2"/>
+    <line x1="${statusX + 23}" y1="43" x2="${statusX + statusW - 23}" y2="43" stroke="url(#specLine)" stroke-width="1.4"/>
+    <circle cx="${statusX + 24}" cy="65" r="6" fill="${statusDot}"/>
+    <text x="${statusX + 41}" y="71" fill="${pal.text}" font-size="16" font-weight="700">${escXml(statusText)}</text>
+
+    <!-- Hero Row: Symbol + Grade Pill + Subtitle | Live Price + 24h % -->
+    <text x="58" y="176" fill="${pal.text}" font-size="52" font-weight="700">${escXml(pairText)}</text>
+    <rect x="${gradeX}" y="134" width="${gradeW}" height="46" rx="23" fill="${dirFill}" stroke="${dirBorder}" stroke-width="1.4"/>
+    <text x="${gradeX + gradeW / 2}" y="164" text-anchor="middle" fill="${dirCol}" font-size="21" font-weight="700">${escXml(gradeText)}</text>
+    <text x="58" y="216" fill="${pal.sub}" font-size="21" font-weight="600">${escXml(sig.template)} · ${escXml(sig.trigTf.toUpperCase())} Chart · ${escXml(utcStamp)}</text>
+
+    <text x="${W - 56}" y="176" text-anchor="end" fill="${pal.text}" font-size="50" font-weight="700">$${escXml(fmt(sig.price))}</text>
+    <text x="${W - 56}" y="216" text-anchor="end" fill="${chgCol}" font-size="23" font-weight="700">${escXml(chgTxt)}</text>
+
+    <!-- Left Glass Chart Panel (Live Candlesticks + Keltner 20/2.25 + Entry/SL/TP1/TP2) -->
+    <rect x="${leftX}" y="${panelY}" width="${leftW}" height="${panelH}" rx="24" fill="${pal.panel}" stroke="${pal.border}" stroke-width="1.25"/>
+    <line x1="${leftX + 24}" y1="${panelY + 1}" x2="${leftX + leftW - 24}" y2="${panelY + 1}" stroke="url(#specLine)" stroke-width="1.4"/>
+    ${gridSvg}
+    ${keltSvg}
+    ${candlesSvg}
+    ${levelsSvg}
+
+    <!-- Right Glass Execution Panel (Entry, SL, TP1, TP2, R:R, 3-Lens Alignment) -->
+    <rect x="${rightX}" y="${panelY}" width="${rightW}" height="${panelH}" rx="24" fill="${pal.panel}" stroke="${pal.border}" stroke-width="1.25"/>
+    <line x1="${rightX + 24}" y1="${panelY + 1}" x2="${rightX + rightW - 24}" y2="${panelY + 1}" stroke="url(#specLine)" stroke-width="1.4"/>
+    ${execRowsSvg}
+
+    <!-- R:R Pill + Management Note -->
+    <rect x="${rightX + 24}" y="${panelY + 204}" width="128" height="34" rx="17" fill="${pal.pill}" stroke="${pal.border}" stroke-width="1.1"/>
+    <text x="${rightX + 88}" y="${panelY + 227}" text-anchor="middle" fill="${pal.text}" font-size="15.5" font-weight="700">${escXml(rrLabel)}</text>
+    <text x="${rightX + rightW - 24}" y="${panelY + 226}" text-anchor="end" fill="${sig.edgeCaution ? pal.amber : pal.bullSoft}" font-size="14" font-weight="700">${escXml(sig.edgeBadge || '50% TP1 · BE Shield')}</text>
+
+    <!-- 3-TF Grimes Lens Alignment Bars -->
+    ${tfBarsSvg}
+
+    <!-- Bottom 4 Frosted Stat Capsules -->
+    ${capsSvg}
+  </g>
+</svg>`;
+}
+
+// --- Convert SVG -> Crisp 1200x675 PNG Buffer via @resvg/resvg-js (with system font discovery) ---
+let cachedResvg = undefined;
+async function renderCardPng(sig) {
+  if (!SEND_IMAGES) return null;
+  if (cachedResvg === undefined) {
+    try {
+      const mod = await import('@resvg/resvg-js');
+      cachedResvg = mod.Resvg || mod.default?.Resvg || null;
+    } catch (err) {
+      console.warn('Info: @resvg/resvg-js not installed — falling back to text Telegram alerts.');
+      cachedResvg = null;
+    }
+  }
+  if (!cachedResvg) return null;
+
+  try {
+    const svg = buildLiquidGlassCardSvg(sig);
+    const candidateFonts = [
+      '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+      '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+      '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
+      '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+      '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf',
+      '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf'
+    ].filter(p => fs.existsSync(p));
+
+    const resvg = new cachedResvg(svg, {
+      fitTo: { mode: 'width', value: 1200 },
+      font: {
+        loadSystemFonts: true,
+        fontFiles: candidateFonts,
+        defaultFontFamily: 'DejaVu Sans',
+        sansSerifFamily: 'DejaVu Sans'
+      }
+    });
+    const rendered = resvg.render();
+    return rendered.asPng();
+  } catch (err) {
+    console.warn('PNG card render failed — falling back to text message:', err.message);
+    return null;
+  }
+}
 
 async function sendTelegram(sig) {
-  if (!BOT_TOKEN || !CHAT_ID) {
-    console.log('[DRY RUN]', sig);
-    return;
-  }
-  const emoji = sig.dir === 'LONG' ? '🟢' : '🔴';
+  const emoji = sig.isTest ? '🧪' : (sig.dir === 'LONG' ? '🟢' : '🔴');
+  const tag = sig.isTest ? 'TEST CARD' : `A+ ${sig.dir}`;
   const deepLink = APP_URL ? `${APP_URL}/?sym=${sig.sym}&tab=insights&confirm=1` : '';
-  const text = [
-    `${emoji} <b>MTF HUB A+ ${sig.dir} — ${sig.sym}</b>`,
-    `<b>Template:</b> ${sig.template}`,
-    `<b>Lens:</b> ${sig.lensLabel} · ADX ${sig.adx14.toFixed(1)} · CLV ${(sig.clv * 100).toFixed(0)}%`,
-    ``,
-    `<b>Entry:</b>  $${fmt(sig.price)}`,
-    `<b>Stop:</b>   $${fmt(sig.sl)}`,
-    `<b>TP1 (50% + BE):</b> $${fmt(sig.tp1)}`,
-    `<b>TP2 (AB=CD):</b>    $${fmt(sig.tp2)}`
+  const replyMarkup = deepLink
+    ? { inline_keyboard: [[{ text: `⚡ Validate & Confirm ${sig.sym} Trade`, url: deepLink }]] }
+    : null;
+
+  // Compact copy-friendly caption (fits comfortably under Telegram's 1024-char photo caption limit)
+  const caption = [
+    `${emoji} <b>MTF HUB ${tag} — ${sig.sym}/USDT</b>`,
+    `<b>${sig.template}</b> · ${sig.shortLens}`,
+    `Entry <code>$${fmt(sig.price)}</code> | SL <code>$${fmt(sig.sl)}</code>`,
+    `TP1 <code>$${fmt(sig.tp1)}</code> | TP2 <code>$${fmt(sig.tp2)}</code> (1:${sig.rr.toFixed(1)})`,
+    ...(sig.edgeLesson ? [`<i>✦ ${sig.edgeLesson}</i>`] : [])
   ].join('\n');
 
-  const body = {
+  const pngBuf = await renderCardPng(sig);
+
+  if (!BOT_TOKEN || !CHAT_ID) {
+    console.log('[DRY RUN]', { sym: sig.sym, dir: sig.dir, template: sig.template, pngBytes: pngBuf ? pngBuf.length : 0 });
+    return;
+  }
+
+  // 1. Primary: Uniform 1200x675 Liquid Glass Image Card + Compact Copy-Friendly Caption + Confirm Button
+  if (pngBuf && pngBuf.length > 0) {
+    try {
+      const form = new FormData();
+      form.append('chat_id', String(CHAT_ID));
+      form.append('photo', new Blob([pngBuf], { type: 'image/png' }), `MTF-Hub-${sig.sym}-${sig.dir}.png`);
+      form.append('caption', caption);
+      form.append('parse_mode', 'HTML');
+      if (replyMarkup) form.append('reply_markup', JSON.stringify(replyMarkup));
+
+      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+        method: 'POST',
+        body: form,
+        signal: AbortSignal.timeout(15000)
+      });
+      if (res.ok) return;
+      console.warn(`sendPhoto HTTP ${res.status}: ${await res.text()} — falling back to sendMessage.`);
+    } catch (err) {
+      console.warn('sendPhoto failed — falling back to sendMessage:', err.message);
+    }
+  }
+
+  // 2. Guaranteed Fallback: Formatted HTML Text Alert + Confirm Button
+  const textBody = {
     chat_id: CHAT_ID,
-    text,
+    text: caption + `\nADX ${sig.adx14.toFixed(1)} · CLV ${Math.round(sig.clv * 100)}%`,
     parse_mode: 'HTML',
     disable_web_page_preview: true,
-    ...(deepLink ? {
-      reply_markup: {
-        inline_keyboard: [[{ text: `⚡ Validate & Confirm ${sig.sym} Trade`, url: deepLink }]]
-      }
-    } : {})
+    ...(replyMarkup ? { reply_markup: replyMarkup } : {})
   };
-
-  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+  const res2 = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    body: JSON.stringify(textBody),
+    signal: AbortSignal.timeout(12000)
   });
-  if (!res.ok) throw new Error(`Telegram error ${res.status}: ${await res.text()}`);
+  if (!res2.ok) throw new Error(`Telegram error ${res2.status}: ${await res2.text()}`);
+}
+
+// --- Continuous Learning Ledger (Audits past signals & computes rolling expectancy/lessons) ---
+function loadLedger() {
+  if (fs.existsSync(LEDGER_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(LEDGER_FILE, 'utf8'));
+      if (parsed && Array.isArray(parsed.entries)) return parsed;
+    } catch {}
+  }
+  return { version: '5.6.7', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+}
+
+function getTimeStopMsForTf(tf) {
+  if (tf === '5m') return 6 * 300_000;
+  if (tf === '1h') return 8 * 3600_000;
+  return 6 * 900_000; // 15m -> 90 minutes
+}
+
+function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
+  let changed = false;
+  for (const e of ledger.entries) {
+    if (e.status !== 'OPEN') continue;
+    const tfMap = candleCacheBySym[e.sym];
+    const bars = tfMap && (tfMap[e.trigTf] || tfMap['15m'] || tfMap['1h']);
+    if (!Array.isArray(bars) || !bars.length) continue;
+
+    const rUnit = Math.max(Math.abs(e.entry - e.sl), e.entry * 0.001);
+    const isLong = e.dir === 'LONG';
+    let hi = e.entry, lo = e.entry;
+    const lastPrice = bars.at(-1).c;
+    const tfMs = (e.trigTf === '5m' ? 300 : (e.trigTf === '1h' ? 3600 : 900)) * 1000;
+
+    for (const b of bars) {
+      if (b.t + tfMs < e.openedAt) continue;
+      if (b.h > hi) hi = b.h;
+      if (b.l < lo) lo = b.l;
+    }
+
+    const favR = (isLong ? (hi - e.entry) : (e.entry - lo)) / rUnit;
+    const advR = (isLong ? (e.entry - lo) : (hi - e.entry)) / rUnit;
+    if (favR > (e.mfeR || 0)) { e.mfeR = +favR.toFixed(2); changed = true; }
+    if (advR > (e.maeR || 0)) { e.maeR = +advR.toFixed(2); changed = true; }
+
+    if (!e.tp1Hit && ((isLong && hi >= e.tp1) || (!isLong && lo <= e.tp1))) {
+      e.tp1Hit = true;
+      changed = true;
+    }
+
+    if ((isLong && hi >= e.tp2) || (!isLong && lo <= e.tp2)) {
+      e.status = 'TP2_WIN';
+      e.rResult = +(Math.abs(e.tp2 - e.entry) / rUnit).toFixed(2);
+      e.closedAt = now;
+      changed = true;
+    } else if (e.tp1Hit && ((isLong && lo <= e.entry) || (!isLong && hi >= e.entry))) {
+      e.status = 'TP1_BE';
+      e.rResult = +((Math.abs(e.tp1 - e.entry) / rUnit) * 0.5).toFixed(2);
+      e.closedAt = now;
+      changed = true;
+    } else if (!e.tp1Hit && ((isLong && lo <= e.sl) || (!isLong && hi >= e.sl))) {
+      e.status = 'SL_LOSS';
+      e.rResult = -1.0;
+      e.closedAt = now;
+      changed = true;
+    } else if (e.timeStopAt && now >= e.timeStopAt && !e.tp1Hit) {
+      e.status = 'TIME_STOP';
+      const curR = (isLong ? (lastPrice - e.entry) : (e.entry - lastPrice)) / rUnit;
+      e.rResult = +Math.max(-1.0, Math.min(2.0, curR)).toFixed(2);
+      e.closedAt = now;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+function computeRollingEdge(ledger, tplCode, volRegime) {
+  const closed = (ledger.entries || []).filter(e => e.status !== 'OPEN').slice(0, 30);
+  const byTpl = {};
+  for (const e of closed) {
+    const k = e.templateCode || 'PULLBACK';
+    if (!byTpl[k]) byTpl[k] = { n: 0, wins: 0, sumR: 0 };
+    byTpl[k].n++;
+    if ((e.rResult || 0) > 0) byTpl[k].wins++;
+    byTpl[k].sumR += (e.rResult || 0);
+  }
+  const overallN = closed.length;
+  const overallWins = closed.filter(e => (e.rResult || 0) > 0).length;
+  const overallExp = overallN ? closed.reduce((s, e) => s + (e.rResult || 0), 0) / overallN : 0;
+
+  ledger.stats = {
+    sampleSize: overallN,
+    winRate: overallN ? +((overallWins / overallN) * 100).toFixed(1) : null,
+    expectancyR: +overallExp.toFixed(2),
+    byTemplate: Object.fromEntries(Object.entries(byTpl).map(([k, v]) => [k, {
+      n: v.n,
+      winRate: +((v.wins / v.n) * 100).toFixed(1),
+      expectancyR: +(v.sumR / v.n).toFixed(2)
+    }]))
+  };
+
+  if (volRegime === 'SHOCK') {
+    return { edgeCaution: true, edgeBadge: 'SHOCK · 0.5% Size', edgeLesson: 'Shock volatility regime — step down to 0.5% risk or 20 EMA Limit.' };
+  }
+  const tStat = byTpl[tplCode];
+  if (tStat && tStat.n >= 3) {
+    const wr = Math.round((tStat.wins / tStat.n) * 100);
+    const exp = tStat.sumR / tStat.n;
+    if (exp < -0.1) {
+      return { edgeCaution: true, edgeBadge: `Cold ${exp.toFixed(2)}R · 0.5%`, edgeLesson: `Rolling audit (${tStat.n}): ${wr}% Win (${exp.toFixed(2)}R) — advising 0.5% size.` };
+    }
+    return { edgeCaution: false, edgeBadge: `Edge +${exp.toFixed(2)}R · 1.0%`, edgeLesson: `Rolling edge (${tStat.n}): ${wr}% Win · +${exp.toFixed(2)}R · Auto-Trail after TP1.` };
+  }
+  if (overallN >= 3) {
+    return { edgeCaution: false, edgeBadge: `Desk ${overallExp >= 0 ? '+' : ''}${overallExp.toFixed(2)}R · 1.0%`, edgeLesson: `Rolling desk (${overallN}): ${Math.round((overallWins / overallN) * 100)}% Win · ${overallExp >= 0 ? '+' : ''}${overallExp.toFixed(2)}R.` };
+  }
+  return { edgeCaution: false, edgeBadge: '50% TP1 · Auto-Trail', edgeLesson: 'Continuous audit armed — outcomes will auto-calibrate next alerts.' };
 }
 
 async function main() {
+  const ledger = loadLedger();
+
+  if (TEST_ALERT) {
+    const testSym = SYMBOLS[0] || 'BTC';
+    const cfg = LENS_CONFIG.intraday;
+    console.log(`TEST_ALERT=true -> Building live Liquid Glass test card for ${testSym}...`);
+    const [c4h, c1h, c15m] = await Promise.all([
+      fetchCandles(testSym, '4h'),
+      fetchCandles(testSym, '1h'),
+      fetchCandles(testSym, '15m')
+    ]);
+    const tfMap = { '4h': c4h, '1h': c1h, '15m': c15m };
+    const sig = evaluateGrimesAPlus(testSym, c4h, c1h, c15m, cfg, tfMap, true);
+    Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
+    await sendTelegram(sig);
+    console.log(`Test Liquid Glass card sent for ${testSym} ($${fmt(sig.price)}).`);
+    return;
+  }
+
   let sentLog = {};
   if (fs.existsSync(STATE_FILE)) {
     try { sentLog = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch {}
@@ -257,17 +815,23 @@ async function main() {
 
   const now = Date.now();
   let alertsSent = 0;
+  let ledgerChanged = false;
+  const candleCacheBySym = {};
 
   for (const sym of SYMBOLS) {
     try {
-      const neededTfs = [...new Set(activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf]))];
+      const neededTfs = [...new Set(['15m', '1h', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
       const fetchedArr = await Promise.all(neededTfs.map(tf => fetchCandles(sym, tf)));
       const tfMap = {};
       neededTfs.forEach((tf, i) => { tfMap[tf] = fetchedArr[i]; });
+      candleCacheBySym[sym] = tfMap;
+
+      // Audit open trades for this symbol first so rolling stats are fresh before firing next alert
+      if (auditOpenLedgerEntries(ledger, candleCacheBySym, now)) ledgerChanged = true;
 
       for (const lensKey of activeLenses) {
         const cfg = LENS_CONFIG[lensKey];
-        const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg);
+        const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg, tfMap, false);
         if (!sig) continue;
 
         const key = `${sig.sym}_${lensKey}_${sig.dir}`;
@@ -276,18 +840,56 @@ async function main() {
           continue;
         }
 
+        Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
         await sendTelegram(sig);
         sentLog[key] = now;
         alertsSent++;
-        console.log(`Alert sent: ${key} (${sig.template})`);
+
+        // Record into shared Continuous Learning ledger
+        ledger.entries.unshift({
+          id: `sl_${now}_${sig.sym}_${lensKey}`,
+          sym: sig.sym,
+          dir: sig.dir,
+          lens: lensKey,
+          trigTf: sig.trigTf,
+          template: sig.template,
+          templateShort: sig.templateShort,
+          templateCode: sig.templateCode,
+          volRegime: sig.volRegime,
+          entry: +sig.price.toFixed(6),
+          sl: +sig.sl.toFixed(6),
+          tp1: +sig.tp1.toFixed(6),
+          tp2: +sig.tp2.toFixed(6),
+          tp1Hit: false,
+          mfeR: 0,
+          maeR: 0,
+          rResult: null,
+          status: 'OPEN',
+          openedAt: now,
+          timeStopAt: now + getTimeStopMsForTf(sig.trigTf),
+          closedAt: null
+        });
+        if (ledger.entries.length > 120) ledger.entries = ledger.entries.slice(0, 120);
+        ledgerChanged = true;
+        console.log(`Liquid Glass card sent & logged: ${key} (${sig.template})`);
       }
     } catch (err) {
       console.warn(`Skipped ${sym}:`, err.message);
     }
   }
 
+  // Refresh final rolling stats and persist sentinel-ledger.json if updated
+  computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
+  if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
+    ledger.version = '5.6.7';
+    ledger.updatedAt = now;
+    ledger.updatedIso = new Date(now).toISOString();
+    fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '
+');
+  }
+
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));
-  console.log(`Scan complete. Mode: ${LENS_MODE}, Symbols: ${SYMBOLS.length}, Alerts sent: ${alertsSent}`);
+  console.log(`Scan complete. Mode: ${LENS_MODE}, Symbols: ${SYMBOLS.length}, Alerts sent: ${alertsSent}, Ledger entries: ${ledger.entries.length}`);
 }
 
 main();

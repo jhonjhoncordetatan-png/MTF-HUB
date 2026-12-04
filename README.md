@@ -1,3 +1,37 @@
+# MTF Hub v5.6.7 — 60–120fps Scroll Flow, Continuous Learning, Auto Time-Stop & 6 Color Palettes
+
+## What's New in v5.6.7
+- **60–120fps Butter-Smooth Scroll & Native App Flow:**
+  - Removed the global blocking `{ passive: false }` `touchmove` listener and converted pull-to-refresh to a 100% passive, GPU-transformed pill (`translate3d`).
+  - Added scroll-aware WebSocket paint pacing, CSS card containment (`contain: layout style paint; content-visibility: auto`), and GPU-tuned `16px` Liquid Glass blur.
+  - Added **scroll-reactive bottom dock flow** (glides out when scrolling down, springs back immediately when scrolling up), **tap-active-tab-to-top**, and **per-tab scroll memory**.
+- **Continuous Learning & Grimes Win/Loss Review Engine:**
+  - Added shared **`sentinel-ledger.json`**: `sentinel.mjs` now logs every A+ alert, automatically audits past open trades (`TP2_WIN`, `TP1_BE`, `SL_LOSS`, `TIME_STOP`, peak `MFE`/`MAE`), and surfaces rolling template/regime expectancy right onto the next **1200×675 Telegram Liquid Glass card** and caption.
+  - Added a collapsible **✦ Grimes Continuous Review (Edge Highlight + Quick Lesson)** capsule at the top of **Insights** and **Report**, plus pre-trade advisory & `0.5%` cold/shock risk suggestions on the **Confirm Trade** sheet.
+- **Auto Time-Stop & Realistic Intraday Exits:**
+  - Added **Lens-Matched Grimes Auto Time-Stops** on Demo trades (`5m`: 30m / 6 bars · `15m`: 90m / 6 bars · `1h`: 8h / 8 bars) with live cockpit countdowns, intrabar wick hit detection, tighter `15m` structural stops (`<= 2.25× ATR`), **Auto-Trail after TP1**, a 1-tap **Split TP1 + Auto-Trail vs. Full Exit 100%** toggle on the Confirm sheet, and directional momentum waves in offline Demo Mode.
+- **Cleaner Smartphone-Sized Notifications:**
+  - Trimmed `.toast-box` into a sleek micro-pill (tap anywhere to dismiss), slimmed `.aplus-drop-banner` into a compact Dynamic-Island capsule, and added single-slot priority so popups never stack.
+- **6 Eye-Comfort Color Palettes (Visual Swatch Picker in Settings):**
+  - Choose from **Nordic Slate**, **OLED Midnight**, **Night Amber** (low blue-light), **Obsidian Mint**, **Nocturne Navy**, and **Soft Daylight**—all automatically synced to your Share PNG cards.
+
+## One-Place GitHub Upload (15 Files)
+1. Unzip `mtf-hub-v5.6.7-complete-github.zip`.
+2. Upload all **13 root files** (`index.html`, `manifest.json`, `sw.js`, `sentinel.mjs`, `sentinel-ledger.json`, `pse-sync.mjs`, `pse-data.json`, `README.md`, and the 5 `.png` icons) to your repo root.
+3. Update `.github/workflows/sentinel.yml` in the GitHub web editor (so Continuous Learning commits `sentinel-ledger.json` automatically; ensure **Settings → Actions → General → Workflow permissions** is set to **Read and write permissions**).
+4. Open MTF Hub on your phone and tap **Settings → Clear Cache** once to activate **`v5.6.7`**.
+
+---
+
+# MTF Hub v5.6.6 — Uniform 1200×675 Liquid Glass Telegram Alert Cards
+
+## What's New in v5.6.6
+- **Uniform Liquid Glass Telegram Image Cards:** `sentinel.mjs` now renders a crisp **`1200×675` Liquid Glass PNG card** matching your in-app Share PNG—complete with live 36-bar candlesticks, Grimes Keltner Channel (`20 EMA ± 2.25× ATR`), plotted `ENTRY` / `SL` / `TP1` / `TP2` lines, 3-Lens alignment bars, and 4 frosted bottom stat capsules (`TEMPLATE`, `ADX`, `CLV`, `LENS`).
+- **Hybrid Caption + Confirm Button + Guaranteed Fallback:** Sends via Telegram `sendPhoto` with a compact tap-to-copy HTML caption (`<code>` levels) and your `⚡ Validate & Confirm Trade` button—and automatically falls back to formatted text if rendering ever fails so no alert is ever dropped.
+- **1-Click Live Test Card in GitHub Actions:** `.github/workflows/sentinel.yml` installs `@resvg/resvg-js` automatically and adds a **`Send a live BTC Liquid Glass test card to Telegram right now`** checkbox when you click **Actions → MTF Hub 24/7 A+ Sentinel → Run workflow**.
+
+---
+
 # MTF Hub v5.6.5 — True Millisecond Live Broadcast & 1:1 Frame-Synced Slide Drawer
 
 ## What's Upgraded in v5.6.5

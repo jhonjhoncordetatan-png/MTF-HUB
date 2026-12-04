@@ -56,6 +56,78 @@
       --fade-bottom: linear-gradient(to top, rgba(0, 0, 0, 0.96) 15%, rgba(0, 0, 0, 0) 100%);
     }
 
+    [data-theme="amber"] {
+      --bg-canvas: #12100E;
+      --bg-card: #1B1714;
+      --bg-card-elev: #241F1A;
+      --bg-input: #14110F;
+      --glass-bg: rgba(27, 23, 20, 0.78);
+      --glass-dock: rgba(30, 25, 21, 0.76);
+      --glass-border: rgba(251, 191, 36, 0.14);
+      --glass-spec: rgba(254, 243, 199, 0.15);
+      --hairline: rgba(255, 235, 205, 0.08);
+      --text-primary: #FAF4EB;
+      --text-secondary: #C4B5A2;
+      --text-muted: #8C7D6B;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --bull: #34D399;
+      --bull-soft: rgba(52, 211, 153, 0.14);
+      --bear: #FB7185;
+      --bear-soft: rgba(251, 113, 133, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --fade-bottom: linear-gradient(to top, rgba(18, 16, 14, 0.96) 15%, rgba(18, 16, 14, 0) 100%);
+    }
+
+    [data-theme="emerald"] {
+      --bg-canvas: #0B1110;
+      --bg-card: #121B19;
+      --bg-card-elev: #192522;
+      --bg-input: #0E1614;
+      --glass-bg: rgba(18, 27, 25, 0.78);
+      --glass-dock: rgba(20, 31, 28, 0.75);
+      --glass-border: rgba(52, 211, 153, 0.14);
+      --glass-spec: rgba(209, 250, 229, 0.14);
+      --hairline: rgba(236, 253, 245, 0.075);
+      --text-primary: #F0FDF9;
+      --text-secondary: #98B5AE;
+      --text-muted: #63827A;
+      --accent: #34D399;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --bull: #10B981;
+      --bull-soft: rgba(16, 185, 129, 0.15);
+      --bear: #F43F5E;
+      --bear-soft: rgba(244, 63, 94, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --fade-bottom: linear-gradient(to top, rgba(11, 17, 16, 0.96) 15%, rgba(11, 17, 16, 0) 100%);
+    }
+
+    [data-theme="indigo"] {
+      --bg-canvas: #0D1021;
+      --bg-card: #151932;
+      --bg-card-elev: #1D2345;
+      --bg-input: #101327;
+      --glass-bg: rgba(21, 25, 50, 0.78);
+      --glass-dock: rgba(25, 30, 58, 0.76);
+      --glass-border: rgba(129, 140, 248, 0.16);
+      --glass-spec: rgba(224, 231, 255, 0.16);
+      --hairline: rgba(224, 231, 255, 0.08);
+      --text-primary: #F5F7FF;
+      --text-secondary: #A5B0D6;
+      --text-muted: #6E7AA6;
+      --accent: #818CF8;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --bull: #10B981;
+      --bull-soft: rgba(16, 185, 129, 0.15);
+      --bear: #FB7185;
+      --bear-soft: rgba(251, 113, 133, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --fade-bottom: linear-gradient(to top, rgba(13, 16, 33, 0.96) 15%, rgba(13, 16, 33, 0) 100%);
+    }
+
     [data-theme="daylight"] {
       --bg-canvas: #F2F2F7;
       --bg-card: #FFFFFF;
@@ -90,7 +162,6 @@
       margin: 0;
       padding: 0;
       overflow-x: clip;
-      scroll-behavior: smooth;
       overscroll-behavior-y: contain;
     }
 
@@ -137,8 +208,8 @@
       z-index: 50;
       padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border-bottom: 0.5px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-spec);
     }
@@ -257,8 +328,8 @@
       width: 268px;
       z-index: 85;
       background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(195%);
-      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
       border-radius: 18px;
@@ -550,8 +621,8 @@
       padding: 8px 14px;
       border-radius: 999px;
       background: var(--glass-dock);
-      backdrop-filter: blur(24px) saturate(195%);
-      -webkit-backdrop-filter: blur(24px) saturate(195%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
     }
@@ -628,8 +699,8 @@
       width: 100%;
       max-width: 540px;
       background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(195%);
-      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
       border-radius: 22px;
@@ -1861,8 +1932,8 @@
       padding: 10px 12px;
       border-radius: 16px;
       background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(200%);
-      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 1px solid rgba(16, 185, 129, 0.55);
       box-shadow: var(--shadow-lg), 0 0 22px rgba(16, 185, 129, 0.2), inset 0 1px 0 var(--glass-spec);
       opacity: 0;
@@ -2070,8 +2141,8 @@
       padding: 6px 10px 6px 8px;
       border-radius: 999px;
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(200%);
-      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
       cursor: pointer;
@@ -2152,8 +2223,8 @@
     }
     .desk-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
       border-radius: 20px;
@@ -2312,8 +2383,8 @@
     /* Unique "Linked Glass Lens" Control Capsule */
     .lens-capsule {
       background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      backdrop-filter: blur(14px) saturate(175%);
+      -webkit-backdrop-filter: blur(14px) saturate(175%);
       border: 0.5px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-spec), 0 10px 26px rgba(0, 0, 0, 0.22);
       border-radius: 18px;
@@ -2703,7 +2774,6 @@
     .bento-row,
     .mkt-pills,
     .news-chips-row {
-      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
     }
@@ -3108,8 +3178,8 @@
       width: min(86vw, 336px);
       z-index: 160;
       background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
       border-right: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset -1px 0 0 var(--glass-spec);
       transform: translate3d(-104%, 0, 0);
@@ -3206,6 +3276,245 @@
       white-space: nowrap;
     }
 
+    /* =====================================================================
+       v5.6.7 60-120FPS SCROLL FLOW, COMPACT NOTIFICATIONS, LEARNING & PALETTES
+       ===================================================================== */
+    .app-main {
+      touch-action: pan-y;
+    }
+    .scan-card, .ins-card, .news-card {
+      contain: layout style paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 84px;
+    }
+    .tab-pane.active {
+      animation: fadeFlowTab 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeFlowTab {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* GPU-Accelerated Pull-to-Refresh (Zero height/margin layout reflow) */
+    .ptr-bar {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 58px);
+      left: 50%;
+      z-index: 62;
+      height: 30px !important;
+      margin: 0 !important;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(175%);
+      -webkit-backdrop-filter: blur(14px) saturate(175%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      transform: translate3d(-50%, -44px, 0) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .ptr-bar.pulling {
+      transition: none !important;
+    }
+    .ptr-bar.refreshing {
+      transform: translate3d(-50%, 6px, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* Scroll-Reactive Bottom Dock & Dynamic Pill Flow (Glide out down / spring back up) */
+    .liquid-dock-wrap, .dyn-pill-wrap, .bottom-fade-mask {
+      will-change: transform, opacity;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    body.dock-hidden .liquid-dock-wrap {
+      transform: translate3d(0, 108px, 0);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    body.dock-hidden .dyn-pill-wrap {
+      transform: translate3d(0, 86px, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.dock-hidden .bottom-fade-mask {
+      opacity: 0.35;
+    }
+
+    /* Sleek Smartphone-Sized Micro-Toast Pill (Tap anywhere to dismiss) */
+    .toast-box {
+      top: calc(env(safe-area-inset-top, 0px) + 58px);
+      max-width: min(88vw, 336px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      line-height: 1.25;
+      white-space: normal;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 var(--glass-spec);
+    }
+
+    /* Slimmer Dynamic-Island Smartphone A+ Alert Capsule */
+    .aplus-drop-banner {
+      top: calc(env(safe-area-inset-top, 0px) + 56px);
+      width: min(calc(100vw - 24px), 388px);
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 15px;
+      border: 0.8px solid rgba(16, 185, 129, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 14px rgba(16, 185, 129, 0.14), inset 0 1px 0 var(--glass-spec);
+    }
+    .aplus-drop-banner.short {
+      border-color: rgba(244, 63, 94, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 14px rgba(244, 63, 94, 0.14), inset 0 1px 0 var(--glass-spec);
+    }
+    #aplusDropLogo .coin-logo {
+      width: 24px;
+      height: 24px;
+    }
+    #aplusDropTitle {
+      font-size: 12px !important;
+      line-height: 1.2;
+    }
+    #aplusDropSub {
+      font-size: 10.5px !important;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    .aplus-drop-cta {
+      font-size: 10.5px;
+      padding: 5px 9px;
+      min-height: 28px;
+    }
+
+    /* Continuous Learning Highlight & Quick Lesson Card */
+    .cl-card {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.09), var(--bg-card));
+      border: 0.5px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .cl-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .cl-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cl-metrics {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+    }
+    .cl-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.32;
+      color: var(--text-secondary);
+    }
+    .cl-body.collapsed { display: none; }
+    .cl-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .cl-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .cl-tag.edge { background: var(--bull-soft); color: var(--bull); }
+    .cl-tag.lesson { background: var(--amber-soft); color: var(--amber); }
+
+    /* Visual 2-Column Color Palette Swatch Picker in Settings */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 11px 12px;
+    }
+    .palette-swatch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+    .palette-swatch:active { transform: scale(0.97); }
+    .palette-swatch.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .pal-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .pal-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(255,255,255,0.28);
+    }
+    .pal-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .pal-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Exit Mode & Time-Stop Pills on Confirm Sheet & Cockpit */
+    .timestop-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 0.5px solid rgba(56, 189, 248, 0.32);
+    }
+
     .png-action-btn {
       display: inline-flex;
       align-items: center;
@@ -3227,7 +3536,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.5</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.7</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -3235,7 +3544,7 @@
 
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="toast-box"></div>
+  <div id="toastBox" class="toast-box" onclick="dismissToastNow()" title="Tap to dismiss"></div>
 
   <!-- Live In-App A+ Alert Drop Banner (Sticky + Direct Validate & Confirm Trade) -->
   <div id="aplusDropBanner" class="aplus-drop-banner" onclick="openAPlusBannerTarget()">
@@ -3532,6 +3841,7 @@
 
       <!-- Subview 1: Forward-Test Report -->
       <div id="labSub-report">
+        <div id="reportLearningCard"></div>
         <div class="kpi-grid cols-4" id="reportKpiGrid"></div>
         <div class="excel-toolbar">
           <div class="mini-pills" id="reportFilterPills">
@@ -3707,6 +4017,9 @@
           <span class="tabular" id="lensActiveSummary" style="font-weight:700;color:var(--accent)">0 A+ · 0 Pre-A+</span>
         </div>
       </div>
+
+      <!-- Continuous Learning Quick Highlight & Lesson -->
+      <div id="insightsLearningCard"></div>
 
       <!-- Band 1: Active A+ Ready Now -->
       <div class="ins-band">
@@ -4116,13 +4429,37 @@
 
         <div class="ios-group-label">Appearance & SHA-256 PIN Vault</div>
         <div class="ios-group">
-          <div class="ios-row">
-            <span>Eye-Comfort Theme</span>
-            <select id="setTheme" class="ios-select" onchange="applyTheme(this.value)">
-              <option value="nordic">Nordic Slate (Dark)</option>
-              <option value="oled">OLED Midnight</option>
-              <option value="daylight">Soft Daylight</option>
-            </select>
+          <div class="ios-row" style="flex-direction:column;align-items:stretch;padding:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px 2px">
+              <span style="font-weight:600">Color Palette</span>
+              <span id="activePaletteLabel" style="font-size:11.5px;color:var(--accent);font-weight:700">Nordic Slate</span>
+            </div>
+            <div class="palette-grid" id="paletteSwatchGrid">
+              <button type="button" class="palette-swatch" data-pal="nordic" onclick="applyTheme('nordic')">
+                <div><div class="pal-name">Nordic Slate</div><div class="pal-sub">Crisp dark</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0B0E14"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="oled" onclick="applyTheme('oled')">
+                <div><div class="pal-name">OLED Midnight</div><div class="pal-sub">Pure black</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#000000"></span><span class="pal-dot" style="background:#38BDF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="amber" onclick="applyTheme('amber')">
+                <div><div class="pal-name">Night Amber</div><div class="pal-sub">Low blue-light</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#12100E"></span><span class="pal-dot" style="background:#F59E0B"></span><span class="pal-dot" style="background:#34D399"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="emerald" onclick="applyTheme('emerald')">
+                <div><div class="pal-name">Obsidian Mint</div><div class="pal-sub">Terminal calm</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0B1110"></span><span class="pal-dot" style="background:#34D399"></span><span class="pal-dot" style="background:#F43F5E"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="indigo" onclick="applyTheme('indigo')">
+                <div><div class="pal-name">Nocturne Navy</div><div class="pal-sub">Soft indigo</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#0D1021"></span><span class="pal-dot" style="background:#818CF8"></span><span class="pal-dot" style="background:#10B981"></span></span>
+              </button>
+              <button type="button" class="palette-swatch" data-pal="daylight" onclick="applyTheme('daylight')">
+                <div><div class="pal-name">Soft Daylight</div><div class="pal-sub">Bright PSE</div></div>
+                <span class="pal-dots"><span class="pal-dot" style="background:#F2F2F7;border-color:#CBD5E1"></span><span class="pal-dot" style="background:#0284C7"></span><span class="pal-dot" style="background:#059669"></span></span>
+              </button>
+            </div>
           </div>
           <div class="ios-row">
             <span>Set / Update 4-Digit PIN</span>
@@ -4476,6 +4813,11 @@
           <button type="button" class="seg-btn active" id="gvalTypeMarket" onclick="setGvalOrderType('MARKET')">Market (Instant)</button>
           <button type="button" class="seg-btn" id="gvalTypeLimit" onclick="setGvalOrderType('LIMIT')">Limit (20 EMA Pullback)</button>
         </div>
+        <div class="segmented-ctrl compact">
+          <button type="button" class="seg-btn active" id="gvalExitSplit" onclick="setGvalExitMode('split')">Split TP1 + Auto-Trail</button>
+          <button type="button" class="seg-btn" id="gvalExitFull" onclick="setGvalExitMode('full')">Full Exit 100% (Fast)</button>
+        </div>
+        <div id="gvalLearningLine" style="display:none;font-size:11px;padding:6px 9px;border-radius:10px;background:var(--accent-soft);border:0.5px solid rgba(56,189,248,0.28);color:var(--text-primary);margin-bottom:10px"></div>
 
         <!-- Frozen Levels & Auto-Sized Plan -->
         <div class="kpi-grid cols-4" id="gvalLevelsGrid" style="margin-bottom:10px"></div>
@@ -4711,7 +5053,14 @@
     const GRIMES_LATCH_MIN_SCORE = 68;
     const GRIMES_LATCH_MS = 180000; // 3-minute latch prevents A+ flicker while validating
     let aplusLatchMap = {};         // { [sym]: { ts, bias, grade, score, snapshot } }
-    let gvalState = { sym: null, snapshot: null, orderType: 'MARKET', riskPct: 1.0, timer: null };
+    let gvalState = { sym: null, snapshot: null, orderType: 'MARKET', exitMode: 'split', riskPct: 1.0, timer: null };
+    let sentinelLedgerCache = null; // Shared Continuous Learning ledger (./sentinel-ledger.json)
+    let learningCardCollapsed = false;
+    let isActivelyScrolling = false;
+    let scrollStopTimer = null;
+    let tabScrollMemory = { scan: 0, news: 0, report: 0, apps: 0, insights: 0 };
+    let activeMainTabId = 'scan';
+    let demoMomentumWaves = {};     // Smooth directional waves for offline Demo Test Mode
     let pseFeedCache = null;        // Loaded from ./pse-data.json (GitHub Actions 18-stock PSE sync)
     let pseFeedFetchedAt = 0;
     let liveEvalTimers = {};        // 2.5s throttled live WS confluence re-evaluator per symbol
@@ -5019,15 +5368,32 @@
       } catch (e) {}
     }
 
+    const PALETTE_META = {
+      nordic:   { name: 'Nordic Slate',  bg: '#0B0E14' },
+      oled:     { name: 'OLED Midnight', bg: '#000000' },
+      amber:    { name: 'Night Amber',   bg: '#12100E' },
+      emerald:  { name: 'Obsidian Mint', bg: '#0B1110' },
+      indigo:   { name: 'Nocturne Navy', bg: '#0D1021' },
+      daylight: { name: 'Soft Daylight', bg: '#F2F2F7' }
+    };
+
+    function syncPaletteSwatchUI(theme) {
+      const t = PALETTE_META[theme] ? theme : 'nordic';
+      const lbl = document.getElementById('activePaletteLabel');
+      if (lbl) lbl.textContent = PALETTE_META[t].name;
+      document.querySelectorAll('#paletteSwatchGrid .palette-swatch').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pal === t);
+      });
+    }
+
     function applyTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
+      const t = PALETTE_META[theme] ? theme : 'nordic';
+      state.theme = t;
+      saveState();
+      document.documentElement.setAttribute('data-theme', t);
       const meta = document.getElementById('metaThemeColor');
-      if (meta) {
-        meta.setAttribute('content', theme === 'daylight' ? '#F2F2F7' : (theme === 'oled' ? '#000000' : '#0B0E14'));
-      }
-      const sel = document.getElementById('setTheme');
-      if (sel) sel.value = theme;
+      if (meta) meta.setAttribute('content', PALETTE_META[t].bg);
+      syncPaletteSwatchUI(t);
       if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
         if (detailChartMode === 'tv') mountTradingViewWidget(activeDetailSym);
         else drawDetailCanvas(activeDetailSym);
@@ -5371,7 +5737,8 @@
         structSl = isLong ? (Math.min(last.l, prev.l) - jitter) : (Math.max(last.h, prev.h) + jitter);
       }
       const distToStruct = Math.abs(last.c - structSl);
-      if (distToStruct < atr * 1.05 || distToStruct > atr * 4.2) {
+      const maxStructAtr = (state.lensPreset === 'swing') ? 3.2 : 2.25;
+      if (distToStruct < atr * 1.05 || distToStruct > atr * maxStructAtr) {
         structSl = isLong ? (last.c - atr * Math.max(1.25, state.atrMult)) : (last.c + atr * Math.max(1.25, state.atrMult));
       }
 
@@ -5897,7 +6264,14 @@
 
     function flushSmoothPaint(now) {
       rafScheduled = false;
-      // Zero artificial throttle: paint on every native display frame (~8ms @ 120Hz / ~16ms @ 60Hz)
+      // During active high-speed thumb scroll momentum, defer non-essential DOM flashes to keep 60-120fps locked
+      if (isActivelyScrolling) {
+        if (Object.keys(pendingTicks).length) {
+          setTimeout(scheduleSmoothPaint, 85);
+        }
+        return;
+      }
+      // Zero artificial throttle when viewing: paint on every native display frame (~8ms @ 120Hz / ~16ms @ 60Hz)
       lastPaintTs = now;
       const batch = pendingTicks;
       pendingTicks = {};
@@ -5961,7 +6335,9 @@
         updatePaperTabTicksInPlace();
       }
 
-      updateWidgetsTicksInPlace();
+      if (!state.widgetsCollapsed || (document.getElementById('deskWidgetOverlay') && document.getElementById('deskWidgetOverlay').classList.contains('open')) || (document.getElementById('dynGlassPill') && document.getElementById('dynGlassPill').classList.contains('show'))) {
+        updateWidgetsTicksInPlace();
+      }
       const ldw = document.getElementById('leftWidgetDrawer');
       if (ldw && ldw.classList.contains('open')) {
         updateLeftWidgetDrawerUI();
@@ -6558,7 +6934,8 @@
         : (entry + dirSign * gSlDist * 1.25);
       const tp2Candidate = grimes.tp2MMO;
       const tp2Dist = dirSign * (tp2Candidate - entry);
-      const tp2 = (tp2Dist >= gSlDist * 1.5 && tp2Dist <= gSlDist * 4.5)
+      const maxRrCap = isSwing ? 4.0 : 3.0;
+      const tp2 = (tp2Dist >= gSlDist * 1.4 && tp2Dist <= gSlDist * maxRrCap)
         ? tp2Candidate
         : (entry + dirSign * gSlDist * state.rrTarget);
 
@@ -6778,7 +7155,14 @@
       list.forEach(item => {
         const d = marketData[item.sym];
         if (!d) return;
-        const delta = (Math.random() - 0.492) * d.atr15 * 0.14;
+        let w = demoMomentumWaves[item.sym];
+        if (!w || w.ttl <= 0) {
+          w = { dir: Math.random() < 0.54 ? 1 : -1, ttl: 18 + Math.floor(Math.random() * 26) };
+          demoMomentumWaves[item.sym] = w;
+        }
+        w.ttl--;
+        const waveBias = w.dir * 0.11;
+        const delta = ((Math.random() - 0.5) + waveBias) * d.atr15 * 0.20;
         const newP = Math.max(0.0001, d.price + delta);
         ingestRealTimeTick(d.sym, newP, null);
       });
@@ -6842,12 +7226,22 @@
     }
 
     let toastTimeout = null;
-    function showToast(msg) {
+    function dismissToastNow() {
       const el = document.getElementById('toastBox');
+      if (el) el.classList.remove('show');
+      clearTimeout(toastTimeout);
+    }
+    function showToast(msg, force = false) {
+      // Single-slot priority: avoid stacking minor toasts on top of an active A+ alert banner
+      const aplusBanner = document.getElementById('aplusDropBanner');
+      if (!force && aplusBanner && aplusBanner.classList.contains('show')) return;
+      const el = document.getElementById('toastBox');
+      if (!el) return;
       el.textContent = msg;
+      dismissToastNow();
       el.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     /* =========================================================================
@@ -7881,7 +8275,7 @@
         }
       }
 
-      // 2. Evaluate Open Positions: Split TP1 + Auto-Breakeven Shield + Trailing Stop + TP2/SL
+      // 2. Evaluate Open Positions: Intrabar Wick Check + Split TP1/Auto-Trail + Lens Auto Time-Stop + TP/SL
       let posMutated = false;
       [['demo', state.paperPositions], ['real', state.realPositions]].forEach(([acct, arr]) => {
         (arr || []).forEach(pos => {
@@ -7892,15 +8286,35 @@
           const fx = pos.mkt === 'ph' ? (state.usdPhpRate || pos.fxRate || 64.08) : 1;
           const origSl = pos.origSl || pos.sl;
           const rUnit = Math.max(Math.abs(pos.entry - origSl), pos.entry * 0.001);
-          const curR = (pos.dir === 'LONG' ? (p - pos.entry) : (pos.entry - p)) / rUnit;
-          if (curR > (pos.bestR || 0)) pos.bestR = curR;
-          if (curR < 0 && Math.abs(curR) > (pos.worstR || 0)) pos.worstR = Math.abs(curR);
 
-          // Split TP1 (50% Partial Profit + Auto-Breakeven Shield)
+          // Check intrabar highs/lows since position opened (catches wicks during phone sleep)
+          let hiSince = p, loSince = p;
+          const tfArr = d.tfMap && (d.tfMap[pos.trigTf || '15m'] || d.tfMap['15m']);
+          if (Array.isArray(tfArr) && tfArr.length && pos.openedAt) {
+            const tfMs = (TF_SECONDS[pos.trigTf || '15m'] || 900) * 1000;
+            for (let i = tfArr.length - 1; i >= Math.max(0, tfArr.length - 12); i--) {
+              const c = tfArr[i];
+              if (c.t + tfMs < pos.openedAt) break;
+              if (c.t >= pos.openedAt) {
+                if (c.h > hiSince) hiSince = c.h;
+                if (c.l < loSince) loSince = c.l;
+              }
+            }
+          }
+
+          const favPrice = pos.dir === 'LONG' ? hiSince : loSince;
+          const advPrice = pos.dir === 'LONG' ? loSince : hiSince;
+          const curR = (pos.dir === 'LONG' ? (p - pos.entry) : (pos.entry - p)) / rUnit;
+          const favR = (pos.dir === 'LONG' ? (favPrice - pos.entry) : (pos.entry - favPrice)) / rUnit;
+          const advR = (pos.dir === 'LONG' ? (pos.entry - advPrice) : (advPrice - pos.entry)) / rUnit;
+          if (favR > (pos.bestR || 0)) pos.bestR = favR;
+          if (advR > (pos.worstR || 0)) pos.worstR = advR;
+
+          // Split TP1 (50% Partial Profit + Auto-Breakeven Shield + Auto-Trail Runner so it never hangs!)
           const tp1Target = pos.tp1 || pos.tp;
           const tp2Target = pos.tp2 || pos.tp;
           if (pos.splitTpEnabled && !pos.tp1Hit && tp1Target) {
-            const hitTp1 = (pos.dir === 'LONG' && p >= tp1Target) || (pos.dir === 'SHORT' && p <= tp1Target);
+            const hitTp1 = (pos.dir === 'LONG' && favPrice >= tp1Target) || (pos.dir === 'SHORT' && favPrice <= tp1Target);
             if (hitTp1) {
               const halfUnits = pos.units * 0.5;
               const halfMargin = pos.margin * 0.5;
@@ -7912,26 +8326,27 @@
               pos.tp1Hit = true;
               pos.sl = pos.entry;
               pos.beLocked = true;
+              pos.trailingEnabled = true; // Auto-enable trailing stop on runner after TP1!
               if (acct === 'real') state.realCash = Math.max(0, state.realCash + halfMargin + partialPnlUsd);
               else state.paperCash = Math.max(0, state.paperCash + halfMargin + partialPnlUsd);
               posMutated = true;
               playChime(920);
-              showToast(`TP1 Hit on ${pos.sym} (+$${partialPnlUsd.toFixed(2)}) · SL Locked at Breakeven!`);
+              showToast(`TP1 Hit · ${pos.sym} (+$${partialPnlUsd.toFixed(2)}) · BE + Trail Active`);
               if (activeCockpitPosId === pos.id) renderPositionCockpit();
             }
           }
 
-          // Optional +1.0R Dynamic Trailing Stop
-          if (pos.trailingEnabled && curR >= 1.0) {
+          // Dynamic +1.0R Trailing Stop
+          if (pos.trailingEnabled && (curR >= 1.0 || pos.tp1Hit)) {
             if (pos.dir === 'LONG') {
-              const trailSl = p - rUnit;
+              const trailSl = Math.max(pos.entry, p - rUnit * 0.9);
               if (trailSl > pos.sl) {
                 pos.sl = trailSl;
                 pos.beLocked = true;
                 posMutated = true;
               }
             } else {
-              const trailSl = p + rUnit;
+              const trailSl = Math.min(pos.entry, p + rUnit * 0.9);
               if (trailSl < pos.sl) {
                 pos.sl = trailSl;
                 pos.beLocked = true;
@@ -7940,11 +8355,28 @@
             }
           }
 
-          // Final TP2 or SL Hit
-          let hit = false;
-          if (pos.dir === 'LONG' && (p >= tp2Target || p <= pos.sl)) hit = true;
-          if (pos.dir === 'SHORT' && (p <= tp2Target || p >= pos.sl)) hit = true;
-          if (hit) closePaperPositionById(pos.id, p, acct);
+          // Full-Exit (100% at TP1/TP) vs Split-Exit (Final TP2) + SL Hit
+          const finalTarget = pos.splitTpEnabled ? tp2Target : tp1Target;
+          let exitTriggerPrice = null;
+          let exitReason = '';
+          if (pos.dir === 'LONG') {
+            if (advPrice <= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
+            else if (favPrice >= finalTarget) { exitTriggerPrice = finalTarget; exitReason = 'TP_WIN'; }
+          } else {
+            if (advPrice >= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
+            else if (favPrice <= finalTarget) { exitTriggerPrice = finalTarget; exitReason = 'TP_WIN'; }
+          }
+
+          // Lens-Matched Grimes Auto Time-Stop for Demo trades (prevents stalled trades hanging indefinitely)
+          if (!exitTriggerPrice && acct === 'demo' && pos.timeStopAt && now >= pos.timeStopAt && !pos.tp1Hit) {
+            exitTriggerPrice = p;
+            exitReason = 'TIME_STOP';
+          }
+
+          if (exitTriggerPrice !== null) {
+            pos.exitReason = exitReason;
+            closePaperPositionById(pos.id, exitTriggerPrice, acct);
+          }
         });
       });
       if (posMutated) {
@@ -7977,6 +8409,7 @@
     }
 
     function renderReportTab() {
+      renderContinuousLearningCards();
       let rows = state.forwardLedger.slice();
       if (reportFilter === 'TODAY') rows = rows.filter(x => isTimestampToday(x.openedAt));
       else if (reportFilter === 'OPEN') rows = rows.filter(x => x.status === 'OPEN');
@@ -8562,6 +8995,14 @@
       `;
     }
 
+    function getGrimesTimeStopMs(tf) {
+      // Grimes lens-matched Time-Stop: 5m -> 6 bars (30m), 15m -> 6 bars (90m), 1h -> 8 bars (8h)
+      const t = (tf || '15m').toLowerCase();
+      if (t === '5m' || t === '1m') return 6 * 300e3;
+      if (t === '1h' || t === '4h' || t === '1d') return 8 * 3600e3;
+      return 6 * 900e3; // 90 minutes for 15m Intraday
+    }
+
     function activatePositionFromOrder(ord, fillPrice) {
       const mode = ord.acct || 'demo';
       const d = marketData[ord.sym];
@@ -8603,6 +9044,8 @@
         vwap24: d ? (d.vwap24 || fillPrice) : fillPrice,
         bestR: 0,
         worstR: 0,
+        volRegime: (d && d.grimes && d.grimes.volRegime) ? d.grimes.volRegime : 'NORMAL',
+        timeStopAt: Date.now() + getGrimesTimeStopMs(ord.trigTf || state.lensTriggerTf || '15m'),
         openedAt: Date.now(),
         closedAt: null,
         status: 'OPEN',
@@ -9102,6 +9545,10 @@
       if (pos.beLocked) shields.push('<span class="shield-badge">BE LOCKED</span>');
       if (pos.tp1Hit) shields.push('<span class="shield-badge amber">TP1 50% BANKED</span>');
       if (pos.trailingEnabled) shields.push('<span class="shield-badge">TRAIL ON</span>');
+      if (pos.status === 'OPEN' && pos.timeStopAt && !pos.tp1Hit) {
+        const remTs = Math.max(0, pos.timeStopAt - Date.now());
+        shields.push(`<span class="timestop-chip tabular">⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}</span>`);
+      }
       document.getElementById('posCockpitSub').innerHTML = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · ${pos.status === 'OPEN' ? 'Live ' + elapsed : 'Closed (' + elapsed + ')'} ${shields.join(' ')}`;
 
       const pnlEl = document.getElementById('posCockpitPnl');
@@ -9549,55 +9996,43 @@
     function getPngPalette() {
       if (state.theme === 'daylight') {
         return {
-          bgTop: '#F4F6FA',
-          bgBot: '#E6ECF5',
-          panel: 'rgba(255, 255, 255, 0.84)',
-          pill: 'rgba(255, 255, 255, 0.90)',
-          border: 'rgba(15, 23, 42, 0.12)',
-          spec: 'rgba(255, 255, 255, 0.95)',
-          hairline: 'rgba(15, 23, 42, 0.08)',
-          text: '#0F172A',
-          sub: '#475569',
-          muted: '#64748B',
-          bull: '#059669',
-          bear: '#E11D48',
-          accent: '#0284C7',
-          amber: '#D97706'
+          bgTop: '#F4F6FA', bgBot: '#E6ECF5', panel: 'rgba(255, 255, 255, 0.84)', pill: 'rgba(255, 255, 255, 0.90)',
+          border: 'rgba(15, 23, 42, 0.12)', spec: 'rgba(255, 255, 255, 0.95)', hairline: 'rgba(15, 23, 42, 0.08)',
+          text: '#0F172A', sub: '#475569', muted: '#64748B', bull: '#059669', bear: '#E11D48', accent: '#0284C7', amber: '#D97706'
         };
       }
       if (state.theme === 'oled') {
         return {
-          bgTop: '#04060A',
-          bgBot: '#000000',
-          panel: 'rgba(16, 20, 29, 0.86)',
-          pill: 'rgba(22, 27, 38, 0.88)',
-          border: 'rgba(255, 255, 255, 0.14)',
-          spec: 'rgba(255, 255, 255, 0.28)',
-          hairline: 'rgba(255, 255, 255, 0.08)',
-          text: '#FFFFFF',
-          sub: '#9CA3AF',
-          muted: '#6B7280',
-          bull: '#10B981',
-          bear: '#F43F5E',
-          accent: '#38BDF8',
-          amber: '#F59E0B'
+          bgTop: '#04060A', bgBot: '#000000', panel: 'rgba(16, 20, 29, 0.86)', pill: 'rgba(22, 27, 38, 0.88)',
+          border: 'rgba(255, 255, 255, 0.14)', spec: 'rgba(255, 255, 255, 0.28)', hairline: 'rgba(255, 255, 255, 0.08)',
+          text: '#FFFFFF', sub: '#9CA3AF', muted: '#6B7280', bull: '#10B981', bear: '#F43F5E', accent: '#38BDF8', amber: '#F59E0B'
+        };
+      }
+      if (state.theme === 'amber') {
+        return {
+          bgTop: '#1A1511', bgBot: '#0F0C0A', panel: 'rgba(31, 25, 20, 0.84)', pill: 'rgba(38, 31, 25, 0.88)',
+          border: 'rgba(251, 191, 36, 0.18)', spec: 'rgba(254, 243, 199, 0.25)', hairline: 'rgba(255, 235, 205, 0.09)',
+          text: '#FAF4EB', sub: '#C4B5A2', muted: '#8C7D6B', bull: '#34D399', bear: '#FB7185', accent: '#F59E0B', amber: '#FBBF24'
+        };
+      }
+      if (state.theme === 'emerald') {
+        return {
+          bgTop: '#0F1816', bgBot: '#080E0D', panel: 'rgba(18, 28, 26, 0.84)', pill: 'rgba(24, 37, 34, 0.88)',
+          border: 'rgba(52, 211, 153, 0.18)', spec: 'rgba(209, 250, 229, 0.24)', hairline: 'rgba(236, 253, 245, 0.08)',
+          text: '#F0FDF9', sub: '#98B5AE', muted: '#63827A', bull: '#10B981', bear: '#F43F5E', accent: '#34D399', amber: '#F59E0B'
+        };
+      }
+      if (state.theme === 'indigo') {
+        return {
+          bgTop: '#131730', bgBot: '#090C1C', panel: 'rgba(22, 27, 54, 0.84)', pill: 'rgba(29, 36, 70, 0.88)',
+          border: 'rgba(129, 140, 248, 0.20)', spec: 'rgba(224, 231, 255, 0.26)', hairline: 'rgba(224, 231, 255, 0.09)',
+          text: '#F5F7FF', sub: '#A5B0D6', muted: '#6E7AA6', bull: '#10B981', bear: '#FB7185', accent: '#818CF8', amber: '#FBBF24'
         };
       }
       return {
-        bgTop: '#0E141F',
-        bgBot: '#090D14',
-        panel: 'rgba(21, 27, 39, 0.80)',
-        pill: 'rgba(26, 34, 48, 0.84)',
-        border: 'rgba(255, 255, 255, 0.14)',
-        spec: 'rgba(255, 255, 255, 0.28)',
-        hairline: 'rgba(255, 255, 255, 0.08)',
-        text: '#F8FAFC',
-        sub: '#94A3B8',
-        muted: '#64748B',
-        bull: '#10B981',
-        bear: '#F43F5E',
-        accent: '#38BDF8',
-        amber: '#F59E0B'
+        bgTop: '#0E141F', bgBot: '#090D14', panel: 'rgba(21, 27, 39, 0.80)', pill: 'rgba(26, 34, 48, 0.84)',
+        border: 'rgba(255, 255, 255, 0.14)', spec: 'rgba(255, 255, 255, 0.28)', hairline: 'rgba(255, 255, 255, 0.08)',
+        text: '#F8FAFC', sub: '#94A3B8', muted: '#64748B', bull: '#10B981', bear: '#F43F5E', accent: '#38BDF8', amber: '#F59E0B'
       };
     }
 
@@ -10441,13 +10876,17 @@
       }
 
       const isCounterTpl = snapshot.grimes && (snapshot.grimes.templateCode === 'FAILURE_TEST' || snapshot.grimes.templateCode === 'THE_ANTI');
-      const suggestedRisk = isCounterTpl ? 0.5 : (state.execRiskPct || state.riskPct || 1.0);
+      const clAdvice = getContinuousLearningAdvice(snapshot.grimes ? snapshot.grimes.templateCode : 'PULLBACK', snapshot.grimes ? snapshot.grimes.volRegime : 'NORMAL');
+      const autoReduced = isCounterTpl || clAdvice.caution;
+      const suggestedRisk = autoReduced ? 0.5 : (state.execRiskPct || state.riskPct || 1.0);
       gvalState = {
         sym,
         snapshot,
         orderType: 'MARKET',
+        exitMode: 'split',
         riskPct: suggestedRisk,
-        autoReduced: isCounterTpl,
+        autoReduced,
+        clAdvice,
         timer: null
       };
       activeDetailSym = sym;
@@ -10492,6 +10931,11 @@
 
     function setGvalOrderType(type) {
       gvalState.orderType = type === 'LIMIT' ? 'LIMIT' : 'MARKET';
+      renderGrimesConfirmSheet();
+    }
+
+    function setGvalExitMode(mode) {
+      gvalState.exitMode = mode === 'full' ? 'full' : 'split';
       renderGrimesConfirmSheet();
     }
 
@@ -10557,6 +11001,19 @@
       document.getElementById('gvalRisk20').classList.toggle('active', gvalState.riskPct === 2.0);
       document.getElementById('gvalTypeMarket').classList.toggle('active', gvalState.orderType === 'MARKET');
       document.getElementById('gvalTypeLimit').classList.toggle('active', gvalState.orderType === 'LIMIT');
+      const exS = document.getElementById('gvalExitSplit');
+      const exF = document.getElementById('gvalExitFull');
+      if (exS) exS.classList.toggle('active', gvalState.exitMode !== 'full');
+      if (exF) exF.classList.toggle('active', gvalState.exitMode === 'full');
+      const clEl = document.getElementById('gvalLearningLine');
+      if (clEl) {
+        if (gvalState.clAdvice && gvalState.clAdvice.summary) {
+          clEl.style.display = 'block';
+          clEl.innerHTML = gvalState.clAdvice.summary;
+        } else {
+          clEl.style.display = 'none';
+        }
+      }
 
       document.getElementById('gvalLevelsGrid').innerHTML = `
         <div class="kpi-box" style="padding:9px"><div class="kpi-lbl">${gvalState.orderType === 'LIMIT' ? 'Limit Entry' : 'Entry'}</div><div class="kpi-val tabular" style="font-size:13.5px">${cs}${fmtPrice(plan.entry)}</div></div>
@@ -10621,8 +11078,8 @@
         tp2: plan.tp2,
         margin: plan.marginUsd,
         feeUsd,
-        splitTpEnabled: true,
-        trailingEnabled: false,
+        splitTpEnabled: gvalState.exitMode !== 'full',
+        trailingEnabled: gvalState.exitMode !== 'full',
         templateCode: snap.grimes.templateCode || 'PULLBACK',
         templateName: snap.grimes.template || 'Pullback',
         trigTf: state.lensTriggerTf || '15m',
@@ -11384,6 +11841,7 @@
 
     function renderInsightsTab() {
       updateLensUI();
+      renderContinuousLearningCards();
       const all = getSortedAssetsAll();
       const mktFilter = state.insightsMarket || 'all';
       const scoped = mktFilter === 'all' ? all : all.filter(d => d.mkt === mktFilter);
@@ -11658,11 +12116,26 @@
     }
 
     function switchTab(tabId) {
+      // Tap already-active dock icon -> smooth glide to top (native iOS/Telegram flow)
+      if (tabId === activeMainTabId && window.scrollY > 24) {
+        document.body.classList.remove('dock-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (activeMainTabId) {
+        tabScrollMemory[activeMainTabId] = window.scrollY || 0;
+      }
+      activeMainTabId = tabId;
+      document.body.classList.remove('dock-hidden');
       ['scan', 'news', 'report', 'apps', 'insights'].forEach(t => {
         const pane = document.getElementById('tab-' + t);
         const btn = document.getElementById('dock-' + t);
         if (pane) pane.classList.toggle('active', t === tabId);
         if (btn) btn.classList.toggle('active', t === tabId);
+      });
+      requestAnimationFrame(() => {
+        const targetY = tabScrollMemory[tabId] || 0;
+        window.scrollTo(0, targetY);
       });
       if (tabId === 'news') {
         const dot = document.getElementById('newsDockDot');
@@ -11858,7 +12331,7 @@
       document.getElementById('setWebhookFormat').value = state.webhookFormat;
       document.getElementById('setWebhookUrl').value = state.webhookUrl;
       document.getElementById('setOkxToken').value = state.okxToken;
-      document.getElementById('setTheme').value = state.theme;
+      syncPaletteSwatchUI(state.theme || 'nordic');
       document.getElementById('setIdleMins').value = String(state.idleMins || 0);
       document.getElementById('setNewPin').value = '';
     }
@@ -12056,35 +12529,27 @@
       window.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
     });
 
-    /* v5.4 Universal 5-Tab Smooth Drag-Down Refresh & Momentum Scroll Guard */
-    (function setupPullToRefreshAndTouchGuard() {
+    /* v5.6.7 60-120fps Passive GPU Pull-to-Refresh + Scroll-Reactive Up/Down Flow Engine */
+    (function setupSmoothScrollFlowAndPTR() {
       let startY = 0;
       let startX = 0;
       let pulling = false;
       let pullDist = 0;
-      const THRESHOLD = 54;
+      let lastScrollY = window.scrollY || 0;
+      let downAccum = 0;
+      let upAccum = 0;
+      const THRESHOLD = 56;
 
       const PTR_LABELS = {
-        scan:     { pull: 'Pull down to scan…',             rel: 'Release to scan…',             busy: () => state.demoMode ? 'Scanning Demo setups…' : 'Scanning live markets…' },
-        insights: { pull: 'Pull down to refresh Insights…', rel: 'Release to refresh Insights…', busy: () => 'Syncing Top-Down Insights…' },
-        news:     { pull: 'Pull down to refresh News…',     rel: 'Release to refresh News…',     busy: () => 'Loading fresh headlines…' },
-        report:   { pull: 'Pull down to sync Report…',      rel: 'Release to sync Report…',      busy: () => 'Syncing Report & Ledger…' },
-        apps:     { pull: 'Pull down to sync Portfolio…',   rel: 'Release to sync Portfolio…',   busy: () => 'Syncing Portfolio & FX…' }
+        scan:     { pull: 'Pull to scan…',      rel: 'Release to scan',    busy: () => state.demoMode ? 'Scanning Demo…' : 'Scanning live…' },
+        insights: { pull: 'Pull to sync…',      rel: 'Release to sync',    busy: () => 'Syncing Insights…' },
+        news:     { pull: 'Pull for news…',     rel: 'Release to refresh', busy: () => 'Refreshing News…' },
+        report:   { pull: 'Pull to sync…',      rel: 'Release to sync',    busy: () => 'Syncing Report…' },
+        apps:     { pull: 'Pull to sync…',      rel: 'Release to sync',    busy: () => 'Syncing Portfolio…' }
       };
 
       function getPageTopScroll() {
-        return Math.max(
-          window.scrollY || 0,
-          window.pageYOffset || 0,
-          document.documentElement ? document.documentElement.scrollTop : 0,
-          document.body ? document.body.scrollTop : 0
-        );
-      }
-
-      function getActiveMainTab() {
-        const activePane = document.querySelector('.tab-pane.active');
-        if (!activePane || !activePane.id) return 'scan';
-        return activePane.id.replace('tab-', '') || 'scan';
+        return Math.max(window.scrollY || 0, document.documentElement ? document.documentElement.scrollTop : 0);
       }
 
       function hasScrolledInnerParent(target) {
@@ -12098,6 +12563,7 @@
 
       async function executeTabPullRefresh(tabId) {
         if (tabId === 'insights') {
+          await loadSentinelLedger(true);
           await scanAllAssets(false);
           reEvaluateAllWithActiveLens();
           showToast(`Insights synced (${(state.lensTriggerTf || '15m').toUpperCase()})`);
@@ -12109,31 +12575,63 @@
             await loadGlassNews(true);
           }
         } else if (tabId === 'report') {
+          await loadSentinelLedger(true);
           evaluateForwardAndPaperTicks();
           saveState();
           renderReportTab();
           calcStandaloneRisk();
           const repSub = document.getElementById('labSub-replay');
           if (repSub && repSub.style.display !== 'none') renderReplayView();
-          showToast('Report & History synced');
+          showToast('Report & Learning synced');
         } else if (tabId === 'apps') {
           await fetchUsdPhpRate();
           evaluateForwardAndPaperTicks();
-          saveState();
           renderAppsTab();
-          showToast('Portfolio & FX synced');
+          showToast('Portfolio synced');
         } else {
           await fetchUsdPhpRate();
+          await loadSharedPseFeed(true);
           await scanAllAssets(true);
         }
       }
 
+      // Scroll-Reactive Flow: Glide dock away when scrolling down, spring back immediately on scroll up
+      window.addEventListener('scroll', () => {
+        const y = getPageTopScroll();
+        const delta = y - lastScrollY;
+        lastScrollY = y;
+        lastActivityTs = Date.now();
+
+        isActivelyScrolling = true;
+        clearTimeout(scrollStopTimer);
+        scrollStopTimer = setTimeout(() => {
+          isActivelyScrolling = false;
+          if (Object.keys(pendingTicks).length) scheduleSmoothPaint();
+        }, 120);
+
+        const anyOverlay = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .desk-overlay.open, .left-widget-drawer.open');
+        if (anyOverlay || y < 32) {
+          document.body.classList.remove('dock-hidden');
+          downAccum = 0; upAccum = 0;
+          return;
+        }
+        if (delta > 0) {
+          downAccum += delta;
+          upAccum = 0;
+          if (downAccum > 34) document.body.classList.add('dock-hidden');
+        } else if (delta < 0) {
+          upAccum += -delta;
+          downAccum = 0;
+          if (upAccum > 10) document.body.classList.remove('dock-hidden');
+        }
+      }, { passive: true });
+
+      // 100% Passive Touch Listeners (Zero compositor scroll blocking on 60-120Hz phones!)
       window.addEventListener('touchstart', (e) => {
         isUserTouching = true;
         lastActivityTs = Date.now();
-        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .status-popover.open, .desk-overlay.open, .lock-screen.open');
-        const topScroll = getPageTopScroll();
-        if (!anyModalOpen && topScroll <= 3 && e.touches.length === 1 && !hasScrolledInnerParent(e.target)) {
+        const anyModalOpen = !!document.querySelector('.sheet-backdrop.open, .spotlight-backdrop.open, .status-popover.open, .desk-overlay.open, .lock-screen.open, .left-widget-drawer.open');
+        if (!anyModalOpen && getPageTopScroll() <= 2 && e.touches.length === 1 && !hasScrolledInnerParent(e.target)) {
           startY = e.touches[0].clientY;
           startX = e.touches[0].clientX;
           pulling = true;
@@ -12147,56 +12645,45 @@
         if (!pulling || e.touches.length !== 1) return;
         const dy = e.touches[0].clientY - startY;
         const dx = Math.abs(e.touches[0].clientX - startX);
-        if (dx > 28 && dy < 24) {
-          pulling = false;
-          return;
-        }
-        const topScroll = getPageTopScroll();
-        if (dy > 6 && topScroll <= 3) {
-          if (e.cancelable && dy > 10) e.preventDefault();
-          pullDist = Math.min(84, dy * 0.54);
-          const tabId = getActiveMainTab();
-          const lbl = PTR_LABELS[tabId] || PTR_LABELS.scan;
+        if (dx > 26 && dy < 24) { pulling = false; return; }
+        if (dy > 10 && getPageTopScroll() <= 2) {
+          pullDist = Math.min(72, (dy - 10) * 0.5);
+          const lbl = PTR_LABELS[activeMainTabId] || PTR_LABELS.scan;
           const bar = document.getElementById('ptrBar');
           const txt = document.getElementById('ptrText');
           if (bar) {
             bar.classList.add('pulling');
-            bar.style.height = Math.round(pullDist) + 'px';
+            const yShift = -44 + pullDist * 0.72;
+            bar.style.transform = `translate3d(-50%, ${yShift.toFixed(1)}px, 0) scale(${(0.92 + (pullDist / 72) * 0.08).toFixed(3)})`;
             bar.style.opacity = Math.min(1, pullDist / THRESHOLD).toFixed(2);
-            bar.style.marginBottom = pullDist > 10 ? '6px' : '0px';
           }
-          if (txt) {
-            txt.textContent = pullDist >= THRESHOLD ? lbl.rel : lbl.pull;
-          }
+          if (txt) txt.textContent = pullDist >= THRESHOLD ? lbl.rel : lbl.pull;
         } else if (dy < -4) {
           pulling = false;
         }
-      }, { passive: false });
+      }, { passive: true });
 
       async function finishTouch() {
         isUserTouching = false;
         const bar = document.getElementById('ptrBar');
         const txt = document.getElementById('ptrText');
-        const tabId = getActiveMainTab();
-        const lbl = PTR_LABELS[tabId] || PTR_LABELS.scan;
+        const lbl = PTR_LABELS[activeMainTabId] || PTR_LABELS.scan;
         if (pulling && pullDist >= THRESHOLD) {
           pulling = false;
           if (bar) {
             bar.classList.remove('pulling');
-            bar.classList.add('refreshing');
-            bar.style.height = '';
+            bar.style.transform = '';
             bar.style.opacity = '';
-            bar.style.marginBottom = '';
+            bar.classList.add('refreshing');
           }
           if (txt) txt.textContent = lbl.busy();
-          try { await executeTabPullRefresh(tabId); } catch (e) {}
+          try { await executeTabPullRefresh(activeMainTabId); } catch (e) {}
           if (bar) bar.classList.remove('refreshing');
         } else if (bar) {
           pulling = false;
           bar.classList.remove('pulling');
-          bar.style.height = '0px';
-          bar.style.opacity = '0';
-          bar.style.marginBottom = '0px';
+          bar.style.transform = '';
+          bar.style.opacity = '';
         }
         pullDist = 0;
         if (pendingScannerRebuild) {
@@ -12207,7 +12694,6 @@
       window.addEventListener('touchend', finishTouch, { passive: true });
       window.addEventListener('touchcancel', finishTouch, { passive: true });
     })();
-
 
     setInterval(() => {
       if (state.pinHash && state.idleMins > 0) {
@@ -12496,6 +12982,192 @@
       window.addEventListener('touchcancel', finishSwipe, { passive: true });
     })();
 
+    /* =========================================================================
+       v5.6.7 CONTINUOUS LEARNING & GRIMES WIN/LOSS REVIEW ENGINE
+       ========================================================================= */
+    async function loadSentinelLedger(force = false) {
+      try {
+        const res = await fetchWithTimeout('./sentinel-ledger.json?t=' + Math.floor(Date.now() / 60000), 4500);
+        if (res && Array.isArray(res.entries)) {
+          sentinelLedgerCache = res;
+          renderContinuousLearningCards();
+          return res;
+        }
+      } catch (e) {}
+      renderContinuousLearningCards();
+      return sentinelLedgerCache;
+    }
+
+    function collectClosedLearningSamples() {
+      const samples = [];
+      // 1. Shared 24/7 Sentinel outcomes (from ./sentinel-ledger.json)
+      if (sentinelLedgerCache && Array.isArray(sentinelLedgerCache.entries)) {
+        sentinelLedgerCache.entries.forEach(e => {
+          if (e.status && e.status !== 'OPEN') {
+            samples.push({
+              source: 'SENTINEL',
+              sym: e.sym,
+              tpl: e.templateCode || 'PULLBACK',
+              tplName: e.templateShort || e.template || 'Pullback',
+              vol: e.volRegime || 'NORMAL',
+              win: (e.rResult || 0) > 0 || e.status === 'TP2_WIN' || e.status === 'TP1_BE',
+              r: typeof e.rResult === 'number' ? e.rResult : (e.status === 'TP2_WIN' ? 2.0 : (e.status === 'TP1_BE' ? 0.65 : -1.0)),
+              mfe: e.mfeR || 0,
+              mae: e.maeR || 0,
+              ts: e.closedAt || e.openedAt || 0
+            });
+          }
+        });
+      }
+      // 2. Local closed Demo & Real trades
+      [...(state.paperPositions || []), ...(state.realPositions || [])].forEach(p => {
+        if (p.status === 'CLOSED') {
+          const rUnit = Math.max(Math.abs(p.entry - (p.origSl || p.sl)), p.entry * 0.001);
+          const exitP = p.exit || p.entry;
+          const rRaw = (p.dir === 'LONG' ? (exitP - p.entry) : (p.entry - exitP)) / rUnit;
+          samples.push({
+            source: p.acct === 'real' ? 'REAL' : 'DEMO',
+            sym: p.sym,
+            tpl: p.templateCode || 'PULLBACK',
+            tplName: p.templateName || 'Pullback',
+            vol: p.volRegime || 'NORMAL',
+            win: (p.pnl || 0) >= 0,
+            r: Math.max(-1.2, Math.min(4.0, rRaw)),
+            mfe: p.bestR || 0,
+            mae: p.worstR || 0,
+            ts: p.closedAt || p.openedAt || 0
+          });
+        }
+      });
+      // 3. Closed Forward-Test signals
+      (state.forwardLedger || []).forEach(f => {
+        if (f.status === 'WIN' || f.status === 'LOSS') {
+          samples.push({
+            source: 'FWD',
+            sym: f.sym,
+            tpl: 'PULLBACK',
+            tplName: 'Grimes A+',
+            vol: 'NORMAL',
+            win: f.status === 'WIN',
+            r: f.status === 'WIN' ? (state.rrTarget || 2.0) : -1.0,
+            mfe: f.bestFav || 0,
+            mae: f.worstAdv || 0,
+            ts: f.openedAt || 0
+          });
+        }
+      });
+      return samples.sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 30);
+    }
+
+    function computeContinuousLearningSummary() {
+      const samples = collectClosedLearningSamples();
+      const n = samples.length;
+      if (!n) {
+        return {
+          count: 0,
+          winRate: null,
+          expR: 0,
+          highlight: 'Audit active — first closed Demo, Real, or Sentinel trades will calibrate your Grimes edge here.',
+          lesson: 'Rule reminder: stay with 1.0% risk on trend Pullbacks and 0.5% on counter-trend Failure Tests.',
+          byTpl: {}
+        };
+      }
+      const wins = samples.filter(s => s.win).length;
+      const winRate = (wins / n) * 100;
+      const expR = samples.reduce((acc, s) => acc + s.r, 0) / n;
+
+      const byTpl = {};
+      samples.forEach(s => {
+        if (!byTpl[s.tpl]) byTpl[s.tpl] = { name: s.tplName, n: 0, wins: 0, sumR: 0, sumMae: 0, sumMfe: 0 };
+        const b = byTpl[s.tpl];
+        b.n++; if (s.win) b.wins++; b.sumR += s.r; b.sumMae += s.mae; b.sumMfe += s.mfe;
+      });
+      Object.values(byTpl).forEach(b => {
+        b.wr = (b.wins / b.n) * 100;
+        b.expR = b.sumR / b.n;
+      });
+
+      const ranked = Object.values(byTpl).sort((a, b) => b.expR - a.expR);
+      const best = ranked[0];
+      const worst = ranked[ranked.length - 1];
+      const shockSamples = samples.filter(s => s.vol === 'SHOCK');
+      const shockLosses = shockSamples.filter(s => !s.win).length;
+      const stoppedBeforeTarget = samples.filter(s => !s.win && s.mfe >= 0.85).length;
+
+      const highlight = best
+        ? `${best.name} leads (${best.wr.toFixed(0)}% Win · ${best.expR >= 0 ? '+' : ''}${best.expR.toFixed(2)}R across ${best.n} trades).`
+        : `${winRate.toFixed(0)}% Win · ${expR >= 0 ? '+' : ''}${expR.toFixed(2)}R rolling expectancy.`;
+
+      let lesson = 'Discipline steady — keep standard 1.0% risk on aligned trend structures.';
+      if (shockSamples.length >= 3 && shockLosses / shockSamples.length >= 0.6) {
+        lesson = `${shockLosses}/${shockSamples.length} Shock-regime trades stopped out — step down to 0.5% size or 20 EMA Limit.`;
+      } else if (stoppedBeforeTarget >= 2) {
+        lesson = `${stoppedBeforeTarget} losses reached +0.85R before reversing — keep Split TP1 + Auto-Trail ON to bank profits.`;
+      } else if (worst && worst.n >= 3 && worst.expR < -0.15) {
+        lesson = `${worst.name} is cold (${worst.expR.toFixed(2)}R) — auto-advising 0.5% risk until expectancy recovers.`;
+      } else if (expR >= 0.35) {
+        lesson = `Positive edge (+${expR.toFixed(2)}R over last ${n}) — Grimes structure is syncing cleanly with current volatility.`;
+      }
+
+      return { count: n, winRate, expR, highlight, lesson, byTpl };
+    }
+
+    function getContinuousLearningAdvice(tplCode, volRegime) {
+      const s = computeContinuousLearningSummary();
+      if (s.count < 3) return { caution: false, summary: '' };
+      const b = s.byTpl[tplCode];
+      if (volRegime === 'SHOCK') {
+        return {
+          caution: true,
+          summary: `<strong>Continuous Review:</strong> High-volatility SHOCK regime · Auto-suggesting <strong>0.5% risk</strong> &amp; 20 EMA Limit.`
+        };
+      }
+      if (b && b.n >= 3 && b.expR < -0.1) {
+        return {
+          caution: true,
+          summary: `<strong>Continuous Review:</strong> ${b.name} cold (${b.wr.toFixed(0)}% Win · ${b.expR.toFixed(2)}R) · Advising <strong>0.5% risk</strong>.`
+        };
+      }
+      if (b && b.n >= 3 && b.expR >= 0.25) {
+        return {
+          caution: false,
+          summary: `<strong>Verified Edge:</strong> ${b.name} printing <strong>${b.wr.toFixed(0)}% Win · +${b.expR.toFixed(2)}R</strong> (Last ${b.n}).`
+        };
+      }
+      return {
+        caution: false,
+        summary: `<strong>Rolling Audit (${s.count}):</strong> ${s.winRate.toFixed(0)}% Win · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R expectancy.`
+      };
+    }
+
+    function toggleContinuousLearningCard() {
+      learningCardCollapsed = !learningCardCollapsed;
+      renderContinuousLearningCards();
+    }
+
+    function renderContinuousLearningCards() {
+      const s = computeContinuousLearningSummary();
+      const metricTxt = s.count > 0
+        ? `${s.winRate.toFixed(0)}% · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R (${s.count})`
+        : 'Auditing…';
+      const expCls = s.count === 0 ? '' : (s.expR >= 0 ? 'txt-bull' : 'txt-amber');
+      const cardHtml = `
+        <div class="cl-card">
+          <div class="cl-hdr" onclick="toggleContinuousLearningCard()">
+            <span class="cl-title">✦ Grimes Continuous Review ${learningCardCollapsed ? '▸' : '▾'}</span>
+            <span class="cl-metrics tabular ${expCls}">${metricTxt}</span>
+          </div>
+          <div class="cl-body ${learningCardCollapsed ? 'collapsed' : ''}">
+            <div class="cl-row"><span class="cl-tag edge">Edge</span><span>${s.highlight}</span></div>
+            <div class="cl-row"><span class="cl-tag lesson">Lesson</span><span>${s.lesson}</span></div>
+          </div>
+        </div>`;
+      ['insightsLearningCard', 'reportLearningCard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = cardHtml;
+      });
+    }
+
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     (async function initApp() {
       loadState();
@@ -12528,6 +13200,7 @@
       if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
         connectLiveWebSocket();
       }
+      loadSentinelLedger(false);
       await loadSharedPseFeed(false);
       await scanAllAssets(false);
       persistCachedSnapshot();
