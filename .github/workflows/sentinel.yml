@@ -16,15 +16,18 @@ permissions:
   contents: write
 
 concurrency:
-  group: mtf-hub-sentinel
+  group: mtf-hub-repo-sync
   cancel-in-progress: false
 
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -50,17 +53,20 @@ jobs:
           WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
           ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
           LENS_MODE: ${{ vars.LENS_MODE || 'multi' }}
-          TEST_ALERT: ${{ github.event.inputs.test_alert || 'false' }}
-        run: node sentinel.mjs
+          TEST_ALERT: ${{ (github.event.inputs.test_alert == 'true' || inputs.test_alert == true) && 'true' || 'false' }}
+        run: |
+          node sentinel.mjs
+          if [ ! -f .sentinel-state.json ]; then echo "{}" > .sentinel-state.json; fi
 
       - name: Publish updated Continuous Learning ledger
         run: |
           git config user.name "MTF Hub Sentinel Bot"
           git config user.email "actions@users.noreply.github.com"
-          if ! git diff --quiet sentinel-ledger.json; then
+          if [ -n "$(git status --porcelain sentinel-ledger.json)" ]; then
             git add sentinel-ledger.json
-            git commit -m "chore(sentinel): update continuous learning ledger"
-            git push
+            git commit -m "chore(sentinel): update continuous learning ledger [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+            git push origin HEAD:"${GITHUB_REF_NAME:-main}"
           else
             echo "No changes to sentinel-ledger.json"
           fi
@@ -71,4 +77,3 @@ jobs:
         with:
           path: .sentinel-state.json
           key: sentinel-state-${{ github.run_id }}
-
