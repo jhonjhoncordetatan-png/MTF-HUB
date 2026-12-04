@@ -2,7 +2,8 @@ name: MTF Hub 24/7 A+ Sentinel
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Off-peak minutes (3 min past each 15m close) to reduce GitHub Actions top-of-hour queue delays
+    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
       test_alert:
