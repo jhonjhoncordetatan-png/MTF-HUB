@@ -1,3 +1,22 @@
+# MTF Hub v5.6.5 — True Millisecond Live Broadcast & 1:1 Frame-Synced Slide Drawer
+
+## What's Upgraded in v5.6.5
+- **Raw Millisecond Exchange Streams (`@trade` + `@bookTicker`):** Upgraded Binance (`wss://data-stream.binance.vision/stream`) from aggregated `@aggTrade` to raw individual **`@trade`** + real-time **`@bookTicker`** best bid/ask midpoints + **`@miniTicker`**, and added Coinbase **`matches`** alongside `ticker`, OKX `trades`, and Bybit `publicTrade`.
+- **Zero-Throttle Native 60–120Hz Frame Painting:** Removed the artificial 65ms repaint cap in `flushSmoothPaint()` so every tick paints on the very next display frame (`~8ms` at 120Hz / `~16ms` at 60Hz) with snappy 140ms green/red flashes across Scanner cards, open Chart badges, and the Left Swipe Widget Drawer.
+- **Live Millisecond Telemetry Readout:** Shows real-time exchange event latency (ms) in the top-left status pill (`BINANCE · 18ms WS`) and ticks/sec (`18ms · 24/s`) inside the Left Swipe Widget Drawer header.
+- **1:1 Millisecond Finger-Tracking Left Slide Drawer:** Added GPU-accelerated `translate3d` `touchmove` tracking so swiping right from the left tracks your finger 1:1 at 60–120Hz with an instant 160ms settle.
+
+---
+
+# MTF Hub v5.6.4 — PH-Safe Live Binance WebSocket Broadcast Fix
+
+## What's Fixed in v5.6.4
+- **Binance Live Broadcast Fixed for Philippine ISPs:** Switched Binance REST + WebSocket to Binance's official public market-data mirrors (`https://data-api.binance.vision` and `wss://data-stream.binance.vision/stream`), with an automatic **4-second handshake watchdog** failing over smoothly through `stream.binance.com:443` -> `:9443` -> `OKX` -> `Bybit` -> `Coinbase` -> `Kraken` so switching to Binance never hangs or goes silent.
+- **Keepalive Heartbeats & Silent-Stream Guard:** Added 12-second keepalive pings for OKX and Bybit (fixing 30-second silent disconnects), batched Bybit subscriptions in groups of 10 (Bybit's protocol cap), and added automatic stream rotation if ticks stall for >15 seconds.
+- **Instant Parallel Broadcast on Exchange/Coin Switch:** WebSocket now starts immediately in parallel on app boot, Settings exchange switch, adding/removing coins, switching market tabs, opening a coin chart, and phone wake/resume—plus live tick updates on `1D` candles and green/red live flash on the chart header price badge.
+
+---
+
 # MTF Hub v5.6.3 — Final Unified Release (Grimes Engine Fix, Swipe Widget Drawer & 18-Stock PSE Sync)
 
 ## What's New in v5.6.3

@@ -516,6 +516,8 @@
       border-radius: 6px;
       font-size: 11px;
     }
+    .rr-tag.tick-up { color: var(--bull); background: var(--bull-soft); transition: color 0.16s ease, background 0.16s ease; }
+    .rr-tag.tick-down { color: var(--bear); background: var(--bear-soft); transition: color 0.16s ease, background 0.16s ease; }
 
     /* Bottom Edge Fade + 3-Circle iOS Liquid Glass Floating Dock */
     .bottom-fade-mask {
@@ -3110,15 +3112,24 @@
       -webkit-backdrop-filter: blur(28px) saturate(200%);
       border-right: 0.5px solid var(--glass-border);
       box-shadow: var(--shadow-lg), inset -1px 0 0 var(--glass-spec);
-      transform: translateX(-104%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-104%, 0, 0);
+      will-change: transform;
+      transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
       display: flex;
       flex-direction: column;
       padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
     }
+    .left-widget-drawer.dragging {
+      transition: none !important;
+    }
+    #ldwSparkPrice {
+      transition: color 0.12s ease;
+    }
+    #ldwSparkPrice.tick-up { color: var(--bull); }
+    #ldwSparkPrice.tick-down { color: var(--bear); }
     .left-widget-drawer.open {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
     .ldw-header {
       display: flex;
@@ -3216,7 +3227,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.3</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--bull,#10B981)">v5.6.5</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -3956,11 +3967,11 @@
           <div class="ios-row">
             <div>
               <div>Crypto Feed Source</div>
-              <div class="ios-row-sub">Auto tries Binance → OKX → Bybit → Coinbase</div>
+              <div class="ios-row-sub">PH-safe data-stream.binance.vision + multi-exchange WS failover</div>
             </div>
             <select id="setExchange" class="ios-select">
               <option value="auto">Auto (Live Failover WS)</option>
-              <option value="binance">Binance (@aggTrade WS)</option>
+              <option value="binance">Binance (Public Live WS)</option>
               <option value="okx">OKX (v5 Live WS)</option>
               <option value="bybit">Bybit (v5 Live WS)</option>
               <option value="coinbase">Coinbase (Global WS)</option>
@@ -4718,6 +4729,14 @@
     let wsLiveConnected = false;
     let liveSocket = null;
     let wsReconnectTimer = null;
+    let wsHeartbeatTimer = null;
+    let wsWatchdogTimer = null;
+    let wsActiveProvider = '';
+    let wsLastTickTs = 0;
+    let wsLatencyMs = 0;
+    let wsTickCounter = 0;
+    let wsTickRate = 0;
+    let wsRateTimer = null;
     let sentimentInfo = { label: 'F&G — Loading', bull: true };
     let activeFilter = 'ALL';
     let searchQuery = '';
@@ -5536,17 +5555,26 @@
 
       if (provider === 'binance') {
         const pair = S + 'USDT';
-        const resArr = await Promise.all(ALL_TFS.map(tf =>
-          fetchWithTimeout(`https://api.binance.com/api/v3/klines?symbol=${pair}&interval=${tf}&limit=96`)
-        ));
-        ALL_TFS.forEach((tf, idx) => {
-          const j = resArr[idx];
-          if (!Array.isArray(j) || !j.length) throw new Error('Binance empty');
-          map[tf] = j.map(r => ({
-            t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
-          }));
-        });
-        return { map, label: 'BINANCE', liveData: true };
+        const hosts = ['https://data-api.binance.vision', 'https://api.binance.com'];
+        let lastErr = null;
+        for (const host of hosts) {
+          try {
+            const resArr = await Promise.all(ALL_TFS.map(tf =>
+              fetchWithTimeout(`${host}/api/v3/klines?symbol=${pair}&interval=${tf}&limit=96`, 5500)
+            ));
+            ALL_TFS.forEach((tf, idx) => {
+              const j = resArr[idx];
+              if (!Array.isArray(j) || !j.length) throw new Error('Binance empty');
+              map[tf] = j.map(r => ({
+                t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
+              }));
+            });
+            return { map, label: 'BINANCE', liveData: true };
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error('Binance REST unreachable');
       }
 
       if (provider === 'okx') {
@@ -5611,7 +5639,7 @@
 
     async function fetchLiveCryptoWithFailover(sym) {
       const order = state.exchange === 'auto'
-        ? ['coinbase', 'okx', 'bybit', 'binance']
+        ? ['binance', 'okx', 'bybit', 'coinbase']
         : [state.exchange];
 
       for (const prov of order) {
@@ -5761,14 +5789,38 @@
        ========================================================================= */
     function closeLiveWebSocket() {
       clearTimeout(wsReconnectTimer);
+      clearInterval(wsHeartbeatTimer);
+      clearInterval(wsRateTimer);
+      clearTimeout(wsWatchdogTimer);
+      wsRateTimer = null;
+      wsReconnectTimer = null;
+      wsHeartbeatTimer = null;
+      wsWatchdogTimer = null;
       wsLiveConnected = false;
+      wsActiveProvider = '';
       if (liveSocket) {
-        try { liveSocket.onclose = null; liveSocket.onerror = null; liveSocket.close(); } catch (e) {}
+        try {
+          liveSocket.onopen = null;
+          liveSocket.onmessage = null;
+          liveSocket.onclose = null;
+          liveSocket.onerror = null;
+          liveSocket.close();
+        } catch (e) {}
         liveSocket = null;
       }
     }
 
-    function ingestRealTimeTick(sym, newPrice, open24h) {
+    function ingestRealTimeTick(sym, newPrice, open24h, eventTs = null) {
+      const nowMs = Date.now();
+      wsLastTickTs = nowMs;
+      wsTickCounter++;
+      if (eventTs && eventTs > 1e12) {
+        const lag = Math.max(1, nowMs - eventTs);
+        if (lag < 5000) {
+          wsLatencyMs = wsLatencyMs ? Math.round(wsLatencyMs * 0.7 + lag * 0.3) : lag;
+        }
+      }
+
       const d = marketData[sym];
       if (!d || !newPrice || isNaN(newPrice)) return;
       const oldPrice = d.price;
@@ -5781,8 +5833,8 @@
         d.chg24h = ((newPrice - d.open24h) / d.open24h) * 100;
       }
 
-      // Live update the active tip of every timeframe candle in memory
-      TIMEFRAMES.forEach(tf => {
+      // Live update the active tip of every timeframe candle in memory (including 1D)
+      ['1m', '5m', '15m', '1h', '4h', '1d'].forEach(tf => {
         const arr = d.tfMap && d.tfMap[tf];
         if (arr && arr.length) {
           const last = arr[arr.length - 1];
@@ -5796,10 +5848,10 @@
       checkCustomSRAlerts(sym, newPrice);
       evaluateForwardAndPaperTicks();
 
-      // Fix 3: Throttled 2.5s live Grimes re-evaluation directly on WS-updated candles
+      // Throttled 2.5s live Grimes re-evaluation directly on WS-updated candles
       scheduleLiveConfluenceEval(sym);
 
-      // Queue for smooth frame-synced DOM & canvas painting
+      // Queue for native 60-120Hz frame-synced millisecond painting
       const dir = newPrice > oldPrice ? 'tick-up' : (newPrice < oldPrice ? 'tick-down' : '');
       pendingTicks[sym] = { price: newPrice, chg24h: d.chg24h, dir };
       scheduleSmoothPaint();
@@ -5845,18 +5897,15 @@
 
     function flushSmoothPaint(now) {
       rafScheduled = false;
-      // Cap DOM repaints around ~65ms (~15fps) so rapid millisecond ticks stay silky & readable
-      if (now - lastPaintTs < 65) {
-        if (Object.keys(pendingTicks).length) {
-          setTimeout(scheduleSmoothPaint, 65 - (now - lastPaintTs));
-        }
-        return;
-      }
+      // Zero artificial throttle: paint on every native display frame (~8ms @ 120Hz / ~16ms @ 60Hz)
       lastPaintTs = now;
       const batch = pendingTicks;
       pendingTicks = {};
 
-      let activeDetailTouched = false;
+      let activeDetailTick = null;
+      const pinSym = state.pinnedWidgetSym || 'BTC';
+      let pinTick = null;
+
       for (const sym in batch) {
         const t = batch[sym];
         const dObj = marketData[sym];
@@ -5868,7 +5917,7 @@
             pEl.classList.remove('tick-up', 'tick-down');
             pEl.classList.add(t.dir);
             clearTimeout(pEl._flashTimer);
-            pEl._flashTimer = setTimeout(() => pEl.classList.remove('tick-up', 'tick-down'), 260);
+            pEl._flashTimer = setTimeout(() => pEl.classList.remove('tick-up', 'tick-down'), 140);
           }
         }
         const cEl = document.getElementById('chg_' + sym);
@@ -5885,13 +5934,22 @@
           icEl.textContent = `${sign}${t.chg24h.toFixed(2)}%`;
           icEl.className = 'compact-chg ' + (t.chg24h >= 0 ? 'txt-bull' : 'txt-bear');
         }
-        if (activeDetailSym === sym) activeDetailTouched = true;
+        if (activeDetailSym === sym) activeDetailTick = t;
+        if (pinSym === sym) pinTick = t;
       }
 
-      if (activeDetailTouched && document.getElementById('detailSheet').classList.contains('open')) {
+      if (activeDetailTick && document.getElementById('detailSheet').classList.contains('open')) {
         const d = marketData[activeDetailSym];
         const badge = document.getElementById('detLivePriceBadge');
-        if (badge && d) badge.textContent = getCurrencySign(d.mkt) + fmtPrice(d.price);
+        if (badge && d) {
+          badge.textContent = getCurrencySign(d.mkt) + fmtPrice(d.price);
+          if (activeDetailTick.dir) {
+            badge.classList.remove('tick-up', 'tick-down');
+            badge.classList.add(activeDetailTick.dir);
+            clearTimeout(badge._flashTimer);
+            badge._flashTimer = setTimeout(() => badge.classList.remove('tick-up', 'tick-down'), 140);
+          }
+        }
         if (detailChartMode === 'canvas') drawDetailCanvas(activeDetailSym);
       }
 
@@ -5904,62 +5962,152 @@
       }
 
       updateWidgetsTicksInPlace();
-      if (document.getElementById('leftWidgetDrawer') && document.getElementById('leftWidgetDrawer').classList.contains('open')) updateLeftWidgetDrawerUI();
+      const ldw = document.getElementById('leftWidgetDrawer');
+      if (ldw && ldw.classList.contains('open')) {
+        updateLeftWidgetDrawerUI();
+        if (pinTick && pinTick.dir) {
+          const lp = document.getElementById('ldwSparkPrice');
+          if (lp) {
+            lp.classList.remove('tick-up', 'tick-down');
+            lp.classList.add(pinTick.dir);
+            clearTimeout(lp._flashTimer);
+            lp._flashTimer = setTimeout(() => lp.classList.remove('tick-up', 'tick-down'), 140);
+          }
+        }
+      }
     }
 
     function resolveActiveWsProvider() {
       if (state.exchange !== 'auto') return state.exchange;
       if (liveProviderUsed) return liveProviderUsed.toLowerCase();
-      return 'coinbase';
+      return 'binance';
     }
 
-    function connectLiveWebSocket(overrideProvider = null) {
+    function buildWsFailoverChain(startProv) {
+      const p = (startProv || 'binance').toLowerCase();
+      if (p === 'binance') {
+        return ['binance_vision', 'binance_443', 'binance_9443', 'okx', 'bybit', 'coinbase', 'kraken'];
+      }
+      if (p === 'okx') return ['okx', 'binance_vision', 'bybit', 'coinbase'];
+      if (p === 'bybit') return ['bybit', 'binance_vision', 'okx', 'coinbase'];
+      if (p === 'coinbase') return ['coinbase', 'binance_vision', 'okx', 'kraken'];
+      return ['binance_vision', 'okx', 'bybit', 'coinbase', 'kraken'];
+    }
+
+    function connectLiveWebSocket(overrideProvider = null, chainOverride = null, chainIdx = 0) {
       closeLiveWebSocket();
       if (state.demoMode || (state.market !== 'crypto' && state.market !== 'all')) return;
 
       const syms = state.cryptoList.map(x => x.sym.toUpperCase());
       if (!syms.length) return;
 
-      const prov = (overrideProvider || resolveActiveWsProvider()).toLowerCase();
+      const chain = chainOverride || buildWsFailoverChain(overrideProvider || resolveActiveWsProvider());
+      const target = chain[chainIdx] || 'binance_vision';
+      let advanced = false;
+
+      const failNext = () => {
+        if (advanced) return;
+        advanced = true;
+        if (state.demoMode || (state.market !== 'crypto' && state.market !== 'all')) return;
+        if (chainIdx + 1 < chain.length) {
+          connectLiveWebSocket(null, chain, chainIdx + 1);
+        } else {
+          wsReconnectTimer = setTimeout(() => connectLiveWebSocket(resolveActiveWsProvider()), 4000);
+        }
+      };
+
+      const markOpen = (labelName) => {
+        clearTimeout(wsWatchdogTimer);
+        wsLiveConnected = true;
+        wsActiveProvider = target;
+        wsLastTickTs = Date.now();
+        wsLatencyMs = 0;
+        wsTickCounter = 0;
+        wsTickRate = 0;
+        if (!liveProviderUsed || state.exchange !== 'auto') liveProviderUsed = labelName;
+        if (feedStatus === 'CONNECTING' || feedStatus === 'ERROR') feedStatus = 'LIVE';
+        updateHeaderStatusUI();
+        if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
+          renderDetailModalContent(activeDetailSym);
+        }
+
+        // 1-second lightweight telemetry counter for live ticks/sec + ms latency readout
+        clearInterval(wsRateTimer);
+        wsRateTimer = setInterval(() => {
+          wsTickRate = wsTickCounter;
+          wsTickCounter = 0;
+          const feedSub = document.getElementById('ldwFeedSub');
+          if (feedSub && document.getElementById('leftWidgetDrawer') && document.getElementById('leftWidgetDrawer').classList.contains('open')) {
+            const msTxt = wsLatencyMs > 0 ? `${wsLatencyMs}ms` : 'Live';
+            feedSub.textContent = `${liveProviderUsed || 'LIVE'} WS · ${msTxt} · ${wsTickRate}/s`;
+          }
+          const pillTxt = document.getElementById('statusPillText');
+          if (pillTxt && wsLiveConnected && !state.demoMode && feedStatus === 'LIVE') {
+            const src = liveProviderUsed || 'LIVE';
+            pillTxt.textContent = wsLatencyMs > 0 ? `${src} · ${wsLatencyMs}ms WS` : `${src} · Live WS`;
+          }
+        }, 1000);
+
+        // Silent-stream guard + keepalive pings
+        clearInterval(wsHeartbeatTimer);
+        wsHeartbeatTimer = setInterval(() => {
+          if (!liveSocket || liveSocket.readyState !== WebSocket.OPEN) return;
+          try {
+            if (target === 'okx') liveSocket.send('ping');
+            else if (target === 'bybit') liveSocket.send(JSON.stringify({ op: 'ping' }));
+          } catch (e) {}
+          if (Date.now() - wsLastTickTs > 15000) {
+            failNext();
+          }
+        }, 12000);
+      };
+
+      // 4-second TCP handshake watchdog so firewalled hosts fail over immediately
+      wsWatchdogTimer = setTimeout(() => {
+        if (!wsLiveConnected) failNext();
+      }, 4000);
 
       try {
-        if (prov === 'binance') {
-          // Binance real-time @aggTrade (millisecond trade stream) + @miniTicker (24h open/change)
-          const aggStreams = syms.map(s => s.toLowerCase() + 'usdt@aggTrade');
-          const miniStreams = syms.map(s => s.toLowerCase() + 'usdt@miniTicker');
-          const url = 'wss://stream.binance.com:9443/stream?streams=' + [...aggStreams, ...miniStreams].join('/');
+        if (target === 'binance_vision' || target === 'binance_443' || target === 'binance_9443') {
+          // Raw @trade (individual trade-by-trade millisecond stream) + @bookTicker (instant bid/ask) + @miniTicker (24h open)
+          const tradeStreams = syms.map(s => s.toLowerCase() + 'usdt@trade');
+          const bookStreams  = syms.map(s => s.toLowerCase() + 'usdt@bookTicker');
+          const miniStreams  = syms.map(s => s.toLowerCase() + 'usdt@miniTicker');
+          const base = target === 'binance_vision'
+            ? 'wss://data-stream.binance.vision'
+            : (target === 'binance_443' ? 'wss://stream.binance.com:443' : 'wss://stream.binance.com:9443');
+          const url = `${base}/stream?streams=${[...tradeStreams, ...bookStreams, ...miniStreams].join('/')}`;
           const ws = new WebSocket(url);
           liveSocket = ws;
-          ws.onopen = () => { wsLiveConnected = true; updateHeaderStatusUI(); };
+          ws.onopen = () => markOpen('BINANCE');
           ws.onmessage = (evt) => {
             try {
               const msg = JSON.parse(evt.data);
-              const d = msg.data;
+              const d = msg.data || msg;
               if (!d || !d.s) return;
-              const sym = d.s.replace('USDT', '');
-              if (d.e === 'aggTrade' && d.p) {
-                ingestRealTimeTick(sym, parseFloat(d.p), null);
+              const sym = d.s.replace(/USDT$/, '');
+              if ((d.e === 'trade' || d.e === 'aggTrade') && d.p) {
+                ingestRealTimeTick(sym, parseFloat(d.p), null, d.E || d.T || null);
+              } else if (!d.e && d.b && d.a) {
+                // Real-time millisecond @bookTicker best bid/ask midpoint
+                const mid = (parseFloat(d.b) + parseFloat(d.a)) * 0.5;
+                if (mid > 0) ingestRealTimeTick(sym, mid, null, null);
               } else if (d.e === '24hrMiniTicker' && d.c) {
-                ingestRealTimeTick(sym, parseFloat(d.c), parseFloat(d.o));
+                ingestRealTimeTick(sym, parseFloat(d.c), parseFloat(d.o), d.E || null);
               }
             } catch (e) {}
           };
-          ws.onerror = () => {
-            if (state.exchange === 'auto') connectLiveWebSocket('coinbase');
-          };
+          ws.onerror = () => failNext();
           ws.onclose = () => {
             wsLiveConnected = false;
             updateHeaderStatusUI();
-            if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
-              wsReconnectTimer = setTimeout(() => connectLiveWebSocket(prov), 5000);
-            }
+            if (!advanced) failNext();
           };
-        } else if (prov === 'okx') {
+        } else if (target === 'okx') {
           const ws = new WebSocket('wss://ws.okx.com:8443/ws/v5/public');
           liveSocket = ws;
           ws.onopen = () => {
-            wsLiveConnected = true;
-            updateHeaderStatusUI();
+            markOpen('OKX');
             const args = [];
             syms.forEach(s => {
               args.push({ channel: 'trades', instId: s + '-USDT' });
@@ -5968,98 +6116,95 @@
             ws.send(JSON.stringify({ op: 'subscribe', args }));
           };
           ws.onmessage = (evt) => {
+            if (evt.data === 'pong') return;
             try {
               const msg = JSON.parse(evt.data);
               if (!msg.arg || !Array.isArray(msg.data)) return;
               const ch = msg.arg.channel;
               msg.data.forEach(t => {
                 const sym = (t.instId || msg.arg.instId || '').split('-')[0];
+                const evTs = t.ts ? parseInt(t.ts, 10) : null;
                 if (ch === 'trades' && t.px) {
-                  ingestRealTimeTick(sym, parseFloat(t.px), null);
+                  ingestRealTimeTick(sym, parseFloat(t.px), null, evTs);
                 } else if (ch === 'tickers' && t.last) {
-                  ingestRealTimeTick(sym, parseFloat(t.last), parseFloat(t.open24h));
+                  ingestRealTimeTick(sym, parseFloat(t.last), parseFloat(t.open24h), evTs);
                 }
               });
             } catch (e) {}
           };
-          ws.onerror = () => { if (state.exchange === 'auto') connectLiveWebSocket('coinbase'); };
+          ws.onerror = () => failNext();
           ws.onclose = () => {
             wsLiveConnected = false;
             updateHeaderStatusUI();
-            if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
-              wsReconnectTimer = setTimeout(() => connectLiveWebSocket(prov), 5000);
-            }
+            if (!advanced) failNext();
           };
-        } else if (prov === 'bybit') {
+        } else if (target === 'bybit') {
           const ws = new WebSocket('wss://stream.bybit.com/v5/public/spot');
           liveSocket = ws;
           ws.onopen = () => {
-            wsLiveConnected = true;
-            updateHeaderStatusUI();
+            markOpen('BYBIT');
             const args = [];
             syms.forEach(s => {
               args.push('publicTrade.' + s + 'USDT');
               args.push('tickers.' + s + 'USDT');
             });
-            ws.send(JSON.stringify({ op: 'subscribe', args }));
+            for (let i = 0; i < args.length; i += 10) {
+              ws.send(JSON.stringify({ op: 'subscribe', args: args.slice(i, i + 10) }));
+            }
           };
           ws.onmessage = (evt) => {
             try {
               const msg = JSON.parse(evt.data);
-              if (!msg.topic || !msg.data) return;
+              if (msg.op === 'pong' || !msg.topic || !msg.data) return;
+              const evTs = msg.ts ? parseInt(msg.ts, 10) : null;
               if (msg.topic.startsWith('publicTrade.') && Array.isArray(msg.data)) {
                 const lastTrade = msg.data[msg.data.length - 1];
                 if (lastTrade && lastTrade.s && lastTrade.p) {
-                  ingestRealTimeTick(lastTrade.s.replace('USDT', ''), parseFloat(lastTrade.p), null);
+                  ingestRealTimeTick(lastTrade.s.replace(/USDT$/, ''), parseFloat(lastTrade.p), null, lastTrade.T || evTs);
                 }
               } else if (msg.topic.startsWith('tickers.') && msg.data.symbol && msg.data.lastPrice) {
-                ingestRealTimeTick(msg.data.symbol.replace('USDT', ''), parseFloat(msg.data.lastPrice), parseFloat(msg.data.prevPrice24h));
+                ingestRealTimeTick(msg.data.symbol.replace(/USDT$/, ''), parseFloat(msg.data.lastPrice), parseFloat(msg.data.prevPrice24h), evTs);
               }
             } catch (e) {}
           };
-          ws.onerror = () => { if (state.exchange === 'auto') connectLiveWebSocket('coinbase'); };
+          ws.onerror = () => failNext();
           ws.onclose = () => {
             wsLiveConnected = false;
             updateHeaderStatusUI();
-            if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
-              wsReconnectTimer = setTimeout(() => connectLiveWebSocket(prov), 5000);
-            }
+            if (!advanced) failNext();
           };
-        } else if (prov === 'coinbase') {
+        } else if (target === 'coinbase') {
           const ws = new WebSocket('wss://ws-feed.exchange.coinbase.com');
           liveSocket = ws;
           ws.onopen = () => {
-            wsLiveConnected = true;
-            updateHeaderStatusUI();
+            markOpen('COINBASE');
             ws.send(JSON.stringify({
               type: 'subscribe',
               product_ids: syms.map(s => s + '-USD'),
-              channels: ['ticker']
+              channels: ['ticker', 'matches']
             }));
           };
           ws.onmessage = (evt) => {
             try {
               const msg = JSON.parse(evt.data);
-              if (msg.type === 'ticker' && msg.product_id && msg.price) {
+              const evTs = msg.time ? Date.parse(msg.time) : null;
+              if ((msg.type === 'ticker' || msg.type === 'match' || msg.type === 'last_match') && msg.product_id && msg.price) {
                 const sym = msg.product_id.split('-')[0];
-                ingestRealTimeTick(sym, parseFloat(msg.price), parseFloat(msg.open_24h));
+                ingestRealTimeTick(sym, parseFloat(msg.price), msg.open_24h ? parseFloat(msg.open_24h) : null, evTs);
               }
             } catch (e) {}
           };
-          ws.onerror = () => { if (state.exchange === 'auto') connectLiveWebSocket('kraken'); };
+          ws.onerror = () => failNext();
           ws.onclose = () => {
             wsLiveConnected = false;
             updateHeaderStatusUI();
-            if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
-              wsReconnectTimer = setTimeout(() => connectLiveWebSocket('coinbase'), 5000);
-            }
+            if (!advanced) failNext();
           };
-        } else if (prov === 'kraken') {
+        } else if (target === 'kraken') {
           const ws = new WebSocket('wss://ws.kraken.com/v2');
           liveSocket = ws;
           ws.onopen = () => {
-            wsLiveConnected = true;
-            updateHeaderStatusUI();
+            markOpen('KRAKEN');
             ws.send(JSON.stringify({
               method: 'subscribe',
               params: { channel: 'ticker', symbol: syms.map(s => s + '/USD') }
@@ -6075,15 +6220,22 @@
                   if (sym && lastP > 0) {
                     const pct = parseFloat(t.change_pct);
                     const open24 = !isNaN(pct) ? lastP / (1 + pct / 100) : null;
-                    ingestRealTimeTick(sym, lastP, open24);
+                    ingestRealTimeTick(sym, lastP, open24, null);
                   }
                 });
               }
             } catch (e) {}
           };
-          ws.onclose = () => { wsLiveConnected = false; updateHeaderStatusUI(); };
+          ws.onerror = () => failNext();
+          ws.onclose = () => {
+            wsLiveConnected = false;
+            updateHeaderStatusUI();
+            if (!advanced) failNext();
+          };
         }
-      } catch (e) {}
+      } catch (e) {
+        failNext();
+      }
     }
 
 
@@ -7008,6 +7160,10 @@
 
     function openDetailModal(sym) {
       activeDetailSym = sym;
+      const dObj = marketData[sym];
+      if (!state.demoMode && dObj && dObj.mkt === 'crypto' && (!wsLiveConnected || !liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
+        connectLiveWebSocket();
+      }
       renderDetailModalContent(sym);
       openSheet('detailSheet');
       updateCandleCountdown();
@@ -10560,8 +10716,12 @@
 
     document.addEventListener('visibilitychange', () => {
       const deskOpen = document.getElementById('deskWidgetOverlay') && document.getElementById('deskWidgetOverlay').classList.contains('open');
-      if (document.visibilityState === 'visible' && (state.wakeLockEnabled || deskOpen)) {
-        acquireWakeLock(true);
+      if (document.visibilityState === 'visible') {
+        if (state.wakeLockEnabled || deskOpen) acquireWakeLock(true);
+        // Immediately revive live WebSocket broadcast after phone unlock / tab switch
+        if (!state.demoMode && (state.market === 'crypto' || state.market === 'all') && (!liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
+          connectLiveWebSocket();
+        }
       }
     });
 
@@ -11552,6 +11712,9 @@
       updateHeaderStatusUI();
       populateReplaySelect();
       renderScannerCards();
+      if (!state.demoMode && (m === 'crypto' || m === 'all') && (!wsLiveConnected || !liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
+        connectLiveWebSocket();
+      }
     }
 
     function switchMarketMode(m) {
@@ -11632,7 +11795,7 @@
         saveState();
         renderWatchlistChips();
         populateReplaySelect();
-        if (m === 'crypto') closeLiveWebSocket();
+        if (m === 'crypto' && !state.demoMode) connectLiveWebSocket();
         scanAllAssets(true);
         showToast(`Added ${raw} (${m.toUpperCase()})`);
       } else {
@@ -11740,13 +11903,16 @@
         state.pinHash = await sha256Hex(newPin);
       }
 
-      liveProviderUsed = '';
+      liveProviderUsed = state.exchange === 'auto' ? '' : state.exchange.toUpperCase();
       feedStatus = state.demoMode ? 'DEMO' : 'CONNECTING';
       closeLiveWebSocket();
       saveState();
       closeSheet('settingsSheet');
       updateHeaderStatusUI();
       restartTimers();
+      if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
+        connectLiveWebSocket(state.exchange === 'auto' ? 'binance' : state.exchange);
+      }
       scanAllAssets(true);
     }
 
@@ -11862,7 +12028,7 @@
       clearInterval(autoScanTimer);
       clearInterval(countdownTimer);
       if (state.demoMode) {
-        demoTickTimer = setInterval(runDemoPriceTicks, 1800);
+        demoTickTimer = setInterval(runDemoPriceTicks, 350);
       }
       if (state.autoScan) {
         autoScanTimer = setInterval(() => scanAllAssets(false), 30000);
@@ -12152,9 +12318,14 @@
 
       const feedSub = document.getElementById('ldwFeedSub');
       if (feedSub) {
-        feedSub.textContent = state.demoMode
-          ? 'Demo Mode · Swipe left to close'
-          : `${liveProviderUsed || 'LIVE'}${wsLiveConnected ? ' WS' : ''} · Swipe left to close`;
+        if (state.demoMode) {
+          feedSub.textContent = 'Demo Mode · Fast Ticks';
+        } else if (wsLiveConnected) {
+          const msTxt = wsLatencyMs > 0 ? `${wsLatencyMs}ms` : 'Live';
+          feedSub.textContent = `${liveProviderUsed || 'LIVE'} WS · ${msTxt} · ${wsTickRate}/s`;
+        } else {
+          feedSub.textContent = `${liveProviderUsed || 'LIVE'} · Connecting WS…`;
+        }
       }
 
       // 1. A+ Radar Card
@@ -12238,16 +12409,21 @@
       }
     }
 
-    // Gesture Engine: Swipe Right (past 24px OS Back margin) to open Left Widget Drawer; Swipe Left to close
+    // Gesture Engine: 1:1 Millisecond 60-120Hz Finger-Tracking Left Widget Drawer Slide
     (function setupLeftWidgetSwipeGesture() {
-      let sx = 0, sy = 0, tracking = false, isClosingSwipe = false;
+      let sx = 0, sy = 0, lastDx = 0, tracking = false, dragging = false, isClosingSwipe = false, drawerW = 320;
       const IGNORE_SELECTOR = 'input, textarea, select, .bento-row, .mkt-pills, .news-chips-row, .snap-chips-row, .excel-scroll, .ios-sheet, .spotlight-card';
 
       window.addEventListener('touchstart', (e) => {
         if (!e.touches || e.touches.length !== 1) return;
         const t = e.touches[0];
         const dr = document.getElementById('leftWidgetDrawer');
-        const isOpen = dr && dr.classList.contains('open');
+        if (!dr) return;
+        const isOpen = dr.classList.contains('open');
+        drawerW = dr.offsetWidth || Math.min(window.innerWidth * 0.86, 336);
+        lastDx = 0;
+        dragging = false;
+
         if (isOpen) {
           sx = t.clientX; sy = t.clientY; tracking = true; isClosingSwipe = true;
           return;
@@ -12259,19 +12435,65 @@
         sx = t.clientX; sy = t.clientY; tracking = true; isClosingSwipe = false;
       }, { passive: true });
 
-      window.addEventListener('touchend', (e) => {
-        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
-        tracking = false;
-        const t = e.changedTouches[0];
+      window.addEventListener('touchmove', (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
         const dx = t.clientX - sx;
         const dy = Math.abs(t.clientY - sy);
-        if (dy > Math.abs(dx) * 0.6) return;
-        if (!isClosingSwipe && dx > 68) {
-          openLeftWidgetDrawer();
-        } else if (isClosingSwipe && dx < -54) {
-          closeLeftWidgetDrawer();
+        if (!dragging) {
+          if (Math.abs(dx) < 12) return;
+          if (dy > Math.abs(dx) * 0.75) { tracking = false; return; }
+          if (!isClosingSwipe && dx <= 0) { tracking = false; return; }
+          if (isClosingSwipe && dx >= 0) { tracking = false; return; }
+          dragging = true;
+          const dr = document.getElementById('leftWidgetDrawer');
+          if (dr) {
+            dr.classList.add('dragging');
+            if (!isClosingSwipe) updateLeftWidgetDrawerUI();
+          }
+        }
+        lastDx = dx;
+        const dr = document.getElementById('leftWidgetDrawer');
+        const bd = document.getElementById('leftDrawerBackdrop');
+        if (!dr) return;
+        const offsetPx = isClosingSwipe
+          ? Math.min(0, Math.max(-drawerW, dx))
+          : Math.min(0, -drawerW + Math.max(0, dx));
+        const progress = Math.max(0, Math.min(1, 1 + offsetPx / drawerW));
+        dr.style.transform = `translate3d(${offsetPx}px, 0, 0)`;
+        if (bd) {
+          bd.style.opacity = String(progress);
+          bd.style.pointerEvents = progress > 0.05 ? 'auto' : 'none';
         }
       }, { passive: true });
+
+      const finishSwipe = (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const dr = document.getElementById('leftWidgetDrawer');
+        const bd = document.getElementById('leftDrawerBackdrop');
+        if (dr) {
+          dr.classList.remove('dragging');
+          dr.style.transform = '';
+        }
+        if (bd) {
+          bd.style.opacity = '';
+          bd.style.pointerEvents = '';
+        }
+        const t = e.changedTouches && e.changedTouches[0];
+        const dx = t ? (t.clientX - sx) : lastDx;
+        const dy = t ? Math.abs(t.clientY - sy) : 0;
+        if (!dragging && dy > Math.abs(dx) * 0.6) return;
+        if (!isClosingSwipe && dx > 52) {
+          openLeftWidgetDrawer();
+        } else if (isClosingSwipe && dx < -44) {
+          closeLeftWidgetDrawer();
+        }
+        dragging = false;
+      };
+
+      window.addEventListener('touchend', finishSwipe, { passive: true });
+      window.addEventListener('touchcancel', finishSwipe, { passive: true });
     })();
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
@@ -12303,6 +12525,9 @@
       setTimeout(() => dismissMtfSplash('Workspace ready'), hadCache ? 480 : 900);
 
       fetchUsdPhpRate();
+      if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
+        connectLiveWebSocket();
+      }
       await loadSharedPseFeed(false);
       await scanAllAssets(false);
       persistCachedSnapshot();
