@@ -53,7 +53,7 @@ jobs:
           WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
           ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
           LENS_MODE: ${{ vars.LENS_MODE || 'multi' }}
-          TEST_ALERT: ${{ (github.event.inputs.test_alert == 'true' || inputs.test_alert == true) && 'true' || 'false' }}
+          TEST_ALERT: ${{ inputs.test_alert && 'true' || 'false' }}
         run: |
           node sentinel.mjs
           if [ ! -f .sentinel-state.json ]; then echo "{}" > .sentinel-state.json; fi
