@@ -1,12 +1,1 @@
-{
-  "version": "5.6.3",
-  "synced": false,
-  "updatedAt": 0,
-  "updatedIso": "",
-  "benchmark": {
-    "symbol": "PSEI",
-    "close": 5642.88,
-    "chgPct": 0
-  },
-  "symbols": {}
-}
+{"version":"5.6.3","synced":false,"updatedAt":1796350452858,"updatedIso":"2026-12-04T02:14:12.858Z","benchmark":{"symbol":"PSEI","close":5642.88,"chgPct":0},"symbols":{}}
