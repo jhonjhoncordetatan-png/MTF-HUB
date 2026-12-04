@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mtf-hub-v5.6.1-r2';
+const CACHE_NAME = 'mtf-hub-v5.6.3';
 const ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  // Always network-first for live PSE shared data and HTML navigation
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('pse-data.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
