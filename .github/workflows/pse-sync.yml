@@ -3,7 +3,7 @@ name: MTF Hub PSE 18-Stock Live Data Sync
 on:
   schedule:
     # Mon-Fri during PSE trading hours: 09:30-15:00 Manila (01:30-07:00 UTC) every 15 mins
-    - cron: '*/15 1-7 * * 1-5'
+    - cron: '4,19,34,49 1-7 * * 1-5'
   workflow_dispatch:
 
 permissions:
