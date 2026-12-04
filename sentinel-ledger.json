@@ -1,38 +1,12 @@
 {
   "version": "5.7.0",
-  "updatedAt": 1796415322866,
-  "updatedIso": "2026-12-04T20:15:22.866Z",
+  "updatedAt": 0,
+  "updatedIso": "",
   "stats": {
     "sampleSize": 0,
     "winRate": null,
     "expectancyR": 0,
     "byTemplate": {}
   },
-  "entries": [
-    {
-      "id": "sl_1796415322866_ETH_intraday",
-      "sym": "ETH",
-      "dir": "SHORT",
-      "lens": "intraday",
-      "trigTf": "15m",
-      "template": "THE ANTI (TREND SHIFT)",
-      "templateShort": "THE ANTI",
-      "templateCode": "THE_ANTI",
-      "volRegime": "NORMAL",
-      "entry": 1533.57,
-      "sl": 1567.098652,
-      "tp1": 1488.306319,
-      "tp2": 1463.15983,
-      "tp1Hit": false,
-      "mfeR": 0.02,
-      "maeR": 0.18,
-      "rResult": null,
-      "status": "OPEN",
-      "openedAt": 1796415322866,
-      "timeStopAt": 1796420722866,
-      "tgMsgId": 22,
-      "tgClosedNotified": false,
-      "closedAt": null
-    }
-  ]
+  "entries": []
 }

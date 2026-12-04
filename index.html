@@ -6523,10 +6523,10 @@
 
     function generateSyntheticCandles(seedPrice, tfIndex, driftBias) {
       const count = 96;
-      const volScale = [0.0022, 0.0038, 0.0055, 0.009, 0.014, 0.024][tfIndex] || 0.005;
+      const volScale = [0.0022, 0.0038, 0.0055, 0.0072, 0.009, 0.0115, 0.014, 0.024, 0.042][tfIndex] || 0.005;
       let p = seedPrice * (1 - driftBias * volScale * 14);
       const now = Date.now();
-      const stepMs = [60e3, 300e3, 900e3, 3600e3, 14400e3, 86400e3][tfIndex] || 900e3;
+      const stepMs = [60e3, 300e3, 900e3, 1800e3, 3600e3, 7200e3, 14400e3, 86400e3, 604800e3][tfIndex] || 900e3;
       const candles = [];
       for (let i = 0; i < count; i++) {
         const wave = Math.sin(i / 5.5 + tfIndex) * volScale * 0.45;
@@ -6771,7 +6771,7 @@
         }));
         const fb = flatBar(found.seed);
         return {
-          map: { '1m': fb, '5m': fb, '15m': fb, '1h': fb, '4h': fb, '1d': fb },
+          map: { '1m': fb, '5m': fb, '15m': fb, '30m': fb, '1h': fb, '2h': fb, '4h': fb, '1d': fb, '1w': fb },
           chg24h: 0,
           label: 'PSE · TV',
           liveData: false
@@ -6785,7 +6785,7 @@
           t: Date.now() - (48 - i) * 3600e3, o: found.seed, h: found.seed, l: found.seed, c: found.seed, v: 1
         }));
         return {
-          map: { '1m': fb, '5m': fb, '15m': fb, '1h': fb, '4h': fb, '1d': fb },
+          map: { '1m': fb, '5m': fb, '15m': fb, '30m': fb, '1h': fb, '2h': fb, '4h': fb, '1d': fb, '1w': fb },
           chg24h: 0,
           label: 'US · TV',
           liveData: false
@@ -7423,9 +7423,11 @@
       const mktInit = item.mkt || inferMarketForSym(item.sym);
       const activePreset = (mktInit === 'ph') ? 'swing' : (state.lensPreset || 'intraday');
       const isScalp = activePreset === 'scalp';
-      const isSwing = activePreset === 'swing';
+      const isMidday = activePreset === 'midday';
+      const isMacro = activePreset === 'macro';
+      const isSwing = activePreset === 'swing' || isMacro;
 
-      // Range envelope: 14-day range for Swing (stops 24h cap blocking multi-day breakouts), 24h for Scalp/Intraday
+      // Range envelope: 14-day range for Swing/Macro (stops 24h cap blocking multi-day breakouts), 24h for Scalp/Intraday/Mid-Day
       const h24 = tfMap['1h'].slice(-24);
       const d14 = d1Candles.slice(-14);
       const high24 = isSwing && d14.length >= 5
@@ -7442,8 +7444,14 @@
       const swingR1 = Math.max(...hCandles.map(c => c.h));
       const swingS1 = Math.min(...hCandles.map(c => c.l));
 
-      // Fix 4: Strictly Lens-Aware Bias & Alignment (Scalp: 1m/5m/15m/1h; Intraday: 1m-4h; Swing: 15m/1h/4h/1d)
-      const lensSet = isScalp ? ['1m', '5m', '15m', '1h'] : (isSwing ? ['15m', '1h', '4h', '1d'] : TIMEFRAMES);
+      // Strictly Lens-Aware Bias & Alignment across all 5 presets
+      const lensSet = isScalp
+        ? ['1m', '5m', '15m', '1h']
+        : (isMacro
+          ? ['1h', '4h', '1d', '1w']
+          : (activePreset === 'swing'
+            ? ['15m', '1h', '4h', '1d']
+            : (isMidday ? ['15m', '30m', '1h', '4h'] : ['1m', '5m', '15m', '1h', '4h'])));
       let lensBull = 0, lensBear = 0;
       lensSet.forEach(tf => {
         const st = tfStates[tf];
@@ -7452,8 +7460,8 @@
         else if (st.dir === 'BEAR') lensBear++;
       });
 
-      const effBiasTf = isSwing ? '1d' : (isScalp ? '1h' : biasTf);
-      const effZoneTf = isSwing ? '4h' : (isScalp ? '15m' : zoneTf);
+      const effBiasTf = isMacro ? '1w' : (activePreset === 'swing' ? '1d' : (isScalp ? '1h' : biasTf));
+      const effZoneTf = isMacro ? '1d' : (activePreset === 'swing' ? '4h' : (isScalp ? '15m' : zoneTf));
       const biasTfDirInit = (tfStates[effBiasTf] || tfStates['4h'] || tfStates['1h']).dir;
       const zoneTfDirInit = (tfStates[effZoneTf] || tfStates['1h']).dir;
 
@@ -7490,7 +7498,8 @@
       }
 
       let score = 0;
-      const alignedCount = bias === 'LONG' ? bullCount : (bias === 'SHORT' ? bearCount : Math.max(bullCount, bearCount));
+      const core5 = isMacro ? ['15m', '1h', '4h', '1d', '1w'] : (isMidday ? ['5m', '15m', '30m', '1h', '4h'] : ['1m', '5m', '15m', '1h', '4h']);
+      const alignedCount = core5.filter(tf => tfStates[tf] && tfStates[tf].dir === (bias === 'SHORT' ? 'BEAR' : 'BULL')).length;
       const lensAligned = bias === 'LONG' ? lensBull : (bias === 'SHORT' ? lensBear : Math.max(lensBull, lensBear));
       const lensPts = Math.round((lensAligned / lensSet.length) * 58);
       score += lensPts;
@@ -7593,7 +7602,7 @@
       }
 
       // Preset-matched Signal Latch (Scalp: 60s, Intraday: 3m, Swing: 10m)
-      const presetLatchMs = isScalp ? 60000 : (isSwing ? 600000 : GRIMES_LATCH_MS);
+      const presetLatchMs = isScalp ? 60000 : (isMacro ? 900000 : (activePreset === 'swing' ? 600000 : (isMidday ? 300000 : GRIMES_LATCH_MS)));
       let latchedUntil = 0;
       const nowTs = Date.now();
       const prevLatch = aplusLatchMap[item.sym];
@@ -8158,8 +8167,11 @@
         const srEvt = d.srZones && d.srZones.srEvent ? d.srZones.srEvent : '';
         const srBadge = srEvt ? `<span class="sr-mini-tag ${srEvt.includes('LONG')?'bull':(srEvt.includes('SHORT')?'bear':'')}">${srEvt}</span>` : '';
 
-        const tfBarsHtml = TIMEFRAMES.map(tf => {
-          const st = d.tfStates[tf];
+        const cardBarTfs = state.lensPreset === 'macro'
+          ? ['15m', '1h', '4h', '1d', '1w']
+          : (state.lensPreset === 'midday' ? ['5m', '15m', '30m', '1h', '4h'] : ['1m', '5m', '15m', '1h', '4h']);
+        const tfBarsHtml = cardBarTfs.map(tf => {
+          const st = d.tfStates[tf] || { dir: 'NEUTRAL' };
           const bCls = st.dir === 'BULL' ? 'bull' : (st.dir === 'BEAR' ? 'bear' : '');
           return `<div class="tf-item"><div class="tf-bar ${bCls}"></div><span class="tf-lbl">${tf}</span></div>`;
         }).join('');
@@ -9049,7 +9061,8 @@
         if (triggered) {
           ord.status = 'FILLED';
           ord.filledAt = now;
-          activatePositionFromOrder(ord, p);
+          const filledPos = activatePositionFromOrder(ord, p);
+          registerCloudTimeStopIfEnabled(filledPos, d);
           pendingFilledAny = true;
         }
       });
@@ -10044,7 +10057,8 @@
         riskPct: execTicketState.riskPct || state.riskPct || 1.0,
         webhookFired: mode === 'real' && !!fireWebhook && !state.demoMode,
         status: 'OPEN',
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        expiresAt: Date.now() + 4 * (TF_SECONDS[state.lensTriggerTf || '15m'] || 900) * 1000
       };
 
       const cs = getCurrencySign(d.mkt);
@@ -10072,6 +10086,7 @@
 
       if (ord.orderType === 'MARKET') {
         const pos = activatePositionFromOrder(ord, d.price);
+        registerCloudTimeStopIfEnabled(pos, d);
         saveState();
         renderPaperTab();
         updateWorkingNowStrip();
@@ -11282,11 +11297,12 @@
       ctx.fillText(`${state.riskPct}% Risk · ${state.leverage}x`, rightX + rightW - 26, panelY + 209);
       ctx.textAlign = 'left';
 
-      // 5 Slim Timeframe Alignment Bars
+      // 5 Core Timeframe Alignment Bars (fits rightX+rightW cleanly without overflow)
+      const coreCardTfs = ['1m', '5m', '15m', '1h', '4h'];
       const barAreaW = rightW - 48;
       const barGap = 12;
-      const barW = (barAreaW - barGap * 4) / 5;
-      TIMEFRAMES.forEach((tf, idx) => {
+      const barW = (barAreaW - barGap * (coreCardTfs.length - 1)) / coreCardTfs.length;
+      coreCardTfs.forEach((tf, idx) => {
         const bx = rightX + 24 + idx * (barW + barGap);
         const st = d.tfStates[tf];
         const bCol = st.dir === 'BULL' ? pal.bull : (st.dir === 'BEAR' ? pal.bear : pal.muted);
@@ -12311,7 +12327,8 @@
         riskPct: gvalState.riskPct,
         webhookFired: shouldFireWh,
         status: 'OPEN',
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        expiresAt: Date.now() + 4 * (TF_SECONDS[state.lensTriggerTf || '15m'] || 900) * 1000
       };
 
       if (mode === 'real') {

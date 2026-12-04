@@ -96,19 +96,21 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.6.9' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.7.0' },
       signal: AbortSignal.timeout(8000)
     }
   );
   if (!r2.ok) throw new Error(`${sym} ${tf} unavailable`);
-  const rows2 = (await r2.json()).slice(0, 200).reverse().map(k => ({ t: k[0] * 1000, l: +k[1], h: +k[2], o: +k[3], c: +k[4], v: +k[5] }));
-  if (tf === '4h') {
+  const rows2 = (await r2.json()).slice(0, 280).reverse().map(k => ({ t: k[0] * 1000, l: +k[1], h: +k[2], o: +k[3], c: +k[4], v: +k[5] }));
+  const groupMap = { '30m': 2, '2h': 2, '4h': 4, '1w': 7 };
+  if (groupMap[tf]) {
+    const gSize = groupMap[tf];
     const agg = [];
-    for (let i = 0; i < rows2.length; i += 4) {
-      const ch = rows2.slice(i, i + 4);
+    for (let i = 0; i < rows2.length; i += gSize) {
+      const ch = rows2.slice(i, i + gSize);
       if (ch.length) agg.push({ t: ch[0].t, o: ch[0].o, h: Math.max(...ch.map(x => x.h)), l: Math.min(...ch.map(x => x.l)), c: ch.at(-1).c, v: ch.reduce((s, x) => s + x.v, 0) });
     }
-    return agg.slice(-50);
+    return agg.slice(-60);
   }
   return rows2.slice(-85);
 }
