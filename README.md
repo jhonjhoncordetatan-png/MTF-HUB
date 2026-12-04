@@ -1,3 +1,5 @@
+# MTF Hub v5.7.0 — Wider Timeframes (30m/2h/1W), Exact Time-Stops, 24/7 Cloud KV Exit, Compact Band 0 & Responsive Review
+
 # MTF Hub v5.6.9 — Active-Trade Awareness, Occupied Slots, Dual Telegram Sync, Multi-Exchange Mirror & Fintech Palettes
 
 ## What's New in v5.6.9

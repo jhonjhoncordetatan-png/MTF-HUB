@@ -1,4 +1,4 @@
-// MTF Hub v5.6.9 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v5.7.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -16,9 +16,11 @@ const STATE_FILE  = '.sentinel-state.json';
 const LEDGER_FILE = 'sentinel-ledger.json';
 
 const LENS_CONFIG = {
-  scalp:    { label: 'SCALP (1H → 15m → 5m)',    shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
-  intraday: { label: 'INTRADAY (4H → 1H → 15m)', shortLens: '4H → 1H → 15M',  biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
-  swing:    { label: 'SWING (1D → 4H → 1H)',     shortLens: '1D → 4H → 1H',   biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 }
+  scalp:    { label: 'SCALP (1H → 15m → 5m)',       shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
+  intraday: { label: 'INTRADAY (4H → 1H → 15m)',    shortLens: '4H → 1H → 15M',  biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
+  midday:   { label: 'MID-DAY (4H → 1H → 30m)',     shortLens: '4H → 1H → 30M',  biasTf: '4h', zoneTf: '1h',  trigTf: '30m', adxMin: 18 },
+  swing:    { label: 'SWING (1D → 4H → 1H)',        shortLens: '1D → 4H → 1H',   biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 },
+  macro:    { label: 'MACRO SWING (1W → 1D → 4H)',  shortLens: '1W → 1D → 4H',   biasTf: '1w', zoneTf: '1d',  trigTf: '4h',  adxMin: 18 }
 };
 
 // --- Math Helpers (Synced with MTF Hub v5.6 Grimes Engine) ---
@@ -74,8 +76,8 @@ const modifiedMACD = (closes) => {
 
 // --- Market Data Fetcher (Binance Vision Primary + Coinbase Fallback) ---
 async function fetchCandles(sym, tf) {
-  const binMap = { '5m': '5m', '15m': '15m', '1h': '1h', '4h': '4h', '1d': '1d' };
-  const cbMap  = { '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+  const binMap = { '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': '2h', '4h': '4h', '1d': '1d', '1w': '1w' };
+  const cbMap  = { '5m': 300, '15m': 900, '30m': 900, '1h': 3600, '2h': 3600, '4h': 14400, '1d': 86400, '1w': 86400 };
 
   try {
     const r = await fetch(
@@ -715,13 +717,16 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.6.9', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '5.7.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
+const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
+
 function getTimeStopMsForTf(tf) {
-  if (tf === '5m') return 6 * 300_000;
-  if (tf === '1h') return 8 * 3600_000;
-  return 6 * 900_000; // 15m -> 90 minutes
+  const t = String(tf || '15m').toLowerCase();
+  const sec = SENTINEL_TF_SEC[t] || 900;
+  const bars = t === '1h' ? 8 : (t === '1d' ? 5 : (t === '1w' ? 4 : 6));
+  return bars * sec * 1000;
 }
 
 async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
@@ -736,7 +741,7 @@ async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
     const isLong = e.dir === 'LONG';
     let hi = e.entry, lo = e.entry;
     const lastPrice = bars.at(-1).c;
-    const tfMs = (e.trigTf === '5m' ? 300 : (e.trigTf === '1h' ? 3600 : 900)) * 1000;
+    const tfMs = (SENTINEL_TF_SEC[String(e.trigTf || '15m').toLowerCase()] || 900) * 1000;
 
     for (const b of bars) {
       if (b.t + tfMs < e.openedAt) continue;
@@ -930,7 +935,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.6.9';
+    ledger.version = '5.7.0';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');

@@ -2,12 +2,22 @@ name: MTF Hub 24/7 A+ Sentinel
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Off-peak minutes (3 min past each 15m close) to reduce GitHub Actions top-of-hour queue delays
+    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 'Send a live BTC Liquid Glass test card to Telegram right now'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
 
 concurrency:
   group: mtf-hub-sentinel
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   scan:
@@ -16,31 +26,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node 20
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Install Liquid Glass PNG Renderer (@resvg/resvg-js)
+        run: npm install --no-save --no-audit --no-fund @resvg/resvg-js
 
       - name: Restore cooldown state
         uses: actions/cache/restore@v4
         with:
           path: .sentinel-state.json
-          key: mtf-sentinel-state-${{ github.run_id }}
+          key: sentinel-state-${{ github.run_id }}
           restore-keys: |
-            mtf-sentinel-state-
+            sentinel-state-
 
-      - name: Run Grimes A+ Sentinel
+      - name: Run Adam Grimes A+ Sentinel & Continuous Audit
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MTF_HUB_URL: ${{ secrets.MTF_HUB_URL }}
-          WATCHLIST: 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI'
-          ALERT_COOLDOWN_MIN: '120'
+          WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
+          ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
+          LENS_MODE: ${{ vars.LENS_MODE || 'multi' }}
+          TEST_ALERT: ${{ github.event.inputs.test_alert || 'false' }}
         run: node sentinel.mjs
+
+      - name: Publish updated Continuous Learning ledger
+        run: |
+          git config user.name "MTF Hub Sentinel Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet sentinel-ledger.json; then
+            git add sentinel-ledger.json
+            git commit -m "chore(sentinel): update continuous learning ledger"
+            git push
+          else
+            echo "No changes to sentinel-ledger.json"
+          fi
 
       - name: Save cooldown state
         if: always()
         uses: actions/cache/save@v4
         with:
           path: .sentinel-state.json
-          key: mtf-sentinel-state-${{ github.run_id }}
+          key: sentinel-state-${{ github.run_id }}

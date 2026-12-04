@@ -1,0 +1,43 @@
+name: MTF Hub PSE 18-Stock Live Data Sync
+
+on:
+  schedule:
+    # Mon-Fri during PSE trading hours: 09:30-15:00 Manila (01:30-07:00 UTC) every 15 mins
+    - cron: '4,19,34,49 1-7 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mtf-hub-pse-sync
+  cancel-in-progress: true
+
+jobs:
+  sync-pse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync 18 PSE Blue Chips & PSEi Benchmark
+        env:
+          PSE_WATCHLIST: ${{ vars.PSE_WATCHLIST || 'SM,SMPH,BDO,BPI,MBT,ICT,JFC,ALI,AC,TEL,GLO,MER,AP,AEV,SMC,URC,PGOLD,DMC' }}
+        run: node pse-sync.mjs
+
+      - name: Publish updated pse-data.json to GitHub Pages
+        run: |
+          git config user.name "MTF Hub PSE Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet pse-data.json; then
+            git add pse-data.json
+            git commit -m "chore(pse): sync 18-stock OHLCV data"
+            git push
+          else
+            echo "No changes to pse-data.json"
+          fi

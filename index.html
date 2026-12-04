@@ -3302,10 +3302,108 @@
     .app-main {
       touch-action: pan-y;
     }
-    .scan-card, .ins-card, .news-card {
+    .scan-card, .news-card {
       contain: layout style paint;
       content-visibility: auto;
       contain-intrinsic-size: auto 84px;
+    }
+    .ins-card {
+      contain: layout style;
+    }
+
+    /* v5.7.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    .occ-compact-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 6px;
+    }
+    .occ-strip-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 1px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .occ-strip-row::-webkit-scrollbar { display: none; }
+    .occ-chip-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.14), var(--bg-card));
+      border: 0.5px solid rgba(234, 179, 8, 0.42);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+    .occ-chip-btn.queued {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.13), var(--bg-card));
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+    .occ-chip-btn:active { transform: scale(0.96); }
+    .occ-detail-list.collapsed { display: none; }
+
+    /* v5.7.0 Confirm Sheet Time-Stop Selector */
+    .gval-ts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .gval-ts-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .gval-ts-pills {
+      display: inline-flex;
+      background: var(--bg-input);
+      padding: 2px;
+      border-radius: 9px;
+      border: 0.5px solid var(--hairline);
+      gap: 2px;
+    }
+    .gval-ts-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gval-ts-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* v5.7.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    @media (min-width: 680px) {
+      .cl-card {
+        padding: 10px 14px;
+      }
+      .cl-body.desktop-wide {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        align-items: center;
+      }
+      .cl-body.desktop-wide.collapsed {
+        display: none;
+      }
     }
     .tab-pane.active {
       animation: fadeFlowTab 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3890,7 +3988,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.6.9</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.7.0</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4345,28 +4443,39 @@
       <!-- Unique "Linked Glass Lens": Style Presets + Synced Timeframe Rail -->
       <div class="lens-capsule">
         <div class="lens-row-top">
-          <div class="lens-presets" id="lensPresetsRow">
+          <div class="lens-presets" id="lensPresetsRow" style="flex-wrap:wrap">
             <button class="lens-preset-btn" data-preset="scalp" onclick="setLensPreset('scalp')">Scalp</button>
             <button class="lens-preset-btn active" data-preset="intraday" onclick="setLensPreset('intraday')">Intraday</button>
+            <button class="lens-preset-btn" data-preset="midday" onclick="setLensPreset('midday')">Mid-Day</button>
             <button class="lens-preset-btn" data-preset="swing" onclick="setLensPreset('swing')">Swing</button>
+            <button class="lens-preset-btn" data-preset="macro" onclick="setLensPreset('macro')">Macro</button>
           </div>
           <span id="lensModeBadge" class="lens-mode-tag">4H → 1H → 15M</span>
         </div>
-        <div class="lens-tf-rail" id="lensTfRail">
+        <div class="lens-tf-rail" id="lensTfRail" style="grid-template-columns:repeat(4,1fr)">
           <button class="lens-tf-pill" data-tf="5m" onclick="selectLensTriggerTf('5m')">
             <span>5m</span><span class="lens-role-tag off" id="lensRole_5m">·</span>
           </button>
           <button class="lens-tf-pill" data-tf="15m" onclick="selectLensTriggerTf('15m')">
             <span>15m</span><span class="lens-role-tag off" id="lensRole_15m">·</span>
           </button>
+          <button class="lens-tf-pill" data-tf="30m" onclick="selectLensTriggerTf('30m')">
+            <span>30m</span><span class="lens-role-tag off" id="lensRole_30m">·</span>
+          </button>
           <button class="lens-tf-pill" data-tf="1h" onclick="selectLensTriggerTf('1h')">
             <span>1h</span><span class="lens-role-tag off" id="lensRole_1h">·</span>
+          </button>
+          <button class="lens-tf-pill" data-tf="2h" onclick="selectLensTriggerTf('2h')">
+            <span>2h</span><span class="lens-role-tag off" id="lensRole_2h">·</span>
           </button>
           <button class="lens-tf-pill" data-tf="4h" onclick="selectLensTriggerTf('4h')">
             <span>4h</span><span class="lens-role-tag off" id="lensRole_4h">·</span>
           </button>
           <button class="lens-tf-pill" data-tf="1d" onclick="selectLensTriggerTf('1d')">
             <span>1D</span><span class="lens-role-tag off" id="lensRole_1d">·</span>
+          </button>
+          <button class="lens-tf-pill" data-tf="1w" onclick="selectLensTriggerTf('1w')">
+            <span>1W</span><span class="lens-role-tag off" id="lensRole_1w">·</span>
           </button>
         </div>
         <div class="lens-summary-line">
@@ -4498,13 +4607,16 @@
 
         <div class="chart-wrap">
           <div class="chart-tf-bar">
-            <div id="detTfButtons">
+            <div id="detTfButtons" style="flex-wrap:wrap;gap:2px">
               <button class="tf-btn" onclick="setDetailTf('1m')">1m</button>
               <button class="tf-btn" onclick="setDetailTf('5m')">5m</button>
               <button class="tf-btn active" onclick="setDetailTf('15m')">15m</button>
+              <button class="tf-btn" onclick="setDetailTf('30m')">30m</button>
               <button class="tf-btn" onclick="setDetailTf('1h')">1h</button>
+              <button class="tf-btn" onclick="setDetailTf('2h')">2h</button>
               <button class="tf-btn" onclick="setDetailTf('4h')">4h</button>
               <button class="tf-btn" onclick="setDetailTf('1d')">1D</button>
+              <button class="tf-btn" onclick="setDetailTf('1w')">1W</button>
             </div>
             <div style="display:flex;align-items:center;gap:6px">
               <span class="rr-tag tabular txt-muted" id="detCountdownBadge">--:--</span>
@@ -4889,6 +5001,16 @@
           <div class="ios-row" style="flex-direction:column;align-items:stretch">
             <div style="margin-bottom:5px">Per-Symbol Webhook Overrides (Bybit / Binance)</div>
             <input type="text" id="setSymbolWebhooks" class="ios-input full" placeholder="BTC=https://..., SOL=https://..." />
+          </div>
+          <div class="ios-row">
+            <div>
+              <div>Cloud Auto-Exit on Time-Stop</div>
+              <div class="ios-row-sub">Opt-in: auto-fires exchange EXIT via Cloudflare KV when app is closed</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="setCloudTimeStopExit" />
+              <span class="ios-slider"></span>
+            </label>
           </div>
         </div>
 
@@ -5293,6 +5415,16 @@
           <button type="button" id="gvalExitPill" class="gval-exit-pill" onclick="toggleGvalExitMode()" title="Tap to switch Exit Mode">Exit: Split + Trail ⇄</button>
         </div>
 
+        <!-- Timeframe Stop Mode Selector (Auto Lens / Hard Cutoff / Off) -->
+        <div class="gval-ts-row">
+          <span class="gval-ts-lbl" id="gvalTsWindowLbl">Time-Stop (90m):</span>
+          <div class="gval-ts-pills">
+            <button type="button" class="gval-ts-btn active" id="gvalTsAuto" onclick="setGvalTimeStopMode('auto')">Auto Lens</button>
+            <button type="button" class="gval-ts-btn" id="gvalTsHard" onclick="setGvalTimeStopMode('hard')">Hard Cutoff</button>
+            <button type="button" class="gval-ts-btn" id="gvalTsOff" onclick="setGvalTimeStopMode('off')">Off</button>
+          </div>
+        </div>
+
         <!-- Compact 4-Column Frozen Levels & Sizing Strips -->
         <div class="gval-strip-4" id="gvalLevelsGrid"></div>
         <div class="gval-strip-4" id="gvalSizingGrid"></div>
@@ -5388,13 +5520,36 @@
        ========================================================================= */
     const STORAGE_KEY = 'mtf_hub_state_v6';
     const LOGO_CACHE_KEY = 'mtf_hub_logo_cache_v1';
-    const TIMEFRAMES = ['1m', '5m', '15m', '1h', '4h'];
-    const TF_SECONDS = { '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
-    const TV_INTERVAL = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240', '1d': 'D' };
+    const TIMEFRAMES = ['1m', '5m', '15m', '30m', '1h', '2h', '4h'];
+    const ALL_SUPPORTED_TFS = ['1m', '5m', '15m', '30m', '1h', '2h', '4h', '1d', '1w'];
+    const TF_SECONDS = {
+      '1m': 60,
+      '5m': 300,
+      '15m': 900,
+      '30m': 1800,
+      '1h': 3600,
+      '2h': 7200,
+      '4h': 14400,
+      '1d': 86400,
+      '1w': 604800
+    };
+    const TV_INTERVAL = {
+      '1m': '1',
+      '5m': '5',
+      '15m': '15',
+      '30m': '30',
+      '1h': '60',
+      '2h': '120',
+      '4h': '240',
+      '1d': 'D',
+      '1w': 'W'
+    };
     const LENS_PRESETS = {
-      scalp:    { label: 'Scalp',    bias: '1h', zone: '15m', trigger: '5m' },
-      intraday: { label: 'Intraday', bias: '4h', zone: '1h',  trigger: '15m' },
-      swing:    { label: 'Swing',    bias: '1d', zone: '4h',  trigger: '1h' }
+      scalp:    { label: 'Scalp',      bias: '1h', zone: '15m', trigger: '5m' },
+      intraday: { label: 'Intraday',   bias: '4h', zone: '1h',  trigger: '15m' },
+      midday:   { label: 'Mid-Day',    bias: '4h', zone: '1h',  trigger: '30m' },
+      swing:    { label: 'Swing',      bias: '1d', zone: '4h',  trigger: '1h' },
+      macro:    { label: 'Macro Swing',bias: '1w', zone: '1d',  trigger: '4h' }
     };
 
     const DEFAULT_CRYPTO = [
@@ -5521,6 +5676,7 @@
       webhookFormat: 'okx',
       webhookUrl: '',
       okxToken: '',
+      cloudTimeStopExit: false,
       theme: 'nordic',
       pinHash: '',
       idleMins: 0,
@@ -6421,7 +6577,7 @@
     async function fetchCandlesFromProvider(provider, sym) {
       const S = sym.toUpperCase();
       const map = {};
-      const ALL_TFS = ['1m', '5m', '15m', '1h', '4h', '1d'];
+      const FETCH_TFS = ['1m', '5m', '15m', '30m', '1h', '2h', '4h', '1d', '1w'];
 
       if (provider === 'binance') {
         const pair = S + 'USDT';
@@ -6429,10 +6585,10 @@
         let lastErr = null;
         for (const host of hosts) {
           try {
-            const resArr = await Promise.all(ALL_TFS.map(tf =>
+            const resArr = await Promise.all(FETCH_TFS.map(tf =>
               fetchWithTimeout(`${host}/api/v3/klines?symbol=${pair}&interval=${tf}&limit=96`, 5500)
             ));
-            ALL_TFS.forEach((tf, idx) => {
+            FETCH_TFS.forEach((tf, idx) => {
               const j = resArr[idx];
               if (!Array.isArray(j) || !j.length) throw new Error('Binance empty');
               map[tf] = j.map(r => ({
@@ -6449,11 +6605,14 @@
 
       if (provider === 'okx') {
         const inst = S + '-USDT';
-        const barMap = { '1m': '1m', '5m': '5m', '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D' };
-        const resArr = await Promise.all(ALL_TFS.map(tf =>
+        const barMap = {
+          '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m',
+          '1h': '1H', '2h': '2H', '4h': '4H', '1d': '1D', '1w': '1W'
+        };
+        const resArr = await Promise.all(FETCH_TFS.map(tf =>
           fetchWithTimeout(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${barMap[tf]}&limit=96`)
         ));
-        ALL_TFS.forEach((tf, idx) => {
+        FETCH_TFS.forEach((tf, idx) => {
           const j = resArr[idx];
           if (!j || !j.data || !j.data.length) throw new Error('OKX empty');
           map[tf] = j.data.slice().reverse().map(r => ({
@@ -6465,11 +6624,14 @@
 
       if (provider === 'bybit') {
         const pair = S + 'USDT';
-        const intMap = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240', '1d': 'D' };
-        const resArr = await Promise.all(ALL_TFS.map(tf =>
+        const intMap = {
+          '1m': '1', '5m': '5', '15m': '15', '30m': '30',
+          '1h': '60', '2h': '120', '4h': '240', '1d': 'D', '1w': 'W'
+        };
+        const resArr = await Promise.all(FETCH_TFS.map(tf =>
           fetchWithTimeout(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${pair}&interval=${intMap[tf]}&limit=96`)
         ));
-        ALL_TFS.forEach((tf, idx) => {
+        FETCH_TFS.forEach((tf, idx) => {
           const j = resArr[idx];
           if (!j || !j.result || !j.result.list || !j.result.list.length) throw new Error('Bybit empty');
           map[tf] = j.result.list.slice().reverse().map(r => ({
@@ -6493,13 +6655,18 @@
         ]);
         if (!Array.isArray(c15m) || !c15m.length) throw new Error('Coinbase empty');
         const h1 = parseCB(c1h);
+        const m15 = parseCB(c15m);
         map['1m'] = parseCB(c1m).slice(-96);
         map['5m'] = parseCB(c5m).slice(-96);
-        map['15m'] = parseCB(c15m).slice(-96);
+        map['15m'] = m15.slice(-96);
+        map['30m'] = aggregateCandles(m15, 2).slice(-72);
         map['1h'] = h1.slice(-96);
+        map['2h'] = aggregateCandles(h1, 2).slice(-64);
         map['4h'] = aggregateCandles(h1, 4).slice(-50);
         if (Array.isArray(c1d) && c1d.length >= 20) {
-          map['1d'] = parseCB(c1d).slice(-96);
+          const d1 = parseCB(c1d);
+          map['1d'] = d1.slice(-96);
+          map['1w'] = aggregateCandles(d1, 7).slice(-40);
         }
         return { map, label: 'COINBASE', liveData: true };
       }
@@ -6544,13 +6711,18 @@
       const h1 = clean(h1Bars);
       const base = h1.length >= 16 ? h1 : d1;
       const h4 = h1.length >= 16 ? aggregateCandles(h1, 4) : d1;
+      const h2 = h1.length >= 12 ? aggregateCandles(h1, 2) : d1;
+      const w1 = d1.length >= 14 ? aggregateCandles(d1, 7) : d1;
       return {
         '1m': base.slice(-48),
         '5m': base.slice(-64),
         '15m': base.slice(-80),
+        '30m': base.slice(-72),
         '1h': (h1.length >= 12 ? h1 : d1).slice(-96),
+        '2h': h2.slice(-64),
         '4h': (h4.length >= 12 ? h4 : d1).slice(-60),
-        '1d': d1.slice(-96)
+        '1d': d1.slice(-96),
+        '1w': w1.slice(-40)
       };
     }
 
@@ -6707,7 +6879,7 @@
       const tickTs = (eventTs && eventTs > 1e12) ? eventTs : nowMs;
 
       // Live update price, accumulate live trade volume (RVOL), and auto-roll new candle bars at exact bar boundaries
-      ['1m', '5m', '15m', '1h', '4h', '1d'].forEach(tf => {
+      ALL_SUPPORTED_TFS.forEach(tf => {
         const arr = d.tfMap && d.tfMap[tf];
         if (!arr || !arr.length) return;
         const tfMs = (TF_SECONDS[tf] || 900) * 1000;
@@ -7140,6 +7312,18 @@
       return tfMap['1d'];
     }
 
+    function ensureWeeklyCandles(tfMap) {
+      if (tfMap['1w'] && tfMap['1w'].length >= 4) return tfMap['1w'];
+      const d1 = ensureDailyCandles(tfMap);
+      if (d1.length >= 14) {
+        tfMap['1w'] = aggregateCandles(d1, 7).slice(-40);
+      } else {
+        const ref = d1.length ? d1[d1.length - 1].c : 100;
+        tfMap['1w'] = generateSyntheticCandles(ref, 5, 0.12).slice(-24);
+      }
+      return tfMap['1w'];
+    }
+
     function detectCandleSignal(candles, bias) {
       if (!candles || candles.length < 3) return { name: 'Developing', bullish: false, bearish: false, strong: false };
       const c = candles[candles.length - 1];
@@ -7198,6 +7382,15 @@
       const d1DiffPct = d1Closes[d1Last] ? ((d1E9[d1Last] - d1E21[d1Last]) / d1Closes[d1Last]) * 100 : 0;
       const d1Dir = d1DiffPct > 0.04 ? 'BULL' : (d1DiffPct < -0.04 ? 'BEAR' : 'NEUTRAL');
       tfStates['1d'] = { dir: d1Dir, ema9: d1E9[d1Last], ema21: d1E21[d1Last], rsi: calcRSI(d1Closes, Math.min(14, Math.max(2, d1Closes.length - 1))) };
+
+      const w1Candles = ensureWeeklyCandles(tfMap);
+      const w1Closes = w1Candles.map(c => c.c);
+      const w1E9 = calcEMA(w1Closes, Math.min(9, w1Closes.length));
+      const w1E21 = calcEMA(w1Closes, Math.min(21, w1Closes.length));
+      const w1Last = w1Closes.length - 1;
+      const w1DiffPct = w1Closes[w1Last] ? ((w1E9[w1Last] - w1E21[w1Last]) / w1Closes[w1Last]) * 100 : 0;
+      const w1Dir = w1DiffPct > 0.05 ? 'BULL' : (w1DiffPct < -0.05 ? 'BEAR' : 'NEUTRAL');
+      tfStates['1w'] = { dir: w1Dir, ema9: w1E9[w1Last], ema21: w1E21[w1Last], rsi: calcRSI(w1Closes, Math.min(14, Math.max(2, w1Closes.length - 1))) };
       const prevDay = d1Candles.length >= 2 ? d1Candles[d1Candles.length - 2] : d1Candles[d1Candles.length - 1];
       const pdh = prevDay ? prevDay.h : 0;
       const pdl = prevDay ? prevDay.l : 0;
@@ -8831,10 +9024,17 @@
         }
       }
 
-      // 1. Evaluate Pending Limit & Stop-Trigger Orders on exact millisecond tick
+      // 1. Evaluate Pending Limit & Stop-Trigger Orders on exact millisecond tick (auto-expire after 4 trigger bars)
       let pendingFilledAny = false;
       (state.pendingOrders || []).forEach(ord => {
         if (ord.status !== 'OPEN') return;
+        const tfSec = TF_SECONDS[ord.trigTf || state.lensTriggerTf || '15m'] || 900;
+        const ordExp = ord.expiresAt || ((ord.createdAt || now) + 4 * tfSec * 1000);
+        if (now >= ordExp) {
+          ord.status = 'EXPIRED';
+          pendingFilledAny = true;
+          return;
+        }
         const d = marketData[ord.sym];
         if (!d) return;
         const p = d.price;
@@ -8959,10 +9159,21 @@
             else if (favPrice <= finalTarget) { exitTriggerPrice = finalTarget; exitReason = 'TP_WIN'; }
           }
 
-          // Lens-Matched Grimes Auto Time-Stop for Demo trades (prevents stalled trades hanging indefinitely)
-          if (!exitTriggerPrice && acct === 'demo' && pos.timeStopAt && now >= pos.timeStopAt && !pos.tp1Hit) {
+          // Lens-Matched Grimes Time-Stop ('auto' = stalled before TP1; 'hard' = at deadline)
+          const tsMode = pos.timeStopMode || 'auto';
+          const tsExpired = !!(pos.timeStopAt && tsMode !== 'off' && now >= pos.timeStopAt && (tsMode === 'hard' || !pos.tp1Hit));
+          if (!exitTriggerPrice && acct === 'demo' && tsExpired) {
             exitTriggerPrice = p;
             exitReason = 'TIME_STOP';
+          } else if (!exitTriggerPrice && acct === 'real' && tsExpired && !pos._timeStopAlerted) {
+            pos._timeStopAlerted = true;
+            posMutated = true;
+            playActionSound('stop');
+            showToast(`⏱ Time-Stop Reached · ${pos.displaySym} — review or Scratch`, true);
+            if (state.cloudTimeStopExit && !state.demoMode && pos.webhookFired) {
+              exitTriggerPrice = p;
+              exitReason = 'TIME_STOP';
+            }
           }
 
           if (exitTriggerPrice !== null) {
@@ -9597,12 +9808,97 @@
       `;
     }
 
-    function getGrimesTimeStopMs(tf) {
-      // Grimes lens-matched Time-Stop: 5m -> 6 bars (30m), 15m -> 6 bars (90m), 1h -> 8 bars (8h)
+    function getGrimesTimeStopBars(tf) {
       const t = (tf || '15m').toLowerCase();
-      if (t === '5m' || t === '1m') return 6 * 300e3;
-      if (t === '1h' || t === '4h' || t === '1d') return 8 * 3600e3;
-      return 6 * 900e3; // 90 minutes for 15m Intraday
+      if (t === '1h') return 8;
+      if (t === '1d') return 5;
+      if (t === '1w') return 4;
+      return 6; // 1m (6m), 5m (30m), 15m (90m), 30m (3h), 2h (12h), 4h (24h)
+    }
+
+    function getGrimesTimeStopMs(tf) {
+      const t = (tf || '15m').toLowerCase();
+      const sec = TF_SECONDS[t] || 900;
+      return getGrimesTimeStopBars(t) * sec * 1000;
+    }
+
+    async function registerCloudTimeStopIfEnabled(pos, d) {
+      if (!pos || pos.status !== 'OPEN' || pos.acct !== 'real' || state.demoMode) return;
+      if (!state.cloudTimeStopExit) return;
+      if (!pos.timeStopAt || pos.timeStopMode === 'off') return;
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      const targetUrl = resolveExecutionWebhookUrl(pos.sym);
+      if (!relayBase || !targetUrl) return;
+
+      const fmt = state.webhookFormat || 'okx';
+      const tokenVal = (state.okxToken || '').trim();
+      const dir = (pos.dir || 'LONG').toUpperCase();
+      const sideAction = dir === 'SHORT' ? 'EXIT_SHORT' : 'EXIT_LONG';
+      let exitPayload = {
+        action: sideAction,
+        symbol: `${pos.sym.toUpperCase()}USDT`,
+        side: dir,
+        timestamp: new Date().toISOString()
+      };
+      if (fmt === 'okx') {
+        exitPayload = {
+          action: sideAction,
+          instrument: `${pos.sym.toUpperCase()}-USDT-SWAP`,
+          signalToken: tokenVal || 'SET_OKX_SIGNAL_TOKEN',
+          timestamp: new Date().toISOString(),
+          maxLag: '60',
+          orderType: 'market',
+          investmentType: 'percentage_position',
+          amount: '100'
+        };
+      } else if (fmt === 'bybit') {
+        exitPayload = {
+          symbol: `${pos.sym.toUpperCase()}USDT`,
+          side: sideAction,
+          qty: '100',
+          amount_type: 'position.percentage',
+          trigger_time: new Date().toISOString(),
+          max_lag: '60',
+          strategy_id: tokenVal || 'SET_BYBIT_STRATEGY_ID'
+        };
+      }
+
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+        await fetch(`${relayBase}/timestop/register`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            id: pos.id,
+            sym: pos.sym,
+            displaySym: pos.displaySym,
+            dir,
+            trigTf: pos.trigTf || '15m',
+            mode: pos.timeStopMode === 'hard' ? 'hard' : 'auto',
+            tp1: pos.tp1 || 0,
+            timeStopAt: pos.timeStopAt,
+            targetUrl,
+            exitPayload,
+            chatId: (state.tgChatId || '').trim()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function cancelCloudTimeStopIfEnabled(pos) {
+      if (!pos) return;
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      if (!relayBase) return;
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+        await fetch(`${relayBase}/timestop/cancel`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ id: pos.id, sym: pos.sym })
+        });
+      } catch (e) {}
     }
 
     function activatePositionFromOrder(ord, fillPrice) {
@@ -9652,7 +9948,10 @@
         tgMsgId: ord.tgMsgId || null,
         tgStatus: ord.tgStatus || null,
         tgSentAt: ord.tgSentAt || null,
-        timeStopAt: Date.now() + getGrimesTimeStopMs(ord.trigTf || state.lensTriggerTf || '15m'),
+        timeStopMode: ord.timeStopMode || 'auto',
+        timeStopAt: (ord.timeStopMode === 'off')
+          ? 0
+          : (Date.now() + getGrimesTimeStopMs(ord.trigTf || state.lensTriggerTf || '15m')),
         openedAt: Date.now(),
         closedAt: null,
         status: 'OPEN',
@@ -9861,6 +10160,7 @@
       renderScannerCards(false);
       renderInsightsTab();
       updateWorkingNowStrip();
+      cancelCloudTimeStopIfEnabled(pos);
       if (activeCockpitPosId === id) renderPositionCockpit();
       showToast(`Closed ${pos.displaySym} (${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)})`);
     }
@@ -10215,15 +10515,20 @@
       const trueRoe = (pnl / refMargin) * 100;
       document.getElementById('posCockpitRoe').textContent = `ROE ${trueRoe >= 0 ? '+' : ''}${trueRoe.toFixed(2)}% · ${curR >= 0 ? '+' : ''}${curR.toFixed(2)}R${pos.mkt === 'ph' ? ' · ₱' + Math.round(pnl * fx).toLocaleString() : ''}`;
 
-      // Grimes Chapter 6 Failure Test 1-3 Bar Time-Stop Alert
+      // Grimes Lens Time-Stop Alert (All Templates + Failure Test 3-bar early check)
       const tsBox = document.getElementById('posTimeStopBox');
       if (tsBox) {
         const tfSec = TF_SECONDS[pos.trigTf || '15m'] || 900;
         const barsHeld = ((Date.now() - (pos.openedAt || Date.now())) / 1000) / tfSec;
-        const showTimeStop = pos.status === 'OPEN' && pos.templateCode === 'FAILURE_TEST' && barsHeld >= 3 && curR < 0.5 && !pos.tp1Hit;
+        const deadlineHit = !!(pos.timeStopAt && (pos.timeStopMode || 'auto') !== 'off' && Date.now() >= pos.timeStopAt && ((pos.timeStopMode === 'hard') || !pos.tp1Hit));
+        const failTestStall = pos.templateCode === 'FAILURE_TEST' && barsHeld >= 3 && curR < 0.5 && !pos.tp1Hit;
+        const showTimeStop = pos.status === 'OPEN' && (deadlineHit || failTestStall);
         if (showTimeStop) {
           tsBox.style.display = 'block';
-          tsBox.innerHTML = `<div class="timestop-banner"><span>⏱ Time-Stop (${Math.floor(barsHeld)} bars): Failure Test stalled without quick rejection. Consider scratching.</span><button class="btn" style="padding:4px 8px;font-size:10.5px;flex-shrink:0" onclick="closePaperPositionById('${pos.id}', null, '${activeCockpitAcct}')">Scratch</button></div>`;
+          const msg = deadlineHit
+            ? `⏱ Time-Stop Reached (${(pos.trigTf || '15m').toUpperCase()} window · ${Math.floor(barsHeld)} bars): Setup stalled.`
+            : `⏱ Time-Stop (${Math.floor(barsHeld)} bars): Failure Test stalled without quick rejection. Consider scratching.`;
+          tsBox.innerHTML = `<div class="timestop-banner"><span>${msg}</span><button class="btn" style="padding:4px 8px;font-size:10.5px;flex-shrink:0" onclick="closePaperPositionById('${pos.id}', null, '${activeCockpitAcct}')">Scratch</button></div>`;
         } else {
           tsBox.style.display = 'none';
           tsBox.innerHTML = '';
@@ -11677,6 +11982,7 @@
         snapshot,
         orderType: defaultOrderType,
         exitMode: 'split',
+        timeStopMode: 'auto',
         riskPct: suggestedRisk,
         autoReduced,
         clAdvice,
@@ -11733,6 +12039,11 @@
 
     function toggleGvalExitMode() {
       gvalState.exitMode = gvalState.exitMode === 'full' ? 'split' : 'full';
+      renderGrimesConfirmSheet();
+    }
+
+    function setGvalTimeStopMode(mode) {
+      gvalState.timeStopMode = ['auto', 'hard', 'off'].includes(mode) ? mode : 'auto';
       renderGrimesConfirmSheet();
     }
 
@@ -11820,6 +12131,20 @@
         exitPill.classList.toggle('full', isFull);
         exitPill.textContent = isFull ? 'Exit: Full 100% ⇄' : 'Exit: Split + Trail ⇄';
       }
+
+      const tsModeNow = gvalState.timeStopMode || 'auto';
+      const activeTrig = state.lensTriggerTf || '15m';
+      const tsDurMs = getGrimesTimeStopMs(activeTrig);
+      const tsMins = Math.round(tsDurMs / 60000);
+      const tsWinTxt = tsMins >= 120 ? `${(tsMins / 60).toFixed(tsMins % 60 === 0 ? 0 : 1)}h` : `${tsMins}m`;
+      const tsLblEl = document.getElementById('gvalTsWindowLbl');
+      if (tsLblEl) tsLblEl.textContent = `Time-Stop (${tsWinTxt}):`;
+      const tsAutoBtn = document.getElementById('gvalTsAuto');
+      const tsHardBtn = document.getElementById('gvalTsHard');
+      const tsOffBtn = document.getElementById('gvalTsOff');
+      if (tsAutoBtn) tsAutoBtn.classList.toggle('active', tsModeNow === 'auto');
+      if (tsHardBtn) tsHardBtn.classList.toggle('active', tsModeNow === 'hard');
+      if (tsOffBtn) tsOffBtn.classList.toggle('active', tsModeNow === 'off');
 
       // Compact 4-Column Strips (Zero-Scroll Smartphone Fit)
       document.getElementById('gvalLevelsGrid').innerHTML = `
@@ -11981,6 +12306,7 @@
         templateCode: snap.grimes.templateCode || 'PULLBACK',
         templateName: snap.grimes.template || 'Pullback',
         trigTf: state.lensTriggerTf || '15m',
+        timeStopMode: gvalState.timeStopMode || 'auto',
         grade: snap.grade,
         riskPct: gvalState.riskPct,
         webhookFired: shouldFireWh,
@@ -12011,6 +12337,7 @@
         const pos = activatePositionFromOrder(ord, plan.livePrice);
         pos.webhookFired = shouldFireWh;
         pos.riskPct = gvalState.riskPct;
+        registerCloudTimeStopIfEnabled(pos, snap);
         saveState();
         renderPaperTab();
         renderScannerCards(false);
@@ -12621,7 +12948,6 @@
     }
 
     function selectLensTriggerTf(tf) {
-      // Check if tapped TF matches an existing preset trigger; otherwise smart Custom override with HTF protection
       if (tf === '5m') {
         state.lensPreset = 'scalp';
         state.lensBiasTf = '1h';
@@ -12632,21 +12958,36 @@
         state.lensBiasTf = '4h';
         state.lensZoneTf = '1h';
         state.lensTriggerTf = '15m';
+      } else if (tf === '30m') {
+        state.lensPreset = 'midday';
+        state.lensBiasTf = '4h';
+        state.lensZoneTf = '1h';
+        state.lensTriggerTf = '30m';
       } else if (tf === '1h') {
         state.lensPreset = 'swing';
         state.lensBiasTf = '1d';
         state.lensZoneTf = '4h';
         state.lensTriggerTf = '1h';
-      } else if (tf === '4h') {
+      } else if (tf === '2h') {
         state.lensPreset = 'custom';
         state.lensBiasTf = '1d';
         state.lensZoneTf = '4h';
+        state.lensTriggerTf = '2h';
+      } else if (tf === '4h') {
+        state.lensPreset = 'macro';
+        state.lensBiasTf = '1w';
+        state.lensZoneTf = '1d';
         state.lensTriggerTf = '4h';
       } else if (tf === '1d') {
         state.lensPreset = 'custom';
-        state.lensBiasTf = '1d';
-        state.lensZoneTf = '4h';
+        state.lensBiasTf = '1w';
+        state.lensZoneTf = '1d';
         state.lensTriggerTf = '1d';
+      } else if (tf === '1w') {
+        state.lensPreset = 'custom';
+        state.lensBiasTf = '1w';
+        state.lensZoneTf = '1d';
+        state.lensTriggerTf = '1w';
       }
       activeDetailTf = state.lensTriggerTf;
       saveState();
@@ -12703,7 +13044,7 @@
           : `${bTf.toUpperCase()} → ${zTf.toUpperCase()} → ${tTf.toUpperCase()}`;
       }
 
-      ['5m', '15m', '1h', '4h', '1d'].forEach(tf => {
+      ['5m', '15m', '30m', '1h', '2h', '4h', '1d', '1w'].forEach(tf => {
         const pill = document.querySelector(`#lensTfRail .lens-tf-pill[data-tf="${tf}"]`);
         const tag = document.getElementById('lensRole_' + tf);
         if (!pill || !tag) return;
@@ -12778,9 +13119,9 @@
       const blockedArr = scoped.filter(d => d.insightTier !== 'APLUS' && d.insightTier !== 'PRE_APLUS' && !occupiedSyms.has(d.sym));
       renderInsightsOccupiedBand(modeNow);
 
-      // Update global 5th Dock Badge (across all markets so user never misses an A+)
-      const totalAPlus = all.filter(d => d.insightTier === 'APLUS').length;
-      const totalPre = all.filter(d => d.insightTier === 'PRE_APLUS').length;
+      // Update global 5th Dock Badge excluding already-occupied symbols
+      const totalAPlus = all.filter(d => d.insightTier === 'APLUS' && !occupiedSyms.has(d.sym)).length;
+      const totalPre = all.filter(d => d.insightTier === 'PRE_APLUS' && !occupiedSyms.has(d.sym)).length;
       const insBadge = document.getElementById('insightsDockBadge');
       if (insBadge) {
         if (totalAPlus > 0) {
@@ -13278,6 +13619,8 @@
       if (okD) okD.value = state.okxDomain || 'www.okx.com';
       const sWh = document.getElementById('setSymbolWebhooks');
       if (sWh) sWh.value = state.symbolWebhooks || '';
+      const cTs = document.getElementById('setCloudTimeStopExit');
+      if (cTs) cTs.checked = !!state.cloudTimeStopExit;
       document.getElementById('setWebhookFormat').value = state.webhookFormat || 'okx';
       document.getElementById('setWebhookUrl').value = state.webhookUrl || '';
       document.getElementById('setOkxToken').value = state.okxToken || '';
@@ -13338,6 +13681,8 @@
       state.okxDomain = okDEl ? okDEl.value : 'www.okx.com';
       const sWhEl = document.getElementById('setSymbolWebhooks');
       state.symbolWebhooks = sWhEl ? sWhEl.value.trim() : '';
+      const cTsEl = document.getElementById('setCloudTimeStopExit');
+      state.cloudTimeStopExit = cTsEl ? !!cTsEl.checked : false;
       state.webhookFormat = document.getElementById('setWebhookFormat').value;
       state.webhookUrl = document.getElementById('setWebhookUrl').value.trim();
       state.okxToken = document.getElementById('setOkxToken').value.trim();
@@ -13478,7 +13823,10 @@
       if (state.autoScan) {
         autoScanTimer = setInterval(() => scanAllAssets(false), 30000);
       }
-      countdownTimer = setInterval(updateCandleCountdown, 1000);
+      countdownTimer = setInterval(() => {
+        updateCandleCountdown();
+        evaluateForwardAndPaperTicks();
+      }, 1000);
     }
 
     /* Keyboard Shortcuts & Idle Watchdog */
@@ -14119,17 +14467,19 @@
 
     function renderContinuousLearningCards() {
       const s = computeContinuousLearningSummary();
+      const lensLbl = (state.lensTriggerTf || '15m').toUpperCase();
+      const mktLbl = (state.insightsMarket || 'all').toUpperCase();
       const metricTxt = s.count > 0
-        ? `${s.winRate.toFixed(0)}% · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R (${s.count})`
-        : 'Auditing…';
+        ? `${s.winRate.toFixed(0)}% · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R (${s.count}) · ${lensLbl}`
+        : `Auditing · ${lensLbl}/${mktLbl}`;
       const expCls = s.count === 0 ? '' : (s.expR >= 0 ? 'txt-bull' : 'txt-amber');
       const cardHtml = `
-        <div class="cl-card">
+        <div class="cl-card" style="padding:7px 10px;margin-bottom:9px">
           <div class="cl-hdr" onclick="toggleContinuousLearningCard()">
-            <span class="cl-title">✦ Grimes Continuous Review ${learningCardCollapsed ? '▸' : '▾'}</span>
+            <span class="cl-title">✦ Grimes Review ${learningCardCollapsed ? '▸' : '▾'}</span>
             <span class="cl-metrics tabular ${expCls}">${metricTxt}</span>
           </div>
-          <div class="cl-body ${learningCardCollapsed ? 'collapsed' : ''}">
+          <div class="cl-body desktop-wide ${learningCardCollapsed ? 'collapsed' : ''}">
             <div class="cl-row"><span class="cl-tag edge">Edge</span><span>${s.highlight}</span></div>
             <div class="cl-row"><span class="cl-tag lesson">Lesson</span><span>${s.lesson}</span></div>
           </div>
@@ -14229,6 +14579,13 @@
       });
     }
 
+    let occupiedDetailsExpanded = false;
+
+    function toggleOccupiedDetails() {
+      occupiedDetailsExpanded = !occupiedDetailsExpanded;
+      renderInsightsOccupiedBand(state.accountMode || 'demo');
+    }
+
     function renderInsightsOccupiedBand(mode) {
       const band = document.getElementById('insOccupiedBand');
       const cntEl = document.getElementById('insOccupiedCnt');
@@ -14242,7 +14599,30 @@
       }
       band.style.display = 'block';
       if (cntEl) cntEl.textContent = String(slots.length);
-      listEl.innerHTML = slots.map(sl => {
+
+      const pillsHtml = slots.map(sl => {
+        const it = sl.item;
+        const d = marketData[it.sym];
+        const cur = d ? d.price : it.entry;
+        if (sl.type === 'POS') {
+          const pnl = calcPositionPnlUsd(it, cur);
+          const rUnit = Math.max(Math.abs(it.entry - (it.origSl || it.sl)), it.entry * 0.001);
+          const curR = (it.dir === 'LONG' ? (cur - it.entry) : (it.entry - cur)) / rUnit;
+          const pCls = pnl >= 0 ? 'txt-bull' : 'txt-bear';
+          return `<button type="button" class="occ-chip-btn tabular" onclick="openPositionCockpit('${it.id}','${mode}')">
+            ${renderCoinLogo(it.sym, 'sm', it.mkt)}
+            <span>${it.sym} ${it.dir === 'LONG' ? 'L' : 'S'}</span>
+            <span class="${pCls}">${curR >= 0 ? '+' : ''}${curR.toFixed(1)}R</span>
+          </button>`;
+        }
+        return `<button type="button" class="occ-chip-btn queued tabular" onclick="switchTab('apps')">
+          ${renderCoinLogo(it.sym, 'sm', it.mkt)}
+          <span>${it.sym} ${it.orderType}</span>
+          <span class="txt-amber">${it.dir === 'LONG' ? 'L' : 'S'}</span>
+        </button>`;
+      }).join('');
+
+      const detailCardsHtml = occupiedDetailsExpanded ? slots.map(sl => {
         const it = sl.item;
         const d = marketData[it.sym];
         const cur = d ? d.price : it.entry;
@@ -14252,23 +14632,17 @@
           const rUnit = Math.max(Math.abs(it.entry - (it.origSl || it.sl)), it.entry * 0.001);
           const curR = (it.dir === 'LONG' ? (cur - it.entry) : (it.entry - cur)) / rUnit;
           const pnlCls = pnl >= 0 ? 'txt-bull' : 'txt-bear';
-          const tgPill = it.tgStatus === 'sent'
-            ? `<span class="tg-receipt-pill sent">✓ TG Sent</span>`
-            : (it.tgStatus === 'failed'
-              ? `<button type="button" class="tg-receipt-pill failed" onclick="retryTelegramBroadcast('${it.id}','${mode}')">✕ Retry TG</button>`
-              : (it.tgStatus === 'sending' ? '<span class="tg-receipt-pill sending">TG Sending…</span>' : ''));
           return `
-            <article class="ins-card" style="border-color:rgba(234,179,8,0.45)">
-              <div class="ins-card-head" style="margin-bottom:7px">
+            <article class="ins-card" style="border-color:rgba(234,179,8,0.45);padding:9px 11px;margin-bottom:6px">
+              <div class="ins-card-head" style="margin-bottom:5px">
                 <div class="compact-id">
-                  ${renderCoinLogo(it.sym, '', it.mkt)}
+                  ${renderCoinLogo(it.sym, 'sm', it.mkt)}
                   <div>
                     <div class="compact-sym-line">
                       <span class="compact-sym">${it.displaySym}</span>
-                      <span class="occupied-pill">IN TRADE · ${it.dir}</span>
-                      ${tgPill}
+                      <span class="occupied-pill">${it.dir}</span>
                     </div>
-                    <div class="compact-sub tabular">Entry ${cs}${fmtPrice(it.entry)} · SL ${cs}${fmtPrice(it.sl)} · TP2 ${cs}${fmtPrice(it.tp2 || it.tp)}</div>
+                    <div class="compact-sub tabular">Entry ${cs}${fmtPrice(it.entry)} · SL ${cs}${fmtPrice(it.sl)}</div>
                   </div>
                 </div>
                 <div class="compact-price-col tabular">
@@ -14277,31 +14651,27 @@
                 </div>
               </div>
               <div class="ins-actions">
-                <button class="btn btn-accent" style="flex:1" onclick="openPositionCockpit('${it.id}','${mode}')">Open Position Cockpit ↗</button>
-                <button class="btn" onclick="openDetailModal('${it.sym}')">Chart</button>
+                <button class="btn btn-accent" style="flex:1;padding:5px 8px;font-size:11px" onclick="openPositionCockpit('${it.id}','${mode}')">Cockpit ↗</button>
+                <button class="btn" style="padding:5px 8px;font-size:11px" onclick="openDetailModal('${it.sym}')">Chart</button>
               </div>
             </article>`;
         }
         return `
-          <article class="ins-card" style="border-color:rgba(245,158,11,0.42)">
-            <div class="ins-card-head" style="margin-bottom:7px">
-              <div class="compact-id">
-                ${renderCoinLogo(it.sym, '', it.mkt)}
-                <div>
-                  <div class="compact-sym-line">
-                    <span class="compact-sym">${it.displaySym}</span>
-                    <span class="occupied-pill">${it.orderType} QUEUED · ${it.dir}</span>
-                  </div>
-                  <div class="compact-sub tabular">Trigger ${cs}${fmtPrice(it.entry)} (Now ${cs}${fmtPrice(cur)})</div>
-                </div>
-              </div>
-            </div>
-            <div class="ins-actions">
-              <button class="btn" style="flex:1" onclick="switchTab('apps')">Manage Queued Order ↗</button>
-              <button class="btn" onclick="cancelPendingOrder('${it.id}')">Cancel</button>
+          <article class="ins-card" style="border-color:rgba(245,158,11,0.42);padding:9px 11px;margin-bottom:6px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="compact-sym tabular">${it.displaySym} · ${it.orderType} ${it.dir}</span>
+              <button class="btn" style="padding:4px 8px;font-size:10.5px" onclick="cancelPendingOrder('${it.id}')">Cancel</button>
             </div>
           </article>`;
-      }).join('');
+      }).join('') : '';
+
+      listEl.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="occ-strip-row" style="flex:1">${pillsHtml}</div>
+          <button type="button" class="bento-toggle-btn" onclick="toggleOccupiedDetails()">${occupiedDetailsExpanded ? 'Hide ▴' : 'Info ▾'}</button>
+        </div>
+        ${occupiedDetailsExpanded ? `<div style="margin-top:4px">${detailCardsHtml}</div>` : ''}
+      `;
     }
 
     // --- Dual Telegram Sync Engine (1200x675 PNG, Delivery Receipts & Threaded Replies) ---
@@ -14592,6 +14962,10 @@
 
       // Instant cached hydration (<200ms) so UI appears immediately while live feeds refresh
       const hadCache = hydrateCachedSnapshot();
+      const savedInsMkt = state.insightsMarket || 'all';
+      document.querySelectorAll('#insMktPills .mkt-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.insmkt === savedInsMkt);
+      });
       renderScannerCards();
       renderAllWidgets();
       renderInsightsTab();
