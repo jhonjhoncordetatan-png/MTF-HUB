@@ -1,12 +1,18 @@
 {
   "version": "5.7.0",
-  "updatedAt": 1796437610966,
-  "updatedIso": "2026-12-05T02:26:50.966Z",
+  "updatedAt": 1796468408612,
+  "updatedIso": "2026-12-05T11:00:08.612Z",
   "stats": {
-    "sampleSize": 0,
-    "winRate": null,
-    "expectancyR": 0,
-    "byTemplate": {}
+    "sampleSize": 4,
+    "winRate": 0,
+    "expectancyR": -0.09,
+    "byTemplate": {
+      "COILED_BASE": {
+        "n": 4,
+        "winRate": 0,
+        "expectancyR": -0.09
+      }
+    }
   },
   "entries": [
     {
@@ -25,14 +31,14 @@
       "tp2": 3.82117,
       "tp1Hit": false,
       "mfeR": 0.17,
-      "maeR": 0.12,
-      "rResult": null,
-      "status": "OPEN",
+      "maeR": 0.27,
+      "rResult": -0.13,
+      "status": "TIME_STOP",
       "openedAt": 1796437610966,
       "timeStopAt": 1796466410966,
       "tgMsgId": 28,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1796468408612
     },
     {
       "id": "sl_1796437610966_SOL_swing",
@@ -50,14 +56,14 @@
       "tp2": 37.421642,
       "tp1Hit": false,
       "mfeR": 0.11,
-      "maeR": 0.12,
-      "rResult": null,
-      "status": "OPEN",
+      "maeR": 0.26,
+      "rResult": -0.11,
+      "status": "TIME_STOP",
       "openedAt": 1796437610966,
       "timeStopAt": 1796466410966,
       "tgMsgId": 27,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1796468408612
     },
     {
       "id": "sl_1796437610966_ETH_swing",
@@ -75,14 +81,14 @@
       "tp2": 996.558537,
       "tp1Hit": false,
       "mfeR": 0.15,
-      "maeR": 0.1,
-      "rResult": null,
-      "status": "OPEN",
+      "maeR": 0.19,
+      "rResult": -0.08,
+      "status": "TIME_STOP",
       "openedAt": 1796437610966,
       "timeStopAt": 1796466410966,
       "tgMsgId": 26,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1796468408612
     },
     {
       "id": "sl_1796437610966_BTC_swing",
@@ -99,15 +105,15 @@
       "tp1": 34965.086654,
       "tp2": 29954.907017,
       "tp1Hit": false,
-      "mfeR": 0.13,
-      "maeR": 0.15,
-      "rResult": null,
-      "status": "OPEN",
+      "mfeR": 0.29,
+      "maeR": 0.22,
+      "rResult": -0.04,
+      "status": "TIME_STOP",
       "openedAt": 1796437610966,
       "timeStopAt": 1796466410966,
       "tgMsgId": 25,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1796468408612
     }
   ]
 }
