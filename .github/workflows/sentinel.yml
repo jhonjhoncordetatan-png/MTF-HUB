@@ -2,7 +2,7 @@ name: MTF Hub 24/7 A+ Sentinel
 
 on:
   schedule:
-    # Off-peak minutes (3 min past each 15m close) to reduce GitHub Actions top-of-hour queue delays
+    # Off-peak minutes (3 min past each 15m close) to reduce GitHub Actions queue delays
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
@@ -25,20 +25,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
+          package-manager-cache: false
 
       - name: Install Liquid Glass PNG Renderer (@resvg/resvg-js)
         run: npm install --no-save --no-audit --no-fund @resvg/resvg-js
 
       - name: Restore cooldown state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .sentinel-state.json
           key: sentinel-state-${{ github.run_id }}
@@ -73,7 +74,7 @@ jobs:
 
       - name: Save cooldown state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .sentinel-state.json
           key: sentinel-state-${{ github.run_id }}
