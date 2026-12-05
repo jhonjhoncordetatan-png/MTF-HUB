@@ -1,4 +1,4 @@
-// MTF Hub v5.8.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v5.8.1 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -96,7 +96,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.8.0' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.8.1' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -179,6 +179,23 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
 
   const barRange = Math.max(last.h - last.l, 1e-8);
   const clv = (last.c - last.l) / barRange;
+  const openLoc = (last.o - last.l) / barRange;
+  const bodyRatio = Math.abs(last.c - last.o) / barRange;
+  const regCloses = slice.slice(-20).map(b => b.c);
+  let trendR2 = 0.35;
+  if (regCloses.length >= 6) {
+    const mLen = regCloses.length;
+    const xm = (mLen - 1) / 2;
+    const ym = regCloses.reduce((a, b) => a + b, 0) / mLen;
+    let sxx = 0, syy = 0, sxy = 0;
+    for (let i = 0; i < mLen; i++) {
+      const dx = i - xm, dy = regCloses[i] - ym;
+      sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+    }
+    trendR2 = (sxx > 0 && syy > 0) ? Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy))) : 0;
+  }
+  const barQuality = (bodyRatio >= 0.5 && ((clv >= 0.66 && openLoc <= 0.45) || (clv <= 0.34 && openLoc >= 0.55)))
+    ? 'Clean Impulse' : (bodyRatio < 0.25 ? 'Stall/Doji' : 'Normal Bar');
   const distToEma = Math.abs(last.c - ema20) / Math.max(atr14, 1e-8);
   const insidePrev = prev.h <= slice.at(-3).h && prev.l >= slice.at(-3).l;
 
@@ -267,6 +284,8 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     rr,
     adx14,
     clv,
+    trendR2,
+    barQuality,
     volRegime: (() => {
       const a5 = atr(slice, 5).at(-1) || atr14;
       const a20 = Math.max(atr(slice, 20).at(-1) || atr14, 1e-8);
@@ -719,7 +738,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.8.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '5.8.1', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -937,7 +956,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.8.0';
+    ledger.version = '5.8.1';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');

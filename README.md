@@ -1,10 +1,10 @@
-# MTF Hub v5.8.0
+# MTF Hub v5.8.1
 
 Multi-Timeframe Adam Grimes Market Structure Scanner, PC/Mobile Command Desk, 24/7 Cloud Sentinel, Multi-User Vault, and Quantitative Execution Suite for Crypto, US Stocks, and PH Stocks (PSE).
 
 ---
 
-## What's New in v5.8.0
+## What's New in v5.8.1
 
 ### 1. PC & Big-Screen Desktop Command Workspace (`>= 1024px` / `>= 1200px`)
 * **Left Vertical Command Rail:** Automatically converts the mobile bottom dock into a fixed left sidebar rail (`78px`) on laptops and desktop monitors while aligning the header and workspace to `1440px`.
@@ -36,4 +36,4 @@ Multi-Timeframe Adam Grimes Market Structure Scanner, PC/Mobile Command Desk, 24
 ## Quick Update Steps
 1. Upload the root files (`index.html`, `manifest.json`, `sw.js`, `sentinel.mjs`, `sentinel-ledger.json`, `pse-sync.mjs`, `pse-data.json`, `README.md`, and the 5 `.png` icons) and `.github/workflows/*.yml` to your GitHub `main` branch.
 2. Paste `cloudflare-worker.js` into your Cloudflare Worker and click **Deploy** (with `TIMESTOPS_KV` bound and `* * * * *` Cron active).
-3. Open MTF Hub, go to **Settings -> Storage, Cache & Reset**, and tap **Clear Cache** once to activate `v5.8.0`.
+3. Open MTF Hub, go to **Settings -> Storage, Cache & Reset**, and tap **Clear Cache** once to activate `v5.8.1`.
