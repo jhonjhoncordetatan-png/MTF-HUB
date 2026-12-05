@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mtf-hub-v5.8.1';
+const CACHE_NAME = 'mtf-hub-v5.8.3';
 const ASSETS = [
   './',
   './index.html',

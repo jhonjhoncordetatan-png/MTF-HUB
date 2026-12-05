@@ -1,7 +1,7 @@
 {
   "name": "MTF Hub v5.7.0 \u2014 Multi-Lens Timeframes, Cloud Time-Stop & Responsive Review",
   "short_name": "MTF Hub",
-  "version": "5.8.1",
+  "version": "5.8.3",
   "description": "MTF Hub v5.6 \u2014 Adam Grimes Market Structure Playbook, Linked Glass Lens (3x-5x MTF), Unified Execution Engine, and 24/7 Sentinel.",
   "start_url": "./index.html",
   "scope": "./",

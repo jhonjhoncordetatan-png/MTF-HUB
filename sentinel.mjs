@@ -1,4 +1,4 @@
-// MTF Hub v5.8.1 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v5.8.3 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -96,7 +96,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.8.1' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.8.3' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -253,8 +253,10 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const sl = price - sign * slDist;
 
   const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
-  const pivotDist = Math.abs(pivotTarget - price);
-  const tp1 = pivotDist >= slDist * 1.1 ? pivotTarget : (price + sign * slDist * 1.35);
+  const pivotDist = sign * (pivotTarget - price);
+  const tp1 = (pivotDist >= slDist * 1.1 && pivotDist <= slDist * 2.5)
+    ? pivotTarget
+    : (price + sign * slDist * 1.35);
   const swingSpan = Math.max(recentHigh - recentLow, slDist * 2.0);
   const tp2 = price + sign * Math.max(swingSpan, slDist * 2.1);
   const rr = Math.abs(tp2 - price) / Math.max(Math.abs(price - sl), 1e-8);
@@ -738,7 +740,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.8.1', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '5.8.3', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -760,14 +762,62 @@ async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
 
     const rUnit = Math.max(Math.abs(e.entry - e.sl), e.entry * 0.001);
     const isLong = e.dir === 'LONG';
-    let hi = e.entry, lo = e.entry;
     const lastPrice = bars.at(-1).c;
     const tfMs = (SENTINEL_TF_SEC[String(e.trigTf || '15m').toLowerCase()] || 900) * 1000;
+    let hi = e.entry, lo = e.entry;
+    let justHitTp1 = false;
 
+    // Chronological bar-by-bar audit (conservative intrabar SL-first prevents false TP2 wins)
     for (const b of bars) {
       if (b.t + tfMs < e.openedAt) continue;
       if (b.h > hi) hi = b.h;
       if (b.l < lo) lo = b.l;
+
+      const hitSl  = isLong ? (b.l <= e.sl)    : (b.h >= e.sl);
+      const hitBe  = isLong ? (b.l <= e.entry) : (b.h >= e.entry);
+      const hitTp1 = isLong ? (b.h >= e.tp1)   : (b.l <= e.tp1);
+      const hitTp2 = isLong ? (b.h >= e.tp2)   : (b.l <= e.tp2);
+
+      if (!e.tp1Hit) {
+        if (hitSl) {
+          e.status = 'SL_LOSS';
+          e.rResult = -1.0;
+          e.closedAt = Math.min(now, b.t + tfMs);
+          changed = true;
+          break;
+        }
+        if (hitTp1) {
+          e.tp1Hit = true;
+          justHitTp1 = true;
+          changed = true;
+        }
+        if (hitTp2) {
+          e.status = 'TP2_WIN';
+          const tp1R = Math.abs(e.tp1 - e.entry) / rUnit;
+          const tp2R = Math.abs(e.tp2 - e.entry) / rUnit;
+          e.rResult = +((tp1R * 0.5) + (tp2R * 0.5)).toFixed(2);
+          e.closedAt = Math.min(now, b.t + tfMs);
+          changed = true;
+          break;
+        }
+      } else {
+        if (hitBe) {
+          e.status = 'TP1_BE';
+          e.rResult = +((Math.abs(e.tp1 - e.entry) / rUnit) * 0.5).toFixed(2);
+          e.closedAt = Math.min(now, b.t + tfMs);
+          changed = true;
+          break;
+        }
+        if (hitTp2) {
+          e.status = 'TP2_WIN';
+          const tp1R = Math.abs(e.tp1 - e.entry) / rUnit;
+          const tp2R = Math.abs(e.tp2 - e.entry) / rUnit;
+          e.rResult = +((tp1R * 0.5) + (tp2R * 0.5)).toFixed(2);
+          e.closedAt = Math.min(now, b.t + tfMs);
+          changed = true;
+          break;
+        }
+      }
     }
 
     const favR = (isLong ? (hi - e.entry) : (e.entry - lo)) / rUnit;
@@ -775,30 +825,11 @@ async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
     if (favR > (e.mfeR || 0)) { e.mfeR = +favR.toFixed(2); changed = true; }
     if (advR > (e.maeR || 0)) { e.maeR = +advR.toFixed(2); changed = true; }
 
-    if (!e.tp1Hit && ((isLong && hi >= e.tp1) || (!isLong && lo <= e.tp1))) {
-      e.tp1Hit = true;
-      changed = true;
-      if (e.tgMsgId) {
-        await sendTelegramReply(e.tgMsgId, `✅ <b>TP1 HIT (50% Banked)</b> · ${e.sym}/USDT\nTP1 <code>$${fmt(e.tp1)}</code> reached · SL locked at Breakeven.`, true);
-      }
+    if (justHitTp1 && e.tgMsgId && e.status === 'OPEN') {
+      await sendTelegramReply(e.tgMsgId, `✅ <b>TP1 HIT (50% Banked)</b> · ${e.sym}/USDT\nTP1 <code>$${fmt(e.tp1)}</code> reached · SL locked at Breakeven.`, true);
     }
 
-    if ((isLong && hi >= e.tp2) || (!isLong && lo <= e.tp2)) {
-      e.status = 'TP2_WIN';
-      e.rResult = +(Math.abs(e.tp2 - e.entry) / rUnit).toFixed(2);
-      e.closedAt = now;
-      changed = true;
-    } else if (e.tp1Hit && ((isLong && lo <= e.entry) || (!isLong && hi >= e.entry))) {
-      e.status = 'TP1_BE';
-      e.rResult = +((Math.abs(e.tp1 - e.entry) / rUnit) * 0.5).toFixed(2);
-      e.closedAt = now;
-      changed = true;
-    } else if (!e.tp1Hit && ((isLong && lo <= e.sl) || (!isLong && hi >= e.sl))) {
-      e.status = 'SL_LOSS';
-      e.rResult = -1.0;
-      e.closedAt = now;
-      changed = true;
-    } else if (e.timeStopAt && now >= e.timeStopAt && !e.tp1Hit) {
+    if (e.status === 'OPEN' && e.timeStopAt && now >= e.timeStopAt && !e.tp1Hit) {
       e.status = 'TIME_STOP';
       const curR = (isLong ? (lastPrice - e.entry) : (e.entry - lastPrice)) / rUnit;
       e.rResult = +Math.max(-1.0, Math.min(2.0, curR)).toFixed(2);
@@ -956,7 +987,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.8.1';
+    ledger.version = '5.8.3';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');

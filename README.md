@@ -1,39 +1,27 @@
-# MTF Hub v5.8.1
+# MTF Hub v5.8.3
 
-Multi-Timeframe Adam Grimes Market Structure Scanner, PC/Mobile Command Desk, 24/7 Cloud Sentinel, Multi-User Vault, and Quantitative Execution Suite for Crypto, US Stocks, and PH Stocks (PSE).
+Multi-Timeframe Adam Grimes Market Structure Scanner (Books 1-3), 6-Theme Uniform PC/Mobile/Smart-Device Command Desk, 24/7 Cloud Sentinel, Multi-User Vault, and Quantitative Execution Suite for Crypto, US Stocks, and PH Stocks (PSE).
 
 ---
 
-## What's New in v5.8.1
+## What's New in v5.8.3
 
-### 1. PC & Big-Screen Desktop Command Workspace (`>= 1024px` / `>= 1200px`)
-* **Left Vertical Command Rail:** Automatically converts the mobile bottom dock into a fixed left sidebar rail (`78px`) on laptops and desktop monitors while aligning the header and workspace to `1440px`.
-* **Scan Master-Detail Split (`>= 1200px`):** Displays a 2-column watchlist grid alongside a sticky **Desktop Grimes Inspector** showing Bar Pressure, Volatility Regime, Trend R^2, Entry/SL/TP1/TP2, and 1-click trade confirmation without covering the scanner.
-* **Insights 2-Column Radar:** Shows **A+ Ready Now** and **PRE-A+ Forming** side-by-side under the 8-pill Linked Glass Lens.
-* **Apps Dual-Pane Desk, Wide Report Quant Desk, & Split News Wire:** Keeps Positions + Alerts, Risk inputs + outputs, and Glass Catalyst Feed + TradingView Live Wire side-by-side on desktop screens.
+### 1. 100% 6-Theme Uniformity Across Every Component
+* Rebuilt the **Premium 3-Icon Top Bar**, **Status Pill (including Demo Amber)**, **PC Left Command Rail**, **Bottom Navigation Dock**, **Settings Profile Hero Card**, **Login Gate**, and **Grimes Quant / Monte Carlo Cards** to bind strictly to each theme's CSS tokens (`--bg-canvas`, `--bg-card`, `--bg-card-elev`, `--bg-input`, `--glass-bg`, `--glass-dock`, `--glass-border`, `--glass-spec`, `--hairline`, `--text-primary`, `--text-secondary`, `--accent`, `--fade-bottom`, `--shadow-lg`).
+* Switching across all 6 themes — **Nordic Slate**, **OLED Midnight**, **Night Amber**, **Charcoal Teal**, **Institutional Navy**, and **Soft Daylight** — now updates every surface, border, icon, and fade seamlessly.
 
-### 2. Adam Grimes Books 2 & 3 Upgrades
-* **Bar-by-Bar Pressure Score (*Course Workbook*):** Tags trigger candles as `Clean Impulse`, `Absorption`, `Normal Bar`, `Stall/Doji`, or `Climax Spike` using open/close range placement and 10-bar median range.
-* **Volatility Memory & Shock Decay (*Quantitative Analysis*):** Tracks 5-bar vs. 20-bar realized log-return volatility (`Compressed`, `Normal Vol`, `Vol Decay`, `Extreme Vol`) and advises `0.5%` risk during shock decay.
-* **Linear Regression Trend Cleanliness (R^2):** Computes 20-bar OLS R^2 to reward clean directional trends and demote random sideways drift.
-* **3-Second Pre-Trade Plan Gate & 20-Trade Demo Graduation Cohort:** Displays pattern-specific playbooks, volatility sizing checks, and post-loss tilt warnings inside the Confirm sheet, plus a 20-trade validation cohort tracker in Demo Practice.
-* **In-Browser 1,000-Run Monte Carlo Simulator & Significance Guard:** Resamples closed `R`-multiples to compute median 20-trade expectancy, 95% worst-case drawdown, and statistical significance (`t-stat` & sample-size guard).
+### 2. Restored Auto-Hide Bottom Bar on Scroll
+* On phones and compact screens, the 5-icon bottom bar (**Scan**, **News**, **Report**, **Apps**, **Insights**) smoothly glides away when scrolling down to maximize chart and card space, and springs back immediately when scrolling up or tapping the top.
+* On PC / big screens (`>= 1024px`), the theme-matched 78px Left Command Rail remains permanently pinned.
 
-### 3. Multi-User Login / Logout & Trader Behavior Telemetry
-* **Isolated Trader Profiles:** Supports Sign In, Create Account, Switch Account, Guest Demo, and Logout with salted SHA-256 hashing and per-user isolated storage, plus optional Cloudflare KV `/profile/sync`.
-* **Grimes Discipline Telemetry:** Measures Discipline Score (`0-100%`), A+ adherence, reaction time from A+ latch to Confirm, Market chasing flags (`> 0.65R` from 20 EMA), post-loss Tilt flags (`< 5 min`), and session logs with 1-tap CSV export.
-
-### 4. All 6 Pre-Deployment QA Fixes Included
-* **Pending Order Margin Refunds:** Auto-expired Limit/Stop orders refund reserved margin (and fees) back to available balance.
-* **Node 24 GitHub Actions:** Upgraded `sentinel.yml` and `pse-sync.yml` to `node-version: '24'`, `actions/checkout@v7`, `actions/setup-node@v7`, and `actions/cache@v5`.
-* **OKX Signal Bot 2.0 `LIMIT` `orderPriceOffset`:** Automatically calculates official percentage price offsets for OKX limit orders.
-* **~45% Lower REST Traffic:** Locally aggregates `30m` from `15m` and `2h` from `1h`, and caches `1D`/`1W` candles for 5 minutes to prevent `HTTP 429` rate limits.
-* **Exact Post-TP1 Cockpit Math:** Uses `initialMargin` for live ROE%, `origSl` for `R` multiples, and keeps the `Hard Cutoff` timer visible after TP1.
-* **Lens-Scoped Continuous Review & KV Exit Deduplication:** Scopes review metrics to the active lens/market (when 3+ samples exist) and cancels KV timers before browser-side Time-Stop exits.
+### 3. Includes All v5.8.2 Retouches & 5 Intraday Accuracy Fixes
+* **Premium 3-Icon Top Bar** (`Search`, `Controls`, `Settings`) + **Settings Profile Hero Card** (avatar, discipline score, Switch Account, Log Out).
+* **5 Intraday (`4H -> 1H -> 15m`) Fixes:** Noise-free Intraday `lensSet` (`15m/30m/1h/4h`), signed `TP1` validation in `sentinel.mjs`, closed-bar `barQuality`, structural `0.85R` S/R clearance check, and chronological SL-first ledger auditing.
+* **Node 24 GitHub Actions** (`actions/checkout@v7`, `actions/setup-node@v7`, `actions/cache@v5`) and Cloudflare Worker `v5.8.3`.
 
 ---
 
 ## Quick Update Steps
-1. Upload the root files (`index.html`, `manifest.json`, `sw.js`, `sentinel.mjs`, `sentinel-ledger.json`, `pse-sync.mjs`, `pse-data.json`, `README.md`, and the 5 `.png` icons) and `.github/workflows/*.yml` to your GitHub `main` branch.
-2. Paste `cloudflare-worker.js` into your Cloudflare Worker and click **Deploy** (with `TIMESTOPS_KV` bound and `* * * * *` Cron active).
-3. Open MTF Hub, go to **Settings -> Storage, Cache & Reset**, and tap **Clear Cache** once to activate `v5.8.1`.
+1. Upload the root files (`index.html`, `sentinel.mjs`, `sw.js`, `manifest.json`, `sentinel-ledger.json`, `pse-sync.mjs`, `pse-data.json`, `README.md`, and the 5 `.png` icons) and `.github/workflows/*.yml` to your GitHub `main` branch.
+2. Paste `cloudflare-worker.js` into your Cloudflare Worker and click **Deploy** (verify `/health` returns `"version": "5.8.3"`).
+3. Open MTF Hub, go to **Settings -> Storage, Cache & Reset**, and tap **Clear Cache** once to activate `v5.8.3`.

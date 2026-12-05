@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v5.8.1 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v5.8.3 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v5.8.1 Confirm Sheet Time-Stop Selector */
+    /* v5.8.3 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v5.8.1 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v5.8.3 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,37 +3980,7 @@
     }
 
 
-    /* ===== v5.8.1 PC / Big-Screen Desktop Command Workspace + Auth & Quant UI ===== */
-    .user-acct-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 11px 0 6px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      color: var(--text-primary);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .user-acct-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .user-avatar-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-transform: uppercase;
-    }
-    .user-acct-name { max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* ===== v5.8.3 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4023,26 +3993,26 @@
       padding: 2px 6px;
       border-radius: 6px;
       border: 1px solid var(--hairline);
-      background: rgba(255,255,255,0.04);
+      background: var(--bg-card-elev);
       color: var(--text-secondary);
       letter-spacing: 0.01em;
     }
-    .gq-pill.good { color: var(--bull); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.10); }
-    .gq-pill.warn { color: var(--gold, #F59E0B); border-color: rgba(245,158,11,0.38); background: rgba(245,158,11,0.10); }
-    .gq-pill.bad  { color: var(--bear); border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.10); }
-    .gq-pill.info { color: var(--accent); border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.10); }
+    .gq-pill.good { color: var(--bull); border-color: var(--bull-soft); background: var(--bull-soft); }
+    .gq-pill.warn { color: var(--amber); border-color: var(--amber-soft); background: var(--amber-soft); }
+    .gq-pill.bad  { color: var(--bear); border-color: var(--bear-soft); background: var(--bear-soft); }
+    .gq-pill.info { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
 
     .plan-gate-box {
       padding: 9px 11px;
       border-radius: 12px;
       border: 1px solid var(--hairline);
-      background: rgba(255,255,255,0.03);
+      background: var(--bg-card-elev);
       margin-bottom: 9px;
       font-size: 11px;
     }
     .plan-gate-box.tilt-warn {
-      border-color: rgba(245,158,11,0.55);
-      background: rgba(245,158,11,0.09);
+      border-color: var(--amber);
+      background: var(--amber-soft);
     }
     .plan-gate-row {
       display: flex;
@@ -4062,7 +4032,8 @@
     .cohort-bar-track {
       height: 7px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+      background: var(--bg-input);
+      border: 0.5px solid var(--hairline);
       overflow: hidden;
       margin: 7px 0 6px;
     }
@@ -4096,7 +4067,8 @@
       height: 92px;
       display: block;
       border-radius: 10px;
-      background: rgba(0,0,0,0.22);
+      background: var(--bg-input);
+      border: 0.5px solid var(--hairline);
       margin: 8px 0;
     }
     .quant-mini-grid {
@@ -4105,22 +4077,23 @@
       gap: 6px;
     }
     .quant-mini-stat {
-      background: rgba(255,255,255,0.03);
+      background: var(--bg-card-elev);
       border: 1px solid var(--hairline);
       border-radius: 10px;
       padding: 6px 8px;
     }
     .quant-mini-stat .k { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; }
-    .quant-mini-stat .v { font-size: 13px; font-weight: 800; margin-top: 2px; }
+    .quant-mini-stat .v { font-size: 13px; font-weight: 800; margin-top: 2px; color: var(--text-primary); }
 
-    /* Auth Overlay (Login / Sign Up / Logout Gate) */
+    /* Auth Overlay (Theme-Uniform Login / Sign Up / Logout Gate) */
     .auth-overlay {
       position: fixed;
       inset: 0;
       z-index: 99990;
-      background: radial-gradient(circle at 20% 15%, rgba(56,189,248,0.16), transparent 48%),
-                  radial-gradient(circle at 80% 85%, rgba(16,185,129,0.12), transparent 50%),
-                  rgba(7,10,16,0.96);
+      background: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 20% 15%, var(--accent-soft), transparent 48%),
+        radial-gradient(circle at 80% 85%, var(--bull-soft), transparent 50%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       display: none;
@@ -4136,7 +4109,7 @@
       border: 1px solid var(--glass-border);
       border-radius: 24px;
       padding: 22px 20px 20px;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.62);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
     }
     .auth-field {
       width: 100%;
@@ -4144,7 +4117,7 @@
       padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid var(--hairline);
-      background: rgba(255,255,255,0.04);
+      background: var(--bg-input);
       color: var(--text-primary);
       font-size: 14px;
       margin-bottom: 10px;
@@ -4161,13 +4134,210 @@
       padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
-      background: rgba(255,255,255,0.04);
+      background: var(--bg-card-elev);
       color: var(--text-secondary);
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .auth-user-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+
+    /* Premium 3-Icon Header (100% Theme-Uniform across all 6 Palettes) */
+    .top-header {
+      padding: calc(env(safe-area-inset-top, 0px) + 9px) 14px 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 0.5px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .top-header-inner { min-height: 36px; }
+    .status-pill-btn {
+      height: 36px;
+      padding: 0 12px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .status-pill-btn.demo-mode {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+    .hdr-pc-lens-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    .hdr-pc-lens-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+    .hdr-pc-lens-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .header-actions.premium-tray {
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .header-actions.premium-tray .circle-glass-btn {
+      width: 32px;
+      height: 32px;
+      border: 0.5px solid transparent;
+      background: transparent;
+      box-shadow: none;
+      color: var(--text-primary);
+    }
+    .header-actions.premium-tray .circle-glass-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--glass-border);
+      color: var(--accent);
+    }
+    .hdr-acct-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--bg-card-elev);
+      display: none;
+    }
+    .hdr-acct-dot.show { display: block; }
+    .hdr-acct-dot.warn { background: var(--amber); }
+
+    /* Settings Profile Hero Card (100% Theme-Uniform) */
+    .settings-profile-hero {
+      background: var(--bg-card-elev);
+      background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 65%);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .settings-profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .settings-profile-id {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .settings-profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--bull));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .settings-profile-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settings-profile-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settings-profile-cta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 0.5px solid var(--glass-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .settings-profile-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+    }
+    .settings-profile-actions .btn {
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Theme-Uniform Bottom Navigation Dock + Auto-Hide on Scroll Down */
+    .bottom-fade-mask {
+      background: var(--fade-bottom);
+      transition: opacity 0.24s ease;
+    }
+    .liquid-dock {
+      background: var(--glass-dock);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+    }
+    .dock-btn {
+      color: var(--text-secondary);
+      transition: color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .dock-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    /* Smooth auto-hide when scrolling down; springs cleanly back when scrolling up */
+    body.dock-hidden .liquid-dock-wrap {
+      transform: translate3d(0, 108px, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.dock-hidden .dyn-pill-wrap {
+      transform: translate3d(0, 86px, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.dock-hidden .bottom-fade-mask {
+      opacity: 0.22;
+    }
 
     .pc-scan-split { display: block; }
     .pc-scan-inspector { display: none; }
@@ -4179,6 +4349,7 @@
     /* ===== PC / Big-Screen Responsive Layout (>= 1024px) ===== */
     @media (min-width: 1024px) {
       body { padding-left: 78px; }
+      .hdr-pc-lens-pill { display: inline-flex; }
       .top-header {
         left: 78px;
         width: calc(100% - 78px);
@@ -4195,7 +4366,8 @@
         padding: 16px 24px 48px !important;
       }
       .bottom-fade-mask { display: none !important; }
-      .liquid-dock-wrap {
+      .liquid-dock-wrap,
+      body.dock-hidden .liquid-dock-wrap {
         position: fixed !important;
         top: 0 !important;
         bottom: 0 !important;
@@ -4209,10 +4381,10 @@
         display: flex !important;
         align-items: flex-start !important;
         justify-content: center !important;
-        background: rgba(11, 15, 23, 0.88);
+        background: var(--glass-bg);
         border-right: 1px solid var(--hairline);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
         z-index: 60 !important;
       }
       .liquid-dock.dock-5 {
@@ -4238,7 +4410,7 @@
         max-height: 88vh !important;
         border-radius: 22px !important;
         border: 1px solid var(--glass-border) !important;
-        box-shadow: 0 28px 80px rgba(0,0,0,0.65) !important;
+        box-shadow: var(--shadow-lg) !important;
       }
       #detailSheet .ios-sheet { max-width: 960px !important; }
       .sheet-grabber-wrap { display: none !important; }
@@ -4305,11 +4477,11 @@
         border: 1px solid var(--glass-border);
         border-radius: 18px;
         padding: 14px;
-        box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+        box-shadow: var(--shadow-lg);
       }
       .scan-card.pc-selected {
         border-color: var(--accent) !important;
-        box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(56,189,248,0.14) !important;
+        box-shadow: 0 0 0 1px var(--accent), 0 6px 18px var(--accent-soft) !important;
       }
     }
   </style>
@@ -4321,7 +4493,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.8.1</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.8.3</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4346,12 +4518,12 @@
     </div>
   </div>
 
-  <!-- v5.8.1 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v5.8.3 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v5.8.1</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v5.8.3</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -4376,7 +4548,7 @@
     </div>
   </div>
 
-  <!-- v5.8.1 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v5.8.3 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -4525,18 +4697,20 @@
         <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
 
-      <div class="header-actions">
-        <button id="userAcctHeaderBtn" class="user-acct-pill" title="Trader Profile, Login & Behavior" onclick="openAccountAuthSheet()">
-          <span class="user-avatar-dot" id="hdrUserAvatar">TR</span>
-          <span class="user-acct-name" id="hdrUserName">Trader</span>
-        </button>
+      <button id="hdrPcLensPill" class="hdr-pc-lens-pill" title="Active Grimes Lens — Click to Open Insights" onclick="switchTab('insights')">
+        <span class="hdr-pc-lens-dot"></span>
+        <span id="hdrPcLensText">Intraday · 4H → 1H → 15M</span>
+      </button>
+
+      <div class="header-actions premium-tray">
         <button id="topSearchBtn" class="circle-glass-btn" title="Search (/)" onclick="openSpotlight()">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
         </button>
         <button class="circle-glass-btn" title="Controls" onclick="openSheet('controlsSheet')">
           <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
         </button>
-        <button class="circle-glass-btn" title="Settings" onclick="openSheet('settingsSheet')">
+        <button id="topSettingsBtn" class="circle-glass-btn" title="Settings & Trader Profile" onclick="openSheet('settingsSheet')">
+          <span id="hdrSettingsAcctDot" class="hdr-acct-dot"></span>
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -5191,6 +5365,24 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
+        <!-- v5.8.3 Trader Profile & Session Hero Card (Inside Settings) -->
+        <div class="settings-profile-hero" id="settingsProfileHero">
+          <div class="settings-profile-top" onclick="openProfileFromSettings()">
+            <div class="settings-profile-id">
+              <span class="settings-profile-avatar" id="setProfAvatar">TR</span>
+              <div style="min-width:0">
+                <div class="settings-profile-name" id="setProfName">Trader</div>
+                <div class="settings-profile-sub" id="setProfSub">Active · Grimes Discipline 100%</div>
+              </div>
+            </div>
+            <span class="settings-profile-cta">Profile ▸</span>
+          </div>
+          <div class="settings-profile-actions">
+            <button type="button" class="btn" onclick="openSwitchAccountFromSettings()">Switch Account</button>
+            <button type="button" class="btn btn-bear" onclick="logoutFromSettings()">Log Out</button>
+          </div>
+        </div>
+
         <div class="ios-group-label">Real-Time Data Feeds (Millisecond WS)</div>
         <div class="ios-group">
           <div class="ios-row">
@@ -5831,7 +6023,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v5.8.1 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v5.8.3 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -6855,21 +7047,24 @@
         structSl = isLong ? (last.c - atr * Math.max(1.25, state.atrMult)) : (last.c + atr * Math.max(1.25, state.atrMult));
       }
 
-      // === Grimes Books 2 & 3 Quantitative Upgrades ===
-      const openLoc = (last.o - last.l) / range;
-      const bodyRatio = Math.abs(last.c - last.o) / range;
-      const recentRanges = closedSlice.slice(-10).map(b => Math.max(b.h - b.l, 1e-8)).sort((a, b) => a - b);
-      const medRange10 = recentRanges.length ? recentRanges[Math.floor(recentRanges.length / 2)] : range;
-      const rangeRel = range / Math.max(medRange10, 1e-8);
+      // === Grimes Books 2 & 3 Quantitative Upgrades (Evaluated on last CLOSED bar to match Sentinel & avoid new-candle Stall noise) ===
+      const qBar = closedSlice.length ? closedSlice[closedSlice.length - 1] : last;
+      const qRange = Math.max(qBar.h - qBar.l, 1e-8);
+      const qClv = (qBar.c - qBar.l) / qRange;
+      const openLoc = (qBar.o - qBar.l) / qRange;
+      const bodyRatio = Math.abs(qBar.c - qBar.o) / qRange;
+      const recentRanges = closedSlice.slice(-11, -1).map(b => Math.max(b.h - b.l, 1e-8)).sort((a, b) => a - b);
+      const medRange10 = recentRanges.length ? recentRanges[Math.floor(recentRanges.length / 2)] : qRange;
+      const rangeRel = qRange / Math.max(medRange10, 1e-8);
       let barQuality = 'Normal Bar';
       let barQualityCode = 'NORMAL';
       if (rangeRel >= 2.2 && bodyRatio >= 0.65) {
         barQuality = 'Climax Spike';
         barQualityCode = 'CLIMAX';
-      } else if (bodyRatio >= 0.50 && ((isLong && clv >= 0.66 && openLoc <= 0.45) || (!isLong && clv <= 0.34 && openLoc >= 0.55))) {
+      } else if (bodyRatio >= 0.50 && ((isLong && qClv >= 0.66 && openLoc <= 0.45) || (!isLong && qClv <= 0.34 && openLoc >= 0.55))) {
         barQuality = 'Clean Impulse';
         barQualityCode = 'IMPULSE';
-      } else if (bodyRatio < 0.38 && rangeRel >= 0.85 && ((isLong && clv >= 0.62) || (!isLong && clv <= 0.38))) {
+      } else if (bodyRatio < 0.38 && rangeRel >= 0.85 && ((isLong && qClv >= 0.62) || (!isLong && qClv <= 0.38))) {
         barQuality = 'Absorption';
         barQualityCode = 'ABSORPTION';
       } else if (bodyRatio < 0.25 && rangeRel < 0.78) {
@@ -8007,7 +8202,7 @@
           ? ['1h', '4h', '1d', '1w']
           : (activePreset === 'swing'
             ? ['15m', '1h', '4h', '1d']
-            : (isMidday ? ['15m', '30m', '1h', '4h'] : ['1m', '5m', '15m', '1h', '4h'])));
+            : ['15m', '30m', '1h', '4h']));
       let lensBull = 0, lensBear = 0;
       lensSet.forEach(tf => {
         const st = tfStates[tf];
@@ -8092,32 +8287,6 @@
       const mkt = item.mkt || inferMarketForSym(item.sym);
       const curSign = getCurrencySign(mkt);
       const sr = computeProSRZones(tfMap, price, atr15);
-
-      // Room-to-Run Gatekeeper against opposing S/R Zone (0.85R room required to TP1)
-      let srRoomBlocked = false;
-      if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < slDist * 0.85) {
-        srRoomBlocked = true;
-      } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < slDist * 0.85) {
-        srRoomBlocked = true;
-      }
-      if (srRoomBlocked && grade === 'A+') grade = 'B';
-
-      // Check if S/R Zone or 24h High/Low wall blocks TP
-      let tpWallWarning = '';
-      if (srRoomBlocked && bias === 'LONG' && sr.nearestSupply) {
-        tpWallWarning = `Resistance Overhead (${sr.nearestSupply.topTf} Supply ${curSign}${fmtPrice(sr.nearestSupply.low)}) — A+ blocked until breakout.`;
-      } else if (srRoomBlocked && bias === 'SHORT' && sr.nearestDemand) {
-        tpWallWarning = `Support Below (${sr.nearestDemand.topTf} Demand ${curSign}${fmtPrice(sr.nearestDemand.high)}) — A+ blocked until breakdown.`;
-      } else if (bias === 'LONG' && high24 > entry && high24 < tp) {
-        tpWallWarning = `24h High wall (${curSign}${fmtPrice(high24)}) sits ahead of TP — consider partial take-profit there.`;
-      } else if (bias === 'SHORT' && low24 < entry && low24 > tp) {
-        tpWallWarning = `24h Low floor (${curSign}${fmtPrice(low24)}) sits ahead of TP — consider partial take-profit there.`;
-      } else if (chopMarket) {
-        tpWallWarning = `ADX ${adx14.toFixed(1)} (< 20): sideways chop detected — A+ grade locked until trend strengthens.`;
-      } else if (extendedRange) {
-        tpWallWarning = `Price is at ${rangePct.toFixed(0)}% of its 24h range — wait for a pullback near 24h VWAP (${curSign}${fmtPrice(vwap24)}).`;
-      }
-
       const qLabel = quoteUnit || (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
       const existingOpen24 = marketData[item.sym] ? marketData[item.sym].open24h : open24;
 
@@ -8125,6 +8294,48 @@
       const keltner = calcKeltnerChannels(refCandles, 20, 14, 2.25);
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
+
+      // Grimes Structural SL (anti-cluster jitter, >= 1.0x ATR noise floor) + TP1 (Setup Pivot) + TP2 (AB=CD MMO)
+      // Computed BEFORE S/R Room-to-Run check so 0.85R gate uses exact structural stop distance!
+      const grimesSl = grimes.structSl;
+      const gSlDist = Math.max(Math.abs(entry - grimesSl), atr15 * 1.05);
+      const finalSl = entry - dirSign * gSlDist;
+      const tp1Candidate = grimes.tp1Pivot;
+      const tp1Dist = dirSign * (tp1Candidate - entry);
+      const tp1 = (tp1Dist >= gSlDist * 0.85 && tp1Dist <= gSlDist * 2.5)
+        ? tp1Candidate
+        : (entry + dirSign * gSlDist * 1.25);
+      const tp2Candidate = grimes.tp2MMO;
+      const tp2Dist = dirSign * (tp2Candidate - entry);
+      const maxRrCap = isSwing ? 4.0 : 3.0;
+      const tp2 = (tp2Dist >= gSlDist * 1.4 && tp2Dist <= gSlDist * maxRrCap)
+        ? tp2Candidate
+        : (entry + dirSign * gSlDist * state.rrTarget);
+
+      // Room-to-Run Gatekeeper against opposing S/R Zone (0.85R room required against FINAL Grimes structural stop)
+      let srRoomBlocked = false;
+      if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < gSlDist * 0.85) {
+        srRoomBlocked = true;
+      } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < gSlDist * 0.85) {
+        srRoomBlocked = true;
+      }
+      if (srRoomBlocked && grade === 'A+') grade = 'B';
+
+      // Check if S/R Zone or 24h High/Low wall blocks TP2
+      let tpWallWarning = '';
+      if (srRoomBlocked && bias === 'LONG' && sr.nearestSupply) {
+        tpWallWarning = `Resistance Overhead (${sr.nearestSupply.topTf} Supply ${curSign}${fmtPrice(sr.nearestSupply.low)}) — A+ blocked until breakout.`;
+      } else if (srRoomBlocked && bias === 'SHORT' && sr.nearestDemand) {
+        tpWallWarning = `Support Below (${sr.nearestDemand.topTf} Demand ${curSign}${fmtPrice(sr.nearestDemand.high)}) — A+ blocked until breakdown.`;
+      } else if (bias === 'LONG' && high24 > entry && high24 < tp2) {
+        tpWallWarning = `24h High wall (${curSign}${fmtPrice(high24)}) sits ahead of TP — consider partial take-profit there.`;
+      } else if (bias === 'SHORT' && low24 < entry && low24 > tp2) {
+        tpWallWarning = `24h Low floor (${curSign}${fmtPrice(low24)}) sits ahead of TP — consider partial take-profit there.`;
+      } else if (chopMarket) {
+        tpWallWarning = `ADX ${adx14.toFixed(1)} (< ${adxMin}): sideways chop detected — A+ grade locked until trend strengthens.`;
+      } else if (extendedRange) {
+        tpWallWarning = `Price is at ${rangePct.toFixed(0)}% of its 24h range — wait for a pullback near 24h VWAP (${curSign}${fmtPrice(vwap24)}).`;
+      }
 
       // Apply Grimes bonus / veto adjustments to score & grade (practical intraday calibration)
       if (grimes.templateCode === 'PULLBACK' || grimes.templateCode === 'COMPLEX_ABC' || grimes.templateCode === 'COILED_BASE') {
@@ -8201,22 +8412,6 @@
       const candleSig = detectCandleSignal(refCandles, bias);
       const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
 
-      // Grimes Structural SL (anti-cluster jitter, >= 1.0x ATR noise floor) + TP1 (Setup Pivot) + TP2 (AB=CD MMO)
-      const grimesSl = grimes.structSl;
-      const gSlDist = Math.max(Math.abs(entry - grimesSl), atr15 * 1.05);
-      const finalSl = entry - dirSign * gSlDist;
-      const tp1Candidate = grimes.tp1Pivot;
-      const tp1Dist = dirSign * (tp1Candidate - entry);
-      const tp1 = (tp1Dist >= gSlDist * 0.85 && tp1Dist <= gSlDist * 2.5)
-        ? tp1Candidate
-        : (entry + dirSign * gSlDist * 1.25);
-      const tp2Candidate = grimes.tp2MMO;
-      const tp2Dist = dirSign * (tp2Candidate - entry);
-      const maxRrCap = isSwing ? 4.0 : 3.0;
-      const tp2 = (tp2Dist >= gSlDist * 1.4 && tp2Dist <= gSlDist * maxRrCap)
-        ? tp2Candidate
-        : (entry + dirSign * gSlDist * state.rrTarget);
-
       const aplusChecks = {
         tfPass: tfQualifies,
         adxPass: !chopMarket && !grimes.equilibriumRange,
@@ -8234,7 +8429,7 @@
       if (grimes.divVeto) missingList.push('MACD (3,10,16) Momentum Divergence');
       if (grimes.equilibriumRange) missingList.push('Flat 20 EMA Equilibrium Chop');
       if (!aplusChecks.tfPass) missingList.push(`Need HTF Lens + 3/5 TFs (now ${alignedCount}/5)`);
-      if (!aplusChecks.adxPass && !grimes.equilibriumRange) missingList.push(`ADX ${adx14.toFixed(0)} (< 18 chop)`);
+      if (!aplusChecks.adxPass && !grimes.equilibriumRange) missingList.push(`ADX ${adx14.toFixed(0)} (< ${adxMin} chop)`);
       if (!aplusChecks.vwapPass) missingList.push(bias === 'LONG' ? 'Close above 24h VWAP' : 'Close below 24h VWAP');
       if (!aplusChecks.rangePass && !grimes.climaxVeto) missingList.push(`Overextended (${rangePct.toFixed(0)}% 24h range)`);
       if (!aplusChecks.srPass) missingList.push('Opposing S/R wall too close (< 0.85R)');
@@ -13654,6 +13849,12 @@
           ? `Custom · ${bTf.toUpperCase()} → ${tTf.toUpperCase()}`
           : `${bTf.toUpperCase()} → ${zTf.toUpperCase()} → ${tTf.toUpperCase()}`;
       }
+      const pcLensTxt = document.getElementById('hdrPcLensText');
+      if (pcLensTxt) {
+        const pMeta = LENS_PRESETS[preset];
+        const pLbl = pMeta ? pMeta.label : 'Custom';
+        pcLensTxt.textContent = `${pLbl} · ${bTf.toUpperCase()} → ${zTf.toUpperCase()} → ${tTf.toUpperCase()}`;
+      }
 
       ['5m', '15m', '30m', '1h', '2h', '4h', '1d', '1w'].forEach(tf => {
         const pill = document.querySelector(`#lensTfRail .lens-tf-pill[data-tf="${tf}"]`);
@@ -14200,6 +14401,7 @@
     }
 
     function populateSettingsForm() {
+      if (typeof updateHeaderAuthUI === 'function') updateHeaderAuthUI();
       document.getElementById('setExchange').value = state.exchange;
       document.getElementById('setStockProvider').value = state.stockProvider;
       document.getElementById('setStockApiKey').value = state.stockApiKey;
@@ -15575,7 +15777,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v5.8.1: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v5.8.3: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -15667,10 +15869,39 @@
       const sess = activeAuthSession || loadActiveAuthSession();
       const name = (sess && sess.displayName) ? sess.displayName : 'Trader';
       const initials = name.slice(0, 2).toUpperCase();
-      const avEl = document.getElementById('hdrUserAvatar');
-      const nmEl = document.getElementById('hdrUserName');
+      const m = (typeof computeBehaviorMetrics === 'function') ? computeBehaviorMetrics() : { disciplineScore: 100 };
+      const dev = (sess && sess.device) ? sess.device : getDeviceLabel();
+      const avEl = document.getElementById('setProfAvatar');
+      const nmEl = document.getElementById('setProfName');
+      const subEl = document.getElementById('setProfSub');
+      const dotEl = document.getElementById('hdrSettingsAcctDot');
       if (avEl) avEl.textContent = initials;
       if (nmEl) nmEl.textContent = name;
+      if (subEl) {
+        const statusTxt = (sess && sess.loggedOut) ? 'Signed Out' : 'Active';
+        subEl.textContent = `${statusTxt} · ${dev} · Discipline ${m.disciplineScore}%`;
+      }
+      if (dotEl) {
+        const hasNamed = !!(sess && sess.username && sess.username !== 'default');
+        const isOut = !!(sess && sess.loggedOut);
+        dotEl.classList.toggle('show', hasNamed || isOut);
+        dotEl.classList.toggle('warn', isOut);
+      }
+    }
+
+    function openProfileFromSettings() {
+      closeSheet('settingsSheet');
+      openAccountAuthSheet();
+    }
+
+    function openSwitchAccountFromSettings() {
+      closeSheet('settingsSheet');
+      openAuthOverlay('login');
+    }
+
+    function logoutFromSettings() {
+      closeSheet('settingsSheet');
+      logoutCurrentUser();
     }
 
     function setAuthMode(mode) {
@@ -16187,10 +16418,13 @@
         const mx = Math.max(4, ...flat);
         const span = Math.max(mx - mn, 1);
         const zeroY = H - ((0 - mn) / span) * (H - 12) - 6;
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        const hairlineColor = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || 'rgba(148,163,184,0.45)';
+        ctx.strokeStyle = hairlineColor;
+        ctx.globalAlpha = 0.35;
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(W, zeroY); ctx.stroke();
         ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
         sim.samplePaths.forEach(path => {
           const endVal = path[path.length - 1];
           ctx.strokeStyle = endVal >= 0 ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.40)';
@@ -16293,7 +16527,7 @@
           <div class="quant-mini-stat"><div class="k">TP2 (AB=CD)</div><div class="v tabular txt-bull">${cs}${fmtPrice(d.tp2 || d.tp)}</div></div>
         </div>
 
-        <div style="font-size:11.5px;color:var(--text-secondary);background:rgba(255,255,255,0.03);border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;margin-bottom:11px;line-height:1.4">
+        <div style="font-size:11.5px;color:var(--text-secondary);background:var(--bg-card-elev);border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;margin-bottom:11px;line-height:1.4">
           <b>Grimes Read:</b> ${g.templateReason || 'Waiting for pullback to 20 EMA still center.'}
           ${d.tpWallWarning ? `<div style="color:var(--gold,#F59E0B);margin-top:4px">⚠ ${d.tpWallWarning}</div>` : ''}
         </div>
