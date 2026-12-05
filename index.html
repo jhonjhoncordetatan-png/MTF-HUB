@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v5.7.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v5.8.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v5.7.0 Confirm Sheet Time-Stop Selector */
+    /* v5.8.0 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v5.7.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v5.8.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3979,6 +3979,339 @@
       cursor: pointer;
     }
 
+
+    /* ===== v5.8.0 PC / Big-Screen Desktop Command Workspace + Auth & Quant UI ===== */
+    .user-acct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .user-acct-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .user-avatar-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+    .user-acct-name { max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .grimes-q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .gq-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+    .gq-pill.good { color: var(--bull); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.10); }
+    .gq-pill.warn { color: var(--gold, #F59E0B); border-color: rgba(245,158,11,0.38); background: rgba(245,158,11,0.10); }
+    .gq-pill.bad  { color: var(--bear); border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.10); }
+    .gq-pill.info { color: var(--accent); border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.10); }
+
+    .plan-gate-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.03);
+      margin-bottom: 9px;
+      font-size: 11px;
+    }
+    .plan-gate-box.tilt-warn {
+      border-color: rgba(245,158,11,0.55);
+      background: rgba(245,158,11,0.09);
+    }
+    .plan-gate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .plan-gate-row:last-child { margin-bottom: 0; }
+    .cohort-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin-bottom: 11px;
+    }
+    .cohort-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 7px 0 6px;
+    }
+    .cohort-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--bull));
+      transition: width 0.35s ease;
+    }
+    .quant-grid-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quant-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .quant-card-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .quant-mc-canvas {
+      width: 100%;
+      height: 92px;
+      display: block;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.22);
+      margin: 8px 0;
+    }
+    .quant-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .quant-mini-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .quant-mini-stat .k { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; }
+    .quant-mini-stat .v { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+    /* Auth Overlay (Login / Sign Up / Logout Gate) */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: radial-gradient(circle at 20% 15%, rgba(56,189,248,0.16), transparent 48%),
+                  radial-gradient(circle at 80% 85%, rgba(16,185,129,0.12), transparent 50%),
+                  rgba(7,10,16,0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-overlay.open { display: flex; }
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.62);
+    }
+    .auth-field {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .auth-field:focus { border-color: var(--accent); }
+    .auth-saved-users {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .auth-user-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-user-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+
+    .pc-scan-split { display: block; }
+    .pc-scan-inspector { display: none; }
+    .pc-ins-grid { display: block; }
+    .pc-apps-grid { display: block; }
+    .pc-news-grid { display: block; }
+    .pc-risk-grid { display: block; }
+
+    /* ===== PC / Big-Screen Responsive Layout (>= 1024px) ===== */
+    @media (min-width: 1024px) {
+      body { padding-left: 78px; }
+      .top-header {
+        left: 78px;
+        width: calc(100% - 78px);
+        max-width: none !important;
+      }
+      .top-header-inner {
+        max-width: 1440px !important;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .app-main {
+        max-width: 1440px !important;
+        width: 100%;
+        padding: 16px 24px 48px !important;
+      }
+      .bottom-fade-mask { display: none !important; }
+      .liquid-dock-wrap {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        width: 78px !important;
+        padding: 16px 8px !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        background: rgba(11, 15, 23, 0.88);
+        border-right: 1px solid var(--border-subtle);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 60 !important;
+      }
+      .liquid-dock.dock-5 {
+        flex-direction: column !important;
+        width: 62px !important;
+        max-width: 62px !important;
+        height: auto !important;
+        padding: 8px 4px !important;
+        gap: 10px !important;
+        border-radius: 20px !important;
+      }
+      .liquid-dock.dock-5 .dock-btn {
+        width: 54px !important;
+        height: 54px !important;
+        border-radius: 15px !important;
+      }
+      .sheet-backdrop {
+        align-items: center !important;
+        padding: 24px !important;
+      }
+      .ios-sheet {
+        max-width: 620px !important;
+        max-height: 88vh !important;
+        border-radius: 22px !important;
+        border: 1px solid var(--border-glass) !important;
+        box-shadow: 0 28px 80px rgba(0,0,0,0.65) !important;
+      }
+      #detailSheet .ios-sheet { max-width: 960px !important; }
+      .sheet-grabber-wrap { display: none !important; }
+      .bento-row {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        overflow-x: visible !important;
+      }
+      .bento-tile { min-width: 0 !important; }
+      .pc-ins-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .lens-tf-rail { grid-template-columns: repeat(8, 1fr) !important; }
+      .pc-apps-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .pc-apps-side { position: sticky; top: 76px; }
+      .quant-grid-pair {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .pc-risk-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      #replayCanvas.price-canvas { height: 360px !important; }
+      .pc-news-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .pc-news-grid #newsGlassWrap,
+      .pc-news-grid #newsTvHost { display: block !important; }
+      .pc-news-grid #newsTvHost { position: sticky; top: 76px; min-height: 620px; }
+    }
+
+    @media (min-width: 1200px) {
+      .pc-scan-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(370px, 0.95fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .pc-scan-split #scannerCardsContainer.cards-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pc-scan-inspector {
+        display: block;
+        position: sticky;
+        top: 76px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+      }
+      .scan-card.pc-selected {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 1px var(--accent), 0 8px 24px rgba(56,189,248,0.14) !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3988,7 +4321,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.7.0</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.8.0</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4010,6 +4343,85 @@
     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
       <button type="button" id="aplusConfirmBtn" class="aplus-drop-cta" style="border:none;cursor:pointer" onclick="confirmAPlusBannerTrade(event)">Confirm</button>
       <button type="button" class="dyn-pill-x" onclick="dismissAPlusBanner(event)" aria-label="Dismiss alert" title="Dismiss">×</button>
+    </div>
+  </div>
+
+  <!-- v5.8.0 Multi-User Login / Sign-Up / Logout Overlay -->
+  <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v5.8.0</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
+        </div>
+        <span class="gq-pill info">24/7 Desk</span>
+      </div>
+
+      <div class="segmented-ctrl compact" style="margin-bottom:12px">
+        <button type="button" class="seg-btn active" id="authTabLogin" onclick="setAuthMode('login')">Sign In</button>
+        <button type="button" class="seg-btn" id="authTabSignup" onclick="setAuthMode('signup')">Create Account</button>
+      </div>
+
+      <div id="authSavedUsersRow" class="auth-saved-users"></div>
+
+      <input id="authUsername" type="text" class="auth-field" placeholder="Username (e.g. Trader1)" autocomplete="username" />
+      <input id="authPassword" type="password" class="auth-field" placeholder="Password or 4+ digit PIN" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuthForm()" />
+      <div id="authErrMsg" style="font-size:11.5px;color:var(--bear);min-height:16px;margin-bottom:8px"></div>
+
+      <button type="button" class="btn btn-accent" id="authSubmitBtn" style="width:100%;padding:11px;font-weight:800" onclick="submitAuthForm()">Sign In &amp; Open Desk</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--text-muted)">
+        <span id="authSyncModeLbl">Local Encrypted Vault</span>
+        <button type="button" class="filter-clear-btn" onclick="continueAsGuestDemo()">Guest Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v5.8.0 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
+    <div class="ios-sheet">
+      <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-title" id="acctSheetTitle">Trader Profile &amp; Behavior</div>
+          <div style="font-size:11.5px;color:var(--text-muted)" id="acctSheetSub">Active Session · PC/Mobile Telemetry</div>
+        </div>
+        <button class="circle-glass-btn" onclick="closeSheet('accountAuthSheet')">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-content">
+        <div id="acctBehaviorSummaryBox" style="margin-bottom:12px"></div>
+
+        <div class="ios-group-label">Session &amp; Security Controls</div>
+        <div class="ios-group">
+          <div class="ios-row">
+            <div>
+              <div style="font-weight:700;font-size:13px">Require Login on Launch</div>
+              <div style="font-size:11px;color:var(--text-muted)">Show Login screen when opening MTF Hub</div>
+            </div>
+            <label class="ios-switch"><input type="checkbox" id="setRequireLoginToggle" onchange="toggleRequireLoginOnBoot(this.checked)"><span class="slider"></span></label>
+          </div>
+          <div class="ios-row">
+            <div>
+              <div style="font-weight:700;font-size:13px">Cloud Profile Sync (Worker KV)</div>
+              <div style="font-size:11px;color:var(--text-muted)">Sync account &amp; telemetry via your Cloudflare Relay</div>
+            </div>
+            <button type="button" class="btn" style="padding:6px 10px;font-size:11.5px" onclick="syncProfileWithCloudWorker()">Sync Now</button>
+          </div>
+          <div class="ios-row">
+            <span>Export Behavior &amp; Session Log</span>
+            <button type="button" class="btn" style="padding:6px 10px;font-size:11.5px" onclick="exportBehaviorCsv()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="ios-group-label">Recent Login &amp; Activity Sessions</div>
+        <div id="acctSessionHistoryList" style="margin-bottom:14px"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn" onclick="openSwitchAccountModal()">Switch Account</button>
+          <button type="button" class="btn btn-bear" onclick="logoutCurrentUser()">Log Out</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4114,6 +4526,10 @@
       </button>
 
       <div class="header-actions">
+        <button id="userAcctHeaderBtn" class="user-acct-pill" title="Trader Profile, Login & Behavior" onclick="openAccountAuthSheet()">
+          <span class="user-avatar-dot" id="hdrUserAvatar">TR</span>
+          <span class="user-acct-name" id="hdrUserName">Trader</span>
+        </button>
         <button id="topSearchBtn" class="circle-glass-btn" title="Search (/)" onclick="openSpotlight()">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
         </button>
@@ -4253,7 +4669,12 @@
         <span id="activeFilterText">Filtered: A+ Setups</span>
         <button class="filter-clear-btn" onclick="clearScannerFilter()">Reset</button>
       </div>
-      <div id="scannerCardsContainer" class="cards-list"></div>
+      <div class="pc-scan-split">
+        <div id="scannerCardsContainer" class="cards-list"></div>
+        <aside id="pcScanInspector" class="pc-scan-inspector" aria-label="Desktop Grimes Quick Inspector">
+          <div style="font-size:12px;color:var(--text-muted)">Select any asset to inspect Grimes Books 1-3 confluence &amp; execution plan.</div>
+        </aside>
+      </div>
     </section>
 
 
@@ -4269,20 +4690,21 @@
         </button>
       </div>
 
-      <div id="newsGlassWrap">
-        <div class="news-chips-row" id="newsFilterChips">
-          <button class="news-chip active" onclick="setNewsFilter('ALL')">All</button>
-          <button class="news-chip" onclick="setNewsFilter('WATCHLIST')">Watchlist</button>
-          <button class="news-chip" onclick="setNewsFilter('BTC')">BTC</button>
-          <button class="news-chip" onclick="setNewsFilter('ETH')">ETH</button>
-          <button class="news-chip" onclick="setNewsFilter('SOL')">SOL</button>
-          <button class="news-chip" onclick="setNewsFilter('PH')">PH / PSE</button>
-          <button class="news-chip" onclick="setNewsFilter('MACRO')">Macro</button>
+      <div class="pc-news-grid">
+        <div id="newsGlassWrap">
+          <div class="news-chips-row" id="newsFilterChips">
+            <button class="news-chip active" onclick="setNewsFilter('ALL')">All</button>
+            <button class="news-chip" onclick="setNewsFilter('WATCHLIST')">Watchlist</button>
+            <button class="news-chip" onclick="setNewsFilter('BTC')">BTC</button>
+            <button class="news-chip" onclick="setNewsFilter('ETH')">ETH</button>
+            <button class="news-chip" onclick="setNewsFilter('SOL')">SOL</button>
+            <button class="news-chip" onclick="setNewsFilter('PH')">PH / PSE</button>
+            <button class="news-chip" onclick="setNewsFilter('MACRO')">Macro</button>
+          </div>
+          <div id="newsGlassList" class="cards-list"></div>
         </div>
-        <div id="newsGlassList" class="cards-list"></div>
+        <div id="newsTvHost" class="tv-news-host"></div>
       </div>
-
-      <div id="newsTvHost" class="tv-news-host"></div>
     </section>
 
     <!-- TAB 3: REPORT, RISK CALC & REPLAY LAB -->
@@ -4296,6 +4718,10 @@
       <!-- Subview 1: Forward-Test Report -->
       <div id="labSub-report">
         <div id="reportLearningCard"></div>
+        <div class="quant-grid-pair">
+          <div id="reportMonteCarloCard" class="quant-card"></div>
+          <div id="reportBehaviorCard" class="quant-card"></div>
+        </div>
         <div class="kpi-grid cols-4" id="reportKpiGrid"></div>
         <div class="excel-toolbar">
           <div class="mini-pills" id="reportFilterPills">
@@ -4315,35 +4741,41 @@
 
       <!-- Subview 2: Standalone Risk & Position Size Calculator -->
       <div id="labSub-risk" style="display:none">
-        <div class="ios-group-label">Position Sizing Inputs</div>
-        <div class="ios-group">
-          <div class="ios-row">
-            <span>Account Balance ($)</span>
-            <input type="number" id="rcBalance" class="ios-input tabular" value="10000" oninput="calcStandaloneRisk()" />
+        <div class="pc-risk-grid">
+          <div>
+            <div class="ios-group-label">Position Sizing Inputs</div>
+            <div class="ios-group">
+              <div class="ios-row">
+                <span>Account Balance ($)</span>
+                <input type="number" id="rcBalance" class="ios-input tabular" value="10000" oninput="calcStandaloneRisk()" />
+              </div>
+              <div class="ios-row">
+                <span>Risk per Trade (%)</span>
+                <input type="number" id="rcRiskPct" class="ios-input tabular" step="0.1" value="1.0" oninput="calcStandaloneRisk()" />
+              </div>
+              <div class="ios-row">
+                <span>Leverage (x)</span>
+                <input type="number" id="rcLeverage" class="ios-input tabular" step="1" value="5" oninput="calcStandaloneRisk()" />
+              </div>
+              <div class="ios-row">
+                <span>Entry Price</span>
+                <input type="number" id="rcEntry" class="ios-input tabular" step="any" value="95000" oninput="calcStandaloneRisk()" />
+              </div>
+              <div class="ios-row">
+                <span>Stop-Loss Price</span>
+                <input type="number" id="rcStop" class="ios-input tabular" step="any" value="93800" oninput="calcStandaloneRisk()" />
+              </div>
+              <div class="ios-row">
+                <span>Target R:R Ratio</span>
+                <input type="number" id="rcRR" class="ios-input tabular" step="0.5" value="2.0" oninput="calcStandaloneRisk()" />
+              </div>
+            </div>
           </div>
-          <div class="ios-row">
-            <span>Risk per Trade (%)</span>
-            <input type="number" id="rcRiskPct" class="ios-input tabular" step="0.1" value="1.0" oninput="calcStandaloneRisk()" />
-          </div>
-          <div class="ios-row">
-            <span>Leverage (x)</span>
-            <input type="number" id="rcLeverage" class="ios-input tabular" step="1" value="5" oninput="calcStandaloneRisk()" />
-          </div>
-          <div class="ios-row">
-            <span>Entry Price</span>
-            <input type="number" id="rcEntry" class="ios-input tabular" step="any" value="95000" oninput="calcStandaloneRisk()" />
-          </div>
-          <div class="ios-row">
-            <span>Stop-Loss Price</span>
-            <input type="number" id="rcStop" class="ios-input tabular" step="any" value="93800" oninput="calcStandaloneRisk()" />
-          </div>
-          <div class="ios-row">
-            <span>Target R:R Ratio</span>
-            <input type="number" id="rcRR" class="ios-input tabular" step="0.5" value="2.0" oninput="calcStandaloneRisk()" />
+          <div>
+            <div class="ios-group-label">Calculated Execution Plan</div>
+            <div class="kpi-grid" id="rcOutputGrid"></div>
           </div>
         </div>
-        <div class="ios-group-label">Calculated Execution Plan</div>
-        <div class="kpi-grid" id="rcOutputGrid"></div>
       </div>
 
       <!-- Subview 3: Strategy Backtest & Layer 2 Bar-by-Bar Replay -->
@@ -4407,18 +4839,22 @@
         </div>
       </div>
 
-      <div id="pendingOrdersWrap" style="display:none;margin-bottom:12px">
-        <div class="ios-group-label" style="margin-top:2px">Pending Limit & Stop Orders</div>
-        <div id="pendingOrdersList"></div>
+      <div id="demoGraduationCohortWrap"></div>
+      <div class="pc-apps-grid">
+        <div>
+          <div id="pendingOrdersWrap" style="display:none;margin-bottom:12px">
+            <div class="ios-group-label" style="margin-top:2px">Pending Limit & Stop Orders</div>
+            <div id="pendingOrdersList"></div>
+          </div>
+          <div id="paperPositionsList" style="margin-bottom:14px"></div>
+        </div>
+        <div class="pc-apps-side">
+          <div class="ios-group-label" style="margin-top:2px">Armed S/R Bell Alerts & A+ Signal Feed</div>
+          <div id="alertsFeedList" class="cards-list" style="margin-bottom:14px"></div>
+          <div class="ios-group-label">1-Tap Exchange & Broker Launcher</div>
+          <div class="kpi-grid" id="appLauncherGrid"></div>
+        </div>
       </div>
-
-      <div id="paperPositionsList" style="margin-bottom:14px"></div>
-
-      <div class="ios-group-label">Armed S/R Bell Alerts & A+ Signal Feed</div>
-      <div id="alertsFeedList" class="cards-list" style="margin-bottom:14px"></div>
-
-      <div class="ios-group-label">1-Tap Exchange & Broker Launcher</div>
-      <div class="kpi-grid" id="appLauncherGrid"></div>
     </section>
 
     <!-- TAB 5: UNIFIED COINS & STOCKS A+ INSIGHTS HUB -->
@@ -4496,22 +4932,24 @@
         <div id="insOccupiedList"></div>
       </div>
 
-      <!-- Band 1: Active A+ Ready Now -->
-      <div class="ins-band">
-        <div class="ins-band-hdr">
-          <span class="ins-band-title txt-bull">● A+ Ready Now</span>
-          <span class="ins-cnt-pill bull tabular" id="insAPlusCnt">0</span>
+      <div class="pc-ins-grid">
+        <!-- Band 1: Active A+ Ready Now -->
+        <div class="ins-band">
+          <div class="ins-band-hdr">
+            <span class="ins-band-title txt-bull">● A+ Ready Now</span>
+            <span class="ins-cnt-pill bull tabular" id="insAPlusCnt">0</span>
+          </div>
+          <div id="insAPlusList"></div>
         </div>
-        <div id="insAPlusList"></div>
-      </div>
 
-      <!-- Band 2: PRE-A+ Forming (Early Heads-Up) -->
-      <div class="ins-band">
-        <div class="ins-band-hdr">
-          <span class="ins-band-title txt-amber">◐ PRE-A+ Forming</span>
-          <span class="ins-cnt-pill amber tabular" id="insPreCnt">0</span>
+        <!-- Band 2: PRE-A+ Forming (Early Heads-Up) -->
+        <div class="ins-band">
+          <div class="ins-band-hdr">
+            <span class="ins-band-title txt-amber">◐ PRE-A+ Forming</span>
+            <span class="ins-cnt-pill amber tabular" id="insPreCnt">0</span>
+          </div>
+          <div id="insPreList"></div>
         </div>
-        <div id="insPreList"></div>
       </div>
 
       <!-- Band 3: Blocked / Chop (Collapsed by Default) -->
@@ -5393,6 +5831,9 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
+        <!-- v5.8.0 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <div id="gvalPlanGateBox" class="plan-gate-box"></div>
+
         <!-- Account Mode + Risk % -->
         <div class="exec-mode-bar" style="margin-bottom:8px">
           <div class="exec-acct-pill">
@@ -5987,7 +6428,8 @@
     function loadState() {
       loadLogoCache();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_hub_state_v5');
+        const activeKey = getActiveUserStorageKey();
+        const raw = localStorage.getItem(activeKey) || localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_hub_state_v5');
         if (raw) {
           const parsed = JSON.parse(raw);
           state = Object.assign({}, state, parsed);
@@ -6023,7 +6465,9 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const activeKey = getActiveUserStorageKey();
+        localStorage.setItem(activeKey, JSON.stringify(state));
+        if (activeKey === STORAGE_KEY) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -6401,25 +6845,82 @@
         structSl = isLong ? (last.c - atr * Math.max(1.25, state.atrMult)) : (last.c + atr * Math.max(1.25, state.atrMult));
       }
 
+      // === Grimes Books 2 & 3 Quantitative Upgrades ===
+      const openLoc = (last.o - last.l) / range;
+      const bodyRatio = Math.abs(last.c - last.o) / range;
+      const recentRanges = closedSlice.slice(-10).map(b => Math.max(b.h - b.l, 1e-8)).sort((a, b) => a - b);
+      const medRange10 = recentRanges.length ? recentRanges[Math.floor(recentRanges.length / 2)] : range;
+      const rangeRel = range / Math.max(medRange10, 1e-8);
+      let barQuality = 'Normal Bar';
+      let barQualityCode = 'NORMAL';
+      if (rangeRel >= 2.2 && bodyRatio >= 0.65) {
+        barQuality = 'Climax Spike';
+        barQualityCode = 'CLIMAX';
+      } else if (bodyRatio >= 0.50 && ((isLong && clv >= 0.66 && openLoc <= 0.45) || (!isLong && clv <= 0.34 && openLoc >= 0.55))) {
+        barQuality = 'Clean Impulse';
+        barQualityCode = 'IMPULSE';
+      } else if (bodyRatio < 0.38 && rangeRel >= 0.85 && ((isLong && clv >= 0.62) || (!isLong && clv <= 0.38))) {
+        barQuality = 'Absorption';
+        barQualityCode = 'ABSORPTION';
+      } else if (bodyRatio < 0.25 && rangeRel < 0.78) {
+        barQuality = 'Stall/Doji';
+        barQualityCode = 'STALL';
+      }
+
+      const logRets = [];
+      for (let i = Math.max(1, closedSlice.length - 22); i < closedSlice.length; i++) {
+        const p0 = Math.max(closedSlice[i - 1].c, 1e-8);
+        const p1 = Math.max(closedSlice[i].c, 1e-8);
+        logRets.push(Math.log(p1 / p0));
+      }
+      const calcStd = (arr) => {
+        if (arr.length < 2) return 0;
+        const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+        return Math.sqrt(arr.reduce((a, b) => a + (b - m) * (b - m), 0) / (arr.length - 1));
+      };
+      const sigma5 = calcStd(logRets.slice(-5));
+      const sigma20 = Math.max(calcStd(logRets), 1e-8);
+      const sigmaRatio = sigma5 / sigma20;
+      const prev5Peak = closedSlice.slice(-8, -2).some(b => (b.h - b.l) > atr20 * 2.1);
+      let volDecayState = 'NORMAL';
+      let volDecayLabel = 'Normal Vol';
+      if (sigmaRatio >= 1.55 || volRatio >= 1.55) {
+        volDecayState = 'EXTREME_SPIKE';
+        volDecayLabel = 'Extreme Vol';
+      } else if (prev5Peak && sigmaRatio >= 1.08) {
+        volDecayState = 'POST_SHOCK_DECAY';
+        volDecayLabel = 'Vol Decay';
+      } else if (sigmaRatio <= 0.72 || volRatio <= 0.74) {
+        volDecayState = 'COMPRESSED';
+        volDecayLabel = 'Compressed';
+      }
+
+      const regSlice = closedSlice.slice(-20).map(b => b.c);
+      let trendR2 = 0.35;
+      let regSlopePct = 0;
+      if (regSlice.length >= 6) {
+        const mLen = regSlice.length;
+        const xMean = (mLen - 1) / 2;
+        const yMean = regSlice.reduce((a, b) => a + b, 0) / mLen;
+        let sxx = 0, syy = 0, sxy = 0;
+        for (let i = 0; i < mLen; i++) {
+          const dx = i - xMean;
+          const dy = regSlice[i] - yMean;
+          sxx += dx * dx;
+          syy += dy * dy;
+          sxy += dx * dy;
+        }
+        const slope = sxx > 0 ? sxy / sxx : 0;
+        regSlopePct = yMean > 0 ? (slope / yMean) * 100 : 0;
+        trendR2 = (sxx > 0 && syy > 0) ? Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy))) : 0;
+      }
+
       return {
-        clv,
-        insideBars,
-        volRegime,
-        volRatio,
-        retracementRatio,
-        equilibriumRange,
-        climaxVeto,
-        divVeto,
-        srDecayWarn,
-        template,
-        templateCode,
-        templateReason,
-        tp1Pivot,
-        tp2MMO,
-        structSl,
-        recentHi,
-        recentLo,
-        legSpan
+        clv, openLoc, bodyRatio, rangeRel, barQuality, barQualityCode,
+        insideBars, volRegime, volRatio, sigmaRatio, volDecayState, volDecayLabel,
+        trendR2, regSlopePct, retracementRatio, equilibriumRange,
+        climaxVeto, divVeto, srDecayWarn, template, templateCode, templateReason,
+        tp1Pivot, tp2MMO, structSl, recentHi, recentLo, legSpan
       };
     }
 
@@ -6574,10 +7075,49 @@
       return out;
     }
 
+    const htfCandleCache = {};
+    const HTF_CACHE_TTL_MS = 300000; // 5-minute cache for 1D & 1W to cut REST calls ~45%
+
+    function aggregateBarsByStep(bars, stepMs) {
+      if (!Array.isArray(bars) || !bars.length) return [];
+      const out = [];
+      let cur = null;
+      for (const b of bars) {
+        const bucket = Math.floor(b.t / stepMs) * stepMs;
+        if (!cur || cur.t !== bucket) {
+          if (cur) out.push(cur);
+          cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v };
+        } else {
+          if (b.h > cur.h) cur.h = b.h;
+          if (b.l < cur.l) cur.l = b.l;
+          cur.c = b.c;
+          cur.v += b.v;
+        }
+      }
+      if (cur) out.push(cur);
+      return out.slice(-96);
+    }
+
+    function finalizeDerivedTimeframes(map, S, prov) {
+      if (!map['30m'] && map['15m']) map['30m'] = aggregateBarsByStep(map['15m'], 1800000);
+      if (!map['2h'] && map['1h']) map['2h'] = aggregateBarsByStep(map['1h'], 7200000);
+      const cacheKey = `${prov}_${S}`;
+      const now = Date.now();
+      if (map['1d'] && map['1w']) {
+        htfCandleCache[cacheKey] = { ts: now, d1: map['1d'], w1: map['1w'] };
+      } else if (htfCandleCache[cacheKey]) {
+        if (!map['1d']) map['1d'] = htfCandleCache[cacheKey].d1;
+        if (!map['1w']) map['1w'] = htfCandleCache[cacheKey].w1;
+      }
+      return map;
+    }
+
     async function fetchCandlesFromProvider(provider, sym) {
       const S = sym.toUpperCase();
       const map = {};
-      const FETCH_TFS = ['1m', '5m', '15m', '30m', '1h', '2h', '4h', '1d', '1w'];
+      const cacheEntry = htfCandleCache[`${provider}_${S}`];
+      const needHtf = !cacheEntry || (Date.now() - cacheEntry.ts > HTF_CACHE_TTL_MS);
+      const FETCH_TFS = needHtf ? ['1m', '5m', '15m', '1h', '4h', '1d', '1w'] : ['1m', '5m', '15m', '1h', '4h'];
 
       if (provider === 'binance') {
         const pair = S + 'USDT';
@@ -6585,9 +7125,10 @@
         let lastErr = null;
         for (const host of hosts) {
           try {
-            const resArr = await Promise.all(FETCH_TFS.map(tf =>
-              fetchWithTimeout(`${host}/api/v3/klines?symbol=${pair}&interval=${tf}&limit=96`, 5500)
-            ));
+            const resArr = await Promise.all(FETCH_TFS.map(tf => {
+              const lim = (tf === '15m' || tf === '1h') ? 160 : 96;
+              return fetchWithTimeout(`${host}/api/v3/klines?symbol=${pair}&interval=${tf}&limit=${lim}`, 5500);
+            }));
             FETCH_TFS.forEach((tf, idx) => {
               const j = resArr[idx];
               if (!Array.isArray(j) || !j.length) throw new Error('Binance empty');
@@ -6595,6 +7136,7 @@
                 t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
               }));
             });
+            finalizeDerivedTimeframes(map, S, 'binance');
             return { map, label: 'BINANCE', liveData: true };
           } catch (e) {
             lastErr = e;
@@ -6606,12 +7148,13 @@
       if (provider === 'okx') {
         const inst = S + '-USDT';
         const barMap = {
-          '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m',
-          '1h': '1H', '2h': '2H', '4h': '4H', '1d': '1D', '1w': '1W'
+          '1m': '1m', '5m': '5m', '15m': '15m',
+          '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1W'
         };
-        const resArr = await Promise.all(FETCH_TFS.map(tf =>
-          fetchWithTimeout(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${barMap[tf]}&limit=96`)
-        ));
+        const resArr = await Promise.all(FETCH_TFS.map(tf => {
+          const lim = (tf === '15m' || tf === '1h') ? 100 : 96;
+          return fetchWithTimeout(`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${barMap[tf]}&limit=${lim}`);
+        }));
         FETCH_TFS.forEach((tf, idx) => {
           const j = resArr[idx];
           if (!j || !j.data || !j.data.length) throw new Error('OKX empty');
@@ -6619,18 +7162,20 @@
             t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
           }));
         });
+        finalizeDerivedTimeframes(map, S, 'okx');
         return { map, label: 'OKX', liveData: true };
       }
 
       if (provider === 'bybit') {
         const pair = S + 'USDT';
         const intMap = {
-          '1m': '1', '5m': '5', '15m': '15', '30m': '30',
-          '1h': '60', '2h': '120', '4h': '240', '1d': 'D', '1w': 'W'
+          '1m': '1', '5m': '5', '15m': '15',
+          '1h': '60', '4h': '240', '1d': 'D', '1w': 'W'
         };
-        const resArr = await Promise.all(FETCH_TFS.map(tf =>
-          fetchWithTimeout(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${pair}&interval=${intMap[tf]}&limit=96`)
-        ));
+        const resArr = await Promise.all(FETCH_TFS.map(tf => {
+          const lim = (tf === '15m' || tf === '1h') ? 160 : 96;
+          return fetchWithTimeout(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${pair}&interval=${intMap[tf]}&limit=${lim}`);
+        }));
         FETCH_TFS.forEach((tf, idx) => {
           const j = resArr[idx];
           if (!j || !j.result || !j.result.list || !j.result.list.length) throw new Error('Bybit empty');
@@ -6638,6 +7183,7 @@
             t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
           }));
         });
+        finalizeDerivedTimeframes(map, S, 'bybit');
         return { map, label: 'BYBIT', liveData: true };
       }
 
@@ -7581,6 +8127,13 @@
       if (grimes.climaxVeto) score = Math.max(0, score - 16);
       if (grimes.divVeto) score = Math.max(0, score - 12);
       if (grimes.equilibriumRange) score = Math.max(0, score - 10);
+      if (grimes.barQualityCode === 'IMPULSE' || grimes.barQualityCode === 'ABSORPTION') score = Math.min(100, score + 4);
+      else if (grimes.barQualityCode === 'STALL') score = Math.max(0, score - 6);
+      if (grimes.trendR2 >= 0.55) score = Math.min(100, score + 4);
+      else if (grimes.trendR2 < 0.20 && (grimes.templateCode === 'PULLBACK' || grimes.templateCode === 'COMPLEX_ABC')) {
+        score = Math.max(0, score - 7);
+      }
+      if (grimes.volDecayState === 'EXTREME_SPIKE') score = Math.max(0, score - 6);
 
       const biasTfState = tfStates[biasTf] || tfStates['4h'] || tfStates['1h'];
       const zoneTfState = tfStates[zoneTf] || tfStates['1h'];
@@ -8158,7 +8711,8 @@
       container.innerHTML = filtered.map(d => {
         const isBull = d.bias === 'LONG';
         const isBear = d.bias === 'SHORT';
-        const cardCls = d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : '';
+        const isPcSel = (window.innerWidth >= 1200 && pcSelectedScanSym === d.sym);
+        const cardCls = (d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : '') + (isPcSel ? ' pc-selected' : '');
         const pillCls = isBull ? 'bull' : (isBear ? 'bear' : 'neutral');
         const sideShort = isBull ? 'L' : (isBear ? 'S' : 'N');
         const chgSign = d.chg24h >= 0 ? '+' : '';
@@ -8177,7 +8731,7 @@
         }).join('');
 
         return `
-          <article class="scan-card compact-card ${cardCls}" onclick="openDetailModal('${d.sym}')">
+          <article class="scan-card compact-card ${cardCls}" data-sym="${d.sym}" onclick="handleScanCardClick('${d.sym}')">
             <div class="compact-top">
               <div class="compact-id">
                 ${renderCoinLogo(d.sym, '', d.mkt)}
@@ -8192,7 +8746,7 @@
                       return `<span class="occupied-pill">${sl.type === 'POS' ? 'IN TRADE' : 'QUEUED'}</span>`;
                     })()}
                   </div>
-                  <div class="compact-sub">TP <strong class="${isBear?'txt-bear':'txt-bull'}">${d.curSign}${fmtPrice(d.tp)}</strong> · ADX ${(d.adx14||22).toFixed(0)}</div>
+                  <div class="compact-sub">TP <strong class="${isBear?'txt-bear':'txt-bull'}">${d.curSign}${fmtPrice(d.tp)}</strong> · ADX ${(d.adx14||22).toFixed(0)}${d.grimes && typeof d.grimes.trendR2 === 'number' ? ` · R² ${d.grimes.trendR2.toFixed(2)}` : ''}${d.grimes && d.grimes.volDecayState && d.grimes.volDecayState !== 'NORMAL' ? ` · ${d.grimes.volDecayLabel}` : ''}</div>
                 </div>
               </div>
               <div class="compact-price-col tabular">
@@ -8216,6 +8770,7 @@
       if (savedScrollY > 0 && Math.abs(window.scrollY - savedScrollY) > 4) {
         window.scrollTo(0, savedScrollY);
       }
+      if (typeof renderPcScanInspector === 'function') renderPcScanInspector();
     }
 
     /* Two-Stage Spotlight Search */
@@ -9044,6 +9599,10 @@
         const ordExp = ord.expiresAt || ((ord.createdAt || now) + 4 * tfSec * 1000);
         if (now >= ordExp) {
           ord.status = 'EXPIRED';
+          if (ord.acct === 'real') state.realCash = (state.realCash || 0) + (ord.margin || 0) + (ord.feeUsd || 0);
+          else state.paperCash = (state.paperCash || 0) + (ord.margin || 0);
+          logBehaviorEvent('ORDER_EXPIRED', { sym: ord.sym, orderType: ord.orderType, trigTf: ord.trigTf });
+          showToast(`⏱ Expired ${ord.orderType} ${ord.sym} — margin refunded`);
           pendingFilledAny = true;
           return;
         }
@@ -9184,6 +9743,7 @@
             playActionSound('stop');
             showToast(`⏱ Time-Stop Reached · ${pos.displaySym} — review or Scratch`, true);
             if (state.cloudTimeStopExit && !state.demoMode && pos.webhookFired) {
+              cancelCloudTimeStopIfEnabled(pos);
               exitTriggerPrice = p;
               exitReason = 'TIME_STOP';
             }
@@ -9226,6 +9786,8 @@
 
     function renderReportTab() {
       renderContinuousLearningCards();
+      renderMonteCarloQuantCard();
+      renderBehaviorTelemetryCard();
       let rows = state.forwardLedger.slice();
       if (reportFilter === 'TODAY') rows = rows.filter(x => isTimestampToday(x.openedAt));
       else if (reportFilter === 'OPEN') rows = rows.filter(x => x.status === 'OPEN');
@@ -10085,6 +10647,7 @@
       switchTab('apps');
 
       if (ord.orderType === 'MARKET') {
+        recordConfirmedTradeBehavior(d, ord, null);
         const pos = activatePositionFromOrder(ord, d.price);
         registerCloudTimeStopIfEnabled(pos, d);
         saveState();
@@ -10094,6 +10657,7 @@
         renderInsightsTab();
         openPositionCockpit(pos.id, mode);
       } else {
+        recordConfirmedTradeBehavior(d, ord, null);
         state.pendingOrders.unshift(ord);
         playActionSound('confirm');
         saveState();
@@ -10154,6 +10718,7 @@
       pos.exit = exitP;
       pos.pnl = pnl;
       pos.closedAt = Date.now();
+      logBehaviorEvent('TRADE_CLOSED', { sym: pos.sym, pnl: Number(pnl.toFixed(2)), win: pnl >= 0, reason: pos.exitReason || 'MANUAL' });
       if (mode === 'real') state.realCash = Math.max(0, state.realCash + pos.margin + remUnrealizedUsd);
       else state.paperCash = Math.max(0, state.paperCash + pos.margin + remUnrealizedUsd);
       const linkedRep = state.forwardLedger.find(x => x.tradeId === id && x.status === 'OPEN');
@@ -10265,6 +10830,7 @@
       const prevScrollEl = document.querySelector('#paperPositionsList .excel-scroll');
       const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
 
+      renderDemoGraduationCohort(mode);
       document.getElementById('paperKpiGrid').innerHTML = `
         <div class="kpi-box">
           <div class="kpi-lbl">${mode === 'real' ? 'Real Equity' : 'Demo Equity'}</div>
@@ -10509,9 +11075,10 @@
       if (pos.beLocked) shields.push('<span class="shield-badge">BE LOCKED</span>');
       if (pos.tp1Hit) shields.push('<span class="shield-badge amber">TP1 50% BANKED</span>');
       if (pos.trailingEnabled) shields.push('<span class="shield-badge">TRAIL ON</span>');
-      if (pos.status === 'OPEN' && pos.timeStopAt && !pos.tp1Hit) {
+      const showCockpitTs = pos.status === 'OPEN' && pos.timeStopAt && pos.timeStopMode !== 'off' && (pos.timeStopMode === 'hard' || !pos.tp1Hit);
+      if (showCockpitTs) {
         const remTs = Math.max(0, pos.timeStopAt - Date.now());
-        shields.push(`<span class="timestop-chip tabular" id="posCockpitTsLbl">⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}</span>`);
+        shields.push(`<span class="timestop-chip tabular" id="posCockpitTsLbl">⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}${pos.timeStopMode === 'hard' ? ' (Hard)' : ''}</span>`);
       }
       if (pos.tgStatus === 'sent') {
         const tm = pos.tgSentAt ? new Date(pos.tgSentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
@@ -10644,8 +11211,10 @@
       const cur = d ? d.price : pos.entry;
       const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
       const pnl = calcPositionPnlUsd(pos, cur);
-      const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
-      const rUnit = Math.max(Math.abs(pos.entry - pos.sl), pos.entry * 0.001);
+      const baseMargin = pos.initialMargin || pos.margin || 1;
+      const roe = baseMargin > 0 ? (pnl / baseMargin) * 100 : 0;
+      const origStop = pos.origSl || pos.sl;
+      const rUnit = Math.max(Math.abs(pos.entry - origStop), pos.entry * 0.001);
       const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
       const fx = state.usdPhpRate || 64.08;
       const elapsed = formatElapsed(Date.now() - (pos.openedAt || Date.now()));
@@ -10653,9 +11222,9 @@
       const timeEl = document.getElementById('posCockpitTimeLbl');
       if (timeEl) timeEl.textContent = `${activeCockpitAcct === 'real' ? 'Real Portfolio' : 'Demo Practice'} · Live ${elapsed}`;
       const tsEl = document.getElementById('posCockpitTsLbl');
-      if (tsEl && pos.timeStopAt && !pos.tp1Hit) {
+      if (tsEl && pos.timeStopAt && pos.timeStopMode !== 'off' && (pos.timeStopMode === 'hard' || !pos.tp1Hit)) {
         const remTs = Math.max(0, pos.timeStopAt - Date.now());
-        tsEl.textContent = `⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}`;
+        tsEl.textContent = `⏱ ${remTs > 0 ? formatElapsed(remTs) : 'Time-Stop'}${pos.timeStopMode === 'hard' ? ' (Hard)' : ''}`;
       }
       const pnlEl = document.getElementById('posCockpitPnl');
       if (pnlEl) {
@@ -10665,7 +11234,7 @@
       const roeEl = document.getElementById('posCockpitRoe');
       if (roeEl) roeEl.textContent = `ROE ${roe >= 0 ? '+' : ''}${roe.toFixed(2)}% · ${curR >= 0 ? '+' : ''}${curR.toFixed(2)}R${pos.mkt === 'ph' ? ' · ₱' + Math.round(pnl * fx).toLocaleString() : ''}`;
 
-      const totalSpan = Math.max(Math.abs(pos.tp - pos.sl), 1e-8);
+      const totalSpan = Math.max(Math.abs((pos.tp2 || pos.tp) - (pos.origSl || pos.sl)), 1e-8);
       const progressPct = pos.dir === 'LONG'
         ? Math.max(0, Math.min(100, ((cur - pos.sl) / totalSpan) * 100))
         : Math.max(0, Math.min(100, ((pos.sl - cur) / totalSpan) * 100));
@@ -11526,17 +12095,29 @@
       if (fmt === 'discord') {
         payload = { content: '```\n' + (isExit ? `EXIT ${dir} ${d.displaySym} @ ${d.exit || d.price}` : buildSetupShareText(d)) + '\n```' };
       } else if (fmt === 'okx') {
-        // OKX Signal Bot 2.0 exact schema (perpetual -USDT-SWAP, maxLag, margin / percentage_position)
+        // OKX Signal Bot 2.0 exact schema (-USDT-SWAP, maxLag, orderPriceOffset on limit entries)
+        const okxOrdType = (!isExit && (d.orderType || 'MARKET').toLowerCase() === 'limit') ? 'limit' : 'market';
         payload = {
           action: sideAction,
           instrument: `${d.sym.toUpperCase()}-USDT-SWAP`,
           signalToken: tokenVal || 'SET_OKX_SIGNAL_TOKEN',
           timestamp: isoNow,
           maxLag: '60',
-          orderType: (d.orderType || 'MARKET').toLowerCase() === 'limit' ? 'limit' : 'market',
+          orderType: okxOrdType,
           investmentType: isExit ? 'percentage_position' : 'margin',
           amount: isExit ? '100' : String(Number(marginUsd.toFixed(2)))
         };
+        if (okxOrdType === 'limit') {
+          const liveP = Number(d.price || d.entry || 0);
+          const limP = Number(d.entry || liveP);
+          let offPct = 0.15;
+          if (liveP > 0 && limP > 0) {
+            offPct = dir === 'SHORT'
+              ? ((limP - liveP) / liveP) * 100
+              : ((liveP - limP) / liveP) * 100;
+          }
+          payload.orderPriceOffset = String(Math.max(0.01, Math.min(25, Number.isFinite(offPct) ? offPct : 0.15)).toFixed(2));
+        }
       } else if (fmt === 'bybit') {
         // Bybit Webhook Signal Trading schema
         payload = {
@@ -12132,6 +12713,7 @@
         `<span class="aplus-chip ${c.ok ? 'pass' : 'fail'}">${c.ok ? '✓' : '✕'} ${c.lbl}</span>`
       ).join('');
       updateGvalLatchCountdown();
+      renderGvalPreTradePlanGate(snap, val, plan);
 
       document.getElementById('gvalAcctDemo').className = 'exec-acct-btn' + (!plan.isReal ? ' active demo' : '');
       document.getElementById('gvalAcctReal').className = 'exec-acct-btn' + (plan.isReal ? ' active real' : '');
@@ -12351,7 +12933,8 @@
       switchTab('apps');
 
       if (ord.orderType === 'MARKET') {
-        const pos = activatePositionFromOrder(ord, plan.livePrice);
+        recordConfirmedTradeBehavior(snap, ord, plan);
+      const pos = activatePositionFromOrder(ord, plan.livePrice);
         pos.webhookFired = shouldFireWh;
         pos.riskPct = gvalState.riskPct;
         registerCloudTimeStopIfEnabled(pos, snap);
@@ -12365,6 +12948,7 @@
           broadcastConfirmedTradeToTelegram(pos, snap);
         }
       } else {
+        recordConfirmedTradeBehavior(snap, ord, plan);
         state.pendingOrders.unshift(ord);
         playActionSound('confirm');
         saveState();
@@ -13412,6 +13996,7 @@
         tabScrollMemory[activeMainTabId] = window.scrollY || 0;
       }
       activeMainTabId = tabId;
+      logTabVisitBehavior(tabId);
       document.body.classList.remove('dock-hidden');
       ['scan', 'news', 'report', 'apps', 'insights'].forEach(t => {
         const pane = document.getElementById('tab-' + t);
@@ -14365,6 +14950,8 @@
           samples.push({
             source: p.acct === 'real' ? 'REAL' : 'DEMO',
             sym: p.sym,
+            mkt: p.mkt || inferMarketForSym(p.sym),
+            trigTf: (p.trigTf || '15m').toLowerCase(),
             tpl: p.templateCode || 'PULLBACK',
             tplName: p.templateName || 'Pullback',
             vol: p.volRegime || 'NORMAL',
@@ -14397,11 +14984,22 @@
     }
 
     function computeContinuousLearningSummary() {
-      const samples = collectClosedLearningSamples();
+      const allSamples = collectClosedLearningSamples();
+      const curTf = (state.lensTriggerTf || '15m').toLowerCase();
+      const curMkt = (state.insightsMarket || 'all').toLowerCase();
+      const scoped = allSamples.filter(s => {
+        const tfOk = !s.trigTf || s.trigTf === curTf;
+        const mktOk = curMkt === 'all' || !s.mkt || s.mkt === curMkt;
+        return tfOk && mktOk;
+      });
+      const useScoped = scoped.length >= 3;
+      const samples = useScoped ? scoped : allSamples;
+      const scopeTag = useScoped ? `${curTf.toUpperCase()}${curMkt !== 'all' ? '/' + curMkt.toUpperCase() : ''}` : 'ALL';
       const n = samples.length;
       if (!n) {
         return {
           count: 0,
+          scopeTag,
           winRate: null,
           expR: 0,
           highlight: 'Audit active — first closed Demo, Real, or Sentinel trades will calibrate your Grimes edge here.',
@@ -14446,7 +15044,7 @@
         lesson = `Positive edge (+${expR.toFixed(2)}R over last ${n}) — Grimes structure is syncing cleanly with current volatility.`;
       }
 
-      return { count: n, winRate, expR, highlight, lesson, byTpl };
+      return { count: n, scopeTag, winRate, expR, highlight, lesson, byTpl };
     }
 
     function getContinuousLearningAdvice(tplCode, volRegime) {
@@ -14487,7 +15085,7 @@
       const lensLbl = (state.lensTriggerTf || '15m').toUpperCase();
       const mktLbl = (state.insightsMarket || 'all').toUpperCase();
       const metricTxt = s.count > 0
-        ? `${s.winRate.toFixed(0)}% · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R (${s.count}) · ${lensLbl}`
+        ? `${s.winRate.toFixed(0)}% · ${s.expR >= 0 ? '+' : ''}${s.expR.toFixed(2)}R (${s.count}) · ${s.scopeTag || lensLbl}`
         : `Auditing · ${lensLbl}/${mktLbl}`;
       const expCls = s.count === 0 ? '' : (s.expR >= 0 ? 'txt-bull' : 'txt-amber');
       const cardHtml = `
@@ -14960,8 +15558,14 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     (async function initApp() {
+      initAuthSessionBootstrap();
       loadState();
-      if (state.pinHash) triggerManualLock();
+      updateHeaderAuthUI();
+      if (shouldShowLoginGateOnBoot()) {
+        openAuthOverlay('login');
+      } else if (state.pinHash) {
+        triggerManualLock();
+      }
 
       activeDetailTf = state.lensTriggerTf || '15m';
       const params = new URLSearchParams(window.location.search);
@@ -15032,6 +15636,741 @@
         }).catch(() => {});
       }
     })();
+
+    // =====================================================================
+    // MTF HUB v5.8.0: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
+    // =====================================================================
+    const AUTH_USERS_KEY = 'mtf_hub_users_v58';
+    const AUTH_SESSION_KEY = 'mtf_hub_active_session_v58';
+    let pcSelectedScanSym = 'BTC';
+    let currentAuthMode = 'login';
+    let activeAuthSession = null;
+
+    function getDeviceLabel() {
+      return window.innerWidth >= 1024 ? 'PC Desktop' : 'Mobile';
+    }
+
+    function loadAuthUsers() {
+      try {
+        const raw = localStorage.getItem(AUTH_USERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+
+    function saveAuthUsers(users) {
+      try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users.slice(0, 20))); } catch {}
+    }
+
+    function loadActiveAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function saveActiveAuthSession(sess) {
+      activeAuthSession = sess;
+      try {
+        if (sess) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sess));
+        else localStorage.removeItem(AUTH_SESSION_KEY);
+      } catch {}
+    }
+
+    function getActiveUserStorageKey() {
+      const sess = activeAuthSession || loadActiveAuthSession();
+      if (!sess || !sess.username || sess.username === 'default' || sess.username === 'guest') {
+        return STORAGE_KEY;
+      }
+      const clean = String(sess.username).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      return clean ? `${STORAGE_KEY}__${clean}` : STORAGE_KEY;
+    }
+
+    async function hashAuthSecret(username, secret) {
+      const salt = `mtfhub_v58_${String(username || '').toLowerCase().trim()}`;
+      const text = `${salt}:${String(secret || '')}`;
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function initAuthSessionBootstrap() {
+      activeAuthSession = loadActiveAuthSession();
+      if (!activeAuthSession) {
+        const users = loadAuthUsers();
+        if (!users.length) {
+          saveActiveAuthSession({
+            username: 'default',
+            displayName: 'Trader',
+            loginAt: Date.now(),
+            device: getDeviceLabel(),
+            guest: false
+          });
+        }
+      }
+    }
+
+    function shouldShowLoginGateOnBoot() {
+      const users = loadAuthUsers();
+      const sess = activeAuthSession || loadActiveAuthSession();
+      if (users.length > 0 && (!sess || sess.loggedOut)) return true;
+      if (state.requireLoginOnBoot && users.length > 0) return true;
+      return false;
+    }
+
+    function updateHeaderAuthUI() {
+      const sess = activeAuthSession || loadActiveAuthSession();
+      const name = (sess && sess.displayName) ? sess.displayName : 'Trader';
+      const initials = name.slice(0, 2).toUpperCase();
+      const avEl = document.getElementById('hdrUserAvatar');
+      const nmEl = document.getElementById('hdrUserName');
+      if (avEl) avEl.textContent = initials;
+      if (nmEl) nmEl.textContent = name;
+    }
+
+    function setAuthMode(mode) {
+      currentAuthMode = mode === 'signup' ? 'signup' : 'login';
+      const tL = document.getElementById('authTabLogin');
+      const tS = document.getElementById('authTabSignup');
+      const sub = document.getElementById('authSubtitle');
+      const btn = document.getElementById('authSubmitBtn');
+      const err = document.getElementById('authErrMsg');
+      if (tL) tL.classList.toggle('active', currentAuthMode === 'login');
+      if (tS) tS.classList.toggle('active', currentAuthMode === 'signup');
+      if (sub) sub.textContent = currentAuthMode === 'signup'
+        ? 'Create an isolated Grimes Trader Workspace'
+        : 'Sign in to your Grimes Trading Workspace';
+      if (btn) btn.textContent = currentAuthMode === 'signup' ? 'Create Account & Launch' : 'Sign In & Open Desk';
+      if (err) err.textContent = '';
+    }
+
+    function openAuthOverlay(mode = 'login') {
+      setAuthMode(mode);
+      const ov = document.getElementById('authOverlay');
+      const users = loadAuthUsers();
+      const chipsWrap = document.getElementById('authSavedUsersRow');
+      if (chipsWrap) {
+        chipsWrap.innerHTML = users.length
+          ? users.map(u => `<button type="button" class="auth-user-chip" onclick="prefillAuthUser('${u.username}')">${u.displayName}</button>`).join('')
+          : '<span style="font-size:11px;color:var(--text-muted)">No custom profile yet — create one or continue as Guest.</span>';
+      }
+      const syncLbl = document.getElementById('authSyncModeLbl');
+      if (syncLbl) {
+        syncLbl.textContent = (state.relayUrl && state.relayUrl.startsWith('http'))
+          ? 'Local Vault + Cloudflare Sync Ready'
+          : 'Local Encrypted Vault';
+      }
+      if (ov) ov.classList.add('open');
+    }
+
+    function prefillAuthUser(username) {
+      const inp = document.getElementById('authUsername');
+      const pw = document.getElementById('authPassword');
+      if (inp) inp.value = username;
+      if (pw) pw.focus();
+    }
+
+    async function submitAuthForm() {
+      const uRaw = (document.getElementById('authUsername')?.value || '').trim();
+      const pw = (document.getElementById('authPassword')?.value || '').trim();
+      const err = document.getElementById('authErrMsg');
+      if (err) err.textContent = '';
+      if (!uRaw || uRaw.length < 2) {
+        if (err) err.textContent = 'Enter a username (at least 2 characters).';
+        return;
+      }
+      if (!pw || pw.length < 4) {
+        if (err) err.textContent = 'Enter a password or PIN (at least 4 characters).';
+        return;
+      }
+      const uname = uRaw.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!uname) {
+        if (err) err.textContent = 'Username must contain letters or numbers.';
+        return;
+      }
+      const users = loadAuthUsers();
+      const pwHash = await hashAuthSecret(uname, pw);
+
+      if (currentAuthMode === 'signup') {
+        if (users.some(u => u.username === uname)) {
+          if (err) err.textContent = 'Account already exists — switch to Sign In.';
+          return;
+        }
+        const isFirstUser = users.length === 0;
+        users.push({ username: uname, displayName: uRaw, pwHash, createdAt: Date.now() });
+        saveAuthUsers(users);
+        if (isFirstUser) {
+          const existingDefault = localStorage.getItem(STORAGE_KEY);
+          if (existingDefault) localStorage.setItem(`${STORAGE_KEY}__${uname}`, existingDefault);
+        }
+        saveActiveAuthSession({ username: uname, displayName: uRaw, loginAt: Date.now(), device: getDeviceLabel(), guest: false });
+        finishAuthLogin(uRaw, 'SIGNUP');
+      } else {
+        const found = users.find(u => u.username === uname);
+        if (!found) {
+          if (err) err.textContent = 'Account not found — switch to Create Account.';
+          return;
+        }
+        if (found.pwHash !== pwHash) {
+          if (err) err.textContent = 'Incorrect password or PIN.';
+          return;
+        }
+        saveActiveAuthSession({ username: found.username, displayName: found.displayName, loginAt: Date.now(), device: getDeviceLabel(), guest: false });
+        finishAuthLogin(found.displayName, 'LOGIN');
+      }
+    }
+
+    function continueAsGuestDemo() {
+      saveActiveAuthSession({ username: 'guest', displayName: 'Guest', loginAt: Date.now(), device: getDeviceLabel(), guest: true });
+      finishAuthLogin('Guest', 'GUEST_LOGIN');
+    }
+
+    function finishAuthLogin(displayName, evType) {
+      const ov = document.getElementById('authOverlay');
+      if (ov) ov.classList.remove('open');
+      const pw = document.getElementById('authPassword');
+      if (pw) pw.value = '';
+      loadState();
+      ensureBehaviorLog();
+      state.behaviorLog.sessions.unshift({
+        type: evType,
+        user: displayName,
+        device: getDeviceLabel(),
+        loginAt: Date.now(),
+        logoutAt: null,
+        durationMin: 0
+      });
+      state.behaviorLog.sessions = state.behaviorLog.sessions.slice(0, 60);
+      saveState();
+      updateHeaderAuthUI();
+      renderScannerCards(true);
+      renderInsightsTab();
+      renderPaperTab();
+      renderReportTab();
+      showToast(`Signed in as ${displayName} (${getDeviceLabel()})`);
+    }
+
+    function logoutCurrentUser() {
+      ensureBehaviorLog();
+      const now = Date.now();
+      const curSess = state.behaviorLog.sessions.find(s => !s.logoutAt);
+      if (curSess) {
+        curSess.logoutAt = now;
+        curSess.durationMin = Math.max(1, Math.round((now - curSess.loginAt) / 60000));
+      }
+      logBehaviorEvent('LOGOUT', { device: getDeviceLabel() });
+      saveState();
+      saveActiveAuthSession({
+        username: (activeAuthSession && activeAuthSession.username) || 'default',
+        displayName: (activeAuthSession && activeAuthSession.displayName) || 'Trader',
+        loggedOut: true,
+        logoutAt: now
+      });
+      closeSheet('accountAuthSheet');
+      const users = loadAuthUsers();
+      openAuthOverlay(users.length ? 'login' : 'signup');
+      showToast('Logged out cleanly — session recorded');
+    }
+
+    function openSwitchAccountModal() {
+      closeSheet('accountAuthSheet');
+      openAuthOverlay('login');
+    }
+
+    function toggleRequireLoginOnBoot(checked) {
+      state.requireLoginOnBoot = !!checked;
+      saveState();
+      showToast(checked ? 'Login gate enabled on launch' : 'Auto-resume enabled on launch');
+    }
+
+    async function syncProfileWithCloudWorker() {
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      if (!relayBase) {
+        showToast('Add your Cloudflare Worker Relay URL in Settings first', true);
+        return;
+      }
+      const sess = activeAuthSession || loadActiveAuthSession() || { username: 'default', displayName: 'Trader' };
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+        const res = await fetch(`${relayBase}/profile/sync`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            username: sess.username,
+            displayName: sess.displayName,
+            behaviorSummary: computeBehaviorMetrics(),
+            lensPreset: state.lensPreset,
+            syncedAt: Date.now()
+          })
+        });
+        const j = await res.json();
+        if (res.ok && j.ok) showToast(`Profile synced to Cloudflare KV (${sess.displayName})`);
+        else showToast(`Sync failed: ${j.error || res.status}`, true);
+      } catch (e) {
+        showToast('Cloudflare sync unreachable — local vault remains saved', true);
+      }
+    }
+
+    // === USER BEHAVIOR & GRIMES DISCIPLINE TELEMETRY ===
+    function ensureBehaviorLog() {
+      if (!state.behaviorLog || typeof state.behaviorLog !== 'object') {
+        state.behaviorLog = {
+          sessions: [],
+          events: [],
+          tabCounts: { scan: 0, insights: 0, apps: 0, report: 0, news: 0 },
+          lensCounts: {}
+        };
+      }
+      if (!Array.isArray(state.behaviorLog.sessions)) state.behaviorLog.sessions = [];
+      if (!Array.isArray(state.behaviorLog.events)) state.behaviorLog.events = [];
+      if (!state.behaviorLog.tabCounts) state.behaviorLog.tabCounts = {};
+      if (!state.behaviorLog.lensCounts) state.behaviorLog.lensCounts = {};
+      return state.behaviorLog;
+    }
+
+    function logBehaviorEvent(type, meta = {}) {
+      const bl = ensureBehaviorLog();
+      bl.events.unshift(Object.assign({ type, ts: Date.now(), device: getDeviceLabel() }, meta));
+      if (bl.events.length > 250) bl.events = bl.events.slice(0, 250);
+    }
+
+    function logTabVisitBehavior(tabId) {
+      const bl = ensureBehaviorLog();
+      bl.tabCounts[tabId] = (bl.tabCounts[tabId] || 0) + 1;
+      const lp = state.lensPreset || 'intraday';
+      bl.lensCounts[lp] = (bl.lensCounts[lp] || 0) + 1;
+    }
+
+    function isRecentLossTiltWindow() {
+      const allPos = [...(state.paperPositions || []), ...(state.realPositions || [])];
+      const now = Date.now();
+      return allPos.find(p => p.status === 'CLOSED' && (p.pnl || 0) < 0 && p.closedAt && (now - p.closedAt) < 5 * 60 * 1000) || null;
+    }
+
+    function recordConfirmedTradeBehavior(snap, ord, plan) {
+      if (!snap || !ord) return;
+      ensureBehaviorLog();
+      const latchInfo = aplusLatchMap[snap.sym];
+      const reactSec = latchInfo && latchInfo.ts ? Math.max(1, Math.round((Date.now() - latchInfo.ts) / 1000)) : null;
+      const ema20 = (snap.keltner && snap.keltner.mid) ? snap.keltner.mid : snap.price;
+      const rUnit = Math.max(Math.abs(ord.entry - ord.sl), ord.entry * 0.001);
+      const distFromEmaR = Math.abs(ord.entry - ema20) / rUnit;
+      const chased = ord.orderType === 'MARKET' && distFromEmaR > 0.65;
+      const tiltTrade = !!isRecentLossTiltWindow();
+      const isAPlus = snap.grade === 'A+';
+      const vetoOverride = !!(snap.grimes && (snap.grimes.climaxVeto || snap.grimes.divVeto || snap.grimes.equilibriumRange));
+
+      logBehaviorEvent('TRADE_CONFIRM', {
+        sym: snap.sym,
+        grade: snap.grade,
+        isAPlus,
+        vetoOverride,
+        chased,
+        tiltTrade,
+        reactSec,
+        orderType: ord.orderType,
+        lens: state.lensPreset || 'intraday',
+        tpl: ord.templateCode,
+        volState: snap.grimes ? snap.grimes.volDecayState : 'NORMAL'
+      });
+      saveState();
+    }
+
+    function computeBehaviorMetrics() {
+      const bl = ensureBehaviorLog();
+      const trades = bl.events.filter(e => e.type === 'TRADE_CONFIRM');
+      const n = trades.length;
+      if (!n) {
+        return {
+          totalTrades: 0,
+          disciplineScore: 100,
+          aplusPct: 100,
+          chaseCount: 0,
+          tiltCount: 0,
+          avgReactSec: null,
+          topTab: 'insights',
+          topLens: state.lensPreset || 'intraday',
+          sessionsCount: bl.sessions.length
+        };
+      }
+      const aplusTrades = trades.filter(t => t.isAPlus && !t.vetoOverride).length;
+      const chaseCount = trades.filter(t => t.chased).length;
+      const tiltCount = trades.filter(t => t.tiltTrade).length;
+      const reacts = trades.map(t => t.reactSec).filter(x => typeof x === 'number' && x > 0);
+      const avgReactSec = reacts.length ? Math.round(reacts.reduce((a, b) => a + b, 0) / reacts.length) : null;
+      const rawScore = ((aplusTrades / n) * 100) - (chaseCount / n) * 20 - (tiltCount / n) * 25;
+      const disciplineScore = Math.max(0, Math.min(100, Math.round(rawScore)));
+      const topTab = Object.entries(bl.tabCounts || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'insights';
+      const topLens = Object.entries(bl.lensCounts || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || (state.lensPreset || 'intraday');
+      return {
+        totalTrades: n,
+        disciplineScore,
+        aplusPct: Math.round((aplusTrades / n) * 100),
+        chaseCount,
+        tiltCount,
+        avgReactSec,
+        topTab,
+        topLens,
+        sessionsCount: bl.sessions.length
+      };
+    }
+
+    function openAccountAuthSheet() {
+      const sess = activeAuthSession || loadActiveAuthSession() || { displayName: 'Trader', username: 'default', device: getDeviceLabel() };
+      const m = computeBehaviorMetrics();
+      const bl = ensureBehaviorLog();
+      const tEl = document.getElementById('acctSheetTitle');
+      const sEl = document.getElementById('acctSheetSub');
+      if (tEl) tEl.textContent = `${sess.displayName} · Grimes Trader Profile`;
+      if (sEl) sEl.textContent = `${sess.device || getDeviceLabel()} · ${m.sessionsCount} sessions logged · Top Lens: ${String(m.topLens).toUpperCase()}`;
+      const reqToggle = document.getElementById('setRequireLoginToggle');
+      if (reqToggle) reqToggle.checked = !!state.requireLoginOnBoot;
+
+      const box = document.getElementById('acctBehaviorSummaryBox');
+      if (box) {
+        const dCls = m.disciplineScore >= 80 ? 'txt-bull' : (m.disciplineScore >= 60 ? 'txt-amber' : 'txt-bear');
+        box.innerHTML = `
+          <div class="quant-mini-grid">
+            <div class="quant-mini-stat"><div class="k">Discipline</div><div class="v tabular ${dCls}">${m.disciplineScore}%</div></div>
+            <div class="quant-mini-stat"><div class="k">A+ Adherence</div><div class="v tabular">${m.aplusPct}%</div></div>
+            <div class="quant-mini-stat"><div class="k">Chase / Tilt</div><div class="v tabular ${m.chaseCount + m.tiltCount > 0 ? 'txt-amber' : 'txt-bull'}">${m.chaseCount} / ${m.tiltCount}</div></div>
+          </div>`;
+      }
+
+      const listEl = document.getElementById('acctSessionHistoryList');
+      if (listEl) {
+        if (!bl.sessions.length) {
+          listEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0">Current active session — sign in or log out to build session history.</div>';
+        } else {
+          listEl.innerHTML = bl.sessions.slice(0, 6).map(s => {
+            const tm = new Date(s.loginAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const st = s.logoutAt ? `${s.durationMin}m` : 'Active';
+            return `<div class="ios-row" style="padding:8px 10px;border-bottom:1px solid var(--border-subtle);font-size:11.5px">
+              <span><b>${s.user}</b> · ${s.device}</span>
+              <span class="tabular" style="color:var(--text-muted)">${tm} · ${st}</span>
+            </div>`;
+          }).join('');
+        }
+      }
+      openSheet('accountAuthSheet');
+    }
+
+    function exportBehaviorCsv() {
+      const bl = ensureBehaviorLog();
+      const rows = [['Timestamp', 'Type', 'Device', 'Symbol', 'Grade', 'IsAPlus', 'Chased', 'Tilt', 'ReactSec', 'Lens', 'Details']];
+      bl.events.forEach(e => {
+        rows.push([
+          new Date(e.ts).toISOString(), e.type, e.device || '', e.sym || '', e.grade || '',
+          e.isAPlus ?? '', e.chased ?? '', e.tiltTrade ?? '', e.reactSec ?? '', e.lens || '',
+          e.reason || e.tpl || ''
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mtf-hub-behavior-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Behavior & Discipline CSV exported');
+    }
+
+    // === GRIMES COURSE WORKBOOK: 3-SECOND PRE-TRADE PLAN GATE ===
+    function renderGvalPreTradePlanGate(snap, val, plan) {
+      const el = document.getElementById('gvalPlanGateBox');
+      if (!el || !snap) return;
+      const g = snap.grimes || {};
+      const tpl = g.templateCode || 'PULLBACK';
+      let playbook = 'Pullback Playbook: Bank 50% @ TP1, move SL to Breakeven, trail runner to AB=CD.';
+      if (tpl === 'FAILURE_TEST' || tpl === 'THE_ANTI') {
+        playbook = 'Reversal Playbook (0.5% risk): Tighter structural stop + take partial profits promptly.';
+      } else if (tpl === 'COILED_BASE') {
+        playbook = 'Breakout Playbook: Expect fast follow-through; invalidate immediately if price slips back into base.';
+      }
+      const recentLoss = isRecentLossTiltWindow();
+      const volWarn = g.volDecayState === 'EXTREME_SPIKE' || g.volDecayState === 'POST_SHOCK_DECAY';
+      el.className = 'plan-gate-box' + (recentLoss ? ' tilt-warn' : '');
+      const barCls = (g.barQualityCode === 'IMPULSE' || g.barQualityCode === 'ABSORPTION') ? 'good' : (g.barQualityCode === 'STALL' || g.barQualityCode === 'CLIMAX' ? 'warn' : '');
+      const r2Val = typeof g.trendR2 === 'number' ? g.trendR2.toFixed(2) : '—';
+      const r2Cls = g.trendR2 >= 0.55 ? 'good' : (g.trendR2 < 0.22 ? 'warn' : '');
+      el.innerHTML = `
+        <div class="plan-gate-row">
+          <span style="font-weight:800;color:var(--text-primary)">Grimes 3-Sec Plan Gate</span>
+          <div style="display:flex;gap:4px">
+            <span class="gq-pill ${barCls}">${g.barQuality || 'Normal Bar'}</span>
+            <span class="gq-pill ${volWarn ? 'warn' : 'info'}">${g.volDecayLabel || 'Normal Vol'}</span>
+            <span class="gq-pill ${r2Cls}">R² ${r2Val}</span>
+          </div>
+        </div>
+        <div style="color:var(--text-secondary);line-height:1.35">${playbook}</div>
+        ${volWarn ? '<div style="color:var(--gold,#F59E0B);margin-top:4px;font-weight:700">⚡ High-Vol / Shock Decay Regime — 0.5% risk & 20 EMA Limit advised.</div>' : ''}
+        ${recentLoss ? `<div style="color:var(--gold,#F59E0B);margin-top:4px;font-weight:800">⚠ Tilt Guard: You closed a loss on ${recentLoss.sym} less than 5m ago — verify this is not a revenge click.</div>` : ''}
+      `;
+    }
+
+    // === GRIMES COURSE WORKBOOK: 20-TRADE DEMO GRADUATION COHORT ===
+    function renderDemoGraduationCohort(mode) {
+      const wrap = document.getElementById('demoGraduationCohortWrap');
+      if (!wrap) return;
+      if (mode !== 'demo') { wrap.innerHTML = ''; return; }
+      const closedDemo = (state.paperPositions || []).filter(p => p.status === 'CLOSED');
+      const n = closedDemo.length;
+      const target = 20;
+      const pct = Math.min(100, Math.round((n / target) * 100));
+      const rList = closedDemo.map(p => {
+        const rUnit = Math.max(Math.abs(p.entry - (p.origSl || p.sl)), p.entry * 0.001);
+        return (p.dir === 'LONG' ? ((p.exit || p.entry) - p.entry) : (p.entry - (p.exit || p.entry))) / rUnit;
+      });
+      const expR = n ? (rList.reduce((a, b) => a + b, 0) / n) : 0;
+      const beh = computeBehaviorMetrics();
+      const graduated = n >= target && expR > 0 && beh.disciplineScore >= 80;
+      const statusBadge = graduated
+        ? '<span class="gq-pill good">✓ Demo Graduated</span>'
+        : `<span class="gq-pill info">${n} / ${target} Trades</span>`;
+      wrap.innerHTML = `
+        <div class="cohort-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span style="font-size:12px;font-weight:800">Grimes 20-Trade Demo Validation Cohort</span>
+            ${statusBadge}
+          </div>
+          <div class="cohort-bar-track"><div class="cohort-bar-fill" style="width:${pct}%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)">
+            <span>Expectancy: <b class="tabular ${expR >= 0 ? 'txt-bull' : 'txt-bear'}">${expR >= 0 ? '+' : ''}${expR.toFixed(2)}R</b></span>
+            <span>Discipline: <b class="tabular ${beh.disciplineScore >= 80 ? 'txt-bull' : 'txt-amber'}">${beh.disciplineScore}%</b></span>
+            <span>${graduated ? 'Ready for small live size' : 'Complete 20 disciplined trades'}</span>
+          </div>
+        </div>`;
+    }
+
+    // === GRIMES BOOK 2: 1,000-RUN MONTE CARLO & STATISTICAL SIGNIFICANCE ===
+    function runMonteCarloSimulation(rValues, runs = 1000, horizon = 20) {
+      const n = rValues.length;
+      if (n < 3) return null;
+      const meanR = rValues.reduce((a, b) => a + b, 0) / n;
+      const variance = rValues.reduce((a, b) => a + (b - meanR) * (b - meanR), 0) / Math.max(1, n - 1);
+      const stdR = Math.sqrt(Math.max(variance, 1e-8));
+      const tStat = meanR / (stdR / Math.sqrt(n));
+
+      const endEquities = [];
+      const maxDDs = [];
+      const samplePaths = [];
+      let ruinCount = 0;
+
+      for (let r = 0; r < runs; r++) {
+        let eq = 0, peak = 0, maxDd = 0;
+        const path = r < 18 ? [0] : null;
+        for (let step = 0; step < horizon; step++) {
+          const pick = rValues[Math.floor(Math.random() * n)];
+          eq += pick;
+          if (eq > peak) peak = eq;
+          const dd = peak - eq;
+          if (dd > maxDd) maxDd = dd;
+          if (path) path.push(eq);
+        }
+        endEquities.push(eq);
+        maxDDs.push(maxDd);
+        if (maxDd >= 10) ruinCount++;
+        if (path) samplePaths.push(path);
+      }
+      endEquities.sort((a, b) => a - b);
+      maxDDs.sort((a, b) => a - b);
+      return {
+        n,
+        meanR,
+        stdR,
+        tStat,
+        medianEndR: endEquities[Math.floor(runs * 0.50)],
+        p95DrawdownR: maxDDs[Math.floor(runs * 0.95)],
+        riskOf10RddPct: (ruinCount / runs) * 100,
+        samplePaths
+      };
+    }
+
+    function renderMonteCarloQuantCard() {
+      const el = document.getElementById('reportMonteCarloCard');
+      if (!el) return;
+      const samples = collectClosedLearningSamples();
+      const rVals = samples.map(s => s.r).filter(x => Number.isFinite(x));
+      const sim = runMonteCarloSimulation(rVals, 1000, 20);
+
+      if (!sim) {
+        el.innerHTML = `
+          <div class="quant-card-hdr">
+            <span style="font-size:12.5px;font-weight:800">Monte Carlo Edge Quant (1,000 Runs)</span>
+            <span class="gq-pill warn">Need 3+ Closed Trades</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);line-height:1.45">
+            Close at least 3 Demo, Real, or 24/7 Sentinel trades to simulate 1,000 forward 20-trade equity paths, 95% worst-case drawdown, and statistical significance (t-stat).
+          </div>`;
+        return;
+      }
+
+      let sigLabel = 'Early Sample (Noise)';
+      let sigCls = 'warn';
+      if (sim.n >= 25 && sim.tStat >= 1.96) {
+        sigLabel = 'Statistically Meaningful Edge';
+        sigCls = 'good';
+      } else if (sim.n >= 15 && sim.tStat >= 1.2) {
+        sigLabel = 'Developing Positive Edge';
+        sigCls = 'info';
+      } else if (sim.n >= 25 && sim.tStat < 0) {
+        sigLabel = 'Negative Expectancy Warning';
+        sigCls = 'bad';
+      }
+
+      el.innerHTML = `
+        <div class="quant-card-hdr">
+          <span style="font-size:12.5px;font-weight:800">Monte Carlo Quant (1,000 × 20T)</span>
+          <span class="gq-pill ${sigCls}">${sigLabel}</span>
+        </div>
+        <canvas id="mcQuantCanvas" class="quant-mc-canvas" width="420" height="92"></canvas>
+        <div class="quant-mini-grid">
+          <div class="quant-mini-stat"><div class="k">Median 20T</div><div class="v tabular ${sim.medianEndR >= 0 ? 'txt-bull' : 'txt-bear'}">${sim.medianEndR >= 0 ? '+' : ''}${sim.medianEndR.toFixed(1)}R</div></div>
+          <div class="quant-mini-stat"><div class="k">95% Max DD</div><div class="v tabular txt-amber">-${sim.p95DrawdownR.toFixed(1)}R</div></div>
+          <div class="quant-mini-stat"><div class="k">t-Stat (N=${sim.n})</div><div class="v tabular ${sim.tStat >= 1.96 ? 'txt-bull' : ''}">${sim.tStat.toFixed(2)}</div></div>
+        </div>`;
+
+      const cv = document.getElementById('mcQuantCanvas');
+      if (cv && cv.getContext) {
+        const ctx = cv.getContext('2d');
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        const flat = sim.samplePaths.flat();
+        const mn = Math.min(-2, ...flat);
+        const mx = Math.max(4, ...flat);
+        const span = Math.max(mx - mn, 1);
+        const zeroY = H - ((0 - mn) / span) * (H - 12) - 6;
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(0, zeroY); ctx.lineTo(W, zeroY); ctx.stroke();
+        ctx.setLineDash([]);
+        sim.samplePaths.forEach(path => {
+          const endVal = path[path.length - 1];
+          ctx.strokeStyle = endVal >= 0 ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.40)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          path.forEach((v, idx) => {
+            const x = (idx / (path.length - 1)) * (W - 12) + 6;
+            const y = H - ((v - mn) / span) * (H - 12) - 6;
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        });
+      }
+    }
+
+    function renderBehaviorTelemetryCard() {
+      const el = document.getElementById('reportBehaviorCard');
+      if (!el) return;
+      const m = computeBehaviorMetrics();
+      const dCls = m.disciplineScore >= 80 ? 'good' : (m.disciplineScore >= 60 ? 'warn' : 'bad');
+      const reactTxt = m.avgReactSec !== null ? `${m.avgReactSec}s` : '—';
+      el.innerHTML = `
+        <div class="quant-card-hdr">
+          <span style="font-size:12.5px;font-weight:800">Trader Behavior &amp; Discipline</span>
+          <span class="gq-pill ${dCls}">Score ${m.disciplineScore}%</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px;line-height:1.4">
+          ${m.totalTrades === 0
+            ? 'Tracks A+ rule adherence, reaction speed from alert to confirm, Market chasing (>0.65R from 20 EMA), and post-loss revenge clicks.'
+            : `Logged <b>${m.totalTrades}</b> confirmed trades (${m.aplusPct}% on clean A+ setups) · Preferred lens: <b>${String(m.topLens).toUpperCase()}</b>.`}
+        </div>
+        <div class="quant-mini-grid">
+          <div class="quant-mini-stat"><div class="k">Avg React</div><div class="v tabular">${reactTxt}</div></div>
+          <div class="quant-mini-stat"><div class="k">Chased</div><div class="v tabular ${m.chaseCount > 0 ? 'txt-amber' : 'txt-bull'}">${m.chaseCount}</div></div>
+          <div class="quant-mini-stat"><div class="k">Tilt Flags</div><div class="v tabular ${m.tiltCount > 0 ? 'txt-bear' : 'txt-bull'}">${m.tiltCount}</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11px;color:var(--text-muted)">
+          <span>${m.sessionsCount} sessions · ${getDeviceLabel()}</span>
+          <button type="button" class="filter-clear-btn" onclick="openAccountAuthSheet()">Profile &amp; CSV</button>
+        </div>`;
+    }
+
+    // === PC DESKTOP MASTER-DETAIL SCANNER INSPECTOR (>= 1200px) ===
+    function handleScanCardClick(sym) {
+      pcSelectedScanSym = sym;
+      if (window.innerWidth >= 1200) {
+        document.querySelectorAll('#scannerCardsContainer .scan-card').forEach(el => {
+          el.classList.toggle('pc-selected', el.dataset.sym === sym);
+        });
+        renderPcScanInspector(sym);
+      } else {
+        openDetailModal(sym);
+      }
+    }
+
+    function renderPcScanInspector(symOverride) {
+      const panel = document.getElementById('pcScanInspector');
+      if (!panel || window.innerWidth < 1200) return;
+      const all = getAllWatchlistItems().map(x => marketData[x.sym]).filter(Boolean);
+      const sym = symOverride || (marketData[pcSelectedScanSym] ? pcSelectedScanSym : (all[0] ? all[0].sym : null));
+      const d = sym ? marketData[sym] : null;
+      if (!d) {
+        panel.innerHTML = '<div style="font-size:12px;color:var(--text-muted)">Loading live Grimes market structure…</div>';
+        return;
+      }
+      pcSelectedScanSym = d.sym;
+      const cs = d.curSign || getCurrencySign(d.mkt);
+      const g = d.grimes || {};
+      const r2Txt = typeof g.trendR2 === 'number' ? g.trendR2.toFixed(2) : '—';
+      const gradeCls = d.grade === 'A+' ? 'good' : (d.grade === 'PRE-A+' ? 'warn' : '');
+      const barCls = (g.barQualityCode === 'IMPULSE' || g.barQualityCode === 'ABSORPTION') ? 'good' : (g.barQualityCode === 'STALL' ? 'warn' : '');
+      const volCls = (g.volDecayState === 'EXTREME_SPIKE' || g.volDecayState === 'POST_SHOCK_DECAY') ? 'warn' : 'info';
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:9px">
+            ${renderCoinLogo(d.sym, 'md', d.mkt)}
+            <div>
+              <div style="font-size:16px;font-weight:800">${d.displaySym} <span class="gq-pill ${gradeCls}">${d.grade} ${d.bias}</span></div>
+              <div style="font-size:11.5px;color:var(--text-muted)">${g.template || 'Monitoring'} · Score ${d.score}/100</div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="tabular" style="font-size:16px;font-weight:800">${cs}${fmtPrice(d.price)}</div>
+            <div class="tabular ${d.chg24h >= 0 ? 'txt-bull' : 'txt-bear'}" style="font-size:11.5px;font-weight:700">${d.chg24h >= 0 ? '+' : ''}${d.chg24h.toFixed(2)}%</div>
+          </div>
+        </div>
+
+        <div class="grimes-q-badges" style="margin-bottom:10px">
+          <span class="gq-pill ${barCls}">${g.barQuality || 'Normal Bar'}</span>
+          <span class="gq-pill ${volCls}">${g.volDecayLabel || 'Normal Vol'}</span>
+          <span class="gq-pill ${g.trendR2 >= 0.55 ? 'good' : ''}">Trend R² ${r2Txt}</span>
+          <span class="gq-pill">${d.alignedCount}/5 TFs</span>
+          <span class="gq-pill">ADX ${(d.adx14 || 0).toFixed(0)}</span>
+        </div>
+
+        <div class="quant-mini-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">
+          <div class="quant-mini-stat"><div class="k">Entry</div><div class="v tabular">${cs}${fmtPrice(d.entry)}</div></div>
+          <div class="quant-mini-stat"><div class="k">Structural SL</div><div class="v tabular txt-bear">${cs}${fmtPrice(d.sl)}</div></div>
+          <div class="quant-mini-stat"><div class="k">TP1 (50% Pivot)</div><div class="v tabular txt-bull">${cs}${fmtPrice(d.tp1 || d.tp)}</div></div>
+          <div class="quant-mini-stat"><div class="k">TP2 (AB=CD)</div><div class="v tabular txt-bull">${cs}${fmtPrice(d.tp2 || d.tp)}</div></div>
+        </div>
+
+        <div style="font-size:11.5px;color:var(--text-secondary);background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:10px;padding:8px 10px;margin-bottom:11px;line-height:1.4">
+          <b>Grimes Read:</b> ${g.templateReason || 'Waiting for pullback to 20 EMA still center.'}
+          ${d.tpWallWarning ? `<div style="color:var(--gold,#F59E0B);margin-top:4px">⚠ ${d.tpWallWarning}</div>` : ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn" onclick="openDetailModal('${d.sym}')">Full Chart &amp; Levels</button>
+          <button type="button" class="btn btn-accent" onclick="openGrimesConfirmSheet('${d.sym}')">Confirm Trade</button>
+        </div>`;
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1200) renderPcScanInspector();
+    });
+
   </script>
 </body>
 </html>
