@@ -1,0 +1,48 @@
+{
+  "version": "6.1.0",
+  "updatedAt": 0,
+  "updatedIso": null,
+  "btcBias": null,
+  "agents": {
+    "scalp": {
+      "key": "scalp",
+      "label": "SCALP (1H -> 15m -> 5m)",
+      "shortLens": "1H -> 15M -> 5M",
+      "lastScanAt": 0,
+      "aplusCount": 0,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
+    },
+    "intraday": {
+      "key": "intraday",
+      "label": "INTRADAY (4H -> 1H -> 15m)",
+      "shortLens": "4H -> 1H -> 15M",
+      "lastScanAt": 0,
+      "aplusCount": 0,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
+    },
+    "midday": {
+      "key": "midday",
+      "label": "MID-DAY (4H -> 1H -> 30m)",
+      "shortLens": "4H -> 1H -> 30M",
+      "lastScanAt": 0,
+      "aplusCount": 0,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
+    },
+    "swing": {
+      "key": "swing",
+      "label": "SWING (1D -> 4H -> 1H)",
+      "shortLens": "1D -> 4H -> 1H",
+      "lastScanAt": 0,
+      "aplusCount": 0,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
+    }
+  }
+}

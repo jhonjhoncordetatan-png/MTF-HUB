@@ -1,26 +1,24 @@
-# MTF Hub v6.0.0
+# MTF Hub v6.1.0
 
-Adaptive, Live Data-Driven Adam Grimes Structural Confluence Engine, Dual-Tier `A+` / `A` Grading, Dedicated Grimes Desk Agent, 6-Theme Uniform Liquid Glass UI, 24/7 Cloud Sentinel, and Automated Loss Autopsy for Crypto, US Stocks, and PH Stocks (PSE).
+Autonomous 24/7 4-Agent Adam Grimes Structural Confluence Command Desk, Turbo Shared Streaming Scanner, Smartphone-Proof Top-Bar Agent Radar, 6-Theme Uniform Liquid Glass UI, and Quantitative Risk Suite.
 
 ---
 
-## What's New in v6.0.0
+## What's New in v6.1.0
 
-### 1. 5-Layer Adaptive Structural Confluence Engine
-* **Live Market Regime & BTC Leader Gate:** Computes **Kaufman Efficiency Ratio (ER)** and **Choppiness Index (CHOP)** on live candles to lock out trend pullbacks during Equilibrium Chop, and blocks altcoin trend entries fighting a bearish/bullish BTC 4H+1H regime.
-* **True 2-Bar Confirmed Swing Structure (BOS / HH-HL & LH-LL):** Replaces noisy 1-bar micro-pivots with confirmed 2-bar fractals across Zone (`1H`) and Trigger (`15m`) timeframes.
-* **Multi-Factor Structural Location Overlap:** Requires overlapping structural anchors near entry (`20 EMA`, `24h VWAP`, `1H/4H` Demand/Supply, `PDH/PDL`, or **S/R Polarity Flip**) inside Discount/Premium leg context.
-* **Closed-Candle Trigger & Anti-Sweep Adaptive Stops:** Requires closed-bar directional confirmation (`CLV`) and widens structural stops dynamically (`1.45x-1.85x ATR` based on live 90th-percentile wick noise) while keeping dollar risk flat.
-* **Live Rolling Walk-Forward Edge Check:** Continuously micro-backtests each asset's recent live candles to flag `Edge Active`, `Wicky SL`, or `Cold Pair`.
+### 1. 4 Autonomous Dedicated Agents (`0 ms` Instant Lens Switching)
+* **Scalp (`1H -> 15m -> 5m`)**, **Intraday (`4H -> 1H -> 15m`)**, **Mid-Day (`4H -> 1H -> 30m`)**, and **Swing (`1D -> 4H -> 1H`)** each maintain their own isolated `A+` / `A` queues, Structural Confluence scores, latch states, and live transition logs off one shared in-memory candle buffer.
+* Switching timeframes pulls straight from each agent's memory cache with zero reload delay and zero duplicate exchange API calls.
 
-### 2. Dual-Tier `A+` & `A` Grading + Dedicated Grimes Desk Agent
-* **`A+` (Execute Now):** All 4 structural confluence gates pass with non-cold live edge.
-* **`A` (Stalk / Heads-Up):** Clean HTF direction & structure, 1 trigger away — auto-suggests `0.5%` risk + `20 EMA Limit` and shows the exact *"Promotes to A+ if..."* condition.
-* **Grimes Desk Agent:** Always-on briefing bar at the top of **Scan** and **Insights** with live regime badge, BTC Leader read, `A+`/`A` counts, plain-English desk call, and a live **"What Just Changed"** transition ticker.
-* **Two-Stage Telegram Sentinel (`sentinel.mjs` v6.0.0):** Sends loud Liquid Glass PNG cards for **`A+`** confirmations and optional silent **`A` Heads-Up** watchlist pings (`SEND_GRADE_A_HEADSUP`, default `true`).
+### 2. Smartphone-Proof Top-Bar Agent Radar Icon + 1-Tap Roster
+* Sits cleanly beside your top-left live status pill — engineered to fit seamlessly on every device down to `320px` smartphones without disturbing your **3-icon right tray (`Search`, `Controls`, `Settings`)**.
+* Spins subtly while scanning, then displays a crisp status checkmark/count and 4 live agent status dots (`Green` = `A+` Ready, `Amber` = `A` Stalking, `Blue` = Clear).
+* Tap the icon to open the **24/7 Agent Roster Popover**, showing Live + 24/7 Cloud scan timestamps, per-agent **ARMED / MUTED** toggles, and 1-tap desk switching.
 
-### 3. Automated Loss Autopsy, Correlation Lock & 3-Loss Circuit Breaker
-* Automatically diagnoses closed losses (**Wicked Out**, **Chop Entry**, **Chased EMA**, **Time-Stop Cut**) on the **Report** tab, warns when holding 2+ correlated crypto positions in the same direction, and auto-steps risk down to `0.5%` after 3 consecutive losses.
+### 3. Turbo Shared Data Pipe
+* **BTC-First Boot & Progressive Streaming Paint:** Resolves BTC first to arm the BTC Leader Gate at millisecond 0, then streams each coin card onto the screen immediately as it finishes.
+* **Session Host Pinning & Live WS Fast-Path:** Pins your fastest working exchange per session, scopes Crypto scans to Crypto-only when on the Crypto tab, and skips redundant `1m`/`5m` REST calls once WebSocket is live.
 
-### 4. Preserved v5.8.3 UI/UX Polish
-* 3-Icon Premium Header Tray (`Search`, `Controls`, `Settings`) + Settings Profile Hero Card + 100% 6-Theme Uniformity (`Nordic Slate`, `OLED Midnight`, `Night Amber`, `Charcoal Teal`, `Institutional Navy`, `Soft Daylight`) + Auto-Hide Bottom Bar on Scroll.
+### 4. True 24/7 Public-Repo Cloud Autonomy (All 4 Telegram Agents)
+* **`sentinel.mjs` v6.1.0** runs all 4 agents (`LENS_MODE=all4`) on a jitter-proof per-agent cadence (`Scalp` 5m, `Intraday` 15m, `Mid-Day` 30m, `Swing` 1H), sends loud **`A+`** PNG cards and silent **`A`** Heads-Up pings for all 4 agents, and publishes public-safe **`agents-status.json`** so overnight cloud scans appear immediately in your Top-Bar Agent Radar.
+* **`cloudflare-worker.js` v6.1.0** supports exact-minute `5m` dispatch (`SENTINEL_TF=5m`) alongside 24/7 KV Time-Stops.

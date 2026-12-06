@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v6.0.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v6.1.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v6.0.0 Confirm Sheet Time-Stop Selector */
+    /* v6.1.0 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v6.0.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v6.1.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,7 +3980,7 @@
     }
 
 
-    /* ===== v6.0.0 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
+    /* ===== v6.1.0 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4485,7 +4485,7 @@
       }
     }
 
-    /* ===== v6.0.0 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
+    /* ===== v6.1.0 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
     .desk-agent-bar {
       background: var(--bg-card);
       background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
@@ -4642,6 +4642,228 @@
     @media (min-width: 768px) {
       .autopsy-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
+
+    /* ===== v6.1.0 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .status-pill-btn {
+      min-width: 0;
+      max-width: 175px;
+      flex-shrink: 1;
+    }
+    #statusPillText {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .agent-radar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card-elev);
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .agent-radar-btn:active { transform: scale(0.95); }
+    .agent-radar-btn:hover { border-color: var(--accent); }
+    .agent-radar-btn.has-aplus {
+      border-color: var(--bull);
+      background: var(--bull-soft);
+      color: var(--bull);
+    }
+    .agent-radar-btn.has-gradea {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .agent-radar-ico {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @keyframes agentSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .agent-radar-btn.scanning .agent-radar-ico svg {
+      animation: agentSpin 1.1s linear infinite;
+    }
+    .agent-radar-dots {
+      display: none;
+      align-items: center;
+      gap: 3px;
+    }
+    .agent-mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.45;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .agent-mini-dot.aplus { background: var(--bull); opacity: 1; box-shadow: 0 0 6px var(--bull); }
+    .agent-mini-dot.gradea { background: var(--amber); opacity: 1; box-shadow: 0 0 5px var(--amber); }
+    .agent-mini-dot.done { background: var(--accent); opacity: 0.72; }
+    .agent-radar-cnt {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Ultra-compact Smartphone Adaptation (320px - 430px) */
+    @media (max-width: 430px) {
+      .top-header { padding-left: 10px; padding-right: 10px; }
+      .top-header-inner { gap: 6px; }
+      .top-left-group { gap: 5px; }
+      .status-pill-btn {
+        height: 34px;
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 11.5px;
+        max-width: 132px;
+      }
+      .agent-radar-btn {
+        height: 34px;
+        padding: 0 8px;
+        gap: 4px;
+      }
+      .header-actions.premium-tray {
+        gap: 2px;
+        padding: 2px;
+      }
+      .header-actions.premium-tray .circle-glass-btn {
+        width: 30px;
+        height: 30px;
+      }
+    }
+    @media (max-width: 359px) {
+      .status-pill-btn { max-width: 108px; padding: 0 7px; font-size: 11px; }
+      .agent-radar-btn { padding: 0 7px; }
+    }
+    @media (min-width: 431px) {
+      .agent-radar-dots { display: inline-flex; }
+    }
+    @media (min-width: 1024px) {
+      .top-left-group { flex: 0 1 auto; gap: 8px; }
+      .status-pill-btn { max-width: 240px; }
+      .agent-radar-btn { padding: 0 12px; gap: 7px; }
+    }
+
+    /* 1-Tap 24/7 Agent Roster Popover */
+    .agent-roster-popover {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 56px);
+      left: max(12px, calc(50vw - 340px));
+      width: min(344px, calc(100vw - 24px));
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      z-index: 88;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-spec);
+      border-radius: 18px;
+      padding: 10px;
+      display: none;
+      transform-origin: top left;
+      animation: popIn 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .agent-roster-popover.open { display: block; }
+    @media (min-width: 1024px) {
+      .agent-roster-popover {
+        left: 102px;
+        width: 376px;
+      }
+    }
+    .ar-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 8px;
+      border-bottom: 0.5px solid var(--hairline);
+      margin-bottom: 8px;
+    }
+    .ar-title { font-size: 12.5px; font-weight: 800; color: var(--text-primary); }
+    .ar-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+    .ar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 13px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card-elev);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.14s ease;
+    }
+    .ar-row:last-child { margin-bottom: 0; }
+    .ar-row:hover { border-color: var(--accent); }
+    .ar-row.active-lens {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ar-row-main { min-width: 0; flex: 1; }
+    .ar-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .ar-row-meta {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ar-row-time {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .ar-arm-btn {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 0.5px solid var(--glass-border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ar-arm-btn.armed {
+      border-color: var(--bull);
+      background: var(--bull-soft);
+      color: var(--bull);
+    }
   </style>
 </head>
 <body>
@@ -4651,7 +4873,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.0.0</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.1.0</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4676,12 +4898,12 @@
     </div>
   </div>
 
-  <!-- v6.0.0 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v6.1.0 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.0.0</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.1.0</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -4706,7 +4928,7 @@
     </div>
   </div>
 
-  <!-- v6.0.0 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v6.1.0 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -4848,12 +5070,28 @@
   <!-- Sticky Decluttered iOS Top Header -->
   <header class="top-header">
     <div class="top-header-inner">
-      <button id="statusPillBtn" class="status-pill-btn live-mode" onclick="toggleStatusPopover()">
-        <span class="status-dot"></span>
-        <span id="statusPillText">Connecting…</span>
-        <span id="statusTgChip" class="tg-armed-chip" title="Live Telegram Sync Armed">TG</span>
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
+      <div class="top-left-group">
+        <button id="statusPillBtn" class="status-pill-btn live-mode" onclick="toggleStatusPopover()">
+          <span class="status-dot"></span>
+          <span id="statusPillText">Connecting…</span>
+          <span id="statusTgChip" class="tg-armed-chip" title="Live Telegram Sync Armed">TG</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <!-- v6.1.0 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
+        <button id="agentRadarBtn" class="agent-radar-btn" title="24/7 Autonomous Timeframe Agents (Scalp, Intraday, Mid-Day, Swing)" onclick="toggleAgentRosterPopover()">
+          <span class="agent-radar-ico" id="agentRadarIco">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          <span class="agent-radar-dots" id="agentRadarDots">
+            <span class="agent-mini-dot" id="agDot_scalp" title="Scalp 5m"></span>
+            <span class="agent-mini-dot" id="agDot_intraday" title="Intraday 15m"></span>
+            <span class="agent-mini-dot" id="agDot_midday" title="Mid-Day 30m"></span>
+            <span class="agent-mini-dot" id="agDot_swing" title="Swing 1H"></span>
+          </span>
+          <span class="agent-radar-cnt tabular" id="agentRadarCnt">4</span>
+        </button>
+      </div>
 
       <button id="hdrPcLensPill" class="hdr-pc-lens-pill" title="Active Grimes Lens — Click to Open Insights" onclick="switchTab('insights')">
         <span class="hdr-pc-lens-dot"></span>
@@ -4875,8 +5113,18 @@
     </div>
   </header>
 
-  <!-- Left Title Liquid Glass Popover -->
-  <div id="popoverBackdrop" class="popover-backdrop" onclick="closeStatusPopover()"></div>
+  <!-- Left Title Liquid Glass Popover + 24/7 Agent Roster Popover -->
+  <div id="popoverBackdrop" class="popover-backdrop" onclick="closeStatusPopover(); closeAgentRosterPopover()"></div>
+  <div id="agentRosterPopover" class="agent-roster-popover" aria-label="24/7 Autonomous Agent Roster">
+    <div class="ar-hdr">
+      <div>
+        <div class="ar-title">24/7 Dedicated Grimes Agents</div>
+        <div class="ar-sub" id="agentRosterCloudSub">4 Autonomous Desks · Instant 0ms Switch</div>
+      </div>
+      <button type="button" class="filter-clear-btn" onclick="scanAllAssets(true)">Scan All</button>
+    </div>
+    <div id="agentRosterRows"></div>
+  </div>
   <div id="statusPopover" class="status-popover">
     <button class="pop-item" onclick="setScannerMarketTab('all', true)">
       <span>All Markets (Unified)</span>
@@ -4977,7 +5225,7 @@
         </div>
       </div>
 
-      <!-- v6.0.0 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
+      <!-- v6.1.0 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
       <div id="deskAgentScanBar" class="desk-agent-bar"></div>
 
       <div class="mkt-strip">
@@ -5259,7 +5507,7 @@
         </div>
       </div>
 
-      <!-- v6.0.0 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
+      <!-- v6.1.0 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
       <div id="deskAgentInsightsBar" class="desk-agent-bar"></div>
 
       <!-- Continuous Learning Quick Highlight & Lesson -->
@@ -5533,7 +5781,7 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
-        <!-- v6.0.0 Trader Profile & Session Hero Card (Inside Settings) -->
+        <!-- v6.1.0 Trader Profile & Session Hero Card (Inside Settings) -->
         <div class="settings-profile-hero" id="settingsProfileHero">
           <div class="settings-profile-top" onclick="openProfileFromSettings()">
             <div class="settings-profile-id">
@@ -6191,7 +6439,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v6.0.0 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v6.1.0 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -7490,11 +7738,19 @@
       const map = {};
       const cacheEntry = htfCandleCache[`${provider}_${S}`];
       const needHtf = !cacheEntry || (Date.now() - cacheEntry.ts > HTF_CACHE_TTL_MS);
-      const FETCH_TFS = needHtf ? ['1m', '5m', '15m', '1h', '4h', '1d', '1w'] : ['1m', '5m', '15m', '1h', '4h'];
+      const existingTf = marketData[S] && marketData[S].tfMap;
+      const canReuseWsFastTfs = !!(wsLiveConnected && existingTf && existingTf['1m'] && existingTf['1m'].length >= 30 && existingTf['5m'] && existingTf['5m'].length >= 30);
+      const FETCH_TFS = needHtf
+        ? (canReuseWsFastTfs ? ['15m', '1h', '4h', '1d', '1w'] : ['1m', '5m', '15m', '1h', '4h', '1d', '1w'])
+        : (canReuseWsFastTfs ? ['15m', '1h', '4h'] : ['1m', '5m', '15m', '1h', '4h']);
+      if (canReuseWsFastTfs) {
+        map['1m'] = existingTf['1m'];
+        map['5m'] = existingTf['5m'];
+      }
 
       if (provider === 'binance') {
         const pair = S + 'USDT';
-        const hosts = ['https://data-api.binance.vision', 'https://api.binance.com'];
+        const hosts = pinnedBinanceHost === 'https://api.binance.com' ? ['https://api.binance.com', 'https://data-api.binance.vision'] : ['https://data-api.binance.vision', 'https://api.binance.com'];
         let lastErr = null;
         for (const host of hosts) {
           try {
@@ -7509,6 +7765,7 @@
                 t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
               }));
             });
+            pinnedBinanceHost = host;
             finalizeDerivedTimeframes(map, S, 'binance');
             return { map, label: 'BINANCE', liveData: true };
           } catch (e) {
@@ -7594,14 +7851,21 @@
     }
 
     async function fetchLiveCryptoWithFailover(sym) {
-      const order = state.exchange === 'auto'
-        ? ['binance', 'okx', 'bybit', 'coinbase']
-        : [state.exchange];
+      let order;
+      if (state.exchange === 'auto') {
+        const base = ['binance', 'okx', 'bybit', 'coinbase'];
+        order = pinnedCryptoProvider ? [pinnedCryptoProvider, ...base.filter(p => p !== pinnedCryptoProvider)] : base;
+      } else {
+        order = [state.exchange];
+      }
 
       for (const prov of order) {
         try {
-          return await fetchCandlesFromProvider(prov, sym);
+          const res = await fetchCandlesFromProvider(prov, sym);
+          if (state.exchange === 'auto') pinnedCryptoProvider = prov;
+          return res;
         } catch (e) {
+          if (state.exchange === 'auto' && pinnedCryptoProvider === prov) pinnedCryptoProvider = null;
           if (state.exchange !== 'auto') throw e;
         }
       }
@@ -7851,8 +8115,9 @@
       if (!item) return;
       const prevGrade = cur.grade;
       const qUnit = item.mkt === 'ph' ? 'PHP' : (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
-      const evaluated = evaluateAssetConfluence(item, cur.tfMap, cur.chg24h, qUnit, cur.liveData !== false);
+      const evaluated = evaluateAllFourAgentsForSymbol(item, cur.tfMap, cur.chg24h, qUnit, cur.liveData !== false);
       marketData[sym] = evaluated;
+      renderAgentRadarAndPopover();
       if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
         registerAPlusEvent(evaluated, false);
         renderScannerCards(false);
@@ -8276,7 +8541,7 @@
       return { name: c.c >= c.o ? 'Steady Green Close' : 'Steady Red Close', bullish: c.c >= c.o, bearish: c.c < c.o, strong: false };
     }
 
-    function evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag = true) {
+    function evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag = true, lensOverride = null) {
       const tfStates = {};
       let bullCount = 0, bearCount = 0;
 
@@ -8314,9 +8579,12 @@
       const pdh = prevDay ? prevDay.h : 0;
       const pdl = prevDay ? prevDay.l : 0;
 
-      const trigTf = (state.lensTriggerTf && tfMap[state.lensTriggerTf]) ? state.lensTriggerTf : '15m';
-      const biasTf = (state.lensBiasTf && tfStates[state.lensBiasTf]) ? state.lensBiasTf : '4h';
-      const zoneTf = (state.lensZoneTf && tfStates[state.lensZoneTf]) ? state.lensZoneTf : '1h';
+      const reqTrig = (lensOverride && lensOverride.trigger) || state.lensTriggerTf;
+      const reqBias = (lensOverride && lensOverride.bias) || state.lensBiasTf;
+      const reqZone = (lensOverride && lensOverride.zone) || state.lensZoneTf;
+      const trigTf = (reqTrig && tfMap[reqTrig]) ? reqTrig : '15m';
+      const biasTf = (reqBias && tfStates[reqBias]) ? reqBias : '4h';
+      const zoneTf = (reqZone && tfStates[reqZone]) ? reqZone : '1h';
 
       const refCandles = tfMap[trigTf] || tfMap['15m'];
       const closes15 = refCandles.map(c => c.c);
@@ -8340,7 +8608,7 @@
       const vwap24 = calcVWAP(c24);
       const adx14 = calcADX(refCandles, 14);
       const mktInit = item.mkt || inferMarketForSym(item.sym);
-      const activePreset = (mktInit === 'ph') ? 'swing' : (state.lensPreset || 'intraday');
+      const activePreset = (mktInit === 'ph') ? 'swing' : ((lensOverride && lensOverride.preset) || state.lensPreset || 'intraday');
       const isScalp = activePreset === 'scalp';
       const isMidday = activePreset === 'midday';
       const isMacro = activePreset === 'macro';
@@ -8463,12 +8731,12 @@
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
 
-      // v6.0.0 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
+      // v6.1.0 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
       const structure = analyzeStructuralConfluence(
         item, tfMap, trigTf, effZoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit
       );
 
-      // v6.0.0 Anti-Sweep Adaptive Structural Stop (1.45x-1.85x ATR behind confirmed 2-bar swing)
+      // v6.1.0 Anti-Sweep Adaptive Structural Stop (1.45x-1.85x ATR behind confirmed 2-bar swing)
       const adaptiveFloorAtr = Math.max(1.45, Math.min(1.85, structure.liveEdge.p90WickAtr || 1.45));
       const swingStopCand = structure.confirmedSwingAnchor
         ? (bias === 'SHORT' ? (structure.confirmedSwingAnchor + atr15 * 0.35) : (structure.confirmedSwingAnchor - atr15 * 0.35))
@@ -8580,15 +8848,16 @@
       const presetLatchMs = isScalp ? 60000 : (isMacro ? 900000 : (activePreset === 'swing' ? 600000 : (isMidday ? 300000 : GRIMES_LATCH_MS)));
       let latchedUntil = 0;
       const nowTs = Date.now();
-      const prevLatch = aplusLatchMap[item.sym];
+      const latchKey = `${activePreset}_${item.sym}`;
+      const prevLatch = aplusLatchMap[latchKey];
       if (grade === 'A+' && (liveDataFlag || state.demoMode)) {
         latchedUntil = nowTs + presetLatchMs;
-        aplusLatchMap[item.sym] = { ts: nowTs, until: latchedUntil, bias, score };
+        aplusLatchMap[latchKey] = { ts: nowTs, until: latchedUntil, bias, score };
       } else if ((liveDataFlag || state.demoMode) && prevLatch && nowTs < prevLatch.until && prevLatch.bias === bias && !hardVeto && structure.gatesPassed >= 3 && score >= GRIMES_LATCH_MIN_SCORE) {
         grade = 'A+';
         latchedUntil = prevLatch.until;
       } else if (prevLatch && (nowTs >= prevLatch.until || hardVeto || score < GRIMES_LATCH_MIN_SCORE)) {
-        delete aplusLatchMap[item.sym];
+        delete aplusLatchMap[latchKey];
       }
       if (!liveDataFlag && !state.demoMode) {
         grade = 'TV';
@@ -8721,7 +8990,7 @@
         tfStates,
         tfMap
       };
-      recordDeskAgentTransition(evalResult);
+      if (!lensOverride || lensOverride.preset === (state.lensPreset || 'intraday')) recordDeskAgentTransition(evalResult);
       return evalResult;
     }
 
@@ -8745,7 +9014,7 @@
             TIMEFRAMES.forEach((tf, idx) => {
               tfMap[tf] = generateSyntheticCandles(baseSeed, idx, drift);
             });
-            const evaluated = evaluateAssetConfluence(item, tfMap, undefined, item.mkt === 'ph' ? 'PHP' : 'USDT');
+            const evaluated = evaluateAllFourAgentsForSymbol(item, tfMap, undefined, item.mkt === 'ph' ? 'PHP' : 'USDT');
             marketData[item.sym] = evaluated;
             item.seed = evaluated.price;
             if (evaluated.grade === 'A+' && prevGrade !== 'A+' && !demoNotifiedOne) {
@@ -8765,7 +9034,7 @@
             const cur = marketData[item.sym];
             if (cur && cur.tfMap) {
               const prevGrade = cur.grade;
-              const evaluated = evaluateAssetConfluence(item, cur.tfMap, cur.chg24h, item.mkt === 'ph' ? 'PHP' : 'USDT');
+              const evaluated = evaluateAllFourAgentsForSymbol(item, cur.tfMap, cur.chg24h, item.mkt === 'ph' ? 'PHP' : 'USDT');
               marketData[item.sym] = evaluated;
               if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
                 registerAPlusEvent(evaluated, false);
@@ -8782,8 +9051,14 @@
 
       let cryptoSuccess = 0;
       let totalSuccess = 0;
+      setAgentRadarScanning(true);
 
-      await Promise.all(allItems.map(async (item) => {
+      // Market-Scoped Turbo Scan: skip US/PH stock fetches when trading Crypto only!
+      const scopedItems = (state.market && state.market !== 'all' && !manualToast)
+        ? allItems.filter(it => it.mkt === state.market || (state.market === 'crypto' && it.sym === 'BTC'))
+        : allItems;
+
+      const processOneAsset = async (item) => {
         try {
           let res;
           if (item.mkt === 'crypto') {
@@ -8795,16 +9070,27 @@
           }
           const prevGrade = marketData[item.sym] ? marketData[item.sym].grade : null;
           const qUnit = item.mkt === 'ph' ? 'PHP' : (res.label === 'COINBASE' ? 'USD' : 'USDT');
-          const evaluated = evaluateAssetConfluence(item, res.map, res.chg24h, qUnit, res.liveData !== false);
+          const evaluated = evaluateAllFourAgentsForSymbol(item, res.map, res.chg24h, qUnit, res.liveData !== false);
           marketData[item.sym] = evaluated;
           item.seed = evaluated.price;
           totalSuccess++;
 
-          if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
+          const armed = ensureArmedAgentsState();
+          const curKey = state.lensPreset || 'intraday';
+          if (evaluated.grade === 'A+' && prevGrade !== 'A+' && (armed[curKey] !== false)) {
             registerAPlusEvent(evaluated, false);
           }
+          // Streaming progressive render: paint each resolved coin immediately (no waiting for slowest host!)
+          scheduleTurboScanPaint();
         } catch (err) {}
-      }));
+      };
+
+      // BTC-First Boot: resolve BTC immediately so BTC Leader Gate is armed from millisecond 0!
+      const btcItem = scopedItems.find(it => it.sym === 'BTC' && it.mkt === 'crypto');
+      const restItems = btcItem ? scopedItems.filter(it => it !== btcItem) : scopedItems;
+      if (btcItem) await processOneAsset(btcItem);
+      await Promise.all(restItems.map(processOneAsset));
+      setAgentRadarScanning(false);
 
       if (totalSuccess > 0) {
         feedStatus = 'LIVE';
@@ -8825,6 +9111,7 @@
       renderScannerCards();
       renderAllWidgets();
       renderInsightsTab();
+      renderAgentRadarAndPopover();
       updateWorkingNowStrip();
       evaluateForwardAndPaperTicks();
       if (activeDetailSym && marketData[activeDetailSym]) {
@@ -14048,9 +14335,15 @@
     function reEvaluateAllWithActiveLens() {
       const allItems = getAllWatchlistItems();
       let firstAPlusOnLens = null;
+      const targetKey = state.lensPreset || 'intraday';
+      const cachedStore = agentStore[targetKey] && agentStore[targetKey].bySym;
       allItems.forEach(item => {
         const cur = marketData[item.sym];
-        if (cur && cur.tfMap) {
+        if (cachedStore && cachedStore[item.sym] && cachedStore[item.sym].tfMap) {
+          const ev = cachedStore[item.sym];
+          marketData[item.sym] = ev;
+          if (ev.grade === 'A+' && !firstAPlusOnLens) firstAPlusOnLens = ev;
+        } else if (cur && cur.tfMap) {
           const qUnit = item.mkt === 'ph' ? 'PHP' : (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
           const ev = evaluateAssetConfluence(item, cur.tfMap, cur.chg24h, qUnit, cur.liveData !== false);
           marketData[item.sym] = ev;
@@ -14069,6 +14362,7 @@
       renderScannerCards(true);
       renderAllWidgets();
       renderInsightsTab();
+      renderAgentRadarAndPopover();
       if (activeDetailSym && document.getElementById('detailSheet').classList.contains('open')) {
         renderDetailModalContent(activeDetailSym);
         if (detailChartMode === 'tv') mountTradingViewWidget(activeDetailSym);
@@ -14503,6 +14797,7 @@
       const p = document.getElementById('statusPopover');
       const b = document.getElementById('popoverBackdrop');
       const open = !p.classList.contains('open');
+      if (open) closeAgentRosterPopover();
       p.classList.toggle('open', open);
       b.classList.toggle('open', open);
     }
@@ -14904,6 +15199,7 @@
       } else if (e.key === 'Escape') {
         closeSpotlight();
         closeStatusPopover();
+        closeAgentRosterPopover();
         closeDetailSheet();
         closePositionCockpit();
         closeDeskWidgetMode();
@@ -16022,7 +16318,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v6.0.0: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v6.1.0: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -16796,7 +17092,7 @@
 
 
     // =====================================================================
-    // MTF HUB v6.0.0: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
+    // MTF HUB v6.1.0: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
     // KAUFMAN ER / CHOPPINESS REGIME, BTC LEADER GATE, LIVE ROLLING EDGE,
     // DUAL-TIER A+ / A GRADING, GRIMES DESK AGENT, LOSS AUTOPSY & BREAKER
     // =====================================================================
@@ -17210,10 +17506,14 @@
         callHtml = `<strong>Patience Mode:</strong> BTC 4H ${btc4} / 1H ${btc1}. No clean 2+ anchor overlap yet — staying flat protects capital.`;
       }
 
-      const tickerHtml = deskAgentTransitions.length
+      const activeAgKey = state.lensPreset || 'intraday';
+      const activeTransitions = (agentStore[activeAgKey] && agentStore[activeAgKey].transitions.length)
+        ? agentStore[activeAgKey].transitions
+        : deskAgentTransitions;
+      const tickerHtml = activeTransitions.length
         ? `<div class="desk-agent-ticker">
-            <span style="font-weight:800;color:var(--text-muted)">LIVE FEED:</span>
-            ${deskAgentTransitions.slice(0, 6).map(ev => {
+            <span style="font-weight:800;color:var(--text-muted)">${activeAgKey.toUpperCase()} FEED:</span>
+            ${activeTransitions.slice(0, 6).map(ev => {
               const tm = new Date(ev.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
               const cls = ev.to === 'A+' ? 'up' : (ev.to === 'A' ? 'stalk' : '');
               return `<span class="desk-tick-chip ${cls}">${tm} · ${ev.sym} ${ev.from}→${ev.to} (${ev.reason})</span>`;
@@ -17337,6 +17637,278 @@
       renderScannerCards(true);
     }
 
+
+    // =====================================================================
+    // MTF HUB v6.1.0: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
+    // INTRADAY, MID-DAY, SWING), TURBO STREAMING SCAN PIPE, SESSION HOST
+    // PINNING, 24/7 CLOUD agents-status.json SYNC & TOP-BAR AGENT RADAR
+    // =====================================================================
+    const AGENT_ROSTER_META = [
+      { key: 'scalp',    name: 'Scalp Agent',    short: 'S',  tfTag: '1H → 15m → 5m',  bias: '1h', zone: '15m', trigger: '5m' },
+      { key: 'intraday', name: 'Intraday Agent', short: 'I',  tfTag: '4H → 1H → 15m',  bias: '4h', zone: '1h',  trigger: '15m' },
+      { key: 'midday',   name: 'Mid-Day Agent',  short: 'M',  tfTag: '4H → 1H → 30m',  bias: '4h', zone: '1h',  trigger: '30m' },
+      { key: 'swing',    name: 'Swing Agent',    short: 'W',  tfTag: '1D → 4H → 1H',   bias: '1d', zone: '4h',  trigger: '1h' }
+    ];
+    let pinnedCryptoProvider = null;
+    let pinnedBinanceHost = 'https://data-api.binance.vision';
+    let isTurboScanning = false;
+    let turboPaintTimer = null;
+    let cloudAgentsStatusCache = null;
+
+    const agentStore = {};
+    AGENT_ROSTER_META.forEach(a => {
+      agentStore[a.key] = {
+        key: a.key,
+        bySym: {},
+        aplusSyms: [],
+        gradeASyms: [],
+        chopPct: 0,
+        regime: 'SCANNING',
+        lastScanTs: 0,
+        prevGrades: {},
+        transitions: []
+      };
+    });
+
+    function ensureArmedAgentsState() {
+      if (!state.armedAgents || typeof state.armedAgents !== 'object') {
+        state.armedAgents = { scalp: true, intraday: true, midday: true, swing: true };
+      }
+      AGENT_ROSTER_META.forEach(a => {
+        if (typeof state.armedAgents[a.key] !== 'boolean') state.armedAgents[a.key] = true;
+      });
+      return state.armedAgents;
+    }
+
+    function toggleAgentArmed(agentKey, evt) {
+      if (evt) evt.stopPropagation();
+      const armed = ensureArmedAgentsState();
+      armed[agentKey] = !armed[agentKey];
+      saveState();
+      renderAgentRadarAndPopover();
+      const meta = AGENT_ROSTER_META.find(x => x.key === agentKey);
+      showToast(`${meta ? meta.name : agentKey} alerts ${armed[agentKey] ? 'ARMED' : 'MUTED'}`);
+    }
+
+    function refreshAgentSummaries() {
+      const now = Date.now();
+      AGENT_ROSTER_META.forEach(meta => {
+        const st = agentStore[meta.key];
+        const list = Object.values(st.bySym).filter(d => d && d.liveData !== false);
+        if (!list.length) return;
+        st.aplusSyms = list.filter(d => d.grade === 'A+').sort((a, b) => b.score - a.score).map(d => ({ sym: d.sym, bias: d.bias, score: d.score, tpl: d.grimes ? d.grimes.template : '' }));
+        st.gradeASyms = list.filter(d => d.grade === 'A').sort((a, b) => b.score - a.score).map(d => ({ sym: d.sym, bias: d.bias, score: d.score, tpl: d.grimes ? d.grimes.template : '' }));
+        const chops = list.filter(d => d.structure && d.structure.regime === 'EQUILIBRIUM_CHOP').length;
+        st.chopPct = Math.round((chops / list.length) * 100);
+        st.regime = st.chopPct >= 55 ? 'CHOP' : (st.aplusSyms.length ? 'APLUS' : (st.gradeASyms.length ? 'STALK' : 'QUIET'));
+        st.lastScanTs = now;
+      });
+    }
+
+    function evaluateAllFourAgentsForSymbol(item, tfMap, chgOverride, quoteUnit, liveDataFlag = true) {
+      let activeEval = null;
+      const activeKey = state.lensPreset || 'intraday';
+      const now = Date.now();
+
+      AGENT_ROSTER_META.forEach(meta => {
+        const res = evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag, {
+          preset: meta.key,
+          bias: meta.bias,
+          zone: meta.zone,
+          trigger: meta.trigger
+        });
+        const st = agentStore[meta.key];
+        const prevG = st.prevGrades[item.sym];
+        st.prevGrades[item.sym] = res.grade;
+        st.bySym[item.sym] = res;
+        st.lastScanTs = now;
+
+        if (prevG && prevG !== res.grade && liveDataFlag) {
+          const rank = { 'A+': 4, 'A': 3, 'B': 2, 'C': 1, 'TV': 0 };
+          if ((rank[res.grade] || 0) >= 3 || (rank[prevG] || 0) >= 3) {
+            st.transitions.unshift({
+              ts: now,
+              sym: item.sym,
+              from: prevG,
+              to: res.grade,
+              dir: res.bias,
+              reason: (res.structure && res.structure.anchorTxt) ? res.structure.anchorTxt : meta.name
+            });
+            if (st.transitions.length > 12) st.transitions = st.transitions.slice(0, 12);
+          }
+        }
+        if (meta.key === activeKey) activeEval = res;
+      });
+
+      if (!activeEval) {
+        activeEval = evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag, null);
+      }
+      return activeEval;
+    }
+
+    function formatShortAgo(ts) {
+      if (!ts) return 'Waiting';
+      const sec = Math.max(0, Math.round((Date.now() - ts) / 1000));
+      if (sec < 60) return `${sec}s ago`;
+      const min = Math.round(sec / 60);
+      if (min < 60) return `${min}m ago`;
+      return `${Math.round(min / 60)}h ago`;
+    }
+
+    function setAgentRadarScanning(flag) {
+      isTurboScanning = !!flag;
+      const btn = document.getElementById('agentRadarBtn');
+      if (btn) btn.classList.toggle('scanning', isTurboScanning);
+    }
+
+    function renderAgentRadarAndPopover() {
+      refreshAgentSummaries();
+      const armed = ensureArmedAgentsState();
+      let totalAPlus = 0, totalGradeA = 0, completedAgents = 0;
+
+      AGENT_ROSTER_META.forEach(meta => {
+        const st = agentStore[meta.key];
+        const cloudA = cloudAgentsStatusCache && cloudAgentsStatusCache.agents ? cloudAgentsStatusCache.agents[meta.key] : null;
+        const aplusN = st.lastScanTs ? st.aplusSyms.length : (cloudA ? (cloudA.aplusCount || 0) : 0);
+        const gradeAN = st.lastScanTs ? st.gradeASyms.length : (cloudA ? (cloudA.gradeACount || 0) : 0);
+        const hasDone = !!(st.lastScanTs || (cloudA && cloudA.lastScanAt));
+        if (hasDone) completedAgents++;
+        if (armed[meta.key]) {
+          totalAPlus += aplusN;
+          totalGradeA += gradeAN;
+        }
+        const dot = document.getElementById('agDot_' + meta.key);
+        if (dot) {
+          dot.className = 'agent-mini-dot' + (aplusN > 0 ? ' aplus' : (gradeAN > 0 ? ' gradea' : (hasDone ? ' done' : '')));
+        }
+      });
+
+      const btn = document.getElementById('agentRadarBtn');
+      const cntEl = document.getElementById('agentRadarCnt');
+      const icoEl = document.getElementById('agentRadarIco');
+      if (btn) {
+        btn.classList.toggle('scanning', isTurboScanning);
+        btn.classList.toggle('has-aplus', totalAPlus > 0);
+        btn.classList.toggle('has-gradea', totalAPlus === 0 && totalGradeA > 0);
+      }
+      if (cntEl) {
+        if (isTurboScanning && completedAgents === 0) cntEl.textContent = '…';
+        else if (totalAPlus > 0) cntEl.textContent = `${totalAPlus} A+`;
+        else if (totalGradeA > 0) cntEl.textContent = `${totalGradeA} A`;
+        else cntEl.textContent = completedAgents >= 4 ? '✓' : `${completedAgents}/4`;
+      }
+      if (icoEl) {
+        icoEl.innerHTML = isTurboScanning
+          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`
+          : (totalAPlus > 0
+              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="2"/></svg>`);
+      }
+
+      const subEl = document.getElementById('agentRosterCloudSub');
+      if (subEl) {
+        const cTs = cloudAgentsStatusCache && cloudAgentsStatusCache.updatedAt ? formatShortAgo(cloudAgentsStatusCache.updatedAt) : null;
+        subEl.textContent = cTs
+          ? `24/7 Cloud synced ${cTs} · Instant 0ms Desk Switch`
+          : `4 Autonomous Desks · Tap any agent to switch`;
+      }
+
+      const rowsEl = document.getElementById('agentRosterRows');
+      if (!rowsEl) return;
+      const curPreset = state.lensPreset || 'intraday';
+      rowsEl.innerHTML = AGENT_ROSTER_META.map(meta => {
+        const st = agentStore[meta.key];
+        const cloudA = cloudAgentsStatusCache && cloudAgentsStatusCache.agents ? cloudAgentsStatusCache.agents[meta.key] : null;
+        const aplusArr = st.lastScanTs ? st.aplusSyms : ((cloudA && cloudA.aplus) || []);
+        const gradeAArr = st.lastScanTs ? st.gradeASyms : ((cloudA && cloudA.gradeA) || []);
+        const isArmed = !!armed[meta.key];
+        const isAct = curPreset === meta.key;
+
+        let dotCls = '';
+        let statusTxt = 'Waiting for scan…';
+        if (aplusArr.length) {
+          dotCls = 'aplus';
+          const top = aplusArr[0];
+          statusTxt = `${aplusArr.length} A+ Ready (${top.sym || top} ${top.bias || ''}) · ${gradeAArr.length} A`;
+        } else if (gradeAArr.length) {
+          dotCls = 'gradea';
+          const top = gradeAArr[0];
+          statusTxt = `${gradeAArr.length} Grade A Stalking (${top.sym || top} ${top.bias || ''})`;
+        } else if (st.lastScanTs || (cloudA && cloudA.lastScanAt)) {
+          dotCls = 'done';
+          statusTxt = st.chopPct >= 55 ? `Chop Lock (${st.chopPct}% chop) · Stand Down` : 'Clean · Watching 20 EMA structure';
+        }
+
+        const liveTime = st.lastScanTs ? `Live ${formatShortAgo(st.lastScanTs)}` : '';
+        const cloudTime = (cloudA && cloudA.lastScanAt) ? `Cloud ${formatShortAgo(cloudA.lastScanAt)}` : '';
+        const timeLine = [liveTime, cloudTime].filter(Boolean).join(' · ') || 'Initializing…';
+
+        return `
+          <div class="ar-row ${isAct ? 'active-lens' : ''}" onclick="switchToAgentDesk('${meta.key}')">
+            <div class="ar-row-main">
+              <div class="ar-row-top">
+                <span class="agent-mini-dot ${dotCls}" style="width:7px;height:7px"></span>
+                <span>${meta.name}</span>
+                <span style="font-size:10px;font-weight:700;color:var(--text-muted)">${meta.tfTag}</span>
+              </div>
+              <div class="ar-row-meta">${statusTxt}</div>
+              <div class="ar-row-time tabular">${timeLine}</div>
+            </div>
+            <button type="button" class="ar-arm-btn ${isArmed ? 'armed' : ''}" onclick="toggleAgentArmed('${meta.key}', event)">${isArmed ? 'ARMED' : 'MUTED'}</button>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleAgentRosterPopover() {
+      const pop = document.getElementById('agentRosterPopover');
+      const bd = document.getElementById('popoverBackdrop');
+      if (!pop || !bd) return;
+      const willOpen = !pop.classList.contains('open');
+      closeStatusPopover();
+      if (willOpen) renderAgentRadarAndPopover();
+      pop.classList.toggle('open', willOpen);
+      bd.classList.toggle('open', willOpen);
+    }
+
+    function closeAgentRosterPopover() {
+      const pop = document.getElementById('agentRosterPopover');
+      if (pop) pop.classList.remove('open');
+      const sp = document.getElementById('statusPopover');
+      if (!sp || !sp.classList.contains('open')) {
+        const bd = document.getElementById('popoverBackdrop');
+        if (bd) bd.classList.remove('open');
+      }
+    }
+
+    function switchToAgentDesk(agentKey) {
+      closeAgentRosterPopover();
+      setLensPreset(agentKey);
+    }
+
+    async function loadCloudAgentsStatus() {
+      try {
+        const res = await fetchWithTimeout('./agents-status.json?t=' + Math.floor(Date.now() / 60000), 4000);
+        if (res && res.agents && typeof res.agents === 'object') {
+          cloudAgentsStatusCache = res;
+          renderAgentRadarAndPopover();
+          return res;
+        }
+      } catch (e) {}
+      renderAgentRadarAndPopover();
+      return cloudAgentsStatusCache;
+    }
+
+    function scheduleTurboScanPaint() {
+      if (turboPaintTimer) return;
+      turboPaintTimer = setTimeout(() => {
+        turboPaintTimer = null;
+        renderScannerCards(false);
+        renderAllWidgets();
+        renderInsightsTab();
+        renderAgentRadarAndPopover();
+      }, 120);
+    }
+
     // Failsafe: never allow splash screen to stall even if network or browser storage errors
     setTimeout(() => { try { dismissMtfSplash('Workspace ready'); } catch (e) {} }, 2500);
 
@@ -17383,6 +17955,7 @@
         connectLiveWebSocket();
       }
       loadSentinelLedger(false);
+      loadCloudAgentsStatus();
       await loadSharedPseFeed(false);
       await scanAllAssets(false);
       persistCachedSnapshot();

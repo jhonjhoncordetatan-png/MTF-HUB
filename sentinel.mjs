@@ -1,11 +1,11 @@
-// MTF Hub v6.0.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v6.1.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
   .split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
 
-// LENS_MODE: 'intraday' (4H->1H->15m) | 'scalp' (1H->15m->5m) | 'swing' (1D->4H->1H) | 'multi' (Intraday + Swing)
-const LENS_MODE   = (process.env.LENS_MODE || 'multi').trim().toLowerCase();
+// LENS_MODE: 'all4' (Scalp+Intraday+Mid-Day+Swing) | 'multi' (Intraday+Swing) | 'scalp' | 'intraday' | 'midday' | 'swing'
+const LENS_MODE   = (process.env.LENS_MODE || 'all4').trim().toLowerCase();
 const BOT_TOKEN   = process.env.TELEGRAM_BOT_TOKEN || '';
 const CHAT_ID     = process.env.TELEGRAM_CHAT_ID || '';
 const APP_URL     = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
@@ -15,6 +15,8 @@ const SEND_IMAGES = String(process.env.TELEGRAM_IMAGE_CARDS || 'true').toLowerCa
 const SEND_GRADE_A_HEADSUP = String(process.env.SEND_GRADE_A_HEADSUP || 'true').toLowerCase() !== 'false';
 const STATE_FILE  = '.sentinel-state.json';
 const LEDGER_FILE = 'sentinel-ledger.json';
+const AGENTS_STATUS_FILE = 'agents-status.json';
+const AGENT_CADENCE_MIN = { scalp: 4, intraday: 13, midday: 27, swing: 55, macro: 230 };
 
 const LENS_CONFIG = {
   scalp:    { label: 'SCALP (1H → 15m → 5m)',       shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
@@ -138,7 +140,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.0.0' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.1.0' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -209,7 +211,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   else if (forceTest) dir = (biasDir === 'BEAR' || trigDir === 'BEAR') ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
-  // v6.0.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
+  // v6.1.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
   const er14 = kaufmanER(closes, 14);
   const chop14 = choppinessIndex(slice, 14);
   const chopVeto = adx14 < cfg.adxMin || chop14 >= 61.5 || (er14 < 0.18 && adx14 < cfg.adxMin + 3);
@@ -281,7 +283,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   }
-  // v6.0.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
+  // v6.1.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
   const zoneStruct = swingStructure2Bar(cZone.slice(0, -1), dir);
   const trigStruct = swingStructure2Bar(slice, dir);
   const bosOk = zoneStruct.aligned || trigStruct.bos;
@@ -309,7 +311,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     grade = 'A';
   }
 
-  // v6.0.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
+  // v6.1.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
   const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
   const p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / Math.max(atr14, 1e-8))));
   const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
@@ -842,7 +844,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.0.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.1.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1015,11 +1017,44 @@ async function main() {
     try { sentLog = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch {}
   }
 
-  const activeLenses = LENS_MODE === 'multi'
-    ? ['intraday', 'swing']
-    : (LENS_CONFIG[LENS_MODE] ? [LENS_MODE] : ['intraday']);
+  const configuredLenses = LENS_MODE === 'all4'
+    ? ['scalp', 'intraday', 'midday', 'swing']
+    : (LENS_MODE === 'multi'
+      ? ['intraday', 'swing']
+      : (LENS_CONFIG[LENS_MODE] ? [LENS_MODE] : ['scalp', 'intraday', 'midday', 'swing']));
 
   const now = Date.now();
+  if (!sentLog._agentLastRun || typeof sentLog._agentLastRun !== 'object') sentLog._agentLastRun = {};
+  const forceAll = String(process.env.FORCE_ALL_AGENTS || '').toLowerCase() === 'true';
+  const activeLenses = configuredLenses.filter(k => {
+    if (forceAll) return true;
+    const lastTs = Number(sentLog._agentLastRun[k] || 0);
+    const minMs = (AGENT_CADENCE_MIN[k] || 13) * 60_000;
+    return !lastTs || (now - lastTs) >= minMs;
+  });
+  if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
+
+  let existingAgentsStatus = { version: '6.1.0', updatedAt: now, btcBias: null, agents: {} };
+  if (fs.existsSync(AGENTS_STATUS_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
+      if (parsed && parsed.agents) existingAgentsStatus = parsed;
+    } catch {}
+  }
+  const runAgentSummary = {};
+  activeLenses.forEach(k => {
+    runAgentSummary[k] = {
+      key: k,
+      label: LENS_CONFIG[k].label,
+      shortLens: LENS_CONFIG[k].shortLens,
+      lastScanAt: now,
+      aplusCount: 0,
+      gradeACount: 0,
+      aplus: [],
+      gradeA: []
+    };
+  });
+
   let alertsSent = 0;
   let ledgerChanged = false;
   const candleCacheBySym = {};
@@ -1054,6 +1089,16 @@ async function main() {
         if (sentLog[key] && (now - sentLog[key]) < COOLDOWN_MS) {
           console.log(`Cooldown active for ${key}, skipping duplicate alert.`);
           continue;
+        }
+
+        if (runAgentSummary[lensKey]) {
+          if (sig.grade === 'A+') {
+            runAgentSummary[lensKey].aplusCount++;
+            runAgentSummary[lensKey].aplus.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort });
+          } else if (sig.grade === 'A') {
+            runAgentSummary[lensKey].gradeACount++;
+            runAgentSummary[lensKey].gradeA.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort });
+          }
         }
 
         if (sig.grade === 'A') {
@@ -1109,14 +1154,25 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.0.0';
+    ledger.version = '6.1.0';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
   }
 
+  // Persist public-safe 24/7 agents-status.json (zero secrets/PII)
+  activeLenses.forEach(k => {
+    sentLog._agentLastRun[k] = now;
+    existingAgentsStatus.agents[k] = runAgentSummary[k];
+  });
+  existingAgentsStatus.version = '6.1.0';
+  existingAgentsStatus.updatedAt = now;
+  existingAgentsStatus.updatedIso = new Date(now).toISOString();
+  existingAgentsStatus.btcBias = btcBias;
+  fs.writeFileSync(AGENTS_STATUS_FILE, JSON.stringify(existingAgentsStatus, null, 2) + '\n');
+
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));
-  console.log(`Scan complete. Mode: ${LENS_MODE}, Symbols: ${SYMBOLS.length}, Alerts sent: ${alertsSent}, Ledger entries: ${ledger.entries.length}`);
+  console.log(`Scan complete. Mode: ${LENS_MODE}, Ran agents: [${activeLenses.join(',')}], Symbols: ${SYMBOLS.length}, Alerts sent: ${alertsSent}, Ledger entries: ${ledger.entries.length}`);
 }
 
 main();
