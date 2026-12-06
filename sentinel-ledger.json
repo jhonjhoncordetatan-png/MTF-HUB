@@ -1,14 +1,45 @@
 {
   "version": "5.8.3",
-  "updatedAt": 1796518662936,
-  "updatedIso": "2026-12-06T00:57:42.936Z",
+  "updatedAt": 1796545792356,
+  "updatedIso": "2026-12-06T08:29:52.356Z",
   "stats": {
-    "sampleSize": 0,
-    "winRate": null,
-    "expectancyR": 0,
-    "byTemplate": {}
+    "sampleSize": 1,
+    "winRate": 0,
+    "expectancyR": -1,
+    "byTemplate": {
+      "PULLBACK": {
+        "n": 1,
+        "winRate": 0,
+        "expectancyR": -1
+      }
+    }
   },
   "entries": [
+    {
+      "id": "sl_1796545792356_BTC_intraday",
+      "sym": "BTC",
+      "dir": "SHORT",
+      "lens": "intraday",
+      "trigTf": "15m",
+      "template": "PULLBACK CONTINUATION",
+      "templateShort": "PULLBACK",
+      "templateCode": "PULLBACK",
+      "volRegime": "NORMAL",
+      "entry": 43948.43,
+      "sl": 44312.508914,
+      "tp1": 43420,
+      "tp2": 42781.34,
+      "tp1Hit": false,
+      "mfeR": 0.3,
+      "maeR": 0.28,
+      "rResult": null,
+      "status": "OPEN",
+      "openedAt": 1796545792356,
+      "timeStopAt": 1796551192356,
+      "tgMsgId": 45,
+      "tgClosedNotified": false,
+      "closedAt": null
+    },
     {
       "id": "sl_1796518662936_XRP_intraday",
       "sym": "XRP",
@@ -24,15 +55,15 @@
       "tp1": 0.7262,
       "tp2": 0.7172,
       "tp1Hit": false,
-      "mfeR": 0.3,
-      "maeR": 0.19,
-      "rResult": null,
-      "status": "OPEN",
+      "mfeR": 0.41,
+      "maeR": 1.19,
+      "rResult": -1,
+      "status": "SL_LOSS",
       "openedAt": 1796518662936,
       "timeStopAt": 1796524062936,
       "tgMsgId": 43,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1796520600000
     }
   ]
 }
