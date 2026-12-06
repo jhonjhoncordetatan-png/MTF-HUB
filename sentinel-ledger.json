@@ -1,12 +1,38 @@
 {
   "version": "5.8.3",
-  "updatedAt": 0,
-  "updatedIso": "",
+  "updatedAt": 1796518662936,
+  "updatedIso": "2026-12-06T00:57:42.936Z",
   "stats": {
     "sampleSize": 0,
     "winRate": null,
     "expectancyR": 0,
     "byTemplate": {}
   },
-  "entries": []
+  "entries": [
+    {
+      "id": "sl_1796518662936_XRP_intraday",
+      "sym": "XRP",
+      "dir": "SHORT",
+      "lens": "intraday",
+      "trigTf": "15m",
+      "template": "PULLBACK CONTINUATION",
+      "templateShort": "PULLBACK",
+      "templateCode": "PULLBACK",
+      "volRegime": "NORMAL",
+      "entry": 0.7378,
+      "sl": 0.744549,
+      "tp1": 0.7262,
+      "tp2": 0.7172,
+      "tp1Hit": false,
+      "mfeR": 0.3,
+      "maeR": 0.19,
+      "rResult": null,
+      "status": "OPEN",
+      "openedAt": 1796518662936,
+      "timeStopAt": 1796524062936,
+      "tgMsgId": 43,
+      "tgClosedNotified": false,
+      "closedAt": null
+    }
+  ]
 }
