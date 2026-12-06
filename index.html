@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v5.8.3 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v6.0.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v5.8.3 Confirm Sheet Time-Stop Selector */
+    /* v6.0.0 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v5.8.3 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v6.0.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,7 +3980,7 @@
     }
 
 
-    /* ===== v5.8.3 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
+    /* ===== v6.0.0 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4484,6 +4484,164 @@
         box-shadow: 0 0 0 1px var(--accent), 0 6px 18px var(--accent-soft) !important;
       }
     }
+
+    /* ===== v6.0.0 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
+    .desk-agent-bar {
+      background: var(--bg-card);
+      background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .desk-agent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .desk-agent-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .desk-agent-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bull);
+      box-shadow: 0 0 8px var(--bull);
+      flex-shrink: 0;
+    }
+    .desk-agent-pulse.chop { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .desk-agent-pulse.shock { background: var(--bear); box-shadow: 0 0 8px var(--bear); }
+    .desk-agent-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .desk-agent-call {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .desk-agent-call strong { color: var(--text-primary); }
+    .desk-agent-ticker {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .desk-agent-ticker::-webkit-scrollbar { display: none; }
+    .desk-tick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      color: var(--text-secondary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .desk-tick-chip.up { color: var(--bull); border-color: var(--bull-soft); background: var(--bull-soft); }
+    .desk-tick-chip.stalk { color: var(--amber); border-color: var(--amber-soft); background: var(--amber-soft); }
+
+    .grade-mini.grade-a {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 0.5px solid var(--amber-soft);
+    }
+    .scan-card.grade-a-card {
+      border-color: var(--amber-soft);
+    }
+    .agent-card-line {
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .agent-card-line strong { color: var(--text-primary); }
+    .struct-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .struct-pill.high { background: var(--bull-soft); color: var(--bull); }
+    .struct-pill.mid { background: var(--amber-soft); color: var(--amber); }
+    .struct-pill.low { background: var(--bear-soft); color: var(--bear); }
+
+    .mkt-pill.gradea-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-color: var(--amber-soft);
+      color: var(--amber);
+    }
+    .mkt-pill.gradea-pill.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .circuit-banner {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--bear);
+      background: var(--bear-soft);
+      color: var(--text-primary);
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .autopsy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .autopsy-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    @media (min-width: 768px) {
+      .autopsy-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -4493,7 +4651,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v5.8.3</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.0.0</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4518,12 +4676,12 @@
     </div>
   </div>
 
-  <!-- v5.8.3 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v6.0.0 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v5.8.3</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.0.0</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -4548,7 +4706,7 @@
     </div>
   </div>
 
-  <!-- v5.8.3 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v6.0.0 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -4819,10 +4977,16 @@
         </div>
       </div>
 
+      <!-- v6.0.0 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
+      <div id="deskAgentScanBar" class="desk-agent-bar"></div>
+
       <div class="mkt-strip">
         <div class="mkt-pills" id="mktFilterPills">
           <button class="mkt-pill aplus-pill" id="aplusQuickPill" onclick="toggleAPlusQuickPill()">
             <span>A+</span><span class="aplus-pill-cnt tabular" id="aplusQuickCnt">0</span>
+          </button>
+          <button class="mkt-pill gradea-pill" id="gradeAQuickPill" onclick="toggleGradeAQuickPill()">
+            <span>A</span><span class="aplus-pill-cnt tabular" id="gradeAQuickCnt">0</span>
           </button>
           <button class="mkt-pill active" data-mkt="all" onclick="setScannerMarketTab('all')">All</button>
           <button class="mkt-pill" data-mkt="crypto" onclick="setScannerMarketTab('crypto')">Crypto</button>
@@ -4892,6 +5056,7 @@
       <!-- Subview 1: Forward-Test Report -->
       <div id="labSub-report">
         <div id="reportLearningCard"></div>
+        <div id="reportAutopsyCard" class="autopsy-card"></div>
         <div class="quant-grid-pair">
           <div id="reportMonteCarloCard" class="quant-card"></div>
           <div id="reportBehaviorCard" class="quant-card"></div>
@@ -5094,6 +5259,9 @@
         </div>
       </div>
 
+      <!-- v6.0.0 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
+      <div id="deskAgentInsightsBar" class="desk-agent-bar"></div>
+
       <!-- Continuous Learning Quick Highlight & Lesson -->
       <div id="insightsLearningCard"></div>
 
@@ -5116,10 +5284,10 @@
           <div id="insAPlusList"></div>
         </div>
 
-        <!-- Band 2: PRE-A+ Forming (Early Heads-Up) -->
+        <!-- Band 2: Grade A · Stalk / Heads-Up (1 Trigger Away) -->
         <div class="ins-band">
           <div class="ins-band-hdr">
-            <span class="ins-band-title txt-amber">◐ PRE-A+ Forming</span>
+            <span class="ins-band-title txt-amber">◐ Grade A · Stalk / Heads-Up</span>
             <span class="ins-cnt-pill amber tabular" id="insPreCnt">0</span>
           </div>
           <div id="insPreList"></div>
@@ -5365,7 +5533,7 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
-        <!-- v5.8.3 Trader Profile & Session Hero Card (Inside Settings) -->
+        <!-- v6.0.0 Trader Profile & Session Hero Card (Inside Settings) -->
         <div class="settings-profile-hero" id="settingsProfileHero">
           <div class="settings-profile-top" onclick="openProfileFromSettings()">
             <div class="settings-profile-id">
@@ -6023,7 +6191,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v5.8.3 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v6.0.0 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -8295,10 +8463,21 @@
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
 
-      // Grimes Structural SL (anti-cluster jitter, >= 1.0x ATR noise floor) + TP1 (Setup Pivot) + TP2 (AB=CD MMO)
-      // Computed BEFORE S/R Room-to-Run check so 0.85R gate uses exact structural stop distance!
-      const grimesSl = grimes.structSl;
-      const gSlDist = Math.max(Math.abs(entry - grimesSl), atr15 * 1.05);
+      // v6.0.0 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
+      const structure = analyzeStructuralConfluence(
+        item, tfMap, trigTf, effZoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit
+      );
+
+      // v6.0.0 Anti-Sweep Adaptive Structural Stop (1.45x-1.85x ATR behind confirmed 2-bar swing)
+      const adaptiveFloorAtr = Math.max(1.45, Math.min(1.85, structure.liveEdge.p90WickAtr || 1.45));
+      const swingStopCand = structure.confirmedSwingAnchor
+        ? (bias === 'SHORT' ? (structure.confirmedSwingAnchor + atr15 * 0.35) : (structure.confirmedSwingAnchor - atr15 * 0.35))
+        : grimes.structSl;
+      const rawSwingDist = Math.abs(entry - swingStopCand);
+      const maxAdaptiveAtr = isSwing ? 3.4 : 2.55;
+      const gSlDist = (rawSwingDist >= atr15 * adaptiveFloorAtr && rawSwingDist <= atr15 * maxAdaptiveAtr)
+        ? rawSwingDist
+        : Math.max(atr15 * adaptiveFloorAtr, Math.min(Math.abs(entry - grimes.structSl), atr15 * maxAdaptiveAtr));
       const finalSl = entry - dirSign * gSlDist;
       const tp1Candidate = grimes.tp1Pivot;
       const tp1Dist = dirSign * (tp1Candidate - entry);
@@ -8312,18 +8491,21 @@
         ? tp2Candidate
         : (entry + dirSign * gSlDist * state.rrTarget);
 
-      // Room-to-Run Gatekeeper against opposing S/R Zone (0.85R room required against FINAL Grimes structural stop)
+      // Room-to-Run Gatekeeper against opposing S/R Zone (0.85R room required against FINAL anti-sweep stop)
       let srRoomBlocked = false;
       if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < gSlDist * 0.85) {
         srRoomBlocked = true;
       } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < gSlDist * 0.85) {
         srRoomBlocked = true;
       }
-      if (srRoomBlocked && grade === 'A+') grade = 'B';
 
-      // Check if S/R Zone or 24h High/Low wall blocks TP2
+      // Check if S/R Zone, Regime Chop, BTC Leader, or 24h High/Low blocks entry
       let tpWallWarning = '';
-      if (srRoomBlocked && bias === 'LONG' && sr.nearestSupply) {
+      if (structure.btcBlocked) {
+        tpWallWarning = `BTC Leader Gate: ${structure.btcNote} — altcoin trend A+ locked until BTC aligns.`;
+      } else if (structure.regime === 'EQUILIBRIUM_CHOP' && grimes.templateCode !== 'FAILURE_TEST') {
+        tpWallWarning = `Equilibrium Chop (CHOP ${structure.chop14} · ER ${structure.er14}): trend pullbacks locked out — stand down.`;
+      } else if (srRoomBlocked && bias === 'LONG' && sr.nearestSupply) {
         tpWallWarning = `Resistance Overhead (${sr.nearestSupply.topTf} Supply ${curSign}${fmtPrice(sr.nearestSupply.low)}) — A+ blocked until breakout.`;
       } else if (srRoomBlocked && bias === 'SHORT' && sr.nearestDemand) {
         tpWallWarning = `Support Below (${sr.nearestDemand.topTf} Demand ${curSign}${fmtPrice(sr.nearestDemand.high)}) — A+ blocked until breakdown.`;
@@ -8337,14 +8519,22 @@
         tpWallWarning = `Price is at ${rangePct.toFixed(0)}% of its 24h range — wait for a pullback near 24h VWAP (${curSign}${fmtPrice(vwap24)}).`;
       }
 
-      // Apply Grimes bonus / veto adjustments to score & grade (practical intraday calibration)
+      // Apply Grimes + v6.0 Structural Confluence scoring adjustments
       if (grimes.templateCode === 'PULLBACK' || grimes.templateCode === 'COMPLEX_ABC' || grimes.templateCode === 'COILED_BASE') {
         score = Math.min(100, score + 8);
       } else if (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST') {
         score = Math.min(100, score + 7);
       } else if (grimes.templateCode === 'PULLBACK_PRE' && htfLensAligned) {
-        score = Math.min(100, score + 4);
+        score = Math.min(100, score + 3);
       }
+      if (structure.bosAligned) score = Math.min(100, score + 5);
+      if (structure.anchors.length >= 2) score = Math.min(100, score + 6);
+      if (structure.closedConfirmed) score = Math.min(100, score + 4);
+      if (structure.liveEdge.status === 'ACTIVE') score = Math.min(100, score + 4);
+      if (structure.liveEdge.status === 'COLD') score = Math.max(0, score - 10);
+      if (structure.regime === 'EQUILIBRIUM_CHOP') score = Math.max(0, score - 14);
+      if (structure.btcBlocked) score = Math.max(0, score - 14);
+      if (structure.structOpposing) score = Math.max(0, score - 10);
       if (grimes.climaxVeto) score = Math.max(0, score - 16);
       if (grimes.divVeto) score = Math.max(0, score - 12);
       if (grimes.equilibriumRange) score = Math.max(0, score - 10);
@@ -8365,14 +8555,25 @@
       const isCounterTemplate = (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST');
       const blockedByHtf = counterHigherBias && !isCounterTemplate;
       const tfQualifies = lensAligned >= (lensSet.length - 1) || (lensAligned >= 2 && htfLensAligned) || (isCounterTemplate && lensAligned >= 2);
-      // Coiled Base breakout near range high/low is valid in Scalp & Swing
       const rangeBlocked = extendedRange && grimes.templateCode !== 'COILED_BASE';
-      const hardVeto = grimes.climaxVeto || grimes.divVeto || grimes.equilibriumRange || blockedByHtf || srRoomBlocked || chopMarket || (!liveDataFlag && !state.demoMode);
+      const chopBlocked = chopMarket || (structure.regime === 'EQUILIBRIUM_CHOP' && !isCounterTemplate);
+      const hardVeto = grimes.climaxVeto || grimes.divVeto || grimes.equilibriumRange || blockedByHtf || srRoomBlocked || chopBlocked || structure.btcBlocked || (!liveDataFlag && !state.demoMode);
 
-      if (hardVeto || (mktInit === 'ph' && bias !== 'LONG')) {
-        if (grade === 'A+') grade = 'B';
-      } else if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked) {
-        grade = 'A+';
+      // Dual-Tier Grading:
+      //   A+ (Execute Now): 4/4 Structural Confluence Gates + Score >= 74 + Non-Cold Live Edge
+      //   A  (Stalk / Heads-Up): Clean HTF & Regime, 2-3/4 Structural Gates (1 trigger away!)
+      //   B / C (Stand Down)
+      grade = 'C';
+      if (!hardVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
+        if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4 && structure.liveEdge.status !== 'COLD') {
+          grade = 'A+';
+        } else if (score >= 60 && (tfQualifies || isCounterTemplate) && structure.gatesPassed >= 2 && !structure.structOpposing) {
+          grade = 'A';
+        } else if (score >= 52 && lensAligned >= 2) {
+          grade = 'B';
+        }
+      } else if (score >= 54 && lensAligned >= 2) {
+        grade = 'B';
       }
 
       // Preset-matched Signal Latch (Scalp: 60s, Intraday: 3m, Swing: 10m)
@@ -8383,10 +8584,10 @@
       if (grade === 'A+' && (liveDataFlag || state.demoMode)) {
         latchedUntil = nowTs + presetLatchMs;
         aplusLatchMap[item.sym] = { ts: nowTs, until: latchedUntil, bias, score };
-      } else if ((liveDataFlag || state.demoMode) && prevLatch && nowTs < prevLatch.until && prevLatch.bias === bias && !grimes.climaxVeto && !blockedByHtf && score >= GRIMES_LATCH_MIN_SCORE) {
+      } else if ((liveDataFlag || state.demoMode) && prevLatch && nowTs < prevLatch.until && prevLatch.bias === bias && !hardVeto && structure.gatesPassed >= 3 && score >= GRIMES_LATCH_MIN_SCORE) {
         grade = 'A+';
         latchedUntil = prevLatch.until;
-      } else if (prevLatch && (nowTs >= prevLatch.until || grimes.climaxVeto || blockedByHtf || score < GRIMES_LATCH_MIN_SCORE)) {
+      } else if (prevLatch && (nowTs >= prevLatch.until || hardVeto || score < GRIMES_LATCH_MIN_SCORE)) {
         delete aplusLatchMap[item.sym];
       }
       if (!liveDataFlag && !state.demoMode) {
@@ -8435,6 +8636,11 @@
       if (!aplusChecks.srPass) missingList.push('Opposing S/R wall too close (< 0.85R)');
       if (!aplusChecks.biasPass) missingList.push(`Fighting ${biasTf.toUpperCase()} ${biasTfState.dir} bias`);
       if (grimes.srDecayWarn) missingList.push('S/R tested 3+ times (decay caution)');
+      if (structure.btcBlocked) missingList.unshift(structure.btcNote);
+      if (structure.regime === 'EQUILIBRIUM_CHOP') missingList.unshift(`Equilibrium Chop (CHOP ${structure.chop14})`);
+      if (!structure.gates.location) missingList.push(`Location: ${structure.anchorTxt}`);
+      if (!structure.gates.trigger) missingList.push(`Need closed ${trigTf.toUpperCase()} trigger candle`);
+      if (structure.liveEdge.status === 'COLD') missingList.push(`Live Rolling Edge Cold (${structure.liveEdge.expR}R)`);
       if (!missingList.length && score < GRIMES_APLUS_SCORE) {
         missingList.push(`Approaching trigger (Score ${score} → ${GRIMES_APLUS_SCORE}+)`);
       }
@@ -8442,7 +8648,7 @@
       let insightTier = 'BLOCKED';
       if (grade === 'A+') {
         insightTier = 'APLUS';
-      } else if (!grimes.climaxVeto && !grimes.divVeto && !grimes.equilibriumRange && !srRoomBlocked && !blockedByHtf && !extendedRange && (score >= 54 || alignedCount >= 3 || isCounterTemplate)) {
+      } else if (grade === 'A') {
         insightTier = 'PRE_APLUS';
       }
 
@@ -8461,7 +8667,7 @@
         triggerText: `${grimes.template} · CLV ${Math.round(grimes.clv * 100)}% · ${macdNote} · Keltner ${Math.round(keltner.pctPos)}%`
       };
 
-      return {
+      const evalResult = {
         sym: item.sym,
         mkt,
         curSign,
@@ -8487,6 +8693,7 @@
         keltner,
         macd,
         grimes,
+        structure,
         pdh,
         pdl,
         tp1,
@@ -8514,6 +8721,8 @@
         tfStates,
         tfMap
       };
+      recordDeskAgentTransition(evalResult);
+      return evalResult;
     }
 
     async function scanAllAssets(manualToast = false) {
@@ -8835,6 +9044,7 @@
       }
 
       if (activeFilter === 'APLUS') items = items.filter(d => d.grade === 'A+');
+      else if (activeFilter === 'GRADE_A') items = items.filter(d => d.grade === 'A');
       else if (activeFilter === 'LONG') items = items.filter(d => d.bias === 'LONG');
       else if (activeFilter === 'SHORT') items = items.filter(d => d.bias === 'SHORT');
       else if (activeFilter === 'VOL') items = items.filter(d => d.rvol >= 1.2);
@@ -8850,7 +9060,8 @@
         );
       }
 
-      return items.sort((a, b) => b.score - a.score);
+      const gRank = { 'A+': 4, 'A': 3, 'B': 2, 'C': 1, 'TV': 0 };
+      return items.sort((a, b) => ((gRank[b.grade] || 0) - (gRank[a.grade] || 0)) || (b.score - a.score));
     }
 
     function renderScannerCards(forceRebuild = true) {
@@ -8863,6 +9074,8 @@
       const container = document.getElementById('scannerCardsContainer');
       const allItems = getAllWatchlistItems().map(x => marketData[x.sym]).filter(Boolean);
       const aplusTotal = allItems.filter(d => d.grade === 'A+').length;
+      const gradeATotal = allItems.filter(d => d.grade === 'A').length;
+      if (typeof renderGrimesDeskAgentBars === 'function') renderGrimesDeskAgentBars();
 
       const badge = document.getElementById('aplusDockBadge');
       if (aplusTotal > 0) {
@@ -8875,6 +9088,10 @@
       if (qCnt) qCnt.textContent = aplusTotal;
       const qPill = document.getElementById('aplusQuickPill');
       if (qPill) qPill.classList.toggle('active', activeFilter === 'APLUS');
+      const gaCnt = document.getElementById('gradeAQuickCnt');
+      if (gaCnt) gaCnt.textContent = gradeATotal;
+      const gaPill = document.getElementById('gradeAQuickPill');
+      if (gaPill) gaPill.classList.toggle('active', activeFilter === 'GRADE_A');
 
       const searchBtn = document.getElementById('topSearchBtn');
       const banner = document.getElementById('activeFilterBanner');
@@ -8917,8 +9134,8 @@
         const isBull = d.bias === 'LONG';
         const isBear = d.bias === 'SHORT';
         const isPcSel = (window.innerWidth >= 1200 && pcSelectedScanSym === d.sym);
-        const cardCls = (d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : '') + (isPcSel ? ' pc-selected' : '');
-        const pillCls = isBull ? 'bull' : (isBear ? 'bear' : 'neutral');
+        const cardCls = (d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : (d.grade === 'A' ? 'grade-a-card' : '')) + (isPcSel ? ' pc-selected' : '');
+        const pillCls = d.grade === 'A' ? 'grade-a' : (isBull ? 'bull' : (isBear ? 'bear' : 'neutral'));
         const sideShort = isBull ? 'L' : (isBear ? 'S' : 'N');
         const chgSign = d.chg24h >= 0 ? '+' : '';
         const chgCls = d.chg24h >= 0 ? 'txt-bull' : 'txt-bear';
@@ -8963,13 +9180,17 @@
               <div class="tf-bars slim">${tfBarsHtml}</div>
               <div style="display:flex;align-items:center;gap:5px">
                 ${d.liveData === false ? '<span class="tv-only-tag">TV Live Chart</span>' : (
-                  (d.rsDelta !== null && d.rsDelta !== undefined && Math.abs(d.rsDelta) >= 0.6 ? `<span class="rs-tag ${d.rsDelta >= 0 ? 'pos' : 'neg'}">RS ${d.rsDelta >= 0 ? '+' : ''}${d.rsDelta.toFixed(1)}%</span>` : '') +
+                  (d.structure ? `<span class="struct-pill ${d.structure.gatesPassed === 4 ? 'high' : (d.structure.gatesPassed >= 2 ? 'mid' : 'low')}">Struct ${d.structure.gatesPassed}/4</span>` : '') +
+                  (d.structure && d.structure.liveEdge && d.structure.liveEdge.n >= 3 ? `<span class="rs-tag ${d.structure.liveEdge.expR >= 0 ? 'pos' : 'neg'}">${d.structure.liveEdge.expR >= 0 ? '+' : ''}${d.structure.liveEdge.expR.toFixed(2)}R</span>` : '') +
                   (d.grimes && d.grimes.volRegime === 'SQUEEZE' ? '<span class="vol-tag squeeze">SQZ</span>' : '') +
-                  srBadge +
-                  `<span class="rr-tag" style="font-size:10px;padding:2px 6px">1:${state.rrTarget.toFixed(1)}</span>`
+                  srBadge
                 )}
               </div>
             </div>
+            ${d.liveData !== false && (d.grade === 'A+' || d.grade === 'A') && d.structure ? `
+              <div class="agent-card-line">
+                <span><strong>${d.grade === 'A+' ? 'Execute:' : 'Stalk:'}</strong> ${d.structure.agentRead}</span>
+              </div>` : ''}
           </article>`;
       }).join('');
       if (savedScrollY > 0 && Math.abs(window.scrollY - savedScrollY) > 4) {
@@ -9991,6 +10212,7 @@
 
     function renderReportTab() {
       renderContinuousLearningCards();
+      renderLossAutopsyCard();
       renderMonteCarloQuantCard();
       renderBehaviorTelemetryCard();
       let rows = state.forwardLedger.slice();
@@ -10723,6 +10945,8 @@
         bestR: 0,
         worstR: 0,
         volRegime: (d && d.grimes && d.grimes.volRegime) ? d.grimes.volRegime : 'NORMAL',
+        entryRegime: (d && d.structure && d.structure.regime) ? d.structure.regime : 'TREND_IMBALANCE',
+        entryChased: !!(ord.orderType === 'MARKET' && d && d.structure && d.structure.stretchedFromEma),
         riskPct: ord.riskPct || state.riskPct || 1.0,
         webhookFired: !!ord.webhookFired,
         tgMsgId: ord.tgMsgId || null,
@@ -10923,7 +11147,8 @@
       pos.exit = exitP;
       pos.pnl = pnl;
       pos.closedAt = Date.now();
-      logBehaviorEvent('TRADE_CLOSED', { sym: pos.sym, pnl: Number(pnl.toFixed(2)), win: pnl >= 0, reason: pos.exitReason || 'MANUAL' });
+      if (pnl < 0) pos.autopsyTag = classifyClosedLossAutopsy(pos);
+      logBehaviorEvent('TRADE_CLOSED', { sym: pos.sym, pnl: Number(pnl.toFixed(2)), win: pnl >= 0, reason: pos.exitReason || 'MANUAL', autopsy: pos.autopsyTag || '' });
       if (mode === 'real') state.realCash = Math.max(0, state.realCash + pos.margin + remUnrealizedUsd);
       else state.paperCash = Math.max(0, state.paperCash + pos.margin + remUnrealizedUsd);
       const linkedRep = state.forwardLedger.find(x => x.tradeId === id && x.status === 'OPEN');
@@ -12773,9 +12998,28 @@
         }
       }
 
+      const sc = live.structure || null;
+      snapshot.structure = sc ? Object.assign({}, sc) : null;
+      const lossStreakNow = getConsecutiveLossStreak(state.accountMode);
+      const corrOpenCount = (live.mkt === 'crypto') ? getSameDirectionCryptoCount(bias, state.accountMode) : 0;
+      const isGradeA = live.grade === 'A';
+      const isStretched = !!(sc && sc.stretchedFromEma);
+      if (isGradeA || isStretched) {
+        defaultOrderType = 'LIMIT';
+        if (!staleWarn && isGradeA) {
+          staleWarn = `◐ Grade A Stalk Setup: Auto-switched to 20 EMA Limit & 0.5% risk. ${sc && sc.promoHint ? 'Promotes to A+ if: ' + sc.promoHint : ''}`;
+        } else if (!staleWarn && isStretched) {
+          staleWarn = `⚡ Price stretched ${sc.distEmaAtr}× ATR from 20 EMA — auto-switched to 20 EMA Limit to avoid chasing.`;
+        }
+      }
+      if (lossStreakNow >= 3) {
+        staleWarn = `🛑 3-Loss Circuit Breaker (${lossStreakNow} straight losses): Risk auto-stepped to 0.5%. Audit losses in Report before resuming full size.`;
+      } else if (corrOpenCount >= 2 && !staleWarn) {
+        staleWarn = `⚠ Correlation Lock: You already hold ${corrOpenCount} open crypto ${bias} positions — auto-stepping to 0.5% risk.`;
+      }
       const isCounterTpl = snapshot.grimes && (snapshot.grimes.templateCode === 'FAILURE_TEST' || snapshot.grimes.templateCode === 'THE_ANTI');
       const clAdvice = getContinuousLearningAdvice(snapshot.grimes ? snapshot.grimes.templateCode : 'PULLBACK', snapshot.grimes ? snapshot.grimes.volRegime : 'NORMAL');
-      const autoReduced = isCounterTpl || clAdvice.caution;
+      const autoReduced = isCounterTpl || clAdvice.caution || isGradeA || lossStreakNow >= 3 || corrOpenCount >= 2 || (sc && sc.liveEdge && sc.liveEdge.status === 'COLD');
       const suggestedRisk = autoReduced ? 0.5 : (state.execRiskPct || state.riskPct || 1.0);
       const tgCanPost = !state.demoMode && !!state.tgOnConfirm && isTelegramTransportConfigured();
 
@@ -13919,6 +14163,7 @@
 
     function renderInsightsTab() {
       updateLensUI();
+      if (typeof renderGrimesDeskAgentBars === 'function') renderGrimesDeskAgentBars();
       renderContinuousLearningCards();
       const all = getSortedAssetsAll();
       const mktFilter = state.insightsMarket || 'all';
@@ -13953,7 +14198,7 @@
         syncEl.textContent = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       }
       const sumEl = document.getElementById('lensActiveSummary');
-      if (sumEl) sumEl.textContent = `${aplusArr.length} A+ · ${preArr.length} Pre-A+`;
+      if (sumEl) sumEl.textContent = `${aplusArr.length} A+ · ${preArr.length} Grade A`;
 
       const aCnt = document.getElementById('insAPlusCnt');
       const pCnt = document.getElementById('insPreCnt');
@@ -13970,7 +14215,7 @@
       const aListEl = document.getElementById('insAPlusList');
       if (aListEl) {
         if (!aplusArr.length) {
-          aListEl.innerHTML = `<div class="ios-group" style="padding:15px 14px;text-align:center;color:var(--text-muted);font-size:12px">No active A+ setups on <strong>${(state.lensTriggerTf||'15m').toUpperCase()}</strong> right now. Watch <strong>PRE-A+ Forming</strong> below or try switching presets.</div>`;
+          aListEl.innerHTML = `<div class="ios-group" style="padding:15px 14px;text-align:center;color:var(--text-muted);font-size:12px">No confirmed 4/4 <strong>A+</strong> setups on <strong>${(state.lensTriggerTf||'15m').toUpperCase()}</strong> right now. Stalk <strong>Grade A</strong> setups below — wait for the closed trigger candle.</div>`;
         } else {
           aListEl.innerHTML = aplusArr.map(d => {
             const isShort = d.bias === 'SHORT';
@@ -14026,7 +14271,7 @@
       const pListEl = document.getElementById('insPreList');
       if (pListEl) {
         if (!preArr.length) {
-          pListEl.innerHTML = `<div class="ios-group" style="padding:14px;text-align:center;color:var(--text-muted);font-size:12px">No forming Pre-A+ setups in this market filter.</div>`;
+          pListEl.innerHTML = `<div class="ios-group" style="padding:14px;text-align:center;color:var(--text-muted);font-size:12px">No Grade A stalking setups right now — stay patient in cash.</div>`;
         } else {
           pListEl.innerHTML = preArr.slice(0, 8).map(d => {
             const cs = d.curSign || getCurrencySign(d.mkt);
@@ -14042,7 +14287,7 @@
                       <div class="compact-sym-line">
                         <span class="compact-sym">${d.displaySym}</span>
                         ${renderMktPill(d.mkt)}
-                        <span class="grade-mini" style="background:var(--amber-soft);color:var(--amber)">PRE-A+ ${d.bias} · ${d.score}</span>
+                        <span class="grade-mini grade-a">A ${d.bias} · ${d.structure ? d.structure.gatesPassed : 3}/4 · ${d.score}</span>
                       </div>
                       <div class="compact-sub" style="display:flex;align-items:center;gap:5px;margin-top:3px">
                         <span class="tpl-badge ${d.grimes && d.grimes.templateCode==='THE_ANTI'?'anti':(d.grimes && d.grimes.templateCode==='FAILURE_TEST'?'failtest':'')}">${d.grimes ? d.grimes.template : 'Forming'}</span>
@@ -15777,7 +16022,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v5.8.3: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v6.0.0: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -16281,8 +16526,10 @@
           </div>
         </div>
         <div style="color:var(--text-secondary);line-height:1.35">${playbook}</div>
-        ${volWarn ? '<div style="color:var(--gold,#F59E0B);margin-top:4px;font-weight:700">⚡ High-Vol / Shock Decay Regime — 0.5% risk & 20 EMA Limit advised.</div>' : ''}
-        ${recentLoss ? `<div style="color:var(--gold,#F59E0B);margin-top:4px;font-weight:800">⚠ Tilt Guard: You closed a loss on ${recentLoss.sym} less than 5m ago — verify this is not a revenge click.</div>` : ''}
+        ${snap.structure ? `<div style="color:var(--text-primary);margin-top:4px"><b>Structure ${snap.structure.gatesPassed}/4:</b> ${snap.structure.anchorTxt} · ${snap.structure.liveEdge ? snap.structure.liveEdge.label : ''}</div>` : ''}
+        ${volWarn ? '<div style="color:var(--amber);margin-top:4px;font-weight:700">⚡ High-Vol / Shock Decay Regime — 0.5% risk & 20 EMA Limit advised.</div>' : ''}
+        ${getConsecutiveLossStreak(state.accountMode) >= 3 ? `<div style="color:var(--bear);margin-top:4px;font-weight:800">🛑 3-Loss Circuit Breaker Armed (${getConsecutiveLossStreak(state.accountMode)}L) — Risk stepped to 0.5%.</div>` : ''}
+        ${recentLoss ? `<div style="color:var(--amber);margin-top:4px;font-weight:800">⚠ Tilt Guard: You closed a loss on ${recentLoss.sym} less than 5m ago — verify this is not a revenge click.</div>` : ''}
       `;
     }
 
@@ -16494,16 +16741,18 @@
       const cs = d.curSign || getCurrencySign(d.mkt);
       const g = d.grimes || {};
       const r2Txt = typeof g.trendR2 === 'number' ? g.trendR2.toFixed(2) : '—';
-      const gradeCls = d.grade === 'A+' ? 'good' : (d.grade === 'PRE-A+' ? 'warn' : '');
+      const sc = d.structure || {};
+      const gradeCls = d.grade === 'A+' ? 'good' : (d.grade === 'A' ? 'warn' : '');
       const barCls = (g.barQualityCode === 'IMPULSE' || g.barQualityCode === 'ABSORPTION') ? 'good' : (g.barQualityCode === 'STALL' ? 'warn' : '');
-      const volCls = (g.volDecayState === 'EXTREME_SPIKE' || g.volDecayState === 'POST_SHOCK_DECAY') ? 'warn' : 'info';
+      const regCls = sc.regime === 'TREND_IMBALANCE' ? 'good' : (sc.regime === 'VOL_SHOCK' ? 'bad' : 'warn');
+      const edgeCls = (sc.liveEdge && sc.liveEdge.status === 'ACTIVE') ? 'good' : ((sc.liveEdge && sc.liveEdge.status === 'COLD') ? 'bad' : 'info');
       panel.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
           <div style="display:flex;align-items:center;gap:9px">
             ${renderCoinLogo(d.sym, 'md', d.mkt)}
             <div>
               <div style="font-size:16px;font-weight:800">${d.displaySym} <span class="gq-pill ${gradeCls}">${d.grade} ${d.bias}</span></div>
-              <div style="font-size:11.5px;color:var(--text-muted)">${g.template || 'Monitoring'} · Score ${d.score}/100</div>
+              <div style="font-size:11.5px;color:var(--text-muted)">${g.template || 'Monitoring'} · Struct ${sc.gatesPassed ?? 0}/4 · Score ${d.score}</div>
             </div>
           </div>
           <div style="text-align:right">
@@ -16513,23 +16762,25 @@
         </div>
 
         <div class="grimes-q-badges" style="margin-bottom:10px">
+          <span class="gq-pill ${regCls}">${sc.regimeLabel || 'Regime Live'}</span>
+          <span class="gq-pill ${sc.bosAligned ? 'good' : 'warn'}">${sc.zoneStruct ? sc.zoneStruct.label : 'Structure'}</span>
+          <span class="gq-pill ${edgeCls}">${sc.liveEdge ? sc.liveEdge.label : 'Edge Live'}</span>
           <span class="gq-pill ${barCls}">${g.barQuality || 'Normal Bar'}</span>
-          <span class="gq-pill ${volCls}">${g.volDecayLabel || 'Normal Vol'}</span>
-          <span class="gq-pill ${g.trendR2 >= 0.55 ? 'good' : ''}">Trend R² ${r2Txt}</span>
-          <span class="gq-pill">${d.alignedCount}/5 TFs</span>
-          <span class="gq-pill">ADX ${(d.adx14 || 0).toFixed(0)}</span>
+          <span class="gq-pill ${g.trendR2 >= 0.55 ? 'good' : ''}">R² ${r2Txt}</span>
+          <span class="gq-pill">CHOP ${sc.chop14 ?? '—'}</span>
         </div>
 
         <div class="quant-mini-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">
-          <div class="quant-mini-stat"><div class="k">Entry</div><div class="v tabular">${cs}${fmtPrice(d.entry)}</div></div>
-          <div class="quant-mini-stat"><div class="k">Structural SL</div><div class="v tabular txt-bear">${cs}${fmtPrice(d.sl)}</div></div>
+          <div class="quant-mini-stat"><div class="k">Entry (${sc.stretchedFromEma ? 'Limit Advised' : 'Zone'})</div><div class="v tabular">${cs}${fmtPrice(d.entry)}</div></div>
+          <div class="quant-mini-stat"><div class="k">Anti-Sweep SL</div><div class="v tabular txt-bear">${cs}${fmtPrice(d.sl)}</div></div>
           <div class="quant-mini-stat"><div class="k">TP1 (50% Pivot)</div><div class="v tabular txt-bull">${cs}${fmtPrice(d.tp1 || d.tp)}</div></div>
           <div class="quant-mini-stat"><div class="k">TP2 (AB=CD)</div><div class="v tabular txt-bull">${cs}${fmtPrice(d.tp2 || d.tp)}</div></div>
         </div>
 
         <div style="font-size:11.5px;color:var(--text-secondary);background:var(--bg-card-elev);border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;margin-bottom:11px;line-height:1.4">
-          <b>Grimes Read:</b> ${g.templateReason || 'Waiting for pullback to 20 EMA still center.'}
-          ${d.tpWallWarning ? `<div style="color:var(--gold,#F59E0B);margin-top:4px">⚠ ${d.tpWallWarning}</div>` : ''}
+          <b>Desk Agent:</b> ${sc.agentRead || g.templateReason || 'Waiting for pullback to 20 EMA still center.'}
+          ${d.grade === 'A' && sc.promoHint ? `<div style="color:var(--amber);margin-top:4px"><b>Promotes to A+ if:</b> ${sc.promoHint}</div>` : ''}
+          ${d.tpWallWarning ? `<div style="color:var(--amber);margin-top:4px">⚠ ${d.tpWallWarning}</div>` : ''}
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -16542,6 +16793,549 @@
       if (window.innerWidth >= 1200) renderPcScanInspector();
     });
 
+
+
+    // =====================================================================
+    // MTF HUB v6.0.0: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
+    // KAUFMAN ER / CHOPPINESS REGIME, BTC LEADER GATE, LIVE ROLLING EDGE,
+    // DUAL-TIER A+ / A GRADING, GRIMES DESK AGENT, LOSS AUTOPSY & BREAKER
+    // =====================================================================
+    let deskAgentTransitions = [];
+    let deskAgentPrevGrades = {};
+
+    function calcKaufmanER(closes, period = 14) {
+      if (!closes || closes.length <= period) return 0.35;
+      const start = closes[closes.length - 1 - period];
+      const end = closes[closes.length - 1];
+      const direction = Math.abs(end - start);
+      let volatility = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        volatility += Math.abs(closes[i] - closes[i - 1]);
+      }
+      return volatility > 1e-8 ? Math.max(0, Math.min(1, direction / volatility)) : 0;
+    }
+
+    function calcChoppinessIndex(candles, period = 14) {
+      if (!candles || candles.length <= period + 1) return 50;
+      const slice = candles.slice(-(period + 1));
+      let trSum = 0;
+      let hi = -Infinity, lo = Infinity;
+      for (let i = 1; i < slice.length; i++) {
+        const c = slice[i], p = slice[i - 1];
+        trSum += Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c));
+        if (c.h > hi) hi = c.h;
+        if (c.l < lo) lo = c.l;
+      }
+      const span = Math.max(hi - lo, 1e-8);
+      if (trSum <= 0) return 50;
+      const chop = 100 * (Math.log10(trSum / span) / Math.log10(period));
+      return Math.max(0, Math.min(100, chop));
+    }
+
+    function detectConfirmedSwings2Bar(candles) {
+      const highs = [], lows = [];
+      if (!candles || candles.length < 6) return { highs, lows };
+      // Use closed candles only so live unclosed wicks never fabricate swings
+      const lim = candles.length - 3;
+      for (let i = 2; i < lim; i++) {
+        const cur = candles[i];
+        if (cur.h > candles[i - 1].h && cur.h > candles[i - 2].h && cur.h >= candles[i + 1].h && cur.h >= candles[i + 2].h) {
+          highs.push({ idx: i, price: cur.h });
+        }
+        if (cur.l < candles[i - 1].l && cur.l < candles[i - 2].l && cur.l <= candles[i + 1].l && cur.l <= candles[i + 2].l) {
+          lows.push({ idx: i, price: cur.l });
+        }
+      }
+      return { highs, lows };
+    }
+
+    function evaluateSwingStructure(candles, bias) {
+      const sw = detectConfirmedSwings2Bar(candles);
+      const isLong = bias !== 'SHORT';
+      const lastClosed = candles.length >= 2 ? candles[candles.length - 2] : candles[candles.length - 1];
+      const hLen = sw.highs.length, lLen = sw.lows.length;
+      const lastH = hLen ? sw.highs[hLen - 1].price : null;
+      const prevH = hLen >= 2 ? sw.highs[hLen - 2].price : null;
+      const lastL = lLen ? sw.lows[lLen - 1].price : null;
+      const prevL = lLen >= 2 ? sw.lows[lLen - 2].price : null;
+
+      let hhhl = false, lhll = false, bos = false, label = 'Range';
+      if (prevH !== null && lastH !== null && prevL !== null && lastL !== null) {
+        hhhl = (lastH > prevH && lastL > prevL);
+        lhll = (lastH < prevH && lastL < prevL);
+      }
+      if (isLong) {
+        bos = (lastH !== null && lastClosed && lastClosed.c > lastH) || hhhl;
+        if (bos && hhhl) label = 'BOS ↑ HH·HL';
+        else if (bos) label = 'BOS ↑';
+        else if (lastL !== null && prevL !== null && lastL > prevL) label = 'HL Forming';
+        else if (lhll) label = 'Bear Struct';
+      } else {
+        bos = (lastL !== null && lastClosed && lastClosed.c < lastL) || lhll;
+        if (bos && lhll) label = 'BOS ↓ LH·LL';
+        else if (bos) label = 'BOS ↓';
+        else if (lastH !== null && prevH !== null && lastH < prevH) label = 'LH Forming';
+        else if (hhhl) label = 'Bull Struct';
+      }
+      const aligned = isLong ? (bos || (lastL !== null && prevL !== null && lastL > prevL && !lhll)) : (bos || (lastH !== null && prevH !== null && lastH < prevH && !hhhl));
+      const opposing = isLong ? lhll : hhhl;
+      return { aligned, bos, hhhl, lhll, opposing, label, lastH, lastL, prevH, prevL };
+    }
+
+    function runLiveRollingEdgeCheck(candles, bias) {
+      if (!candles || candles.length < 35) {
+        return { n: 0, wr: 50, expR: 0, p90WickAtr: 1.45, status: 'WARMING', label: 'Edge Warming' };
+      }
+      const closed = candles.slice(0, -1);
+      const closes = closed.map(c => c.c);
+      const ema20 = calcEMA(closes, 20);
+      const isLong = bias !== 'SHORT';
+      const rResults = [];
+      const adverseWicks = [];
+      const lookStart = Math.max(20, closed.length - 85);
+      const lookEnd = closed.length - 6;
+
+      for (let i = lookStart; i < lookEnd; i++) {
+        const b = closed[i];
+        const prevB = closed[i - 1];
+        // Local ATR proxy
+        let trSum = 0;
+        for (let k = Math.max(1, i - 13); k <= i; k++) {
+          const cur = closed[k], pr = closed[k - 1];
+          trSum += Math.max(cur.h - cur.l, Math.abs(cur.h - pr.c), Math.abs(cur.l - pr.c));
+        }
+        const localAtr = Math.max(trSum / 14, b.c * 0.0015);
+        const rng = Math.max(b.h - b.l, 1e-8);
+        const clv = (b.c - b.l) / rng;
+        const distEma = Math.abs(b.c - ema20[i]) / localAtr;
+
+        // Detect pullback bounce off 20 EMA in active direction
+        const triggerOk = isLong
+          ? (ema20[i] >= ema20[i - 3] && distEma <= 1.25 && (b.l <= ema20[i] + 0.6 * localAtr || prevB.l <= ema20[i - 1] + 0.6 * localAtr) && b.c > b.o && clv >= 0.56)
+          : (ema20[i] <= ema20[i - 3] && distEma <= 1.25 && (b.h >= ema20[i] - 0.6 * localAtr || prevB.h >= ema20[i - 1] - 0.6 * localAtr) && b.c < b.o && clv <= 0.44);
+        if (!triggerOk) continue;
+
+        const entryP = b.c;
+        const slDist = localAtr * 1.5;
+        const slP = isLong ? (entryP - slDist) : (entryP + slDist);
+        const tp1P = isLong ? (entryP + slDist * 1.25) : (entryP - slDist * 1.25);
+        const tp2P = isLong ? (entryP + slDist * 2.0) : (entryP - slDist * 2.0);
+
+        let maxAdv = 0, hitTp1 = false, outcomeR = null;
+        for (let j = i + 1; j <= Math.min(closed.length - 1, i + 10); j++) {
+          const fb = closed[j];
+          const adv = isLong ? (entryP - fb.l) / localAtr : (fb.h - entryP) / localAtr;
+          if (adv > maxAdv) maxAdv = adv;
+          if (!hitTp1) {
+            if ((isLong && fb.l <= slP) || (!isLong && fb.h >= slP)) { outcomeR = -1.0; break; }
+            if ((isLong && fb.h >= tp1P) || (!isLong && fb.l <= tp1P)) hitTp1 = true;
+            if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { outcomeR = 1.62; break; }
+          } else {
+            if ((isLong && fb.l <= entryP) || (!isLong && fb.h >= entryP)) { outcomeR = 0.62; break; }
+            if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { outcomeR = 1.62; break; }
+          }
+        }
+        if (outcomeR === null) {
+          const endP = closed[Math.min(closed.length - 1, i + 10)].c;
+          outcomeR = Math.max(-1.0, Math.min(1.5, ((isLong ? (endP - entryP) : (entryP - endP)) / slDist)));
+        }
+        rResults.push(outcomeR);
+        if (outcomeR > 0) adverseWicks.push(maxAdv);
+        i += 2; // Skip adjacent overlapping signals
+      }
+
+      const n = rResults.length;
+      const wins = rResults.filter(r => r > 0).length;
+      const wr = n ? (wins / n) * 100 : 50;
+      const expR = n ? rResults.reduce((a, b) => a + b, 0) / n : 0;
+
+      let p90WickAtr = 1.45;
+      if (adverseWicks.length >= 2) {
+        const sortedW = adverseWicks.slice().sort((a, b) => a - b);
+        const p90 = sortedW[Math.min(sortedW.length - 1, Math.floor(sortedW.length * 0.90))];
+        p90WickAtr = Math.max(1.35, Math.min(1.90, p90 + 0.35));
+      } else {
+        // Fallback: empirical 90th-percentile candle wick noise over last 24 closed bars
+        const wicks = closed.slice(-24).map(b => {
+          const loW = Math.min(b.o, b.c) - b.l;
+          const hiW = b.h - Math.max(b.o, b.c);
+          return Math.max(loW, hiW);
+        }).sort((a, b) => a - b);
+        const atrProxy = Math.max(calcATR(closed, 14), 1e-8);
+        const p90W = wicks.length ? wicks[Math.floor(wicks.length * 0.90)] / atrProxy : 0.65;
+        p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + p90W));
+      }
+
+      let status = 'NEUTRAL';
+      let label = n ? `Edge ${expR >= 0 ? '+' : ''}${expR.toFixed(2)}R` : 'Edge Live';
+      if (n >= 3 && expR >= 0.15) {
+        status = 'ACTIVE';
+        label = `Edge +${expR.toFixed(2)}R (${Math.round(wr)}%)`;
+      } else if (n >= 3 && expR <= -0.25) {
+        status = 'COLD';
+        label = `Cold ${expR.toFixed(2)}R`;
+      } else if (p90WickAtr >= 1.72) {
+        status = 'WICKY';
+        label = `Wicky SL ${p90WickAtr.toFixed(2)}×`;
+      }
+      return { n, wr: Math.round(wr), expR: +expR.toFixed(2), p90WickAtr: +p90WickAtr.toFixed(2), status, label };
+    }
+
+    function analyzeStructuralConfluence(item, tfMap, trigTf, zoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit) {
+      const refCandles = tfMap[trigTf] || tfMap['15m'] || [];
+      const zoneCandles = tfMap[zoneTf] || tfMap['1h'] || refCandles;
+      const closedTrig = refCandles.length >= 4 ? refCandles.slice(0, -1) : refCandles;
+      const qBar = closedTrig.length ? closedTrig[closedTrig.length - 1] : refCandles[refCandles.length - 1];
+      const prevClosed = closedTrig.length >= 2 ? closedTrig[closedTrig.length - 2] : qBar;
+      const price = refCandles.length ? refCandles[refCandles.length - 1].c : (qBar ? qBar.c : 0);
+      const isLong = bias !== 'SHORT';
+      const atrSafe = Math.max(atr15 || (price * 0.004), 1e-8);
+
+      // 1. Live Regime: Kaufman ER + Choppiness Index
+      const closedCloses = closedTrig.map(c => c.c);
+      const er14 = calcKaufmanER(closedCloses, 14);
+      const chop14 = calcChoppinessIndex(closedTrig, 14);
+      let regime = 'TREND_IMBALANCE';
+      let regimeLabel = 'Trend Imbalance';
+      if (grimes.volRegime === 'SHOCK' || grimes.volDecayState === 'EXTREME_SPIKE') {
+        regime = 'VOL_SHOCK';
+        regimeLabel = 'Volatility Shock';
+      } else if (chop14 >= 61.5 || (er14 < 0.18 && adx14 < adxMin + 3) || grimes.equilibriumRange) {
+        regime = 'EQUILIBRIUM_CHOP';
+        regimeLabel = 'Equilibrium Chop';
+      }
+
+      // 2. BTC Leader Correlation Gate (Crypto Altcoins)
+      let btcStatus = 'ALIGNED';
+      let btcNote = 'BTC OK';
+      let btcBlocked = false;
+      if (mktInit === 'crypto' && item.sym !== 'BTC' && marketData['BTC'] && marketData['BTC'].tfStates) {
+        const btc = marketData['BTC'];
+        const b4 = btc.tfStates['4h'] ? btc.tfStates['4h'].dir : 'NEUTRAL';
+        const b1 = btc.tfStates['1h'] ? btc.tfStates['1h'].dir : 'NEUTRAL';
+        const isCounterTpl = (grimes.templateCode === 'FAILURE_TEST' || grimes.templateCode === 'THE_ANTI');
+        if (isLong && b4 === 'BEAR' && b1 === 'BEAR' && !isCounterTpl) {
+          btcBlocked = true;
+          btcStatus = 'COUNTER_BTC';
+          btcNote = 'Fighting BTC 4H+1H Bear';
+        } else if (!isLong && b4 === 'BULL' && b1 === 'BULL' && !isCounterTpl) {
+          btcBlocked = true;
+          btcStatus = 'COUNTER_BTC';
+          btcNote = 'Fighting BTC 4H+1H Bull';
+        } else if ((isLong && b4 === 'BULL') || (!isLong && b4 === 'BEAR')) {
+          btcNote = `BTC 4H ${b4}`;
+        } else {
+          btcNote = `BTC Mixed (${b4}/${b1})`;
+        }
+      }
+
+      // 3. True Market Structure (2-Bar Confirmed Swings + BOS on Zone & Trigger)
+      const zoneStruct = evaluateSwingStructure(zoneCandles, bias);
+      const trigStruct = evaluateSwingStructure(refCandles, bias);
+      const bosAligned = zoneStruct.aligned || trigStruct.bos;
+      const structOpposing = zoneStruct.opposing && !trigStruct.bos && grimes.templateCode !== 'FAILURE_TEST' && grimes.templateCode !== 'THE_ANTI';
+
+      // 4. Multi-Factor Location Overlap (Confluence Anchors within 0.65x ATR)
+      const anchors = [];
+      const nearTol = atrSafe * 0.72;
+      const distEmaAtr = Math.abs(price - keltner.mid) / atrSafe;
+      const touchedEma = distEmaAtr <= 1.15 || (qBar && ((isLong && qBar.l <= keltner.mid + atrSafe * 0.55) || (!isLong && qBar.h >= keltner.mid - atrSafe * 0.55)));
+      if (touchedEma) anchors.push('20 EMA');
+      if (vwap24 && (Math.abs(price - vwap24) <= atrSafe * 0.9 || (qBar && ((isLong && qBar.l <= vwap24 + atrSafe * 0.45 && qBar.c >= vwap24) || (!isLong && qBar.h >= vwap24 - atrSafe * 0.45 && qBar.c <= vwap24))))) {
+        anchors.push('24h VWAP');
+      }
+      if (isLong && sr && sr.nearestDemand && (price - sr.nearestDemand.high) <= nearTol * 1.4 && price >= sr.nearestDemand.low - atrSafe * 0.5) {
+        anchors.push(`${sr.nearestDemand.topTf} Demand`);
+      } else if (!isLong && sr && sr.nearestSupply && (sr.nearestSupply.low - price) <= nearTol * 1.4 && price <= sr.nearestSupply.high + atrSafe * 0.5) {
+        anchors.push(`${sr.nearestSupply.topTf} Supply`);
+      }
+      if (pdh && pdl) {
+        if (isLong && (Math.abs(price - pdl) <= nearTol || (price >= pdh && price - pdh <= nearTol))) anchors.push(price >= pdh ? 'PDH Flip' : 'PDL Zone');
+        if (!isLong && (Math.abs(price - pdh) <= nearTol || (price <= pdl && pdl - price <= nearTol))) anchors.push(price <= pdl ? 'PDL Flip' : 'PDH Zone');
+      }
+      // S/R Polarity Flip: price retesting a previously broken 2-bar swing high (long) or swing low (short)
+      if (isLong && trigStruct.prevH && Math.abs(price - trigStruct.prevH) <= nearTol && price >= trigStruct.prevH - atrSafe * 0.35) {
+        anchors.push('S/R Flip ↑');
+      } else if (!isLong && trigStruct.prevL && Math.abs(price - trigStruct.prevL) <= nearTol && price <= trigStruct.prevL + atrSafe * 0.35) {
+        anchors.push('S/R Flip ↓');
+      }
+      if (sr && sr.srEvent && ((isLong && sr.srEvent.includes('LONG')) || (!isLong && sr.srEvent.includes('SHORT')))) {
+        anchors.push('Sweep');
+      }
+      const uniqueAnchors = [...new Set(anchors)];
+
+      // 5. Closed-Candle Confirmation & Liquidity Sweep Reclaim
+      const qRng = Math.max(qBar ? (qBar.h - qBar.l) : 1e-8, 1e-8);
+      const qClv = qBar ? ((qBar.c - qBar.l) / qRng) : 0.5;
+      const closedConfirmed = qBar ? (isLong ? (qBar.c > qBar.o && qClv >= 0.56) : (qBar.c < qBar.o && qClv <= 0.44)) : false;
+      const sweepReclaim = qBar ? (
+        isLong
+          ? (trigStruct.lastL !== null && qBar.l < trigStruct.lastL && qBar.c > trigStruct.lastL && qClv >= 0.55)
+          : (trigStruct.lastH !== null && qBar.h > trigStruct.lastH && qBar.c < trigStruct.lastH && qClv <= 0.45)
+      ) : false;
+
+      // 6. Discount / Premium Equilibrium Position inside active Zone swing leg
+      const zSlice = zoneCandles.slice(-24);
+      const zHi = zSlice.length ? Math.max(...zSlice.map(c => c.h)) : price * 1.01;
+      const zLo = zSlice.length ? Math.min(...zSlice.map(c => c.l)) : price * 0.99;
+      const legPosPct = Math.max(0, Math.min(100, ((price - zLo) / Math.max(zHi - zLo, 1e-8)) * 100));
+      const inFavorableZone = grimes.templateCode === 'COILED_BASE'
+        ? true
+        : (isLong ? (legPosPct <= 72) : (legPosPct >= 28));
+
+      // 7. Live Rolling Edge Micro-Backtest & Anti-Sweep Stop Anchor
+      const liveEdge = runLiveRollingEdgeCheck(refCandles, bias);
+      const confirmedSwingAnchor = isLong
+        ? (trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...closedTrig.slice(-8).map(c => c.l)))
+        : (trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...closedTrig.slice(-8).map(c => c.h)));
+
+      // 4 Core Structural Confluence Gates
+      const gateRegime = (regime !== 'EQUILIBRIUM_CHOP' || grimes.templateCode === 'FAILURE_TEST') && !btcBlocked;
+      const gateStructure = (grimes.templateCode !== 'NONE' && grimes.templateCode !== 'PULLBACK_PRE') && bosAligned && !structOpposing;
+      const gateLocation = (uniqueAnchors.length >= 2 && inFavorableZone) || (uniqueAnchors.length >= 1 && (sweepReclaim || grimes.templateCode === 'COILED_BASE'));
+      const gateTrigger = closedConfirmed || sweepReclaim;
+
+      const gatesPassed = (gateRegime ? 1 : 0) + (gateStructure ? 1 : 0) + (gateLocation ? 1 : 0) + (gateTrigger ? 1 : 0);
+      const stretchedFromEma = distEmaAtr > 1.25;
+
+      // Exact Promotion Trigger (for Grade A Stalking & Desk Agent Read)
+      const promoHints = [];
+      if (!gateRegime) promoHints.push(btcBlocked ? btcNote : 'Wait for chop breakout (ER/ADX)');
+      if (!gateStructure) promoHints.push(structOpposing ? 'Wait for BOS structure flip' : 'Wait for confirmed Grimes pullback/BOS');
+      if (!gateLocation) promoHints.push(uniqueAnchors.length < 2 ? `Pullback closer to 20 EMA (${keltner.mid ? fmtPrice(keltner.mid) : 'zone'})` : 'Wait for Discount/Premium pullback');
+      if (!gateTrigger) promoHints.push(`Need closed ${trigTf.toUpperCase()} ${isLong ? 'bullish' : 'bearish'} bounce candle`);
+      if (liveEdge.status === 'COLD') promoHints.push('Recent pair edge cold — half-size only');
+
+      const anchorTxt = uniqueAnchors.length ? uniqueAnchors.slice(0, 3).join(' + ') : 'Mid-Air (No Anchor)';
+      let agentRead = '';
+      if (gatesPassed === 4 && liveEdge.status !== 'COLD') {
+        agentRead = `${zoneStruct.label} · ${anchorTxt} · Closed ${isLong ? 'Bull' : 'Bear'} CLV ${Math.round(qClv * 100)}% · Anti-sweep SL ${liveEdge.p90WickAtr.toFixed(2)}× ATR.`;
+      } else if (gatesPassed >= 2) {
+        agentRead = `${anchorTxt} · ${promoHints[0] || 'Approaching A+ trigger.'}`;
+      } else {
+        agentRead = `${regimeLabel} (${btcBlocked ? btcNote : `CHOP ${Math.round(chop14)}`}) · Stand down.`;
+      }
+
+      return {
+        regime,
+        regimeLabel,
+        er14: +er14.toFixed(2),
+        chop14: Math.round(chop14),
+        btcBlocked,
+        btcStatus,
+        btcNote,
+        zoneStruct,
+        trigStruct,
+        bosAligned,
+        structOpposing,
+        anchors: uniqueAnchors,
+        anchorTxt,
+        closedConfirmed,
+        sweepReclaim,
+        qClv: +qClv.toFixed(2),
+        legPosPct: Math.round(legPosPct),
+        inFavorableZone,
+        distEmaAtr: +distEmaAtr.toFixed(2),
+        stretchedFromEma,
+        liveEdge,
+        confirmedSwingAnchor,
+        gates: { regime: gateRegime, structure: gateStructure, location: gateLocation, trigger: gateTrigger },
+        gatesPassed,
+        promoHint: promoHints[0] || 'All 4 structural gates confirmed',
+        agentRead
+      };
+    }
+
+    function recordDeskAgentTransition(d) {
+      if (!d || !d.sym || d.liveData === false) return;
+      const prev = deskAgentPrevGrades[d.sym];
+      deskAgentPrevGrades[d.sym] = d.grade;
+      if (!prev || prev === d.grade) return;
+      const rank = { 'A+': 4, 'A': 3, 'B': 2, 'C': 1, 'TV': 0 };
+      if ((rank[d.grade] || 0) >= 3 || (rank[prev] || 0) >= 3) {
+        const sc = d.structure || {};
+        const reason = d.grade === 'A+'
+          ? (sc.anchorTxt || '4/4 Structure')
+          : (d.grade === 'A' ? (sc.anchorTxt || 'Stalking Zone') : (sc.regimeLabel || 'Cooldown'));
+        deskAgentTransitions.unshift({
+          ts: Date.now(),
+          sym: d.sym,
+          from: prev,
+          to: d.grade,
+          dir: d.bias,
+          reason
+        });
+        if (deskAgentTransitions.length > 14) deskAgentTransitions = deskAgentTransitions.slice(0, 14);
+      }
+    }
+
+    function renderGrimesDeskAgentBars() {
+      const all = getAllWatchlistItems().map(x => marketData[x.sym]).filter(d => d && d.liveData !== false);
+      const aplusList = all.filter(d => d.grade === 'A+');
+      const gradeAList = all.filter(d => d.grade === 'A');
+      const chopCount = all.filter(d => d.structure && d.structure.regime === 'EQUILIBRIUM_CHOP').length;
+      const shockCount = all.filter(d => d.structure && d.structure.regime === 'VOL_SHOCK').length;
+      const chopPct = all.length ? Math.round((chopCount / all.length) * 100) : 0;
+
+      const btc = marketData['BTC'];
+      const btc4 = btc && btc.tfStates && btc.tfStates['4h'] ? btc.tfStates['4h'].dir : 'NEUTRAL';
+      const btc1 = btc && btc.tfStates && btc.tfStates['1h'] ? btc.tfStates['1h'].dir : 'NEUTRAL';
+
+      let deskRegime = 'TRENDING IMBALANCE';
+      let pulseCls = '';
+      let regimePillCls = 'good';
+      if (shockCount >= Math.max(2, Math.floor(all.length * 0.35))) {
+        deskRegime = 'VOLATILITY SHOCK';
+        pulseCls = 'shock';
+        regimePillCls = 'bad';
+      } else if (chopPct >= 55) {
+        deskRegime = 'EQUILIBRIUM CHOP';
+        pulseCls = 'chop';
+        regimePillCls = 'warn';
+      }
+
+      const streak = getConsecutiveLossStreak(state.accountMode);
+      let callHtml = '';
+      if (streak >= 3) {
+        callHtml = `<strong>Circuit Breaker Armed (${streak} straight losses):</strong> Risk auto-stepped to 0.5%. Review Loss Autopsy in Report before firing Market entries.`;
+      } else if (deskRegime === 'EQUILIBRIUM CHOP') {
+        callHtml = `<strong>Stand Down (${chopPct}% of watchlist in chop):</strong> Trend pullbacks locked out. Only watch <strong>Failure Tests</strong> or wait for BTC (${btc4}/${btc1}) expansion.`;
+      } else if (aplusList.length) {
+        const top = aplusList[0];
+        callHtml = `<strong>${aplusList.length} A+ Ready (${top.sym} ${top.bias} · ${top.structure ? top.structure.gatesPassed : 4}/4)</strong> and <strong>${gradeAList.length} Grade-A Stalking</strong>. BTC 4H ${btc4} · Execute confirmed structure only.`;
+      } else if (gradeAList.length) {
+        const stalk = gradeAList.slice(0, 2).map(x => `${x.sym} (${x.bias})`).join(', ');
+        callHtml = `<strong>Stalk Mode:</strong> 0 A+ confirmed yet · <strong>${gradeAList.length} Grade-A</strong> setting up (${stalk}). Let the ${(state.lensTriggerTf || '15m').toUpperCase()} candle close before clicking.`;
+      } else {
+        callHtml = `<strong>Patience Mode:</strong> BTC 4H ${btc4} / 1H ${btc1}. No clean 2+ anchor overlap yet — staying flat protects capital.`;
+      }
+
+      const tickerHtml = deskAgentTransitions.length
+        ? `<div class="desk-agent-ticker">
+            <span style="font-weight:800;color:var(--text-muted)">LIVE FEED:</span>
+            ${deskAgentTransitions.slice(0, 6).map(ev => {
+              const tm = new Date(ev.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              const cls = ev.to === 'A+' ? 'up' : (ev.to === 'A' ? 'stalk' : '');
+              return `<span class="desk-tick-chip ${cls}">${tm} · ${ev.sym} ${ev.from}→${ev.to} (${ev.reason})</span>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      const inner = `
+        <div class="desk-agent-top">
+          <span class="desk-agent-id"><span class="desk-agent-pulse ${pulseCls}"></span>Grimes Desk Agent</span>
+          <div class="desk-agent-badges">
+            <span class="gq-pill ${regimePillCls}">${deskRegime}</span>
+            <span class="gq-pill info">BTC ${btc4}/${btc1}</span>
+            <span class="gq-pill good">${aplusList.length} A+</span>
+            <span class="gq-pill warn">${gradeAList.length} A</span>
+          </div>
+        </div>
+        <div class="desk-agent-call">${callHtml}</div>
+        ${tickerHtml}`;
+
+      ['deskAgentScanBar', 'deskAgentInsightsBar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = inner;
+      });
+    }
+
+    // === AUTOMATED LOSS AUTOPSY & 3-LOSS CIRCUIT BREAKER ===
+    function classifyClosedLossAutopsy(pos) {
+      if (!pos || (pos.pnl || 0) >= 0) return null;
+      const reason = pos.exitReason || 'MANUAL';
+      const bestR = Number(pos.bestR || 0);
+      if (reason === 'TIME_STOP' && bestR >= 0.45) return 'TIME_STOP_CUT';
+      if (pos.entryRegime === 'EQUILIBRIUM_CHOP' || (pos.adx14 && pos.adx14 < 18)) return 'CHOP_ENTRY';
+      if (pos.entryChased) return 'CHASED_EMA';
+      if (bestR >= 0.55) return 'WICKED_REVERSED';
+      return 'STRUCTURAL_LOSS';
+    }
+
+    function getConsecutiveLossStreak(acctMode) {
+      const mode = acctMode || state.accountMode || 'demo';
+      const list = (mode === 'real' ? (state.realPositions || []) : (state.paperPositions || []))
+        .filter(p => p.status === 'CLOSED')
+        .sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
+      const resetTs = (state.circuitResetAt && state.circuitResetAt[mode]) ? state.circuitResetAt[mode] : 0;
+      let streak = 0;
+      for (const p of list) {
+        if (resetTs && (p.closedAt || 0) <= resetTs) break;
+        if ((p.pnl || 0) < 0) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function getSameDirectionCryptoCount(dir, acctMode) {
+      const mode = acctMode || state.accountMode || 'demo';
+      const list = mode === 'real' ? (state.realPositions || []) : (state.paperPositions || []);
+      return list.filter(p => p.status === 'OPEN' && p.mkt === 'crypto' && p.dir === dir).length;
+    }
+
+    function resetLossCircuitBreaker() {
+      if (!state.circuitResetAt || typeof state.circuitResetAt !== 'object') state.circuitResetAt = {};
+      const mode = state.accountMode || 'demo';
+      state.circuitResetAt[mode] = Date.now();
+      saveState();
+      renderGrimesDeskAgentBars();
+      renderLossAutopsyCard();
+      if (document.getElementById('grimesConfirmSheet')?.classList.contains('open')) renderGrimesConfirmSheet();
+      showToast('Circuit Breaker reset — stay disciplined on A+ structure');
+    }
+
+    function renderLossAutopsyCard() {
+      const el = document.getElementById('reportAutopsyCard');
+      if (!el) return;
+      const mode = state.accountMode || 'demo';
+      const closed = [...(state.paperPositions || []), ...(state.realPositions || [])]
+        .filter(p => p.status === 'CLOSED' && (p.pnl || 0) < 0);
+      const streak = getConsecutiveLossStreak(mode);
+      const counts = { WICKED_REVERSED: 0, CHOP_ENTRY: 0, CHASED_EMA: 0, TIME_STOP_CUT: 0, STRUCTURAL_LOSS: 0 };
+      closed.forEach(p => {
+        const tag = p.autopsyTag || classifyClosedLossAutopsy(p) || 'STRUCTURAL_LOSS';
+        if (counts[tag] !== undefined) counts[tag]++;
+      });
+
+      const breakerHtml = streak >= 3
+        ? `<div class="circuit-banner">
+             <div><strong>🛑 3-Loss Circuit Breaker Active (${streak} straight ${mode.toUpperCase()} losses)</strong><br/>Suggested risk stepped down to <strong>0.5%</strong>. Audit why these stopped out before resuming normal size.</div>
+             <button type="button" class="btn" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="resetLossCircuitBreaker()">Reset</button>
+           </div>`
+        : '';
+
+      const topLeak = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      const leakAdvice = {
+        WICKED_REVERSED: 'Primary leak: Wicked out after showing +0.5R. v6.0 anti-sweep stops (1.45×–1.85× ATR) + 20 EMA Limit entries protect against this.',
+        CHOP_ENTRY: 'Primary leak: Entering during Equilibrium Chop. Follow the Desk Agent Chop Lock and skip Grade B/C setups.',
+        CHASED_EMA: 'Primary leak: Chasing Market orders far from the 20 EMA. Switch to Limit (20 EMA) on stretched bars.',
+        TIME_STOP_CUT: 'Primary leak: Time-Stop exited before TP developed. Use Auto Lens or set Time-Stop Off on strong 4H trends.',
+        STRUCTURAL_LOSS: 'Losses were normal structural stops. Focus strictly on 4/4 A+ Confluence setups.'
+      };
+      const summaryTxt = closed.length
+        ? leakAdvice[topLeak[0]]
+        : 'Closed losses are automatically diagnosed here (Wicked Out, Chop Entry, Chased EMA, or Time-Stop Cut) so you fix the exact leak.';
+
+      el.innerHTML = `
+        ${breakerHtml}
+        <div class="quant-card-hdr">
+          <span style="font-size:12.5px;font-weight:800">Automated Loss Autopsy &amp; Circuit Breaker</span>
+          <span class="gq-pill ${streak >= 3 ? 'bad' : (closed.length ? 'info' : 'good')}">${streak >= 3 ? `Breaker: ${streak}L` : `${closed.length} Losses Audited`}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.4">${summaryTxt}</div>
+        <div class="autopsy-bars">
+          <div class="quant-mini-stat"><div class="k">Wicked Out</div><div class="v tabular txt-amber">${counts.WICKED_REVERSED}</div></div>
+          <div class="quant-mini-stat"><div class="k">Chop Entry</div><div class="v tabular txt-bear">${counts.CHOP_ENTRY}</div></div>
+          <div class="quant-mini-stat"><div class="k">Chased EMA</div><div class="v tabular txt-amber">${counts.CHASED_EMA}</div></div>
+          <div class="quant-mini-stat"><div class="k">Time-Stop Cut</div><div class="v tabular">${counts.TIME_STOP_CUT}</div></div>
+        </div>`;
+    }
+
+    function toggleGradeAQuickPill() {
+      activeFilter = (activeFilter === 'GRADE_A') ? 'ALL' : 'GRADE_A';
+      updateHeaderStatusUI();
+      renderScannerCards(true);
+    }
 
     // Failsafe: never allow splash screen to stall even if network or browser storage errors
     setTimeout(() => { try { dismissMtfSplash('Workspace ready'); } catch (e) {} }, 2500);

@@ -1,4 +1,4 @@
-// MTF Hub v5.8.3 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v6.0.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -12,6 +12,7 @@ const APP_URL     = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
 const COOLDOWN_MS = Number(process.env.ALERT_COOLDOWN_MIN || 45) * 60_000;
 const TEST_ALERT  = String(process.env.TEST_ALERT || '').toLowerCase() === 'true';
 const SEND_IMAGES = String(process.env.TELEGRAM_IMAGE_CARDS || 'true').toLowerCase() !== 'false';
+const SEND_GRADE_A_HEADSUP = String(process.env.SEND_GRADE_A_HEADSUP || 'true').toLowerCase() !== 'false';
 const STATE_FILE  = '.sentinel-state.json';
 const LEDGER_FILE = 'sentinel-ledger.json';
 
@@ -74,6 +75,47 @@ const modifiedMACD = (closes) => {
   return { fast, slow };
 };
 
+
+const kaufmanER = (closes, n = 14) => {
+  if (!closes || closes.length <= n) return 0.35;
+  const dir = Math.abs(closes.at(-1) - closes[closes.length - 1 - n]);
+  let vol = 0;
+  for (let i = closes.length - n; i < closes.length; i++) vol += Math.abs(closes[i] - closes[i - 1]);
+  return vol > 1e-8 ? Math.max(0, Math.min(1, dir / vol)) : 0;
+};
+
+const choppinessIndex = (candles, n = 14) => {
+  if (!candles || candles.length <= n + 1) return 50;
+  const sl = candles.slice(-(n + 1));
+  let trSum = 0, hi = -Infinity, lo = Infinity;
+  for (let i = 1; i < sl.length; i++) {
+    const c = sl[i], p = sl[i - 1];
+    trSum += Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c));
+    if (c.h > hi) hi = c.h;
+    if (c.l < lo) lo = c.l;
+  }
+  const span = Math.max(hi - lo, 1e-8);
+  return trSum > 0 ? Math.max(0, Math.min(100, 100 * (Math.log10(trSum / span) / Math.log10(n)))) : 50;
+};
+
+const swingStructure2Bar = (candles, dir) => {
+  const highs = [], lows = [];
+  for (let i = 2; i < candles.length - 2; i++) {
+    const c = candles[i];
+    if (c.h > candles[i - 1].h && c.h > candles[i - 2].h && c.h >= candles[i + 1].h && c.h >= candles[i + 2].h) highs.push(c.h);
+    if (c.l < candles[i - 1].l && c.l < candles[i - 2].l && c.l <= candles[i + 1].l && c.l <= candles[i + 2].l) lows.push(c.l);
+  }
+  const lastC = candles.at(-1).c;
+  const isLong = dir === 'LONG';
+  const lastH = highs.at(-1) ?? null, prevH = highs.length >= 2 ? highs.at(-2) : null;
+  const lastL = lows.at(-1) ?? null, prevL = lows.length >= 2 ? lows.at(-2) : null;
+  const hhhl = prevH !== null && prevL !== null && lastH > prevH && lastL > prevL;
+  const lhll = prevH !== null && prevL !== null && lastH < prevH && lastL < prevL;
+  const bos = isLong ? ((lastH !== null && lastC > lastH) || hhhl) : ((lastL !== null && lastC < lastL) || lhll);
+  const aligned = isLong ? (bos || (lastL !== null && prevL !== null && lastL > prevL && !lhll)) : (bos || (lastH !== null && prevH !== null && lastH < prevH && !hhhl));
+  return { aligned, bos, lastH, lastL, prevH, prevL };
+};
+
 // --- Market Data Fetcher (Binance Vision Primary + Coinbase Fallback) ---
 async function fetchCandles(sym, tf) {
   const binMap = { '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': '2h', '4h': '4h', '1d': '1d', '1w': '1w' };
@@ -96,7 +138,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/5.8.3' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.0.0' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -137,7 +179,7 @@ function compute24hChange(tfMap, fallbackCandles) {
 }
 
 // --- Grimes A+ Evaluation Engine (Synced with v5.6 Fixes) ---
-function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false) {
+function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
   const trigDir = tfTrend(cTrig);
@@ -167,15 +209,18 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   else if (forceTest) dir = (biasDir === 'BEAR' || trigDir === 'BEAR') ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
-  // Hard Vetoes (Divergence Veto ONLY when pressing outer Keltner extreme — never during healthy pullbacks)
-  const chopVeto = adx14 < cfg.adxMin;
+  // v6.0.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
+  const er14 = kaufmanER(closes, 14);
+  const chop14 = choppinessIndex(slice, 14);
+  const chopVeto = adx14 < cfg.adxMin || chop14 >= 61.5 || (er14 < 0.18 && adx14 < cfg.adxMin + 3);
+  const btcBlocked = !!(sym !== 'BTC' && btcBias && ((dir === 'LONG' && btcBias.b4 === 'BEAR' && btcBias.b1 === 'BEAR') || (dir === 'SHORT' && btcBias.b4 === 'BULL' && btcBias.b1 === 'BULL')));
   const freeBarVeto = (dir === 'LONG' && last.l > kcUpper) || (dir === 'SHORT' && last.h < kcLower);
   const recentHigh = Math.max(...slice.slice(-20, -1).map(c => c.h));
   const recentLow  = Math.min(...slice.slice(-20, -1).map(c => c.l));
   const divergenceVeto = (dir === 'LONG' && kcPct > 82 && last.h >= recentHigh && fNow < fMax * 0.85) ||
                          (dir === 'SHORT' && kcPct < 18 && last.l <= recentLow && fNow > fMin * 0.85);
 
-  if (!forceTest && (chopVeto || freeBarVeto || divergenceVeto)) return null;
+  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto)) return null;
 
   const barRange = Math.max(last.h - last.l, 1e-8);
   const clv = (last.c - last.l) / barRange;
@@ -236,20 +281,42 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   }
+  // v6.0.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
+  const zoneStruct = swingStructure2Bar(cZone.slice(0, -1), dir);
+  const trigStruct = swingStructure2Bar(slice, dir);
+  const bosOk = zoneStruct.aligned || trigStruct.bos;
+  const anchors = [];
+  if (distToEma <= 1.25 || (dir === 'LONG' ? touchedEmaLong : touchedEmaShort)) anchors.push('20 EMA');
+  if (dir === 'LONG' && trigStruct.prevH && Math.abs(price - trigStruct.prevH) <= atr14 * 0.8) anchors.push('S/R Flip');
+  if (dir === 'SHORT' && trigStruct.prevL && Math.abs(price - trigStruct.prevL) <= atr14 * 0.8) anchors.push('S/R Flip');
+  if (dir === 'LONG' && trigStruct.lastL && (price - trigStruct.lastL) <= atr14 * 1.4) anchors.push('Swing Demand');
+  if (dir === 'SHORT' && trigStruct.lastH && (trigStruct.lastH - price) <= atr14 * 1.4) anchors.push('Swing Supply');
+  const closedTriggerOk = dir === 'LONG' ? (last.c > last.o && clv >= 0.56) : (last.c < last.o && clv <= 0.44);
+
+  let grade = 'A+';
   if (!template) {
     if (forceTest) {
       template = 'TEST PREVIEW CARD';
       templateShort = 'TEST CARD';
+    } else if (bosOk && distToEma <= 1.25 && (dir === 'LONG' ? touchedEmaLong : touchedEmaShort)) {
+      grade = 'A';
+      template = 'PULLBACK STALKING (GRADE A)';
+      templateShort = 'GRADE A';
     } else {
       return null;
     }
+  } else if (!forceTest && (!bosOk || !closedTriggerOk)) {
+    grade = 'A';
   }
 
-  const swingLow = Math.min(...slice.slice(-8).map(c => c.l));
-  const swingHigh = Math.max(...slice.slice(-8).map(c => c.h));
+  // v6.0.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
+  const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
+  const p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / Math.max(atr14, 1e-8))));
+  const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
+  const swingHigh = trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...slice.slice(-8).map(c => c.h));
   const sign = dir === 'LONG' ? 1 : -1;
   const rawSlDist = dir === 'LONG' ? (price - swingLow) : (swingHigh - price);
-  const slDist = Math.max(rawSlDist + 0.2 * atr14, 1.15 * atr14);
+  const slDist = Math.max(rawSlDist + 0.3 * atr14, p90WickAtr * atr14);
   const sl = price - sign * slDist;
 
   const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
@@ -265,6 +332,11 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   return {
     sym,
     dir,
+    grade,
+    er14: +er14.toFixed(2),
+    chop14: Math.round(chop14),
+    bosOk,
+    anchors,
     template,
     templateShort,
     lensLabel: cfg.label,
@@ -652,6 +724,36 @@ async function sendTelegramReply(replyToMessageId, htmlText, silent = true) {
   }
 }
 
+
+async function sendTelegramGradeAHeadsUp(sig) {
+  if (!BOT_TOKEN || !CHAT_ID || !SEND_GRADE_A_HEADSUP) return null;
+  const emoji = sig.dir === 'LONG' ? '🟡🟢' : '🟡🔴';
+  const anchorStr = (sig.anchors && sig.anchors.length) ? sig.anchors.join(' + ') : '20 EMA Zone';
+  const html = `${emoji} <b>GRADE A · STALK / HEADS-UP</b> · <b>${sig.sym}/USDT</b> (${sig.dir})
+Lens: <code>${sig.shortLens}</code> · <b>${sig.template}</b>
+Structure: <code>${sig.bosOk ? 'BOS Aligned' : 'Developing'}</code> · Anchors: <code>${anchorStr}</code>
+Zone: <code>$${fmt(sig.price)}</code> · Anti-Sweep SL <code>$${fmt(sig.sl)}</code> · TP1 <code>$${fmt(sig.tp1)}</code>
+<i>Silent Desk Agent Ping: Wait for closed ${sig.trigTf.toUpperCase()} confirmation candle to promote to A+ (or prepare 0.5% Limit).</i>`;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: html,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        disable_notification: true
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+    const j = await res.json();
+    return j?.result?.message_id || null;
+  } catch {
+    return null;
+  }
+}
+
 async function sendTelegram(sig) {
   const emoji = sig.isTest ? '🧪' : (sig.dir === 'LONG' ? '🟢' : '🔴');
   const tag = sig.isTest ? 'TEST CARD' : `A+ ${sig.dir}`;
@@ -740,7 +842,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '5.8.3', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.0.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -922,6 +1024,16 @@ async function main() {
   let ledgerChanged = false;
   const candleCacheBySym = {};
 
+  // Prefetch BTC 4H & 1H for v6.0 BTC Leader Correlation Gate
+  let btcBias = null;
+  try {
+    const [b4, b1] = await Promise.all([fetchCandles('BTC', '4h'), fetchCandles('BTC', '1h')]);
+    btcBias = { b4: tfTrend(b4), b1: tfTrend(b1) };
+    console.log(`BTC Leader Gate: 4H=${btcBias.b4}, 1H=${btcBias.b1}`);
+  } catch (e) {
+    console.warn('BTC Leader Gate unavailable:', e.message);
+  }
+
   for (const sym of SYMBOLS) {
     try {
       const neededTfs = [...new Set(['15m', '1h', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
@@ -935,12 +1047,22 @@ async function main() {
 
       for (const lensKey of activeLenses) {
         const cfg = LENS_CONFIG[lensKey];
-        const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg, tfMap, false);
+        const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg, tfMap, false, btcBias);
         if (!sig) continue;
 
-        const key = `${sig.sym}_${lensKey}_${sig.dir}`;
+        const key = `${sig.sym}_${lensKey}_${sig.dir}_${sig.grade || 'A+'}`;
         if (sentLog[key] && (now - sentLog[key]) < COOLDOWN_MS) {
           console.log(`Cooldown active for ${key}, skipping duplicate alert.`);
+          continue;
+        }
+
+        if (sig.grade === 'A') {
+          if (SEND_GRADE_A_HEADSUP) {
+            await sendTelegramGradeAHeadsUp(sig);
+            sentLog[key] = now;
+            alertsSent++;
+            console.log(`Silent Grade-A Heads-Up sent: ${key} (${sig.template})`);
+          }
           continue;
         }
 
@@ -987,7 +1109,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '5.8.3';
+    ledger.version = '6.0.0';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
