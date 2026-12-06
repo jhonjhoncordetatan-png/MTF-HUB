@@ -1,9 +1,9 @@
-name: MTF Hub 24/7 A+ Sentinel
+name: MTF Hub 24/7 4-Agent Sentinel
 
 on:
   schedule:
-    # Off-peak minutes (3 min past each 15m close) to reduce GitHub Actions queue delays
-    - cron: '3,18,33,48 * * * *'
+    # Public repo 24/7 autonomous cadence (1 min past every 5m close for Scalp/Intraday/Mid-Day/Swing)
+    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
   workflow_dispatch:
     inputs:
       test_alert:
@@ -11,6 +11,11 @@ on:
         type: boolean
         required: false
         default: false
+      force_all_agents:
+        description: 'Force all 4 agents (Scalp, Intraday, Mid-Day, Swing) to scan immediately'
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -38,7 +43,7 @@ jobs:
       - name: Install Liquid Glass PNG Renderer (@resvg/resvg-js)
         run: npm install --no-save --no-audit --no-fund @resvg/resvg-js
 
-      - name: Restore cooldown state
+      - name: Restore cooldown & agent cadence state
         uses: actions/cache/restore@v5
         with:
           path: .sentinel-state.json
@@ -46,34 +51,35 @@ jobs:
           restore-keys: |
             sentinel-state-
 
-      - name: Run Adam Grimes A+ Sentinel & Continuous Audit
+      - name: Run 4-Agent Adam Grimes Sentinel & Continuous Audit
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MTF_HUB_URL: ${{ secrets.MTF_HUB_URL }}
           WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
           ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
-          LENS_MODE: ${{ vars.LENS_MODE || 'multi' }}
+          LENS_MODE: ${{ vars.LENS_MODE || 'all4' }}
           SEND_GRADE_A_HEADSUP: ${{ vars.SEND_GRADE_A_HEADSUP || 'true' }}
+          FORCE_ALL_AGENTS: ${{ inputs.force_all_agents && 'true' || 'false' }}
           TEST_ALERT: ${{ inputs.test_alert && 'true' || 'false' }}
         run: |
           node sentinel.mjs
           if [ ! -f .sentinel-state.json ]; then echo "{}" > .sentinel-state.json; fi
 
-      - name: Publish updated Continuous Learning ledger
+      - name: Publish Continuous Learning ledger & 24/7 Agent Status
         run: |
           git config user.name "MTF Hub Sentinel Bot"
           git config user.email "actions@users.noreply.github.com"
-          if [ -n "$(git status --porcelain sentinel-ledger.json)" ]; then
-            git add sentinel-ledger.json
-            git commit -m "chore(sentinel): update continuous learning ledger [skip ci]"
+          if [ -n "$(git status --porcelain sentinel-ledger.json agents-status.json)" ]; then
+            git add sentinel-ledger.json agents-status.json
+            git commit -m "chore(sentinel): sync 4-agent status & continuous ledger [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME:-main}"
             git push origin HEAD:"${GITHUB_REF_NAME:-main}"
           else
-            echo "No changes to sentinel-ledger.json"
+            echo "No changes to sentinel-ledger.json or agents-status.json"
           fi
 
-      - name: Save cooldown state
+      - name: Save cooldown & agent cadence state
         if: always()
         uses: actions/cache/save@v5
         with:
