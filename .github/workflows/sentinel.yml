@@ -54,6 +54,7 @@ jobs:
           WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
           ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
           LENS_MODE: ${{ vars.LENS_MODE || 'multi' }}
+          SEND_GRADE_A_HEADSUP: ${{ vars.SEND_GRADE_A_HEADSUP || 'true' }}
           TEST_ALERT: ${{ inputs.test_alert && 'true' || 'false' }}
         run: |
           node sentinel.mjs
