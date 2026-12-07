@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v6.2.0 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v6.2.1 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v6.2.0 Confirm Sheet Time-Stop Selector */
+    /* v6.2.1 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v6.2.0 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v6.2.1 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,7 +3980,7 @@
     }
 
 
-    /* ===== v6.2.0 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
+    /* ===== v6.2.1 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4485,7 +4485,7 @@
       }
     }
 
-    /* ===== v6.2.0 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
+    /* ===== v6.2.1 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
     .desk-agent-bar {
       background: var(--bg-card);
       background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
@@ -4643,7 +4643,7 @@
       .autopsy-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* ===== v6.2.0 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
+    /* ===== v6.2.1 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
     .top-left-group {
       display: flex;
       align-items: center;
@@ -4865,7 +4865,7 @@
       color: var(--bull);
     }
 
-    /* ===== v6.2.0 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
+    /* ===== v6.2.1 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
     .chart-zoom-group {
       display: inline-flex;
       align-items: center;
@@ -4949,6 +4949,227 @@
     @media (max-width: 430px) {
       .codex-strip { grid-template-columns: 1fr; gap: 5px; }
     }
+
+    /* ===== v6.2.1 Interactive MTF Viewer (Pinch/Wheel Zoom + Drag Pan + Smart Advisor · 6-Theme Uniform) ===== */
+    .mtf-chart-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mtf-tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mtf-tf-scroll {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+      flex: 1;
+    }
+    .mtf-tf-scroll::-webkit-scrollbar { display: none; }
+    .mtf-tf-scroll .tf-btn { flex-shrink: 0; padding: 4px 8px; font-size: 11.5px; }
+    .mtf-zoom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+    }
+    .mtf-zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .mtf-z-btn {
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 7px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .mtf-z-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mtf-z-btn:active { transform: scale(0.94); }
+    .mtf-z-readout {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      min-width: 34px;
+      text-align: center;
+    }
+    .mtf-canvas-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-input);
+      border: 0.5px solid var(--hairline);
+    }
+    #detailCanvas.price-canvas {
+      height: 268px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #detailCanvas.price-canvas.panning { cursor: grabbing; }
+    @media (min-width: 768px) {
+      #detailCanvas.price-canvas { height: 316px; }
+    }
+    .mtf-crosshair-hud {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      right: 74px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-shadow: 0 1px 2px var(--bg-card);
+    }
+    .mtf-hud-chip {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--glass-bg);
+      border: 0.5px solid var(--hairline);
+      color: var(--text-primary);
+      font-size: 9.5px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .mtf-snap-live-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 74px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 0.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      z-index: 4;
+    }
+    .mtf-snap-live-btn.show { display: inline-flex; align-items: center; gap: 3px; }
+    .mtf-gesture-hint {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Upgraded Grimes Smart Advisor Card inside Detail Sheet */
+    .grimes-advisor-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .grimes-advisor-card.verdict-exec { border-color: var(--bull); }
+    .grimes-advisor-card.verdict-exec-short { border-color: var(--bear); }
+    .grimes-advisor-card.verdict-stalk { border-color: var(--amber); }
+    .gadv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .gadv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+    }
+    .gadv-badge.bull { border-color: var(--bull); background: var(--bull-soft); color: var(--bull); }
+    .gadv-badge.bear { border-color: var(--bear); background: var(--bear-soft); color: var(--bear); }
+    .gadv-badge.amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .gadv-headline {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .gadv-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .gadv-box {
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      border-radius: 10px;
+      padding: 6px 8px;
+      min-width: 0;
+    }
+    .gadv-box-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .gadv-box-val { font-size: 11px; font-weight: 800; color: var(--text-primary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gadv-box-sub { font-size: 9.5px; color: var(--text-secondary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gadv-mtf-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .gadv-tf-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+      border-radius: 8px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-card-elev);
+      cursor: pointer;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .gadv-tf-pill:hover { border-color: var(--accent); }
+    .gadv-tf-pill:active { transform: scale(0.95); }
+    .gadv-tf-pill.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-soft); }
+    .gadv-tf-pill.bull { color: var(--bull); background: var(--bull-soft); border-color: var(--bull); }
+    .gadv-tf-pill.bear { color: var(--bear); background: var(--bear-soft); border-color: var(--bear); }
+    @media (max-width: 430px) {
+      .gadv-plan-grid { grid-template-columns: 1fr; gap: 5px; }
+      .mtf-gesture-hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -4958,7 +5179,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.0</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.1</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -4983,12 +5204,12 @@
     </div>
   </div>
 
-  <!-- v6.2.0 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v6.2.1 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.0</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.1</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -5013,7 +5234,7 @@
     </div>
   </div>
 
-  <!-- v6.2.0 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v6.2.1 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -5163,7 +5384,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
-        <!-- v6.2.0 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
+        <!-- v6.2.1 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
         <button id="agentRadarBtn" class="agent-radar-btn" title="24/7 Autonomous Timeframe Agents (Scalp, Intraday, Mid-Day, Swing)" onclick="toggleAgentRosterPopover()">
           <span class="agent-radar-ico" id="agentRadarIco">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="2"/></svg>
@@ -5310,7 +5531,7 @@
         </div>
       </div>
 
-      <!-- v6.2.0 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
+      <!-- v6.2.1 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
       <div id="deskAgentScanBar" class="desk-agent-bar"></div>
 
       <div class="mkt-strip">
@@ -5592,7 +5813,7 @@
         </div>
       </div>
 
-      <!-- v6.2.0 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
+      <!-- v6.2.1 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
       <div id="deskAgentInsightsBar" class="desk-agent-bar"></div>
 
       <!-- Continuous Learning Quick Highlight & Lesson -->
@@ -5719,31 +5940,49 @@
         </div>
 
         <div class="chart-wrap">
-          <div class="chart-tf-bar">
-            <div id="detTfButtons" style="flex-wrap:wrap;gap:2px">
-              <button class="tf-btn" onclick="setDetailTf('1m')">1m</button>
-              <button class="tf-btn" onclick="setDetailTf('5m')">5m</button>
-              <button class="tf-btn active" onclick="setDetailTf('15m')">15m</button>
-              <button class="tf-btn" onclick="setDetailTf('30m')">30m</button>
-              <button class="tf-btn" onclick="setDetailTf('1h')">1h</button>
-              <button class="tf-btn" onclick="setDetailTf('2h')">2h</button>
-              <button class="tf-btn" onclick="setDetailTf('4h')">4h</button>
-              <button class="tf-btn" onclick="setDetailTf('1d')">1D</button>
-              <button class="tf-btn" onclick="setDetailTf('1w')">1W</button>
+          <div class="mtf-chart-head">
+            <div class="mtf-tf-row">
+              <div id="detTfButtons" class="mtf-tf-scroll">
+                <button class="tf-btn" onclick="setDetailTf('1m')">1m</button>
+                <button class="tf-btn" onclick="setDetailTf('5m')">5m</button>
+                <button class="tf-btn active" onclick="setDetailTf('15m')">15m</button>
+                <button class="tf-btn" onclick="setDetailTf('30m')">30m</button>
+                <button class="tf-btn" onclick="setDetailTf('1h')">1h</button>
+                <button class="tf-btn" onclick="setDetailTf('2h')">2h</button>
+                <button class="tf-btn" onclick="setDetailTf('4h')">4h</button>
+                <button class="tf-btn" onclick="setDetailTf('1d')">1D</button>
+                <button class="tf-btn" onclick="setDetailTf('1w')">1W</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+                <span class="rr-tag tabular txt-muted" id="detCountdownBadge">--:--</span>
+                <span class="rr-tag tabular" id="detLivePriceBadge">$0.00</span>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end">
-              <div class="chart-zoom-group" id="detZoomGroup" title="Continuous Whole-Graph & Daily Trace Preview">
+            <div class="mtf-zoom-row" id="mtfZoomToolbar">
+              <div class="mtf-zoom-controls">
+                <button type="button" class="mtf-z-btn" title="Zoom Out (More Candles)" onclick="zoomDetailChart(1.28)">−</button>
+                <span class="mtf-z-readout tabular" id="detZoomReadout">48b</span>
+                <button type="button" class="mtf-z-btn" title="Zoom In (Closer Candles)" onclick="zoomDetailChart(0.78)">+</button>
+                <button type="button" class="mtf-z-btn" title="Reset Zoom & Snap to Live" onclick="resetDetailChartZoom()">Fit</button>
+              </div>
+              <span class="mtf-gesture-hint">Pinch / Wheel Zoom · Drag Pan</span>
+              <div class="chart-zoom-group" id="detZoomGroup" title="Quick Bar Window & 90D Daily Trace">
                 <button type="button" class="chart-zoom-btn active" id="detZoom48" onclick="setDetailChartWindow('48')">48</button>
                 <button type="button" class="chart-zoom-btn" id="detZoom120" onclick="setDetailChartWindow('120')">120</button>
                 <button type="button" class="chart-zoom-btn" id="detZoom90d" onclick="setDetailChartWindow('90d')">90D</button>
               </div>
-              <span class="rr-tag tabular txt-muted" id="detCountdownBadge">--:--</span>
-              <span class="rr-tag tabular" id="detLivePriceBadge">$0.00</span>
             </div>
           </div>
-          <canvas id="detailCanvas" class="price-canvas"></canvas>
+          <div class="mtf-canvas-stage" id="mtfCanvasStage">
+            <div class="mtf-crosshair-hud tabular" id="detCrosshairHud"></div>
+            <canvas id="detailCanvas" class="price-canvas"></canvas>
+            <button type="button" class="mtf-snap-live-btn" id="detSnapLiveBtn" onclick="resetDetailChartZoom()">Live ▸</button>
+          </div>
           <div id="tvWidgetHost" class="tv-embed-box"></div>
         </div>
+
+        <!-- v6.2.1 Grimes Smart Advisor Card (Plain-English Plan + Interactive 6-TF Pulse) -->
+        <div class="grimes-advisor-card" id="detAdvisorCard"></div>
 
         <!-- Layer 1: A+ Readiness Checklist, 24h Baseline & 6-Pillar Confluence -->
         <div class="ios-group-label">Layer 1 · A+ Readiness & 6-Pillar Confluence</div>
@@ -5871,7 +6110,7 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
-        <!-- v6.2.0 Trader Profile & Session Hero Card (Inside Settings) -->
+        <!-- v6.2.1 Trader Profile & Session Hero Card (Inside Settings) -->
         <div class="settings-profile-hero" id="settingsProfileHero">
           <div class="settings-profile-top" onclick="openProfileFromSettings()">
             <div class="settings-profile-id">
@@ -6529,7 +6768,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v6.2.0 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v6.2.1 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -7400,7 +7639,7 @@
       const slowRising = slow > slowPrev && slow > slowPrev4;
       const slowFalling = slow < slowPrev && slow < slowPrev4;
 
-      // v6.2.0 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
+      // v6.2.1 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
       const antiTol = Math.max(Math.abs(slow) * 0.15, 1e-8);
       const antiLong = slowRising && fastHookUp && fast <= slow + antiTol;
       const antiShort = slowFalling && fastHookDown && fast >= slow - antiTol;
@@ -7454,7 +7693,7 @@
       const recentLo = pivLows.length ? pivLows[pivLows.length - 1].price : Math.min(...candles.slice(-20).map(c => c.l));
       const prevLo = pivLows.length >= 2 ? pivLows[pivLows.length - 2].price : recentLo;
 
-      // v6.2.0 Chronological A->B->C Impulse & Retracement (prevents crashes scoring as bullish pullbacks!)
+      // v6.2.1 Chronological A->B->C Impulse & Retracement (prevents crashes scoring as bullish pullbacks!)
       const isNeutralBias = bias === 'NEUTRAL';
       const isLong = bias === 'LONG';
       const look24 = candles.slice(-28);
@@ -8757,7 +8996,7 @@
       const biasTfDirInit = (tfStates[effBiasTf] || tfStates['4h'] || tfStates['1h']).dir;
       const zoneTfDirInit = (tfStates[effZoneTf] || tfStates['1h']).dir;
 
-      // v6.2.0 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
+      // v6.2.1 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
       const dailyCtx = analyzeDailyWholeGraph(tfMap, price);
       const dualExpectancy = runFullHistoryExpectancy(refCandles, d1Candles, item.sym);
       const zoneCandlesFast = tfMap[effZoneTf] || tfMap['1h'] || refCandles;
@@ -8872,12 +9111,12 @@
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
 
-      // v6.2.0 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
+      // v6.2.1 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
       const structure = analyzeStructuralConfluence(
         item, tfMap, trigTf, effZoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit
       );
 
-      // v6.2.0 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
+      // v6.2.1 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
       const adaptiveFloorAtr = Math.max(1.30, Math.min(1.75, activeExpectancy.p90WickAtr || structure.liveEdge.p90WickAtr || 1.40));
       const swingStopCand = structure.confirmedSwingAnchor
         ? (bias === 'SHORT' ? (structure.confirmedSwingAnchor + atr15 * 0.28) : (structure.confirmedSwingAnchor - atr15 * 0.28))
@@ -8967,7 +9206,7 @@
       const macro1dState = tfStates['1d'] || biasTfState;
       const counterHigherBias = (bias === 'LONG' && biasTfState.dir === 'BEAR') || (bias === 'SHORT' && biasTfState.dir === 'BULL');
 
-      // v6.2.0 Fast Structure Flip Override + Full-History Expectancy Gate + Daily Macro Wall + Pressure Guard
+      // v6.2.1 Fast Structure Flip Override + Full-History Expectancy Gate + Daily Macro Wall + Pressure Guard
       const isCounterTemplate = (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST');
       const blockedByHtf = counterHigherBias && !isCounterTemplate && !fastFlipActive;
       const dailyWallBlocked = (bias === 'LONG' && dailyCtx.macroWallLong) || (bias === 'SHORT' && dailyCtx.macroWallShort);
@@ -9333,7 +9572,8 @@
       if (abs >= 1000) return p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (abs >= 1) return p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
       if (abs >= 0.01) return p.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 5 });
-      return p.toFixed(6);
+      if (abs >= 0.0001) return p.toFixed(6);
+      return p.toFixed(8);
     }
 
     function updateCandleCountdown() {
@@ -9786,6 +10026,9 @@
       if (!state.demoMode && dObj && dObj.mkt === 'crypto' && (!wsLiveConnected || !liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
         connectLiveWebSocket();
       }
+      mtfChartView.panOffset = 0;
+      mtfChartView.hoverIdx = -1;
+      bindDetailCanvasInteractions();
       renderDetailModalContent(sym);
       openSheet('detailSheet');
       updateCandleCountdown();
@@ -9806,6 +10049,10 @@
       const isTV = mode === 'tv';
       document.getElementById('chartModeBtnCanvas').classList.toggle('active', !isTV);
       document.getElementById('chartModeBtnTV').classList.toggle('active', isTV);
+      const stageEl = document.getElementById('mtfCanvasStage');
+      const zRowEl = document.getElementById('mtfZoomToolbar');
+      if (stageEl) stageEl.style.display = isTV ? 'none' : 'block';
+      if (zRowEl) zRowEl.style.display = isTV ? 'none' : 'flex';
       document.getElementById('detailCanvas').style.display = isTV ? 'none' : 'block';
       const host = document.getElementById('tvWidgetHost');
       host.classList.toggle('active', isTV);
@@ -9862,15 +10109,19 @@
 
     function setDetailTf(tf) {
       activeDetailTf = tf;
+      mtfChartView.panOffset = 0;
+      mtfChartView.hoverIdx = -1;
       if (tf !== '1d' && detailChartWindow === '90d') {
         detailChartWindow = '48';
-        ['48', '120', '90d'].forEach(k => { const el = document.getElementById('detZoom' + k); if (el) el.classList.toggle('active', k === '48'); });
+        mtfChartView.visibleBars = 48;
       }
       document.querySelectorAll('#detTfButtons .tf-btn').forEach(b => {
         b.classList.toggle('active', b.textContent.toLowerCase() === tf.toLowerCase());
       });
+      updateMtfZoomUI(96);
       updateCandleCountdown();
       if (activeDetailSym) {
+        if (marketData[activeDetailSym]) renderDetailGrimesAdvisor(marketData[activeDetailSym]);
         if (detailChartMode === 'tv') mountTradingViewWidget(activeDetailSym);
         else drawDetailCanvas(activeDetailSym);
       }
@@ -9906,6 +10157,7 @@
         scorePass: d.score >= 82
       };
       const mkChip = (ok, lbl) => `<span class="aplus-chip ${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✕'} ${lbl}</span>`;
+      renderDetailGrimesAdvisor(d);
       const gInfo = d.grimes || { template: 'Structure Watch', clv: 0.5, climaxVeto: false, divVeto: false };
       document.getElementById('detAPlusCheckBox').innerHTML = `
         <div class="aplus-check-hdr">
@@ -10147,9 +10399,16 @@
       ctx.clearRect(0, 0, w, h);
 
       const maxBars = (overlays && overlays.barLimit) ? overlays.barLimit : 48;
-      const slice = candles.slice(-maxBars);
-      const closes = slice.map(c => c.c);
-      const kelt = calcKeltnerChannels(slice, 20, 14, 2.25);
+      const panOff = (overlays && overlays.panOffset) ? Math.max(0, Math.floor(overlays.panOffset)) : 0;
+      const endIdx = Math.max(Math.min(candles.length, maxBars), candles.length - panOff);
+      const startIdx = Math.max(0, endIdx - maxBars);
+      const slice = candles.slice(startIdx, endIdx);
+      const keltFull = calcKeltnerChannels(candles.slice(0, endIdx), 20, 14, 2.25);
+      const kelt = {
+        midArr: keltFull.midArr.slice(startIdx, endIdx),
+        upArr: keltFull.upArr.slice(startIdx, endIdx),
+        loArr: keltFull.loArr.slice(startIdx, endIdx)
+      };
 
       let minP = Math.min(...slice.map(c => c.l), ...kelt.loArr);
       let maxP = Math.max(...slice.map(c => c.h), ...kelt.upArr);
@@ -10182,8 +10441,19 @@
         ctx.fillText(fmtPrice(gp), plotW + 6, gy + 3);
       }
 
-      const stepX = plotW / slice.length;
-      const bodyW = Math.max(3, stepX * 0.62);
+      const stepX = plotW / Math.max(1, slice.length);
+      const bodyW = Math.max(2, Math.min(14, stepX * 0.64));
+
+      // Subtle Volume Buy/Sell Pressure Histogram (bottom 16% of chart)
+      const maxVol = Math.max(...slice.map(c => c.v || 0), 1);
+      const volHMax = plotH * 0.16;
+      slice.forEach((c, i) => {
+        if (!c.v) return;
+        const x = 6 + i * stepX + stepX / 2;
+        const vh = (c.v / maxVol) * volHMax;
+        ctx.fillStyle = c.c >= c.o ? 'rgba(16, 185, 129, 0.16)' : 'rgba(244, 63, 94, 0.16)';
+        ctx.fillRect(x - bodyW / 2, h - 8 - vh, bodyW, vh);
+      });
 
       slice.forEach((c, i) => {
         const x = 6 + i * stepX + stepX / 2;
@@ -10236,6 +10506,7 @@
       drawLine(kelt.midArr, '#F59E0B', 1.45, true);
       drawLine(kelt.loArr, 'rgba(56, 189, 248, 0.48)', 1.1, false);
 
+      const usedLabelYs = [];
       const drawLevel = (price, color, label, dashed = true) => {
         if (!price || price < minP || price > maxP) return;
         const y = yOf(price);
@@ -10244,9 +10515,15 @@
         ctx.lineWidth = 1.15;
         if (dashed) ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(plotW, y); ctx.stroke();
+        let ly = Math.max(14, Math.min(h - 6, y - 3));
+        for (let tries = 0; tries < 4; tries++) {
+          if (usedLabelYs.some(prevY => Math.abs(prevY - ly) < 11)) ly = ly > 24 ? ly - 11 : ly + 11;
+          else break;
+        }
+        usedLabelYs.push(ly);
         ctx.fillStyle = color;
         ctx.font = 'bold 9.5px -apple-system, sans-serif';
-        ctx.fillText(label, 8, y - 3);
+        ctx.fillText(label, 8, ly);
         ctx.restore();
       };
 
@@ -10294,6 +10571,40 @@
         ctx.fillText(fmtPrice(lastC.c), plotW + 6, ly + 3.2);
         ctx.restore();
       }
+
+      if (overlays && overlays.dailyCtx && overlays.dailyCtx.ema20 && overlays.dailyCtx.ema20 >= minP && overlays.dailyCtx.ema20 <= maxP) {
+        drawLevel(overlays.dailyCtx.ema20, 'rgba(56, 189, 248, 0.72)', '1D EMA20', true);
+      }
+
+      if (canvasId === 'detailCanvas') {
+        const hudEl = document.getElementById('detCrosshairHud');
+        const hIdx = (overlays && typeof overlays.hoverIdx === 'number' && overlays.hoverIdx >= 0 && overlays.hoverIdx < slice.length)
+          ? overlays.hoverIdx
+          : -1;
+        const inspectC = hIdx >= 0 ? slice[hIdx] : lastC;
+        const inspectEma = hIdx >= 0 ? kelt.midArr[hIdx] : kelt.midArr[kelt.midArr.length - 1];
+        if (hIdx >= 0 && inspectC) {
+          const hx = 6 + hIdx * stepX + stepX / 2;
+          const hy = yOf(inspectC.c);
+          ctx.save();
+          ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.35)' : 'rgba(226,232,240,0.35)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(hx, 8); ctx.lineTo(hx, h - 8); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(4, hy); ctx.lineTo(plotW, hy); ctx.stroke();
+          ctx.restore();
+        }
+        if (hudEl && inspectC) {
+          const rng = Math.max(inspectC.h - inspectC.l, 1e-8);
+          const clvPct = Math.round(((inspectC.c - inspectC.l) / rng) * 100);
+          const emaPct = inspectEma ? (((inspectC.c - inspectEma) / inspectEma) * 100) : 0;
+          const dirCol = inspectC.c >= inspectC.o ? 'var(--bull)' : 'var(--bear)';
+          hudEl.innerHTML = `
+            <span class="mtf-hud-chip" style="color:${dirCol}">O ${fmtPrice(inspectC.o)} · H ${fmtPrice(inspectC.h)} · L ${fmtPrice(inspectC.l)} · C ${fmtPrice(inspectC.c)}</span>
+            <span class="mtf-hud-chip">CLV ${clvPct}% · 20EMA ${emaPct >= 0 ? '+' : ''}${emaPct.toFixed(2)}%</span>
+          `;
+        }
+      }
     }
 
     function drawDetailCanvas(sym) {
@@ -10301,9 +10612,14 @@
       if (!d) return;
       const useDaily90 = detailChartWindow === '90d';
       const candles = useDaily90 ? (d.tfMap['1d'] || ensureDailyCandles(d.tfMap)) : (d.tfMap[activeDetailTf] || d.tfMap['15m']);
-      const barLimit = useDaily90 ? 96 : (detailChartWindow === '120' ? 120 : 48);
+      const barLimit = Math.max(16, Math.min(candles ? candles.length : 96, mtfChartView.visibleBars || 48));
+      const maxPan = Math.max(0, (candles ? candles.length : 0) - barLimit);
+      if (mtfChartView.panOffset > maxPan) mtfChartView.panOffset = maxPan;
+      updateMtfZoomUI(candles ? candles.length : 96);
       drawCandlesOnCanvas('detailCanvas', candles, {
         barLimit,
+        panOffset: mtfChartView.panOffset,
+        hoverIdx: mtfChartView.hoverIdx,
         dailyCtx: d.dailyCtx || null,
         srZones: d.srZones,
         vwap24: useDaily90 ? (d.dailyCtx ? d.dailyCtx.ema20 : null) : d.vwap24,
@@ -10566,17 +10882,25 @@
           const origSl = pos.origSl || pos.sl;
           const rUnit = Math.max(Math.abs(pos.entry - origSl), pos.entry * 0.001);
 
-          // Check intrabar highs/lows since position opened (catches wicks during phone sleep)
+          // v6.2.1 Intrabar wick check with 5s clock-skew buffer + separate post-BE window (prevents retroactive BE kills!)
           let hiSince = p, loSince = p;
+          let hiPostBe = p, loPostBe = p;
+          const beSinceTs = pos.beLockedAt || 0;
           const tfArr = d.tfMap && (d.tfMap[pos.trigTf || '15m'] || d.tfMap['15m']);
           if (Array.isArray(tfArr) && tfArr.length && pos.openedAt) {
             const tfMs = (TF_SECONDS[pos.trigTf || '15m'] || 900) * 1000;
+            const safeOpenTs = pos.openedAt + 5000; // 5s clock-skew guard: never pull pre-entry wicks from forming candle
+            const safeBeTs = beSinceTs ? (beSinceTs + 5000) : 0;
             for (let i = tfArr.length - 1; i >= Math.max(0, tfArr.length - 12); i--) {
               const c = tfArr[i];
               if (c.t + tfMs < pos.openedAt) break;
-              if (c.t >= pos.openedAt) {
+              if (c.t >= safeOpenTs) {
                 if (c.h > hiSince) hiSince = c.h;
                 if (c.l < loSince) loSince = c.l;
+              }
+              if (safeBeTs && c.t >= safeBeTs) {
+                if (c.h > hiPostBe) hiPostBe = c.h;
+                if (c.l < loPostBe) loPostBe = c.l;
               }
             }
           }
@@ -10589,20 +10913,29 @@
           if (favR > (pos.bestR || 0)) pos.bestR = favR;
           if (advR > (pos.worstR || 0)) pos.worstR = advR;
 
-          // v6.2.0 +0.65R Fast Breakeven Shield (stops +0.7R winners reversing into -1R losses!)
-          if (pos.fastBeEnabled !== false && !pos.beLocked && favR >= 0.65) {
+          // Step A: Test INITIAL hard stop FIRST (before BE moves SL) so real stop-outs resolve cleanly
+          const initialSlHit = !pos.beLocked && (
+            (pos.dir === 'LONG' && advPrice <= pos.sl) ||
+            (pos.dir === 'SHORT' && advPrice >= pos.sl)
+          );
+
+          // Step B: v6.2.1 Timestamped +0.65R Fast Breakeven Shield (only if initial SL was NOT hit)
+          let beJustLockedThisTick = false;
+          if (!initialSlHit && pos.fastBeEnabled !== false && !pos.beLocked && favR >= 0.65) {
             if ((pos.dir === 'LONG' && pos.sl < pos.entry) || (pos.dir === 'SHORT' && pos.sl > pos.entry)) {
               pos.sl = pos.entry;
               pos.beLocked = true;
+              pos.beLockedAt = now;
+              beJustLockedThisTick = true;
               posMutated = true;
               showToast(`🛡️ +0.65R BE Shield Locked · ${pos.sym} SL moved to Entry`);
             }
           }
 
-          // v6.2.0 Short-TP1 Partial Profit (70% default or 50% Classic + Auto-BE + Auto-Trail Runner!)
+          // Step C: v6.2.1 Short-TP1 Partial Profit (70% default or 50% Classic + Timestamped Auto-BE + Trail)
           const tp1Target = pos.tp1 || pos.tp;
           const tp2Target = pos.tp2 || pos.tp;
-          if (pos.splitTpEnabled && !pos.tp1Hit && tp1Target) {
+          if (!initialSlHit && pos.splitTpEnabled && !pos.tp1Hit && tp1Target) {
             const hitTp1 = (pos.dir === 'LONG' && favPrice >= tp1Target) || (pos.dir === 'SHORT' && favPrice <= tp1Target);
             if (hitTp1) {
               const bankRatio = (typeof pos.tp1PartialRatio === 'number' && pos.tp1PartialRatio > 0.1 && pos.tp1PartialRatio < 1) ? pos.tp1PartialRatio : 0.7;
@@ -10615,6 +10948,11 @@
               pos.units = pos.units - halfUnits;
               pos.margin = pos.margin - halfMargin;
               pos.tp1Hit = true;
+              pos.tp1HitAt = now;
+              if (!pos.beLocked) {
+                pos.beLockedAt = now;
+                beJustLockedThisTick = true;
+              }
               pos.sl = pos.entry;
               pos.beLocked = true;
               pos.trailingEnabled = true;
@@ -10630,12 +10968,13 @@
             }
           }
 
-          // Dynamic +1.0R Trailing Stop
-          if (pos.trailingEnabled && (curR >= 1.0 || pos.tp1Hit)) {
+          // Step D: Dynamic +1.0R Trailing Stop
+          if (!initialSlHit && pos.trailingEnabled && (curR >= 1.0 || pos.tp1Hit)) {
             if (pos.dir === 'LONG') {
               const trailSl = Math.max(pos.entry, p - rUnit * 0.9);
               if (trailSl > pos.sl) {
                 pos.sl = trailSl;
+                if (!pos.beLocked) { pos.beLockedAt = now; beJustLockedThisTick = true; }
                 pos.beLocked = true;
                 posMutated = true;
               }
@@ -10643,21 +10982,26 @@
               const trailSl = Math.min(pos.entry, p + rUnit * 0.9);
               if (trailSl < pos.sl) {
                 pos.sl = trailSl;
+                if (!pos.beLocked) { pos.beLockedAt = now; beJustLockedThisTick = true; }
                 pos.beLocked = true;
                 posMutated = true;
               }
             }
           }
 
-          // Full-Exit (100% at TP1/TP) vs Split-Exit (Final TP2) + SL Hit
+          // Step E: Full-Exit (100% at TP1) vs Split-Exit (Final TP2) + Clean Post-BE SL Check!
+          const slEvalAdvPrice = pos.beLocked ? (pos.dir === 'LONG' ? loPostBe : hiPostBe) : advPrice;
           const finalTarget = pos.splitTpEnabled ? tp2Target : tp1Target;
           let exitTriggerPrice = null;
           let exitReason = '';
-          if (pos.dir === 'LONG') {
-            if (advPrice <= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
+          if (initialSlHit) {
+            exitTriggerPrice = pos.sl;
+            exitReason = 'SL_LOSS';
+          } else if (pos.dir === 'LONG') {
+            if (!beJustLockedThisTick && slEvalAdvPrice <= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
             else if (favPrice >= finalTarget) { exitTriggerPrice = finalTarget; exitReason = 'TP_WIN'; }
           } else {
-            if (advPrice >= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
+            if (!beJustLockedThisTick && slEvalAdvPrice >= pos.sl) { exitTriggerPrice = pos.sl; exitReason = pos.beLocked ? 'BE_STOP' : 'SL_LOSS'; }
             else if (favPrice <= finalTarget) { exitTriggerPrice = finalTarget; exitReason = 'TP_WIN'; }
           }
 
@@ -11049,7 +11393,7 @@
       document.getElementById('execOrdLogo').innerHTML = renderCoinLogo(d.sym, 'lg', d.mkt);
       document.getElementById('execOrdLev').value = d.mkt === 'ph' ? 1 : (state.leverage || 5);
       document.getElementById('execOrdLev').disabled = (d.mkt === 'ph');
-      const dec = d.price < 0.01 ? 6 : 4;
+      const dec = d.price < 0.0001 ? 8 : (d.price < 0.01 ? 6 : 4);
       document.getElementById('execOrdEntry').value = d.price;
       const initSl = (dir === d.bias && d.sl) ? d.sl : (d.price - sign * Math.max(slDist, d.atr15 * 1.1));
       const initTp1 = (dir === d.bias && d.tp1) ? d.tp1 : (d.price + sign * slDist * 1.25);
@@ -11162,7 +11506,7 @@
       if (!d) return;
       const isLong = execTicketState.dir === 'LONG';
       const entry = parseFloat(document.getElementById('execOrdEntry').value) || d.price;
-      const dec = d.price < 0.01 ? 6 : 4;
+      const dec = d.price < 0.0001 ? 8 : (d.price < 0.01 ? 6 : 4);
       const buf = Math.max(d.atr15 * 0.25, entry * 0.0012);
 
       if (kind === 'SL_SWING') {
@@ -11753,7 +12097,7 @@
         const d = marketData[pos.sym];
         const cur = d ? d.price : pos.entry;
         pos.pnl = calcPositionPnlUsd(pos, cur);
-        const rUnit = Math.max(Math.abs(pos.entry - pos.sl), 1e-8);
+        const rUnit = Math.max(Math.abs(pos.entry - (pos.origSl || pos.sl)), pos.entry * 0.001);
         const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
         if (curR > (pos.bestR || 0)) pos.bestR = curR;
         if (curR < 0 && Math.abs(curR) > (pos.worstR || 0)) pos.worstR = Math.abs(curR);
@@ -11908,7 +12252,7 @@
         const d = marketData[pos.sym];
         const cur = d ? d.price : pos.entry;
         pos.pnl = calcPositionPnlUsd(pos, cur);
-        const rUnit = Math.max(Math.abs(pos.entry - pos.sl), 1e-8);
+        const rUnit = Math.max(Math.abs(pos.entry - (pos.origSl || pos.sl)), pos.entry * 0.001);
         const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
         if (curR > (pos.bestR || 0)) pos.bestR = curR;
         if (curR < 0 && Math.abs(curR) > (pos.worstR || 0)) pos.worstR = Math.abs(curR);
@@ -11976,6 +12320,7 @@
       if (!pos) return;
       pos.sl = pos.entry;
       pos.beLocked = true;
+      pos.beLockedAt = Date.now();
       saveState();
       renderPositionCockpit();
       showToast('Stop-Loss locked at Breakeven');
@@ -12001,7 +12346,7 @@
       const cs = getCurrencySign(pos.mkt || inferMarketForSym(pos.sym));
       const pnl = pos.status === 'OPEN' ? calcPositionPnlUsd(pos, cur) : pos.pnl;
       const roe = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
-      const rUnit = Math.max(Math.abs(pos.entry - pos.sl), pos.entry * 0.001);
+      const rUnit = Math.max(Math.abs(pos.entry - (pos.origSl || pos.sl)), pos.entry * 0.001);
       const curR = (pos.dir === 'LONG' ? (cur - pos.entry) : (pos.entry - cur)) / rUnit;
       const fx = state.usdPhpRate || 64.08;
       const elapsed = formatElapsed((pos.closedAt || Date.now()) - (pos.openedAt || Date.now()));
@@ -12010,7 +12355,7 @@
       document.getElementById('posCockpitTitle').textContent = `${pos.displaySym} · ${pos.dir} ${pos.lev||1}x`;
       const shields = [];
       if (pos.beLocked) shields.push('<span class="shield-badge">BE LOCKED</span>');
-      if (pos.tp1Hit) shields.push('<span class="shield-badge amber">TP1 50% BANKED</span>');
+      if (pos.tp1Hit) shields.push(`<span class="shield-badge amber">TP1 ${Math.round((pos.tp1PartialRatio || 0.7) * 100)}% BANKED</span>`);
       if (pos.trailingEnabled) shields.push('<span class="shield-badge">TRAIL ON</span>');
       const showCockpitTs = pos.status === 'OPEN' && pos.timeStopAt && pos.timeStopMode !== 'off' && (pos.timeStopMode === 'hard' || !pos.tp1Hit);
       if (showCockpitTs) {
@@ -13729,7 +14074,7 @@
           if (jEl) { jEl.textContent = link.label; jEl.href = link.url; }
           const pRow = document.getElementById('gvalMirrorPills');
           if (pRow) {
-            const dec = plan.entry < 0.01 ? 6 : 4;
+            const dec = plan.entry < 0.0001 ? 8 : (plan.entry < 0.01 ? 6 : 4);
             const eVal = Number(plan.entry.toFixed(dec));
             const sVal = Number(plan.sl.toFixed(dec));
             const t1Val = Number(plan.tp1.toFixed(dec));
@@ -13889,6 +14234,7 @@
       }
 
       const wantTgBroadcast = !state.demoMode && !!gvalState.postToTg && isTelegramTransportConfigured();
+      isConfirmSubmitting = false;
       closeGrimesConfirmSheet();
       closeDetailSheet();
       dismissAPlusBanner();
@@ -16284,7 +16630,7 @@
 
     function buildTelegramDeepLink(sym, dir, entry, sl, tp1, tp2) {
       const base = (state.publicAppUrl || (location.origin + location.pathname)).replace(/\/+$/, '');
-      const dec = entry < 0.01 ? 6 : 4;
+      const dec = entry < 0.0001 ? 8 : (entry < 0.01 ? 6 : 4);
       const qs = new URLSearchParams({
         sym: String(sym).toUpperCase(),
         tab: 'insights',
@@ -16544,7 +16890,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v6.2.0: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v6.2.1: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -17318,7 +17664,7 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.0: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
+    // MTF HUB v6.2.1: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
     // KAUFMAN ER / CHOPPINESS REGIME, BTC LEADER GATE, LIVE ROLLING EDGE,
     // DUAL-TIER A+ / A GRADING, GRIMES DESK AGENT, LOSS AUTOPSY & BREAKER
     // =====================================================================
@@ -17866,26 +18212,269 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.0: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
+    // MTF HUB v6.2.1: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
     // LEG ASYMMETRY, DUAL-DIRECTION COMPETITION (LONG vs SHORT), FULL-HISTORY
     // EXPECTANCY GATE & BALANCED SHORT-TP ENGINE (TDZ-SAFE PRE-BOOT)
     // =====================================================================
+
+    // =====================================================================
+    // MTF HUB v6.2.1: INTERACTIVE MTF VIEWER ZOOM/PAN/PINCH/CROSSHAIR +
+    // SMART GRIMES TRADE ADVISOR CARD (TDZ-SAFE PRE-BOOT)
+    // =====================================================================
+    const mtfChartView = {
+      visibleBars: 48,   // 16 .. 160 bars
+      panOffset: 0,      // bars scrolled back from live edge (0 = live)
+      hoverIdx: -1,      // inspected bar index inside visible slice
+      pointers: new Map(),
+      prevPinchDist: -1,
+      dragActive: false,
+      dragStartX: 0,
+      dragStartPan: 0,
+      bound: false
+    };
+
+    function updateMtfZoomUI(totalBars = 96) {
+      const readEl = document.getElementById('detZoomReadout');
+      if (readEl) {
+        readEl.textContent = detailChartWindow === '90d' ? `${Math.min(mtfChartView.visibleBars, totalBars)}D` : `${mtfChartView.visibleBars}b`;
+      }
+      const snapBtn = document.getElementById('detSnapLiveBtn');
+      if (snapBtn) snapBtn.classList.toggle('show', mtfChartView.panOffset > 0);
+      ['48', '120', '90d'].forEach(k => {
+        const el = document.getElementById('detZoom' + k);
+        if (!el) return;
+        const isAct = (k === '90d')
+          ? (detailChartWindow === '90d')
+          : (detailChartWindow !== '90d' && ((k === '48' && mtfChartView.visibleBars <= 64) || (k === '120' && mtfChartView.visibleBars >= 90)));
+        el.classList.toggle('active', isAct);
+      });
+    }
+
+    function zoomDetailChart(factor) {
+      const d = activeDetailSym ? marketData[activeDetailSym] : null;
+      const arr = d ? (detailChartWindow === '90d' ? (d.tfMap['1d'] || ensureDailyCandles(d.tfMap)) : (d.tfMap[activeDetailTf] || d.tfMap['15m'])) : [];
+      const maxCap = Math.max(24, Math.min(160, arr.length || 120));
+      const nextBars = Math.round(mtfChartView.visibleBars * factor);
+      mtfChartView.visibleBars = Math.max(16, Math.min(maxCap, nextBars));
+      const maxPan = Math.max(0, (arr.length || 0) - mtfChartView.visibleBars);
+      if (mtfChartView.panOffset > maxPan) mtfChartView.panOffset = maxPan;
+      if (detailChartWindow !== '90d') detailChartWindow = mtfChartView.visibleBars >= 90 ? '120' : '48';
+      updateMtfZoomUI(arr.length || 96);
+      if (activeDetailSym && detailChartMode !== 'tv') drawDetailCanvas(activeDetailSym);
+    }
+
+    function resetDetailChartZoom() {
+      mtfChartView.visibleBars = detailChartWindow === '90d' ? 90 : (detailChartWindow === '120' ? 120 : 48);
+      mtfChartView.panOffset = 0;
+      mtfChartView.hoverIdx = -1;
+      updateMtfZoomUI(96);
+      if (activeDetailSym && detailChartMode !== 'tv') drawDetailCanvas(activeDetailSym);
+    }
+
+    function bindDetailCanvasInteractions() {
+      if (mtfChartView.bound) return;
+      const canvas = document.getElementById('detailCanvas');
+      if (!canvas) return;
+      mtfChartView.bound = true;
+
+      const getActiveArr = () => {
+        const d = activeDetailSym ? marketData[activeDetailSym] : null;
+        if (!d || !d.tfMap) return [];
+        return detailChartWindow === '90d' ? (d.tfMap['1d'] || ensureDailyCandles(d.tfMap)) : (d.tfMap[activeDetailTf] || d.tfMap['15m'] || []);
+      };
+
+      const updateHoverFromClientX = (clientX) => {
+        const rect = canvas.getBoundingClientRect();
+        const plotW = Math.max(120, rect.width - 72);
+        const relX = clientX - rect.left - 6;
+        if (relX < 0 || relX > plotW) {
+          mtfChartView.hoverIdx = -1;
+          return;
+        }
+        const arr = getActiveArr();
+        const visN = Math.min(mtfChartView.visibleBars, arr.length || 1);
+        const idx = Math.max(0, Math.min(visN - 1, Math.floor((relX / plotW) * visN)));
+        mtfChartView.hoverIdx = idx;
+      };
+
+      canvas.addEventListener('wheel', (ev) => {
+        if (!activeDetailSym || detailChartMode === 'tv') return;
+        ev.preventDefault();
+        const factor = ev.deltaY < 0 ? 0.86 : 1.16;
+        zoomDetailChart(factor);
+      }, { passive: false });
+
+      canvas.addEventListener('pointerdown', (ev) => {
+        if (!activeDetailSym || detailChartMode === 'tv') return;
+        try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        mtfChartView.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (mtfChartView.pointers.size === 1) {
+          mtfChartView.dragActive = true;
+          mtfChartView.dragStartX = ev.clientX;
+          mtfChartView.dragStartPan = mtfChartView.panOffset;
+          canvas.classList.add('panning');
+          updateHoverFromClientX(ev.clientX);
+          drawDetailCanvas(activeDetailSym);
+        } else if (mtfChartView.pointers.size === 2) {
+          mtfChartView.dragActive = false;
+          const pts = Array.from(mtfChartView.pointers.values());
+          mtfChartView.prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (ev) => {
+        if (!activeDetailSym || detailChartMode === 'tv') return;
+        if (mtfChartView.pointers.has(ev.pointerId)) {
+          mtfChartView.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        }
+        if (mtfChartView.pointers.size === 2) {
+          const pts = Array.from(mtfChartView.pointers.values());
+          const curDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (mtfChartView.prevPinchDist > 8 && curDist > 8) {
+            const ratio = mtfChartView.prevPinchDist / curDist;
+            if (Math.abs(ratio - 1) > 0.03) {
+              zoomDetailChart(ratio);
+              mtfChartView.prevPinchDist = curDist;
+            }
+          }
+          return;
+        }
+        if (mtfChartView.dragActive) {
+          const arr = getActiveArr();
+          const rect = canvas.getBoundingClientRect();
+          const plotW = Math.max(120, rect.width - 72);
+          const pxPerBar = plotW / Math.max(10, mtfChartView.visibleBars);
+          const dx = ev.clientX - mtfChartView.dragStartX;
+          const deltaBars = Math.round(dx / Math.max(3, pxPerBar));
+          const maxPan = Math.max(0, arr.length - Math.min(mtfChartView.visibleBars, arr.length));
+          mtfChartView.panOffset = Math.max(0, Math.min(maxPan, mtfChartView.dragStartPan + deltaBars));
+          updateMtfZoomUI(arr.length || 96);
+          updateHoverFromClientX(ev.clientX);
+          drawDetailCanvas(activeDetailSym);
+        } else if (ev.pointerType === 'mouse') {
+          updateHoverFromClientX(ev.clientX);
+          drawDetailCanvas(activeDetailSym);
+        }
+      });
+
+      const endPointer = (ev) => {
+        mtfChartView.pointers.delete(ev.pointerId);
+        if (mtfChartView.pointers.size < 2) mtfChartView.prevPinchDist = -1;
+        if (mtfChartView.pointers.size === 0) {
+          mtfChartView.dragActive = false;
+          canvas.classList.remove('panning');
+        }
+        if (ev.type === 'pointerleave') {
+          mtfChartView.hoverIdx = -1;
+          if (activeDetailSym && detailChartMode !== 'tv') drawDetailCanvas(activeDetailSym);
+        }
+      };
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(evtName => {
+        canvas.addEventListener(evtName, endPointer);
+      });
+
+      canvas.addEventListener('dblclick', () => {
+        resetDetailChartZoom();
+      });
+    }
+
+    function renderDetailGrimesAdvisor(d) {
+      const box = document.getElementById('detAdvisorCard');
+      if (!box || !d) return;
+      const cs = d.curSign || getCurrencySign(d.mkt);
+      const isShort = d.bias === 'SHORT';
+      const sc = d.structure || {};
+      const g = d.grimes || {};
+      const dc = d.dailyCtx || { trend: 'RANGE', label: '1D Range', ema20: d.price };
+      const pr = d.pressure || { buyPct: 50, sellPct: 50, label: 'Balanced 50/50', heavyCounter: false };
+      const de = d.dualExpectancy || null;
+      const actEx = de ? (isShort ? de.SHORT : de.LONG) : (sc.liveEdge || { expR: 0, wr: 50, totalN: 0, status: 'NEUTRAL' });
+      const ema20 = (d.keltner && d.keltner.mid) ? d.keltner.mid : d.price;
+      const distAtr = d.atr15 > 0 ? Math.abs(d.price - ema20) / d.atr15 : 0;
+
+      let cardCls = 'grimes-advisor-card';
+      let badgeCls = 'gadv-badge';
+      let badgeTxt = 'WAIT · STAND DOWN';
+      let headline = '';
+
+      if (d.grade === 'A+') {
+        cardCls += isShort ? ' verdict-exec-short' : ' verdict-exec';
+        badgeCls += isShort ? ' bear' : ' bull';
+        badgeTxt = `✓ EXECUTE ${d.bias} (A+)`;
+        headline = `${g.template || 'Grimes Setup'} confirmed on ${(d.trigTf || '15m').toUpperCase()}${d.fastFlipActive ? ' via Fast Structure Flip' : ''}. ${dc.label}, ${pr.label}, historical edge ${actEx.expR >= 0 ? '+' : ''}${(actEx.expR || 0).toFixed(2)}R.`;
+      } else if (d.grade === 'A') {
+        cardCls += ' verdict-stalk';
+        badgeCls += ' amber';
+        badgeTxt = `◐ STALK ${d.bias} · LIMIT @ 20 EMA`;
+        headline = `Grade A structure forming (${sc.gatesPassed || 2}/4 gates). ${sc.promoHint || 'Wait for closed trigger bar or place 0.5% Limit at 20 EMA.'}`;
+      } else {
+        badgeTxt = d.bias === 'NEUTRAL' ? '⏸ NEUTRAL · NO EDGE' : `⛔ STAND DOWN (${d.grade})`;
+        headline = d.tpWallWarning || sc.agentRead || `Structure is ${sc.regimeLabel || 'choppy/unaligned'} — protect capital until 4/4 confluence aligns.`;
+      }
+
+      const useLimitAdvice = d.grade !== 'A+' || distAtr > 1.05;
+      const entryAdviceTitle = useLimitAdvice ? `Limit @ ${cs}${fmtPrice(ema20)}` : `Market @ ${cs}${fmtPrice(d.price)}`;
+      const entryAdviceSub = useLimitAdvice
+        ? (distAtr > 1.05 ? `Stretched ${distAtr.toFixed(1)}× ATR from 20 EMA` : 'Wait for pullback / 0.5% probe')
+        : `Near 20 EMA (${distAtr.toFixed(1)}× ATR) · Ready`;
+
+      const slDist = Math.max(Math.abs(d.price - d.sl), d.price * 0.001);
+      const tp1R = Math.abs((d.tp1 || d.tp) - d.price) / slDist;
+      const tp2R = Math.abs((d.tp2 || d.tp) - d.price) / slDist;
+
+      const mtfPills = ['1d', '4h', '1h', '30m', '15m', '5m'].map(tf => {
+        const st = d.tfStates && d.tfStates[tf] ? d.tfStates[tf] : { dir: 'NEUTRAL' };
+        const dirCls = st.dir === 'BULL' ? 'bull' : (st.dir === 'BEAR' ? 'bear' : '');
+        const arrow = st.dir === 'BULL' ? '↑' : (st.dir === 'BEAR' ? '↓' : '·');
+        const isCur = (activeDetailTf || '15m').toLowerCase() === tf;
+        return `<button type="button" class="gadv-tf-pill ${dirCls} ${isCur ? 'active' : ''}" onclick="setDetailTf('${tf}')"><span>${tf.toUpperCase()}</span><span>${arrow}</span></button>`;
+      }).join('');
+
+      box.className = cardCls;
+      box.innerHTML = `
+        <div class="gadv-top">
+          <span class="${badgeCls}">${badgeTxt}</span>
+          <span style="font-size:10.5px;font-weight:800;color:var(--text-muted)" class="tabular">${dc.label} · ${d.fastFlipActive ? '⚡ Fast Flip' : (sc.regimeLabel || 'Live')}</span>
+        </div>
+        <div class="gadv-headline">${headline}</div>
+        <div class="gadv-plan-grid tabular">
+          <div class="gadv-box">
+            <div class="gadv-box-lbl">Entry Advice</div>
+            <div class="gadv-box-val">${entryAdviceTitle}</div>
+            <div class="gadv-box-sub">${entryAdviceSub}</div>
+          </div>
+          <div class="gadv-box">
+            <div class="gadv-box-lbl">Short-TP Plan</div>
+            <div class="gadv-box-val ${isShort ? 'txt-bear' : 'txt-bull'}">TP1 ${cs}${fmtPrice(d.tp1 || d.tp)} (+${tp1R.toFixed(2)}R)</div>
+            <div class="gadv-box-sub">70% Bank · +0.65R BE · TP2 +${tp2R.toFixed(1)}R</div>
+          </div>
+          <div class="gadv-box">
+            <div class="gadv-box-lbl">Risk & Pressure</div>
+            <div class="gadv-box-val txt-bear">SL ${cs}${fmtPrice(d.sl)}</div>
+            <div class="gadv-box-sub">${pr.label}</div>
+          </div>
+        </div>
+        <div class="gadv-mtf-strip">${mtfPills}</div>
+      `;
+    }
+
     let detailChartWindow = '48'; // '48' | '120' | '90d' (inside Detail Sheet chart bar)
 
     function setDetailChartWindow(winKey) {
       detailChartWindow = ['48', '120', '90d'].includes(winKey) ? winKey : '48';
-      ['48', '120', '90d'].forEach(k => {
-        const el = document.getElementById('detZoom' + (k === '90d' ? '90d' : k));
-        if (el) el.classList.toggle('active', detailChartWindow === k);
-      });
+      mtfChartView.visibleBars = detailChartWindow === '90d' ? 90 : (detailChartWindow === '120' ? 120 : 48);
+      mtfChartView.panOffset = 0;
+      mtfChartView.hoverIdx = -1;
       if (detailChartWindow === '90d') {
         activeDetailTf = '1d';
         document.querySelectorAll('#detTfButtons .tf-btn').forEach(b => {
           b.classList.toggle('active', b.textContent.toLowerCase() === '1d');
         });
       }
-      if (activeDetailSym && detailChartMode !== 'tv') {
-        drawDetailCanvas(activeDetailSym);
+      updateMtfZoomUI(96);
+      if (activeDetailSym) {
+        if (marketData[activeDetailSym]) renderDetailGrimesAdvisor(marketData[activeDetailSym]);
+        if (detailChartMode !== 'tv') drawDetailCanvas(activeDetailSym);
       }
     }
 
@@ -18154,7 +18743,7 @@
     }
 
     // =====================================================================
-    // MTF HUB v6.2.0: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
+    // MTF HUB v6.2.1: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
     // INTRADAY, MID-DAY, SWING), TURBO STREAMING SCAN PIPE, SESSION HOST
     // PINNING, 24/7 CLOUD agents-status.json SYNC & TOP-BAR AGENT RADAR
     // =====================================================================
