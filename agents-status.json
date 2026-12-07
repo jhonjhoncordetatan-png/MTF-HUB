@@ -1,14 +1,17 @@
 {
   "version": "6.1.0",
-  "updatedAt": 0,
-  "updatedIso": null,
-  "btcBias": null,
+  "updatedAt": 1796604977623,
+  "updatedIso": "2026-12-07T00:56:17.623Z",
+  "btcBias": {
+    "b4": "BEAR",
+    "b1": "BULL"
+  },
   "agents": {
     "scalp": {
       "key": "scalp",
-      "label": "SCALP (1H -> 15m -> 5m)",
-      "shortLens": "1H -> 15M -> 5M",
-      "lastScanAt": 0,
+      "label": "SCALP (1H → 15m → 5m)",
+      "shortLens": "1H → 15M → 5M",
+      "lastScanAt": 1796604977623,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -16,9 +19,9 @@
     },
     "intraday": {
       "key": "intraday",
-      "label": "INTRADAY (4H -> 1H -> 15m)",
-      "shortLens": "4H -> 1H -> 15M",
-      "lastScanAt": 0,
+      "label": "INTRADAY (4H → 1H → 15m)",
+      "shortLens": "4H → 1H → 15M",
+      "lastScanAt": 1796604977623,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -26,9 +29,9 @@
     },
     "midday": {
       "key": "midday",
-      "label": "MID-DAY (4H -> 1H -> 30m)",
-      "shortLens": "4H -> 1H -> 30M",
-      "lastScanAt": 0,
+      "label": "MID-DAY (4H → 1H → 30m)",
+      "shortLens": "4H → 1H → 30M",
+      "lastScanAt": 1796604977623,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -36,13 +39,49 @@
     },
     "swing": {
       "key": "swing",
-      "label": "SWING (1D -> 4H -> 1H)",
-      "shortLens": "1D -> 4H -> 1H",
-      "lastScanAt": 0,
+      "label": "SWING (1D → 4H → 1H)",
+      "shortLens": "1D → 4H → 1H",
+      "lastScanAt": 1796604977623,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 7,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "BTC",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "ETH",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "SOL",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "XRP",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "BNB",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "AVAX",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "SUI",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        }
+      ]
     }
   }
 }
