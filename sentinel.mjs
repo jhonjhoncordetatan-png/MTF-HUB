@@ -1,4 +1,4 @@
-// MTF Hub v6.2.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v6.2.2 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -140,7 +140,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.2.0' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.2.2' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -181,7 +181,7 @@ function compute24hChange(tfMap, fallbackCandles) {
 }
 
 
-// --- v6.2.0 Daily Whole-Graph Trace, Buy/Sell Pressure Asymmetry & Full-History Expectancy Helpers ---
+// --- v6.2.2 Daily Whole-Graph Trace, Buy/Sell Pressure Asymmetry & Full-History Expectancy Helpers ---
 function calcPressureAsymSentinel(candles, dir) {
   const closed = candles.length >= 4 ? candles.slice(0, -1) : candles;
   if (closed.length < 10) return { buyPct: 50, sellPct: 50, heavyCounter: false };
@@ -201,13 +201,14 @@ function calcPressureAsymSentinel(candles, dir) {
   const sellPct = 100 - buyPct;
   const isLong = dir === 'LONG';
   const last3 = closed.slice(-3);
+  const recent3Vol = last3.reduce((s, b) => s + (b.v || avgV), 0) / Math.max(1, last3.length) / Math.max(avgV, 1e-8);
   const strongCounter = last3.filter(b => {
     const rng = Math.max(b.h - b.l, 1e-8);
     const clv = (b.c - b.l) / rng;
     const vWt = (b.v || avgV) / Math.max(avgV, 1e-8);
-    return isLong ? (b.c < b.o && clv <= 0.32 && vWt >= 1.1) : (b.c > b.o && clv >= 0.68 && vWt >= 1.1);
+    return isLong ? (b.c < b.o && clv <= 0.30 && vWt >= 1.30) : (b.c > b.o && clv >= 0.70 && vWt >= 1.30);
   }).length;
-  const heavyCounter = isLong ? (sellPct >= 66 || strongCounter >= 2) : (buyPct >= 66 || strongCounter >= 2);
+  const heavyCounter = isLong ? ((sellPct >= 74 && recent3Vol >= 1.25) || strongCounter >= 2) : ((buyPct >= 74 && recent3Vol >= 1.25) || strongCounter >= 2);
   return { buyPct, sellPct, heavyCounter };
 }
 
@@ -247,6 +248,12 @@ function simulateSideExpectancySentinel(candles, dir) {
     const rng = Math.max(b.h - b.l, 1e-8);
     const clv = (b.c - b.l) / rng;
     const dist = Math.abs(b.c - e20[i]) / localAtr;
+    let path10 = 0;
+    for (let m = Math.max(1, i - 9); m <= i; m++) path10 += Math.abs(closes[m] - closes[m - 1]);
+    const er10 = path10 > 0 ? Math.abs(closes[i] - closes[Math.max(0, i - 10)]) / path10 : 0;
+    const emaMoveAtr = Math.abs(e20[i] - e20[Math.max(0, i - 6)]) / localAtr;
+    if (er10 < 0.20 && emaMoveAtr < 0.35) continue;
+
     const slopeOk = isLong ? (e20[i] >= e20[i - 3] * 0.9992) : (e20[i] <= e20[i - 3] * 1.0008);
     const ok = isLong
       ? (slopeOk && dist <= 1.25 && (b.l <= e20[i] + 0.6 * localAtr || prev.l <= e20[i - 1] + 0.6 * localAtr) && b.c > b.o && clv >= 0.56)
@@ -285,7 +292,7 @@ function simulateSideExpectancySentinel(candles, dir) {
   return { n, wr: n ? Math.round((wins / n) * 100) : 50, expR, cold: (n >= 4 && expR <= 0.04) || (n >= 2 && expR <= -0.35) };
 }
 
-// --- Grimes v6.2.0 Dual-Direction Expectancy & Daily Whole-Graph Evaluation Engine ---
+// --- Grimes v6.2.2 Dual-Direction Expectancy & Daily Whole-Graph Evaluation Engine ---
 function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
@@ -310,7 +317,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const fWindow = fast.slice(-40, -1);
   const fMax = Math.max(...fWindow), fMin = Math.min(...fWindow);
 
-  // v6.2.0 Dual-Direction Competition + Fast Structure Flip (CHoCH + 20 EMA Slope + Daily Whole-Graph)
+  // v6.2.2 Dual-Direction Competition + Fast Structure Flip (CHoCH + 20 EMA Slope + Daily Whole-Graph)
   const dailyMacro = analyzeDailyMacroSentinel(tfMap['1d'], price);
   const ema20Slope = ema20Arr.length >= 6 && ema20Arr.at(-6) ? ((ema20 - ema20Arr.at(-6)) / ema20Arr.at(-6)) * 100 : 0;
   const zLongS = swingStructure2Bar(cZone.slice(0, -1), 'LONG');
@@ -349,7 +356,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const activeExp = dir === 'LONG' ? eLongS : eShortS;
   const dailyWallBlocked = (dir === 'LONG' && dailyMacro.macroWallLong) || (dir === 'SHORT' && dailyMacro.macroWallShort);
 
-  // v6.2.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
+  // v6.2.2 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
   const er14 = kaufmanER(closes, 14);
   const chop14 = choppinessIndex(slice, 14);
   const chopVeto = adx14 < cfg.adxMin || chop14 >= 61.5 || (er14 < 0.18 && adx14 < cfg.adxMin + 3);
@@ -389,7 +396,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const antiTol = Math.max(Math.abs(sNow) * 0.15, 1e-8);
   const fastHookBull = fNow > fPrev && fPrev <= sNow + antiTol && fNow > sNow - antiTol;
   const fastHookBear = fNow < fPrev && fPrev >= sNow - antiTol && fNow < sNow + antiTol;
-  const leg24 = slice.slice(-24);
+  const leg24 = slice.length >= 25 ? slice.slice(-25, -1) : slice.slice(-24);
   let legHi = -Infinity, legLo = Infinity, legHiI = 0, legLoI = 0;
   for (let i = 0; i < leg24.length; i++) {
     if (leg24[i].h >= legHi) { legHi = leg24[i].h; legHiI = i; }
@@ -430,7 +437,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   }
-  // v6.2.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
+  // v6.2.2 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
   const zoneStruct = swingStructure2Bar(cZone.slice(0, -1), dir);
   const trigStruct = swingStructure2Bar(slice, dir);
   const bosOk = zoneStruct.aligned || trigStruct.bos;
@@ -454,11 +461,11 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else {
       return null;
     }
-  } else if (!forceTest && (!bosOk || !closedTriggerOk || activeExp.cold)) {
+  } else if (!forceTest && (!bosOk || !closedTriggerOk)) {
     grade = 'A';
   }
 
-  // v6.2.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
+  // v6.2.2 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
   const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
   const p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / Math.max(atr14, 1e-8))));
   const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
@@ -468,7 +475,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const slDist = Math.max(rawSlDist + 0.3 * atr14, p90WickAtr * atr14);
   const sl = price - sign * slDist;
 
-  // v6.2.0 Balanced Short-TP1 (0.85R-1.05R capped realistically) + Realistic TP2 (1.65R-2.05R)
+  // v6.2.2 Balanced Short-TP1 (0.85R-1.05R capped realistically) + Realistic TP2 (1.65R-2.05R)
   const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
   const pivotDist = sign * (pivotTarget - price);
   const maxTp1Atr = cfg.trigTf === '1h' ? atr14 * 2.25 : atr14 * 1.55;
@@ -490,6 +497,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     anchors,
     dailyTrend: dailyMacro.trend,
     expR: activeExp.expR,
+    expCold: !!activeExp.cold,
     buyPct: activePress.buyPct,
     template,
     templateShort,
@@ -996,7 +1004,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.2.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.2.2', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1186,7 +1194,7 @@ async function main() {
   });
   if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
 
-  let existingAgentsStatus = { version: '6.2.0', updatedAt: now, btcBias: null, agents: {} };
+  let existingAgentsStatus = { version: '6.2.2', updatedAt: now, btcBias: null, agents: {} };
   if (fs.existsSync(AGENTS_STATUS_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
@@ -1306,7 +1314,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.2.0';
+    ledger.version = '6.2.2';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
@@ -1317,7 +1325,7 @@ async function main() {
     sentLog._agentLastRun[k] = now;
     existingAgentsStatus.agents[k] = runAgentSummary[k];
   });
-  existingAgentsStatus.version = '6.2.0';
+  existingAgentsStatus.version = '6.2.2';
   existingAgentsStatus.updatedAt = now;
   existingAgentsStatus.updatedIso = new Date(now).toISOString();
   existingAgentsStatus.btcBias = btcBias;

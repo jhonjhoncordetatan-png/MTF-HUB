@@ -3311,7 +3311,7 @@
       contain: layout style;
     }
 
-    /* v6.2.1 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v6.2.2 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3352,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v6.2.1 Confirm Sheet Time-Stop Selector */
+    /* v6.2.2 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3390,7 @@
       color: var(--accent);
     }
 
-    /* v6.2.1 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v6.2.2 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,7 +3980,7 @@
     }
 
 
-    /* ===== v6.2.1 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
+    /* ===== v6.2.2 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4485,7 +4485,7 @@
       }
     }
 
-    /* ===== v6.2.1 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
+    /* ===== v6.2.2 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
     .desk-agent-bar {
       background: var(--bg-card);
       background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
@@ -4643,7 +4643,7 @@
       .autopsy-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* ===== v6.2.1 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
+    /* ===== v6.2.2 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
     .top-left-group {
       display: flex;
       align-items: center;
@@ -4865,7 +4865,7 @@
       color: var(--bull);
     }
 
-    /* ===== v6.2.1 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
+    /* ===== v6.2.2 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
     .chart-zoom-group {
       display: inline-flex;
       align-items: center;
@@ -4950,7 +4950,7 @@
       .codex-strip { grid-template-columns: 1fr; gap: 5px; }
     }
 
-    /* ===== v6.2.1 Interactive MTF Viewer (Pinch/Wheel Zoom + Drag Pan + Smart Advisor · 6-Theme Uniform) ===== */
+    /* ===== v6.2.2 Interactive MTF Viewer (Pinch/Wheel Zoom + Drag Pan + Smart Advisor · 6-Theme Uniform) ===== */
     .mtf-chart-head {
       display: flex;
       flex-direction: column;
@@ -5179,7 +5179,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.1</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.2</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5204,12 +5204,12 @@
     </div>
   </div>
 
-  <!-- v6.2.1 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v6.2.2 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.1</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.2</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -5234,7 +5234,7 @@
     </div>
   </div>
 
-  <!-- v6.2.1 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v6.2.2 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -5384,7 +5384,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
-        <!-- v6.2.1 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
+        <!-- v6.2.2 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
         <button id="agentRadarBtn" class="agent-radar-btn" title="24/7 Autonomous Timeframe Agents (Scalp, Intraday, Mid-Day, Swing)" onclick="toggleAgentRosterPopover()">
           <span class="agent-radar-ico" id="agentRadarIco">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="2"/></svg>
@@ -5531,7 +5531,7 @@
         </div>
       </div>
 
-      <!-- v6.2.1 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
+      <!-- v6.2.2 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
       <div id="deskAgentScanBar" class="desk-agent-bar"></div>
 
       <div class="mkt-strip">
@@ -5813,7 +5813,7 @@
         </div>
       </div>
 
-      <!-- v6.2.1 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
+      <!-- v6.2.2 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
       <div id="deskAgentInsightsBar" class="desk-agent-bar"></div>
 
       <!-- Continuous Learning Quick Highlight & Lesson -->
@@ -5981,7 +5981,7 @@
           <div id="tvWidgetHost" class="tv-embed-box"></div>
         </div>
 
-        <!-- v6.2.1 Grimes Smart Advisor Card (Plain-English Plan + Interactive 6-TF Pulse) -->
+        <!-- v6.2.2 Grimes Smart Advisor Card (Plain-English Plan + Interactive 6-TF Pulse) -->
         <div class="grimes-advisor-card" id="detAdvisorCard"></div>
 
         <!-- Layer 1: A+ Readiness Checklist, 24h Baseline & 6-Pillar Confluence -->
@@ -6110,7 +6110,7 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
-        <!-- v6.2.1 Trader Profile & Session Hero Card (Inside Settings) -->
+        <!-- v6.2.2 Trader Profile & Session Hero Card (Inside Settings) -->
         <div class="settings-profile-hero" id="settingsProfileHero">
           <div class="settings-profile-top" onclick="openProfileFromSettings()">
             <div class="settings-profile-id">
@@ -6768,7 +6768,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v6.2.1 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v6.2.2 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -7639,7 +7639,7 @@
       const slowRising = slow > slowPrev && slow > slowPrev4;
       const slowFalling = slow < slowPrev && slow < slowPrev4;
 
-      // v6.2.1 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
+      // v6.2.2 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
       const antiTol = Math.max(Math.abs(slow) * 0.15, 1e-8);
       const antiLong = slowRising && fastHookUp && fast <= slow + antiTol;
       const antiShort = slowFalling && fastHookDown && fast >= slow - antiTol;
@@ -7693,10 +7693,10 @@
       const recentLo = pivLows.length ? pivLows[pivLows.length - 1].price : Math.min(...candles.slice(-20).map(c => c.l));
       const prevLo = pivLows.length >= 2 ? pivLows[pivLows.length - 2].price : recentLo;
 
-      // v6.2.1 Chronological A->B->C Impulse & Retracement (prevents crashes scoring as bullish pullbacks!)
+      // v6.2.2 Closed-Bar Chronological A->B->C Impulse & Retracement (live breakout NEVER cancels a valid pullback!)
       const isNeutralBias = bias === 'NEUTRAL';
       const isLong = bias === 'LONG';
-      const look24 = candles.slice(-28);
+      const look24 = closedSlice.slice(-28);
       let legHigh = -Infinity, legLow = Infinity, legHiIdx = 0, legLoIdx = 0;
       for (let i = 0; i < look24.length; i++) {
         if (look24[i].h >= legHigh) { legHigh = look24[i].h; legHiIdx = i; }
@@ -7706,13 +7706,15 @@
       if (!isFinite(legLow)) legLow = last.l;
       const legSpan = Math.max(legHigh - legLow, atr * 2);
 
-      // True chronological direction check: LONG impulse must form Low BEFORE High; SHORT impulse must form High BEFORE Low!
+      // Closed-bar chronological direction check: LONG impulse forms Low BEFORE High; SHORT impulse forms High BEFORE Low
       const chronologicalValid = isNeutralBias
         ? false
         : (isLong ? (legLoIdx < legHiIdx && legHiIdx < look24.length - 1) : (legHiIdx < legLoIdx && legLoIdx < look24.length - 1));
+      const lastClosedC = look24.length ? look24[look24.length - 1].c : last.c;
+      const retraceRef = isLong ? Math.min(last.c, lastClosedC) : Math.max(last.c, lastClosedC);
       const rawRetrace = isLong
-        ? (legHigh - last.c) / legSpan
-        : (last.c - legLow) / legSpan;
+        ? (legHigh - retraceRef) / legSpan
+        : (retraceRef - legLow) / legSpan;
       const retracementRatio = chronologicalValid ? Math.max(0, Math.min(1.2, rawRetrace)) : 0;
 
       // Setup-Leg Pivot Target (TP1 — slightly inside extreme per Ch. 8) & Measured Move Objective (TP2 — AB=CD)
@@ -8996,7 +8998,7 @@
       const biasTfDirInit = (tfStates[effBiasTf] || tfStates['4h'] || tfStates['1h']).dir;
       const zoneTfDirInit = (tfStates[effZoneTf] || tfStates['1h']).dir;
 
-      // v6.2.1 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
+      // v6.2.2 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
       const dailyCtx = analyzeDailyWholeGraph(tfMap, price);
       const dualExpectancy = runFullHistoryExpectancy(refCandles, d1Candles, item.sym);
       const zoneCandlesFast = tfMap[effZoneTf] || tfMap['1h'] || refCandles;
@@ -9111,12 +9113,12 @@
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
 
-      // v6.2.1 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
+      // v6.2.2 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
       const structure = analyzeStructuralConfluence(
         item, tfMap, trigTf, effZoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit
       );
 
-      // v6.2.1 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
+      // v6.2.2 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
       const adaptiveFloorAtr = Math.max(1.30, Math.min(1.75, activeExpectancy.p90WickAtr || structure.liveEdge.p90WickAtr || 1.40));
       const swingStopCand = structure.confirmedSwingAnchor
         ? (bias === 'SHORT' ? (structure.confirmedSwingAnchor + atr15 * 0.28) : (structure.confirmedSwingAnchor - atr15 * 0.28))
@@ -9206,11 +9208,11 @@
       const macro1dState = tfStates['1d'] || biasTfState;
       const counterHigherBias = (bias === 'LONG' && biasTfState.dir === 'BEAR') || (bias === 'SHORT' && biasTfState.dir === 'BULL');
 
-      // v6.2.1 Fast Structure Flip Override + Full-History Expectancy Gate + Daily Macro Wall + Pressure Guard
+      // v6.2.2 Human-Trader Fast Trigger + Smart Expectancy Caution (0.5% Size, Never Freezes A+) + High-Vol Pressure Guard
       const isCounterTemplate = (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST');
       const blockedByHtf = counterHigherBias && !isCounterTemplate && !fastFlipActive;
       const dailyWallBlocked = (bias === 'LONG' && dailyCtx.macroWallLong) || (bias === 'SHORT' && dailyCtx.macroWallShort);
-      const expBlocked = !!(activeExpectancy && activeExpectancy.status === 'COLD');
+      const expCaution = !!(activeExpectancy && activeExpectancy.status === 'COLD');
       const pressureBlocked = !!(activePressure && activePressure.heavyCounter && grimes.templateCode !== 'FAILURE_TEST');
       const tfQualifies = lensAligned >= (lensSet.length - 1) || (lensAligned >= 2 && htfLensAligned) || ((isCounterTemplate || fastFlipActive) && lensAligned >= 2);
       const rangeBlocked = extendedRange && grimes.templateCode !== 'COILED_BASE';
@@ -9220,28 +9222,28 @@
       if (dailyWallBlocked && !tpWallWarning) {
         tpWallWarning = `Daily Whole-Graph Wall (${dailyCtx.label} · ${bias === 'LONG' ? 'Res ' + curSign + fmtPrice(dailyCtx.d1Res) : 'Sup ' + curSign + fmtPrice(dailyCtx.d1Sup)}) — A+ locked.`;
       } else if (pressureBlocked && !tpWallWarning) {
-        tpWallWarning = `Counter-Pressure Guard (${activePressure.label}) — distribution/reversal risk detected.`;
-      } else if (expBlocked && !tpWallWarning) {
-        tpWallWarning = `Historical Expectancy Lock (${bias} ${activeExpectancy.label}) — A+ muted until edge turns positive.`;
+        tpWallWarning = `High-Volume Distribution Guard (${activePressure.label}) — heavy opposing volume detected.`;
+      } else if (expCaution && !tpWallWarning) {
+        tpWallWarning = `Expectancy Caution (${bias} ${activeExpectancy.label}) — auto-stepping risk to 0.5% size.`;
       } else if (fastFlipActive && !tpWallWarning) {
         tpWallWarning = `Fast Structure Flip (${bias}): 1H+Trigger BOS & 20 EMA overrode lagging 4H EMA.`;
       }
 
       structure.liveEdge = Object.assign({}, structure.liveEdge, activeExpectancy);
-      if (expBlocked) {
-        structure.agentRead = `Expectancy Lock (${bias} ${activeExpectancy.label}) · ${dailyCtx.label} · Wait for positive edge.`;
-      } else if (pressureBlocked) {
-        structure.agentRead = `${activePressure.label} · Pullback overwhelming impulse — stand down.`;
+      if (pressureBlocked) {
+        structure.agentRead = `${activePressure.label} · High-volume counter-pressure — stand down.`;
       } else if (dailyWallBlocked) {
         structure.agentRead = `At 90D Daily ${bias === 'LONG' ? 'Resistance' : 'Support'} (${dailyCtx.label}) · Wait for breakout.`;
-      } else if (fastFlipActive) {
-        structure.agentRead = `⚡ Fast Flip ${bias} · ${dailyCtx.label} · ${activeExpectancy.label} · ${activePressure.label}.`;
+      } else if (fastFlipActive && structure.gatesPassed === 4) {
+        structure.agentRead = `⚡ Fast Flip ${bias}${structure.liveStopTrigger ? ' (Live Trigger)' : ''} · ${dailyCtx.label} · ${activeExpectancy.label}${expCaution ? ' · 0.5% Size' : ''}.`;
+      } else if (expCaution && structure.gatesPassed === 4) {
+        structure.agentRead = `${structure.agentRead} (⚠ Cold Edge: 0.5% Size)`;
       }
 
-      // Dual-Tier Grading (with strict Positive Historical Expectancy Gate for A+)
+      // Dual-Tier Grading (v6.2.2: Cold Expectancy steps risk to 0.5% instead of silencing valid 4/4 A+ setups)
       grade = 'C';
       if (!hardVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
-        if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4 && !expBlocked) {
+        if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4) {
           grade = 'A+';
         } else if (score >= 58 && (tfQualifies || isCounterTemplate || fastFlipActive) && structure.gatesPassed >= 2 && !structure.structOpposing) {
           grade = 'A';
@@ -10882,7 +10884,7 @@
           const origSl = pos.origSl || pos.sl;
           const rUnit = Math.max(Math.abs(pos.entry - origSl), pos.entry * 0.001);
 
-          // v6.2.1 Intrabar wick check with 5s clock-skew buffer + separate post-BE window (prevents retroactive BE kills!)
+          // v6.2.2 Intrabar wick check with 5s clock-skew buffer + separate post-BE window (prevents retroactive BE kills!)
           let hiSince = p, loSince = p;
           let hiPostBe = p, loPostBe = p;
           const beSinceTs = pos.beLockedAt || 0;
@@ -10919,7 +10921,7 @@
             (pos.dir === 'SHORT' && advPrice >= pos.sl)
           );
 
-          // Step B: v6.2.1 Timestamped +0.65R Fast Breakeven Shield (only if initial SL was NOT hit)
+          // Step B: v6.2.2 Timestamped +0.65R Fast Breakeven Shield (only if initial SL was NOT hit)
           let beJustLockedThisTick = false;
           if (!initialSlHit && pos.fastBeEnabled !== false && !pos.beLocked && favR >= 0.65) {
             if ((pos.dir === 'LONG' && pos.sl < pos.entry) || (pos.dir === 'SHORT' && pos.sl > pos.entry)) {
@@ -10932,7 +10934,7 @@
             }
           }
 
-          // Step C: v6.2.1 Short-TP1 Partial Profit (70% default or 50% Classic + Timestamped Auto-BE + Trail)
+          // Step C: v6.2.2 Short-TP1 Partial Profit (70% default or 50% Classic + Timestamped Auto-BE + Trail)
           const tp1Target = pos.tp1 || pos.tp;
           const tp2Target = pos.tp2 || pos.tp;
           if (!initialSlHit && pos.splitTpEnabled && !pos.tp1Hit && tp1Target) {
@@ -16890,7 +16892,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v6.2.1: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v6.2.2: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -17664,7 +17666,7 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.1: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
+    // MTF HUB v6.2.2: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
     // KAUFMAN ER / CHOPPINESS REGIME, BTC LEADER GATE, LIVE ROLLING EDGE,
     // DUAL-TIER A+ / A GRADING, GRIMES DESK AGENT, LOSS AUTOPSY & BREAKER
     // =====================================================================
@@ -17932,10 +17934,19 @@
       }
       const uniqueAnchors = [...new Set(anchors)];
 
-      // 5. Closed-Candle Confirmation & Liquidity Sweep Reclaim
+      // 5. v6.2.2 Human-Trader Live Stop-Entry Trigger (No 15m Wait) + Closed-Candle & Sweep Reclaim
+      const liveBar = refCandles.length ? refCandles[refCandles.length - 1] : qBar;
       const qRng = Math.max(qBar ? (qBar.h - qBar.l) : 1e-8, 1e-8);
       const qClv = qBar ? ((qBar.c - qBar.l) / qRng) : 0.5;
       const closedConfirmed = qBar ? (isLong ? (qBar.c > qBar.o && qClv >= 0.56) : (qBar.c < qBar.o && qClv <= 0.44)) : false;
+      const liveRng = Math.max(liveBar ? (liveBar.h - liveBar.l) : 1e-8, 1e-8);
+      const liveClv = liveBar ? ((liveBar.c - liveBar.l) / liveRng) : 0.5;
+      const liveBodyRatio = liveBar ? (Math.abs(liveBar.c - liveBar.o) / liveRng) : 0;
+      const liveStopTrigger = !!(liveBar && qBar && liveBar !== qBar && liveRng >= atrSafe * 0.22 && liveBodyRatio >= 0.35 && (
+        isLong
+          ? (liveBar.c > qBar.h && liveBar.c > liveBar.o && liveClv >= 0.60)
+          : (liveBar.c < qBar.l && liveBar.c < liveBar.o && liveClv <= 0.40)
+      ));
       const sweepReclaim = qBar ? (
         isLong
           ? (trigStruct.lastL !== null && qBar.l < trigStruct.lastL && qBar.c > trigStruct.lastL && qClv >= 0.55)
@@ -17957,11 +17968,12 @@
         ? (trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...closedTrig.slice(-8).map(c => c.l)))
         : (trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...closedTrig.slice(-8).map(c => c.h)));
 
-      // 4 Core Structural Confluence Gates
+      // 4 Core Structural Confluence Gates (v6.2.2: clean 20 EMA trend pullback + live stop-entry trigger)
       const gateRegime = (regime !== 'EQUILIBRIUM_CHOP' || grimes.templateCode === 'FAILURE_TEST') && !btcBlocked;
       const gateStructure = (grimes.templateCode !== 'NONE' && grimes.templateCode !== 'PULLBACK_PRE') && bosAligned && !structOpposing;
-      const gateLocation = (uniqueAnchors.length >= 2 && inFavorableZone) || (uniqueAnchors.length >= 1 && (sweepReclaim || grimes.templateCode === 'COILED_BASE'));
-      const gateTrigger = closedConfirmed || sweepReclaim;
+      const cleanEmaTrend = touchedEma && inFavorableZone && adx14 >= 22 && bosAligned;
+      const gateLocation = (uniqueAnchors.length >= 2 && inFavorableZone) || cleanEmaTrend || (uniqueAnchors.length >= 1 && (sweepReclaim || grimes.templateCode === 'COILED_BASE'));
+      const gateTrigger = closedConfirmed || sweepReclaim || liveStopTrigger;
 
       const gatesPassed = (gateRegime ? 1 : 0) + (gateStructure ? 1 : 0) + (gateLocation ? 1 : 0) + (gateTrigger ? 1 : 0);
       const stretchedFromEma = distEmaAtr > 1.25;
@@ -17970,14 +17982,17 @@
       const promoHints = [];
       if (!gateRegime) promoHints.push(btcBlocked ? btcNote : 'Wait for chop breakout (ER/ADX)');
       if (!gateStructure) promoHints.push(structOpposing ? 'Wait for BOS structure flip' : 'Wait for confirmed Grimes pullback/BOS');
-      if (!gateLocation) promoHints.push(uniqueAnchors.length < 2 ? `Pullback closer to 20 EMA (${keltner.mid ? fmtPrice(keltner.mid) : 'zone'})` : 'Wait for Discount/Premium pullback');
-      if (!gateTrigger) promoHints.push(`Need closed ${trigTf.toUpperCase()} ${isLong ? 'bullish' : 'bearish'} bounce candle`);
-      if (liveEdge.status === 'COLD') promoHints.push('Recent pair edge cold — half-size only');
+      if (!gateLocation) promoHints.push(!touchedEma ? `Pullback closer to 20 EMA (${keltner.mid ? fmtPrice(keltner.mid) : 'zone'})` : 'Wait for Discount/Premium pullback');
+      if (!gateTrigger) promoHints.push(`Break prior ${trigTf.toUpperCase()} ${isLong ? 'high' : 'low'} or close ${isLong ? 'bull' : 'bear'} bar`);
+      if (liveEdge.status === 'COLD') promoHints.push('Recent pair edge cold — 0.5% risk caution');
 
       const anchorTxt = uniqueAnchors.length ? uniqueAnchors.slice(0, 3).join(' + ') : 'Mid-Air (No Anchor)';
       let agentRead = '';
-      if (gatesPassed === 4 && liveEdge.status !== 'COLD') {
-        agentRead = `${zoneStruct.label} · ${anchorTxt} · Closed ${isLong ? 'Bull' : 'Bear'} CLV ${Math.round(qClv * 100)}% · Anti-sweep SL ${liveEdge.p90WickAtr.toFixed(2)}× ATR.`;
+      if (gatesPassed === 4) {
+        const trigTag = (liveStopTrigger && !closedConfirmed)
+          ? `⚡ Live Stop-Trigger (${isLong ? 'broke prior H' : 'broke prior L'} · CLV ${Math.round(liveClv * 100)}%)`
+          : `Closed ${isLong ? 'Bull' : 'Bear'} CLV ${Math.round(qClv * 100)}%`;
+        agentRead = `${zoneStruct.label} · ${anchorTxt} · ${trigTag} · SL ${liveEdge.p90WickAtr.toFixed(2)}× ATR.`;
       } else if (gatesPassed >= 2) {
         agentRead = `${anchorTxt} · ${promoHints[0] || 'Approaching A+ trigger.'}`;
       } else {
@@ -17999,6 +18014,7 @@
         anchors: uniqueAnchors,
         anchorTxt,
         closedConfirmed,
+        liveStopTrigger,
         sweepReclaim,
         qClv: +qClv.toFixed(2),
         legPosPct: Math.round(legPosPct),
@@ -18212,13 +18228,13 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.1: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
+    // MTF HUB v6.2.2: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
     // LEG ASYMMETRY, DUAL-DIRECTION COMPETITION (LONG vs SHORT), FULL-HISTORY
     // EXPECTANCY GATE & BALANCED SHORT-TP ENGINE (TDZ-SAFE PRE-BOOT)
     // =====================================================================
 
     // =====================================================================
-    // MTF HUB v6.2.1: INTERACTIVE MTF VIEWER ZOOM/PAN/PINCH/CROSSHAIR +
+    // MTF HUB v6.2.2: INTERACTIVE MTF VIEWER ZOOM/PAN/PINCH/CROSSHAIR +
     // SMART GRIMES TRADE ADVISOR CARD (TDZ-SAFE PRE-BOOT)
     // =====================================================================
     const mtfChartView = {
@@ -18401,7 +18417,7 @@
         cardCls += isShort ? ' verdict-exec-short' : ' verdict-exec';
         badgeCls += isShort ? ' bear' : ' bull';
         badgeTxt = `✓ EXECUTE ${d.bias} (A+)`;
-        headline = `${g.template || 'Grimes Setup'} confirmed on ${(d.trigTf || '15m').toUpperCase()}${d.fastFlipActive ? ' via Fast Structure Flip' : ''}. ${dc.label}, ${pr.label}, historical edge ${actEx.expR >= 0 ? '+' : ''}${(actEx.expR || 0).toFixed(2)}R.`;
+        headline = `${g.template || 'Grimes Setup'} ${sc.liveStopTrigger && !sc.closedConfirmed ? '⚡ Live Stop-Trigger' : 'confirmed'} on ${(d.trigTf || '15m').toUpperCase()}${d.fastFlipActive ? ' via Fast Flip' : ''}. ${dc.label}, ${pr.label}, edge ${actEx.expR >= 0 ? '+' : ''}${(actEx.expR || 0).toFixed(2)}R${actEx.status === 'COLD' ? ' (0.5% Caution)' : ''}.`;
       } else if (d.grade === 'A') {
         cardCls += ' verdict-stalk';
         badgeCls += ' amber';
@@ -18483,16 +18499,20 @@
       if (closed.length < 10) {
         return { buyPct: 50, sellPct: 50, asymRatio: 1.0, heavyCounter: false, strongCounterBars: 0, label: 'Balanced 50/50' };
       }
-      const tail6 = closed.slice(-6);
+      // v6.2.2 Include live forming bounce bar so healthy 4-5 bar pullbacks never self-veto right as buyers step in!
+      const recentBars = (candles && candles.length >= 6) ? candles : closed;
+      const tail6 = recentBars.slice(-6);
       let buyForce = 0, sellForce = 0;
       const vols = closed.slice(-20).map(b => Math.max(b.v || 1, 1));
       const avgV = vols.reduce((a, b) => a + b, 0) / Math.max(1, vols.length);
 
-      tail6.forEach(b => {
+      tail6.forEach((b, idx) => {
         const rng = Math.max(b.h - b.l, 1e-8);
         const clv = (b.c - b.l) / rng;
         const body = Math.abs(b.c - b.o) / rng;
-        const vWt = Math.max(0.5, Math.min(2.2, (b.v || avgV) / Math.max(avgV, 1e-8)));
+        const isLiveBar = idx === tail6.length - 1 && recentBars === candles;
+        const rawVol = isLiveBar ? Math.max(b.v || 0, avgV * 0.85) : (b.v || avgV);
+        const vWt = Math.max(0.5, Math.min(2.2, rawVol / Math.max(avgV, 1e-8)));
         const barForce = (0.45 + 0.55 * body) * vWt;
         buyForce += barForce * clv;
         sellForce += barForce * (1 - clv);
@@ -18522,17 +18542,18 @@
       const pbCounterF = isShort ? avgLegForce(pbSlice, true) : avgLegForce(pbSlice, false);
       const asymRatio = +(impF / Math.max(pbCounterF, 1e-6)).toFixed(2);
 
-      // Last 3 closed bars heavy counter-pressure distribution/reversal trap check
+      // v6.2.2 Reserve hard veto for genuine high-volume distribution (>= 74% + >= 1.25x volume, or 2+ heavy-vol counter bars)
       const last3 = closed.slice(-3);
+      const recent3AvgVol = last3.reduce((s, b) => s + (b.v || avgV), 0) / Math.max(1, last3.length) / Math.max(avgV, 1e-8);
       const strongCounterBars = last3.filter(b => {
         const rng = Math.max(b.h - b.l, 1e-8);
         const clv = (b.c - b.l) / rng;
         const vWt = (b.v || avgV) / Math.max(avgV, 1e-8);
-        return isLong ? (b.c < b.o && clv <= 0.32 && vWt >= 1.1) : (isShort ? (b.c > b.o && clv >= 0.68 && vWt >= 1.1) : false);
+        return isLong ? (b.c < b.o && clv <= 0.30 && vWt >= 1.30) : (isShort ? (b.c > b.o && clv >= 0.70 && vWt >= 1.30) : false);
       }).length;
 
-      const heavyCounter = (isLong && (sellPct >= 66 || (asymRatio < 0.78 && strongCounterBars >= 2)))
-        || (isShort && (buyPct >= 66 || (asymRatio < 0.78 && strongCounterBars >= 2)));
+      const heavyCounter = (isLong && ((sellPct >= 74 && recent3AvgVol >= 1.25) || (asymRatio < 0.72 && strongCounterBars >= 2)))
+        || (isShort && ((buyPct >= 74 && recent3AvgVol >= 1.25) || (asymRatio < 0.72 && strongCounterBars >= 2)));
 
       let label = `Buy ${buyPct}% / Sell ${sellPct}%`;
       if (heavyCounter) label = isLong ? `Heavy Sell ${sellPct}% (Trap)` : `Heavy Buy ${buyPct}% (Trap)`;
@@ -18627,6 +18648,13 @@
         const rng = Math.max(b.h - b.l, 1e-8);
         const clv = (b.c - b.l) / rng;
         const distEma = Math.abs(b.c - ema20[i]) / localAtr;
+
+        // v6.2.2 Trend-regime filter inside backtest so choppy sideways sessions never poison trend expectancy
+        let path10 = 0;
+        for (let m = Math.max(1, i - 9); m <= i; m++) path10 += Math.abs(closes[m] - closes[m - 1]);
+        const er10 = path10 > 0 ? Math.abs(closes[i] - closes[Math.max(0, i - 10)]) / path10 : 0;
+        const emaMoveAtr = Math.abs(ema20[i] - ema20[Math.max(0, i - 6)]) / localAtr;
+        if (er10 < 0.20 && emaMoveAtr < 0.35) continue;
 
         const emaSlopeOk = isLong ? (ema20[i] >= ema20[i - 3] * 0.9992) : (ema20[i] <= ema20[i - 3] * 1.0008);
         const triggerOk = isLong
@@ -18743,7 +18771,7 @@
     }
 
     // =====================================================================
-    // MTF HUB v6.2.1: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
+    // MTF HUB v6.2.2: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
     // INTRADAY, MID-DAY, SWING), TURBO STREAMING SCAN PIPE, SESSION HOST
     // PINNING, 24/7 CLOUD agents-status.json SYNC & TOP-BAR AGENT RADAR
     // =====================================================================
