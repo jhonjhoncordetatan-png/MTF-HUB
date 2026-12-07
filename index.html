@@ -1529,6 +1529,14 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .preset-btn.active span {
+      color: var(--accent);
+    }
 
 
     /* =====================================================================
@@ -3311,7 +3319,7 @@
       contain: layout style;
     }
 
-    /* v6.2.2 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
+    /* v6.2.3 Compact Active/Occupied Strip (Keeps A+ & PRE-A+ Immediately Visible) */
     .occ-compact-hdr {
       display: flex;
       align-items: center;
@@ -3352,7 +3360,7 @@
     .occ-chip-btn:active { transform: scale(0.96); }
     .occ-detail-list.collapsed { display: none; }
 
-    /* v6.2.2 Confirm Sheet Time-Stop Selector */
+    /* v6.2.3 Confirm Sheet Time-Stop Selector */
     .gval-ts-row {
       display: flex;
       align-items: center;
@@ -3390,7 +3398,7 @@
       color: var(--accent);
     }
 
-    /* v6.2.2 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
+    /* v6.2.3 Responsive Grimes Continuous Review (Compact Strip on Mobile, 2-Col Bar on PC) */
     @media (min-width: 680px) {
       .cl-card {
         padding: 10px 14px;
@@ -3980,7 +3988,7 @@
     }
 
 
-    /* ===== v6.2.2 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
+    /* ===== v6.2.3 Theme-Uniform PC/Mobile Command Workspace, 3-Icon Header & Auto-Hide Dock ===== */
     .grimes-q-badges {
       display: flex;
       flex-wrap: wrap;
@@ -4485,7 +4493,7 @@
       }
     }
 
-    /* ===== v6.2.2 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
+    /* ===== v6.2.3 Grimes Desk Agent, Grade A/A+ Confluence & Loss Autopsy (100% 6-Theme Uniform) ===== */
     .desk-agent-bar {
       background: var(--bg-card);
       background-image: linear-gradient(135deg, var(--accent-soft) 0%, transparent 60%);
@@ -4643,7 +4651,7 @@
       .autopsy-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* ===== v6.2.2 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
+    /* ===== v6.2.3 Smartphone-Proof Top-Bar Agent Radar Icon & 24/7 Roster Popover (6-Theme Uniform) ===== */
     .top-left-group {
       display: flex;
       align-items: center;
@@ -4865,7 +4873,7 @@
       color: var(--bull);
     }
 
-    /* ===== v6.2.2 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
+    /* ===== v6.2.3 Whole-Graph Daily Trace, Dual Expectancy & Pressure Codex (6-Theme Uniform, Zero Toolbar Changes) ===== */
     .chart-zoom-group {
       display: inline-flex;
       align-items: center;
@@ -4950,7 +4958,7 @@
       .codex-strip { grid-template-columns: 1fr; gap: 5px; }
     }
 
-    /* ===== v6.2.2 Interactive MTF Viewer (Pinch/Wheel Zoom + Drag Pan + Smart Advisor · 6-Theme Uniform) ===== */
+    /* ===== v6.2.3 Interactive MTF Viewer (Pinch/Wheel Zoom + Drag Pan + Smart Advisor · 6-Theme Uniform) ===== */
     .mtf-chart-head {
       display: flex;
       flex-direction: column;
@@ -5179,7 +5187,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.2</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.3</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5204,12 +5212,12 @@
     </div>
   </div>
 
-  <!-- v6.2.2 Multi-User Login / Sign-Up / Logout Overlay -->
+  <!-- v6.2.3 Multi-User Login / Sign-Up / Logout Overlay -->
   <div id="authOverlay" class="auth-overlay" aria-modal="true" role="dialog">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.2</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.3</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -5234,7 +5242,7 @@
     </div>
   </div>
 
-  <!-- v6.2.2 Account, Sessions & Grimes Behavior Telemetry Sheet -->
+  <!-- v6.2.3 Account, Sessions & Grimes Behavior Telemetry Sheet -->
   <div id="accountAuthSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('accountAuthSheet')">
     <div class="ios-sheet">
       <div class="sheet-grabber-wrap"><div class="sheet-grabber"></div></div>
@@ -5384,7 +5392,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
-        <!-- v6.2.2 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
+        <!-- v6.2.3 Smartphone-Proof 24/7 Autonomous Agent Radar Pill -->
         <button id="agentRadarBtn" class="agent-radar-btn" title="24/7 Autonomous Timeframe Agents (Scalp, Intraday, Mid-Day, Swing)" onclick="toggleAgentRosterPopover()">
           <span class="agent-radar-ico" id="agentRadarIco">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="2"/></svg>
@@ -5531,7 +5539,7 @@
         </div>
       </div>
 
-      <!-- v6.2.2 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
+      <!-- v6.2.3 Dedicated Grimes Desk Agent (Live Regime, BTC Gate & State Ticker) -->
       <div id="deskAgentScanBar" class="desk-agent-bar"></div>
 
       <div class="mkt-strip">
@@ -5813,7 +5821,7 @@
         </div>
       </div>
 
-      <!-- v6.2.2 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
+      <!-- v6.2.3 Dedicated Grimes Desk Agent (Insights Live Regime Co-Pilot) -->
       <div id="deskAgentInsightsBar" class="desk-agent-bar"></div>
 
       <!-- Continuous Learning Quick Highlight & Lesson -->
@@ -5981,7 +5989,7 @@
           <div id="tvWidgetHost" class="tv-embed-box"></div>
         </div>
 
-        <!-- v6.2.2 Grimes Smart Advisor Card (Plain-English Plan + Interactive 6-TF Pulse) -->
+        <!-- v6.2.3 Grimes Smart Advisor Card (Plain-English Plan + Interactive 6-TF Pulse) -->
         <div class="grimes-advisor-card" id="detAdvisorCard"></div>
 
         <!-- Layer 1: A+ Readiness Checklist, 24h Baseline & 6-Pillar Confluence -->
@@ -6110,7 +6118,7 @@
         <button class="btn btn-accent" style="padding:6px 14px" onclick="saveSettingsFromUI()">Save</button>
       </div>
       <div class="sheet-content">
-        <!-- v6.2.2 Trader Profile & Session Hero Card (Inside Settings) -->
+        <!-- v6.2.3 Trader Profile & Session Hero Card (Inside Settings) -->
         <div class="settings-profile-hero" id="settingsProfileHero">
           <div class="settings-profile-top" onclick="openProfileFromSettings()">
             <div class="settings-profile-id">
@@ -6177,9 +6185,9 @@
         <div class="ios-group-label">Risk & Strategy Calibration</div>
         <div class="ios-group" style="margin-bottom:10px">
           <div class="preset-row">
-            <button class="preset-btn" onclick="applyStrategyPreset('scalp')">Scalp<span>1.2x ATR · 1:1.5</span></button>
-            <button class="preset-btn" onclick="applyStrategyPreset('intraday')">Intraday<span>1.5x ATR · 1:2.0</span></button>
-            <button class="preset-btn" onclick="applyStrategyPreset('swing')">Swing<span>2.0x ATR · 1:2.5</span></button>
+            <button type="button" class="preset-btn" data-strat="scalp" onclick="applyStrategyPreset('scalp')">Scalp<span>1.2x ATR · 1:1.5</span></button>
+            <button type="button" class="preset-btn" data-strat="intraday" onclick="applyStrategyPreset('intraday')">Intraday<span>1.5x ATR · 1:2.0</span></button>
+            <button type="button" class="preset-btn" data-strat="swing" onclick="applyStrategyPreset('swing')">Swing<span>2.0x ATR · 1:2.5</span></button>
           </div>
         </div>
         <div class="ios-group">
@@ -6768,7 +6776,7 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
-        <!-- v6.2.2 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
+        <!-- v6.2.3 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
         <!-- Account Mode + Risk % -->
@@ -7639,7 +7647,7 @@
       const slowRising = slow > slowPrev && slow > slowPrev4;
       const slowFalling = slow < slowPrev && slow < slowPrev4;
 
-      // v6.2.2 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
+      // v6.2.3 Sign-Safe Grimes "The Anti": Slow line turned in new direction, fast line pulled back and now hooks back with slow line
       const antiTol = Math.max(Math.abs(slow) * 0.15, 1e-8);
       const antiLong = slowRising && fastHookUp && fast <= slow + antiTol;
       const antiShort = slowFalling && fastHookDown && fast >= slow - antiTol;
@@ -7693,7 +7701,7 @@
       const recentLo = pivLows.length ? pivLows[pivLows.length - 1].price : Math.min(...candles.slice(-20).map(c => c.l));
       const prevLo = pivLows.length >= 2 ? pivLows[pivLows.length - 2].price : recentLo;
 
-      // v6.2.2 Closed-Bar Chronological A->B->C Impulse & Retracement (live breakout NEVER cancels a valid pullback!)
+      // v6.2.3 Closed-Bar Chronological A->B->C Impulse & Retracement (live breakout NEVER cancels a valid pullback!)
       const isNeutralBias = bias === 'NEUTRAL';
       const isLong = bias === 'LONG';
       const look24 = closedSlice.slice(-28);
@@ -8455,13 +8463,14 @@
 
     function runLiveConfluenceEval(sym) {
       const cur = marketData[sym];
-      if (!cur || !cur.tfMap || cur.liveData === false) return;
+      if (!cur || !hasValidTfMap(cur.tfMap) || cur.liveData === false) return;
       lastLiveEvalTs[sym] = Date.now();
       const item = getAllWatchlistItems().find(x => x.sym === sym);
       if (!item) return;
       const prevGrade = cur.grade;
       const qUnit = item.mkt === 'ph' ? 'PHP' : (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
       const evaluated = evaluateAllFourAgentsForSymbol(item, cur.tfMap, cur.chg24h, qUnit, cur.liveData !== false);
+      if (!evaluated) return;
       marketData[sym] = evaluated;
       renderAgentRadarAndPopover();
       if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
@@ -8888,20 +8897,26 @@
     }
 
     function evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag = true, lensOverride = null) {
+      const safeMap = (tfMap && typeof tfMap === 'object') ? tfMap : {};
+      const fallbackArr = ['15m', '1h', '4h', '5m', '1d', '1m'].map(k => safeMap[k]).find(a => Array.isArray(a) && a.length >= 2)
+        || Object.values(safeMap).find(a => Array.isArray(a) && a.length >= 2);
+      if (!fallbackArr) return null;
+
       const tfStates = {};
       let bullCount = 0, bearCount = 0;
 
       TIMEFRAMES.forEach(tf => {
-        const candles = tfMap[tf];
+        const candles = (Array.isArray(safeMap[tf]) && safeMap[tf].length >= 2) ? safeMap[tf] : fallbackArr;
         const closes = candles.map(c => c.c);
-        const ema9 = calcEMA(closes, 9);
-        const ema21 = calcEMA(closes, 21);
+        const ema9 = calcEMA(closes, Math.min(9, closes.length));
+        const ema21 = calcEMA(closes, Math.min(21, closes.length));
         const last = closes.length - 1;
-        const diffPct = ((ema9[last] - ema21[last]) / closes[last]) * 100;
+        const lastClose = Math.max(closes[last] || 1, 1e-12);
+        const diffPct = ((ema9[last] - ema21[last]) / lastClose) * 100;
         let dir = 'NEUTRAL';
         if (diffPct > 0.03) { dir = 'BULL'; bullCount++; }
         else if (diffPct < -0.03) { dir = 'BEAR'; bearCount++; }
-        tfStates[tf] = { dir, ema9: ema9[last], ema21: ema21[last], rsi: calcRSI(closes, 14) };
+        tfStates[tf] = { dir, ema9: ema9[last], ema21: ema21[last], rsi: calcRSI(closes, Math.min(14, Math.max(2, closes.length - 1))) };
       });
 
       const d1Candles = ensureDailyCandles(tfMap);
@@ -8928,14 +8943,14 @@
       const reqTrig = (lensOverride && lensOverride.trigger) || state.lensTriggerTf;
       const reqBias = (lensOverride && lensOverride.bias) || state.lensBiasTf;
       const reqZone = (lensOverride && lensOverride.zone) || state.lensZoneTf;
-      const trigTf = (reqTrig && tfMap[reqTrig]) ? reqTrig : '15m';
+      const trigTf = (reqTrig && Array.isArray(safeMap[reqTrig]) && safeMap[reqTrig].length >= 2) ? reqTrig : '15m';
       const biasTf = (reqBias && tfStates[reqBias]) ? reqBias : '4h';
       const zoneTf = (reqZone && tfStates[reqZone]) ? reqZone : '1h';
 
-      const refCandles = tfMap[trigTf] || tfMap['15m'];
+      const refCandles = (Array.isArray(safeMap[trigTf]) && safeMap[trigTf].length >= 2) ? safeMap[trigTf] : fallbackArr;
       const closes15 = refCandles.map(c => c.c);
       const price = closes15[closes15.length - 1];
-      const h1 = tfMap['1h'];
+      const h1 = (Array.isArray(safeMap['1h']) && safeMap['1h'].length >= 2) ? safeMap['1h'] : fallbackArr;
       const ref24hIdx = Math.max(0, h1.length - 24);
       const firstPrice = h1[ref24hIdx] ? h1[ref24hIdx].o : price;
       const chg24h = typeof chgOverride === 'number' ? chgOverride : ((price - firstPrice) / firstPrice) * 100;
@@ -8961,7 +8976,7 @@
       const isSwing = activePreset === 'swing' || isMacro;
 
       // Range envelope: 14-day range for Swing/Macro (stops 24h cap blocking multi-day breakouts), 24h for Scalp/Intraday/Mid-Day
-      const h24 = tfMap['1h'].slice(-24);
+      const h24 = h1.slice(-24);
       const d14 = d1Candles.slice(-14);
       const high24 = isSwing && d14.length >= 5
         ? Math.max(...d14.map(c => c.h))
@@ -8973,7 +8988,7 @@
       const rangeSpan = Math.max(high24 - low24, price * 0.001);
       const rangePct = Math.max(0, Math.min(100, ((price - low24) / rangeSpan) * 100));
 
-      const hCandles = (isSwing ? d1Candles : tfMap['1h']).slice(-35);
+      const hCandles = (isSwing ? d1Candles : h1).slice(-35);
       const swingR1 = Math.max(...hCandles.map(c => c.h));
       const swingS1 = Math.min(...hCandles.map(c => c.l));
 
@@ -8998,7 +9013,7 @@
       const biasTfDirInit = (tfStates[effBiasTf] || tfStates['4h'] || tfStates['1h']).dir;
       const zoneTfDirInit = (tfStates[effZoneTf] || tfStates['1h']).dir;
 
-      // v6.2.2 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
+      // v6.2.3 Continuous Daily Whole-Graph Trace + Dual-Direction Competition (LONG vs SHORT) + Fast Structure Flip
       const dailyCtx = analyzeDailyWholeGraph(tfMap, price);
       const dualExpectancy = runFullHistoryExpectancy(refCandles, d1Candles, item.sym);
       const zoneCandlesFast = tfMap[effZoneTf] || tfMap['1h'] || refCandles;
@@ -9113,12 +9128,12 @@
       const macd = calcModifiedMACD(closes15);
       const grimes = analyzeGrimesStructure(refCandles, keltner, macd, sr, bias, pdh, pdl, atr15);
 
-      // v6.2.2 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
+      // v6.2.3 Adaptive Structural Confluence Layer (BOS, 2+ Anchor Overlap, Kaufman ER/CHOP, BTC Leader, Live Edge)
       const structure = analyzeStructuralConfluence(
         item, tfMap, trigTf, effZoneTf, bias, keltner, sr, grimes, vwap24, pdh, pdl, atr15, adx14, adxMin, mktInit
       );
 
-      // v6.2.2 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
+      // v6.2.3 Balanced Anti-Sweep Stop & Short-TP Engine (TP1 realistic 0.85R-1.0R, capped so winners actually bank!)
       const adaptiveFloorAtr = Math.max(1.30, Math.min(1.75, activeExpectancy.p90WickAtr || structure.liveEdge.p90WickAtr || 1.40));
       const swingStopCand = structure.confirmedSwingAnchor
         ? (bias === 'SHORT' ? (structure.confirmedSwingAnchor + atr15 * 0.28) : (structure.confirmedSwingAnchor - atr15 * 0.28))
@@ -9208,7 +9223,7 @@
       const macro1dState = tfStates['1d'] || biasTfState;
       const counterHigherBias = (bias === 'LONG' && biasTfState.dir === 'BEAR') || (bias === 'SHORT' && biasTfState.dir === 'BULL');
 
-      // v6.2.2 Human-Trader Fast Trigger + Smart Expectancy Caution (0.5% Size, Never Freezes A+) + High-Vol Pressure Guard
+      // v6.2.3 Human-Trader Fast Trigger + Smart Expectancy Caution (0.5% Size, Never Freezes A+) + High-Vol Pressure Guard
       const isCounterTemplate = (grimes.templateCode === 'THE_ANTI' || grimes.templateCode === 'FAILURE_TEST');
       const blockedByHtf = counterHigherBias && !isCounterTemplate && !fastFlipActive;
       const dailyWallBlocked = (bias === 'LONG' && dailyCtx.macroWallLong) || (bias === 'SHORT' && dailyCtx.macroWallShort);
@@ -9240,7 +9255,7 @@
         structure.agentRead = `${structure.agentRead} (⚠ Cold Edge: 0.5% Size)`;
       }
 
-      // Dual-Tier Grading (v6.2.2: Cold Expectancy steps risk to 0.5% instead of silencing valid 4/4 A+ setups)
+      // Dual-Tier Grading (v6.2.3: Cold Expectancy steps risk to 0.5% instead of silencing valid 4/4 A+ setups)
       grade = 'C';
       if (!hardVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
         if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4) {
@@ -9446,9 +9461,10 @@
           // On passive 30s loop, re-evaluate existing candles in-place without snapping scroll
           allItems.forEach(item => {
             const cur = marketData[item.sym];
-            if (cur && cur.tfMap) {
+            if (cur && hasValidTfMap(cur.tfMap)) {
               const prevGrade = cur.grade;
               const evaluated = evaluateAllFourAgentsForSymbol(item, cur.tfMap, cur.chg24h, item.mkt === 'ph' ? 'PHP' : 'USDT');
+              if (!evaluated) return;
               marketData[item.sym] = evaluated;
               if (evaluated.grade === 'A+' && prevGrade !== 'A+') {
                 registerAPlusEvent(evaluated, false);
@@ -9485,6 +9501,7 @@
           const prevGrade = marketData[item.sym] ? marketData[item.sym].grade : null;
           const qUnit = item.mkt === 'ph' ? 'PHP' : (res.label === 'COINBASE' ? 'USD' : 'USDT');
           const evaluated = evaluateAllFourAgentsForSymbol(item, res.map, res.chg24h, qUnit, res.liveData !== false);
+          if (!evaluated) return;
           marketData[item.sym] = evaluated;
           item.seed = evaluated.price;
           totalSuccess++;
@@ -10884,7 +10901,7 @@
           const origSl = pos.origSl || pos.sl;
           const rUnit = Math.max(Math.abs(pos.entry - origSl), pos.entry * 0.001);
 
-          // v6.2.2 Intrabar wick check with 5s clock-skew buffer + separate post-BE window (prevents retroactive BE kills!)
+          // v6.2.3 Intrabar wick check with 5s clock-skew buffer + separate post-BE window (prevents retroactive BE kills!)
           let hiSince = p, loSince = p;
           let hiPostBe = p, loPostBe = p;
           const beSinceTs = pos.beLockedAt || 0;
@@ -10921,7 +10938,7 @@
             (pos.dir === 'SHORT' && advPrice >= pos.sl)
           );
 
-          // Step B: v6.2.2 Timestamped +0.65R Fast Breakeven Shield (only if initial SL was NOT hit)
+          // Step B: v6.2.3 Timestamped +0.65R Fast Breakeven Shield (only if initial SL was NOT hit)
           let beJustLockedThisTick = false;
           if (!initialSlHit && pos.fastBeEnabled !== false && !pos.beLocked && favR >= 0.65) {
             if ((pos.dir === 'LONG' && pos.sl < pos.entry) || (pos.dir === 'SHORT' && pos.sl > pos.entry)) {
@@ -10934,7 +10951,7 @@
             }
           }
 
-          // Step C: v6.2.2 Short-TP1 Partial Profit (70% default or 50% Classic + Timestamped Auto-BE + Trail)
+          // Step C: v6.2.3 Short-TP1 Partial Profit (70% default or 50% Classic + Timestamped Auto-BE + Trail)
           const tp1Target = pos.tp1 || pos.tp;
           const tp2Target = pos.tp2 || pos.tp;
           if (!initialSlHit && pos.splitTpEnabled && !pos.tp1Hit && tp1Target) {
@@ -13687,27 +13704,30 @@
     }
 
     function applyStrategyPreset(mode) {
-      if (mode === 'scalp') {
+      const m = (mode === 'scalp' || mode === 'swing') ? mode : 'intraday';
+      pendingSettingsLensPreset = m;
+      if (m === 'scalp') {
         document.getElementById('setAtrMult').value = '1.2';
         document.getElementById('setRR').value = '1.5';
         document.getElementById('setRiskPct').value = '0.5';
         document.getElementById('setExpiryHrs').value = '4';
-        showToast('Scalp preset loaded — tap Save');
-      } else if (mode === 'swing') {
+        showToast('Scalp Agent & Risk preset loaded — tap Save to sync');
+      } else if (m === 'swing') {
         document.getElementById('setAtrMult').value = '2.0';
         document.getElementById('setRR').value = '2.5';
         document.getElementById('setRiskPct').value = '1.0';
         document.getElementById('setLeverage').value = '2';
         document.getElementById('setExpiryHrs').value = '24';
-        showToast('Swing preset loaded — tap Save');
+        showToast('Swing Agent & Risk preset loaded — tap Save to sync');
       } else {
         document.getElementById('setAtrMult').value = '1.5';
         document.getElementById('setRR').value = '2.0';
         document.getElementById('setRiskPct').value = '1.0';
         document.getElementById('setLeverage').value = '5';
         document.getElementById('setExpiryHrs').value = '12';
-        showToast('Intraday preset loaded — tap Save');
+        showToast('Intraday Agent & Risk preset loaded — tap Save to sync');
       }
+      syncSettingsStrategyPresetUI(m);
     }
 
 
@@ -14909,21 +14929,42 @@
     function reEvaluateAllWithActiveLens() {
       const allItems = getAllWatchlistItems();
       let firstAPlusOnLens = null;
+      let missingVisibleLive = 0;
       const targetKey = state.lensPreset || 'intraday';
       const cachedStore = agentStore[targetKey] && agentStore[targetKey].bySym;
+      const activeMkt = state.market || 'all';
+
       allItems.forEach(item => {
         const cur = marketData[item.sym];
-        if (cachedStore && cachedStore[item.sym] && cachedStore[item.sym].tfMap) {
-          const ev = cachedStore[item.sym];
-          marketData[item.sym] = ev;
-          if (ev.grade === 'A+' && !firstAPlusOnLens) firstAPlusOnLens = ev;
-        } else if (cur && cur.tfMap) {
-          const qUnit = item.mkt === 'ph' ? 'PHP' : (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
-          const ev = evaluateAssetConfluence(item, cur.tfMap, cur.chg24h, qUnit, cur.liveData !== false);
-          marketData[item.sym] = ev;
-          if (ev.grade === 'A+' && !firstAPlusOnLens) firstAPlusOnLens = ev;
+        const cachedEv = cachedStore && cachedStore[item.sym];
+        const liveTfMap = (cur && hasValidTfMap(cur.tfMap))
+          ? cur.tfMap
+          : ((cachedEv && hasValidTfMap(cachedEv.tfMap)) ? cachedEv.tfMap : null);
+
+        if (cachedEv && hasValidTfMap(cachedEv.tfMap) && (!cur || !cur.price || Math.abs(cur.price - cachedEv.price) <= Math.max(cur.price * 0.0005, 1e-8))) {
+          marketData[item.sym] = cachedEv;
+          if (cachedEv.grade === 'A+' && !firstAPlusOnLens) firstAPlusOnLens = cachedEv;
+        } else if (liveTfMap) {
+          try {
+            const refRec = cur || cachedEv || {};
+            const qUnit = item.mkt === 'ph' ? 'PHP' : (liveProviderUsed === 'COINBASE' ? 'USD' : 'USDT');
+            const ev = evaluateAssetConfluence(item, liveTfMap, refRec.chg24h, qUnit, refRec.liveData !== false);
+            if (ev) {
+              marketData[item.sym] = ev;
+              if (cachedStore) {
+                cachedStore[item.sym] = ev;
+                agentStore[targetKey].lastScanTs = Date.now();
+              }
+              if (ev.grade === 'A+' && !firstAPlusOnLens) firstAPlusOnLens = ev;
+            }
+          } catch (e) {
+            console.warn('Lens re-eval skipped for', item.sym, e && e.message);
+          }
+        } else if (activeMkt === 'all' || item.mkt === activeMkt) {
+          missingVisibleLive++;
         }
       });
+
       if (firstAPlusOnLens) {
         showAPlusDropBanner(firstAPlusOnLens);
       }
@@ -14933,6 +14974,7 @@
         b.classList.toggle('active', b.textContent.toLowerCase() === (activeDetailTf || '15m').toLowerCase());
       });
       updateLensUI();
+      updateHeaderStatusUI();
       renderScannerCards(true);
       renderAllWidgets();
       renderInsightsTab();
@@ -14941,6 +14983,11 @@
         renderDetailModalContent(activeDetailSym);
         if (detailChartMode === 'tv') mountTradingViewWidget(activeDetailSym);
         else drawDetailCanvas(activeDetailSym);
+      }
+      persistCachedSnapshot();
+      // Auto-hydrate if visible assets still have empty cached tfMap (e.g., fresh boot or newly switched market)
+      if (missingVisibleLive > 0 && !isTurboScanning) {
+        scanAllAssets(false);
       }
     }
 
@@ -14990,6 +15037,14 @@
           tag.textContent = 'BIAS';
         }
       });
+
+      const syncSumEl = document.getElementById('lensSyncSummary');
+      if (syncSumEl) {
+        const pMeta2 = LENS_PRESETS[preset];
+        const pName2 = pMeta2 ? pMeta2.label : 'Custom';
+        syncSumEl.textContent = `Synced: ${pName2} (${bTf.toUpperCase()} → ${zTf.toUpperCase()} → ${tTf.toUpperCase()}) · Scan, Widgets & Chart`;
+      }
+      syncSettingsStrategyPresetUI(preset);
 
       document.querySelectorAll('#insMktPills .mkt-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.insmkt === (state.insightsMarket || 'all'));
@@ -15391,6 +15446,11 @@
       if (!state.demoMode && (m === 'crypto' || m === 'all') && (!wsLiveConnected || !liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
         connectLiveWebSocket();
       }
+      const targetItems = getAllWatchlistItems().filter(it => m === 'all' || it.mkt === m);
+      const needsHydrate = targetItems.some(it => !marketData[it.sym] || !hasValidTfMap(marketData[it.sym].tfMap));
+      if (needsHydrate && !isTurboScanning) {
+        scanAllAssets(false);
+      }
     }
 
     function switchMarketMode(m) {
@@ -15559,6 +15619,8 @@
       document.getElementById('setWebhookFormat').value = state.webhookFormat || 'okx';
       document.getElementById('setWebhookUrl').value = state.webhookUrl || '';
       document.getElementById('setOkxToken').value = state.okxToken || '';
+      pendingSettingsLensPreset = null;
+      syncSettingsStrategyPresetUI(state.lensPreset || 'intraday');
       syncPaletteSwatchUI(state.theme || 'nordic');
       document.getElementById('setIdleMins').value = String(state.idleMins || 0);
       document.getElementById('setNewPin').value = '';
@@ -15628,11 +15690,22 @@
         state.pinHash = await sha256Hex(newPin);
       }
 
+      if (pendingSettingsLensPreset && LENS_PRESETS[pendingSettingsLensPreset]) {
+        const lp = LENS_PRESETS[pendingSettingsLensPreset];
+        state.lensPreset = pendingSettingsLensPreset;
+        state.lensBiasTf = lp.bias;
+        state.lensZoneTf = lp.zone;
+        state.lensTriggerTf = lp.trigger;
+        activeDetailTf = lp.trigger;
+      }
+      pendingSettingsLensPreset = null;
+
       liveProviderUsed = state.exchange === 'auto' ? '' : state.exchange.toUpperCase();
       feedStatus = state.demoMode ? 'DEMO' : 'CONNECTING';
       closeLiveWebSocket();
       saveState();
       closeSheet('settingsSheet');
+      reEvaluateAllWithActiveLens();
       updateHeaderStatusUI();
       restartTimers();
       if (!state.demoMode && (state.market === 'crypto' || state.market === 'all')) {
@@ -16892,7 +16965,7 @@
 
     /* Bootstrap App & Auto-Updating v5.6 Service Worker */
     // =====================================================================
-    // MTF HUB v6.2.2: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
+    // MTF HUB v6.2.3: PC DESK INSPECTOR, MULTI-USER LOGIN/LOGOUT,
     // GRIMES BEHAVIOR TELEMETRY, 3-SEC PLAN GATE, GRADUATION COHORT, MONTE CARLO
     // =====================================================================
     const AUTH_USERS_KEY = 'mtf_hub_users_v58';
@@ -17666,7 +17739,7 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.2: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
+    // MTF HUB v6.2.3: ADAPTIVE LIVE-DATA STRUCTURAL CONFLUENCE ENGINE,
     // KAUFMAN ER / CHOPPINESS REGIME, BTC LEADER GATE, LIVE ROLLING EDGE,
     // DUAL-TIER A+ / A GRADING, GRIMES DESK AGENT, LOSS AUTOPSY & BREAKER
     // =====================================================================
@@ -17934,7 +18007,7 @@
       }
       const uniqueAnchors = [...new Set(anchors)];
 
-      // 5. v6.2.2 Human-Trader Live Stop-Entry Trigger (No 15m Wait) + Closed-Candle & Sweep Reclaim
+      // 5. v6.2.3 Human-Trader Live Stop-Entry Trigger (No 15m Wait) + Closed-Candle & Sweep Reclaim
       const liveBar = refCandles.length ? refCandles[refCandles.length - 1] : qBar;
       const qRng = Math.max(qBar ? (qBar.h - qBar.l) : 1e-8, 1e-8);
       const qClv = qBar ? ((qBar.c - qBar.l) / qRng) : 0.5;
@@ -17968,7 +18041,7 @@
         ? (trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...closedTrig.slice(-8).map(c => c.l)))
         : (trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...closedTrig.slice(-8).map(c => c.h)));
 
-      // 4 Core Structural Confluence Gates (v6.2.2: clean 20 EMA trend pullback + live stop-entry trigger)
+      // 4 Core Structural Confluence Gates (v6.2.3: clean 20 EMA trend pullback + live stop-entry trigger)
       const gateRegime = (regime !== 'EQUILIBRIUM_CHOP' || grimes.templateCode === 'FAILURE_TEST') && !btcBlocked;
       const gateStructure = (grimes.templateCode !== 'NONE' && grimes.templateCode !== 'PULLBACK_PRE') && bosAligned && !structOpposing;
       const cleanEmaTrend = touchedEma && inFavorableZone && adx14 >= 22 && bosAligned;
@@ -18228,13 +18301,13 @@
 
 
     // =====================================================================
-    // MTF HUB v6.2.2: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
+    // MTF HUB v6.2.3: CONTINUOUS WHOLE-GRAPH DAILY TRACING, BUY/SELL PRESSURE
     // LEG ASYMMETRY, DUAL-DIRECTION COMPETITION (LONG vs SHORT), FULL-HISTORY
     // EXPECTANCY GATE & BALANCED SHORT-TP ENGINE (TDZ-SAFE PRE-BOOT)
     // =====================================================================
 
     // =====================================================================
-    // MTF HUB v6.2.2: INTERACTIVE MTF VIEWER ZOOM/PAN/PINCH/CROSSHAIR +
+    // MTF HUB v6.2.3: INTERACTIVE MTF VIEWER ZOOM/PAN/PINCH/CROSSHAIR +
     // SMART GRIMES TRADE ADVISOR CARD (TDZ-SAFE PRE-BOOT)
     // =====================================================================
     const mtfChartView = {
@@ -18474,6 +18547,28 @@
       `;
     }
 
+
+    // =====================================================================
+    // MTF HUB v6.2.3: CRASH-PROOF tfMap VALIDATOR + AGENT/LENS/SETTINGS SYNC
+    // =====================================================================
+    let pendingSettingsLensPreset = null;
+
+    function hasValidTfMap(tfMap) {
+      if (!tfMap || typeof tfMap !== 'object') return false;
+      const c15 = tfMap['15m'];
+      const c1h = tfMap['1h'];
+      if (Array.isArray(c15) && c15.length >= 6 && Array.isArray(c1h) && c1h.length >= 6) return true;
+      // Fallback: accept if at least one core timeframe has >= 6 valid candles
+      return ['5m', '15m', '30m', '1h', '4h', '1d'].some(tf => Array.isArray(tfMap[tf]) && tfMap[tf].length >= 6);
+    }
+
+    function syncSettingsStrategyPresetUI(activeKey) {
+      const k = activeKey || pendingSettingsLensPreset || state.lensPreset || 'intraday';
+      document.querySelectorAll('.preset-row .preset-btn[data-strat]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.strat === k);
+      });
+    }
+
     let detailChartWindow = '48'; // '48' | '120' | '90d' (inside Detail Sheet chart bar)
 
     function setDetailChartWindow(winKey) {
@@ -18499,7 +18594,7 @@
       if (closed.length < 10) {
         return { buyPct: 50, sellPct: 50, asymRatio: 1.0, heavyCounter: false, strongCounterBars: 0, label: 'Balanced 50/50' };
       }
-      // v6.2.2 Include live forming bounce bar so healthy 4-5 bar pullbacks never self-veto right as buyers step in!
+      // v6.2.3 Include live forming bounce bar so healthy 4-5 bar pullbacks never self-veto right as buyers step in!
       const recentBars = (candles && candles.length >= 6) ? candles : closed;
       const tail6 = recentBars.slice(-6);
       let buyForce = 0, sellForce = 0;
@@ -18542,7 +18637,7 @@
       const pbCounterF = isShort ? avgLegForce(pbSlice, true) : avgLegForce(pbSlice, false);
       const asymRatio = +(impF / Math.max(pbCounterF, 1e-6)).toFixed(2);
 
-      // v6.2.2 Reserve hard veto for genuine high-volume distribution (>= 74% + >= 1.25x volume, or 2+ heavy-vol counter bars)
+      // v6.2.3 Reserve hard veto for genuine high-volume distribution (>= 74% + >= 1.25x volume, or 2+ heavy-vol counter bars)
       const last3 = closed.slice(-3);
       const recent3AvgVol = last3.reduce((s, b) => s + (b.v || avgV), 0) / Math.max(1, last3.length) / Math.max(avgV, 1e-8);
       const strongCounterBars = last3.filter(b => {
@@ -18649,7 +18744,7 @@
         const clv = (b.c - b.l) / rng;
         const distEma = Math.abs(b.c - ema20[i]) / localAtr;
 
-        // v6.2.2 Trend-regime filter inside backtest so choppy sideways sessions never poison trend expectancy
+        // v6.2.3 Trend-regime filter inside backtest so choppy sideways sessions never poison trend expectancy
         let path10 = 0;
         for (let m = Math.max(1, i - 9); m <= i; m++) path10 += Math.abs(closes[m] - closes[m - 1]);
         const er10 = path10 > 0 ? Math.abs(closes[i] - closes[Math.max(0, i - 10)]) / path10 : 0;
@@ -18771,7 +18866,7 @@
     }
 
     // =====================================================================
-    // MTF HUB v6.2.2: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
+    // MTF HUB v6.2.3: 4 AUTONOMOUS DEDICATED TIMEFRAME AGENTS (SCALP,
     // INTRADAY, MID-DAY, SWING), TURBO STREAMING SCAN PIPE, SESSION HOST
     // PINNING, 24/7 CLOUD agents-status.json SYNC & TOP-BAR AGENT RADAR
     // =====================================================================
@@ -18842,6 +18937,7 @@
       const activeKey = state.lensPreset || 'intraday';
       const now = Date.now();
 
+      if (!hasValidTfMap(tfMap)) return marketData[item.sym] || null;
       AGENT_ROSTER_META.forEach(meta => {
         const res = evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag, {
           preset: meta.key,
@@ -18849,6 +18945,7 @@
           zone: meta.zone,
           trigger: meta.trigger
         });
+        if (!res) return;
         const st = agentStore[meta.key];
         const prevG = st.prevGrades[item.sym];
         st.prevGrades[item.sym] = res.grade;
@@ -19015,6 +19112,10 @@
     function switchToAgentDesk(agentKey) {
       closeAgentRosterPopover();
       setLensPreset(agentKey);
+      const st = agentStore[agentKey];
+      if ((!st || !st.lastScanTs || !Object.keys(st.bySym || {}).length) && !isTurboScanning) {
+        scanAllAssets(false);
+      }
     }
 
     async function loadCloudAgentsStatus() {
