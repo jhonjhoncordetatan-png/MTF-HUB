@@ -1,7 +1,7 @@
 {
   "version": "6.1.0",
-  "updatedAt": 1796609421965,
-  "updatedIso": "2026-12-07T02:10:21.965Z",
+  "updatedAt": 1796643119965,
+  "updatedIso": "2026-12-07T11:31:59.965Z",
   "btcBias": {
     "b4": "BEAR",
     "b1": "BULL"
@@ -11,17 +11,23 @@
       "key": "scalp",
       "label": "SCALP (1H → 15m → 5m)",
       "shortLens": "1H → 15M → 5M",
-      "lastScanAt": 1796609421965,
-      "aplusCount": 0,
+      "lastScanAt": 1796643119965,
+      "aplusCount": 1,
       "gradeACount": 0,
-      "aplus": [],
+      "aplus": [
+        {
+          "sym": "XRP",
+          "bias": "LONG",
+          "tpl": "PULLBACK"
+        }
+      ],
       "gradeA": []
     },
     "intraday": {
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1796609421965,
+      "lastScanAt": 1796643119965,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -31,7 +37,7 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1796609421965,
+      "lastScanAt": 1796643119965,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -41,40 +47,56 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1796609421965,
-      "aplusCount": 0,
-      "gradeACount": 6,
-      "aplus": [],
-      "gradeA": [
+      "lastScanAt": 1796643119965,
+      "aplusCount": 7,
+      "gradeACount": 2,
+      "aplus": [
         {
           "sym": "BTC",
           "bias": "SHORT",
-          "tpl": "GRADE A"
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "ETH",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
         },
         {
           "sym": "SOL",
           "bias": "SHORT",
-          "tpl": "GRADE A"
-        },
-        {
-          "sym": "XRP",
-          "bias": "SHORT",
-          "tpl": "GRADE A"
+          "tpl": "PULLBACK"
         },
         {
           "sym": "DOGE",
           "bias": "SHORT",
-          "tpl": "GRADE A"
+          "tpl": "PULLBACK"
         },
         {
           "sym": "BNB",
           "bias": "SHORT",
-          "tpl": "GRADE A"
+          "tpl": "PULLBACK"
         },
         {
           "sym": "AVAX",
           "bias": "SHORT",
-          "tpl": "GRADE A"
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "SUI",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        }
+      ],
+      "gradeA": [
+        {
+          "sym": "ADA",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "LINK",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
         }
       ]
     }
