@@ -1,7 +1,7 @@
 {
   "version": "6.1.0",
-  "updatedAt": 1796604977623,
-  "updatedIso": "2026-12-07T00:56:17.623Z",
+  "updatedAt": 1796609421965,
+  "updatedIso": "2026-12-07T02:10:21.965Z",
   "btcBias": {
     "b4": "BEAR",
     "b1": "BULL"
@@ -11,7 +11,7 @@
       "key": "scalp",
       "label": "SCALP (1H → 15m → 5m)",
       "shortLens": "1H → 15M → 5M",
-      "lastScanAt": 1796604977623,
+      "lastScanAt": 1796609421965,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -21,7 +21,7 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1796604977623,
+      "lastScanAt": 1796609421965,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -31,7 +31,7 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1796604977623,
+      "lastScanAt": 1796609421965,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -41,18 +41,13 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1796604977623,
+      "lastScanAt": 1796609421965,
       "aplusCount": 0,
-      "gradeACount": 7,
+      "gradeACount": 6,
       "aplus": [],
       "gradeA": [
         {
           "sym": "BTC",
-          "bias": "SHORT",
-          "tpl": "GRADE A"
-        },
-        {
-          "sym": "ETH",
           "bias": "SHORT",
           "tpl": "GRADE A"
         },
@@ -67,17 +62,17 @@
           "tpl": "GRADE A"
         },
         {
+          "sym": "DOGE",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
           "sym": "BNB",
           "bias": "SHORT",
           "tpl": "GRADE A"
         },
         {
           "sym": "AVAX",
-          "bias": "SHORT",
-          "tpl": "GRADE A"
-        },
-        {
-          "sym": "SUI",
           "bias": "SHORT",
           "tpl": "GRADE A"
         }
