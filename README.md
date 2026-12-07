@@ -1,24 +1,13 @@
-# MTF Hub v6.1.0
+# MTF Hub v6.2.0
 
-Autonomous 24/7 4-Agent Adam Grimes Structural Confluence Command Desk, Turbo Shared Streaming Scanner, Smartphone-Proof Top-Bar Agent Radar, 6-Theme Uniform Liquid Glass UI, and Quantitative Risk Suite.
+Balanced Dual-Direction Adam Grimes Expectancy Codex, Continuous Whole-Graph Daily (`1D`) Tracing, Buy/Sell Pressure Leg Asymmetry, Short-TP Banking (`70/30` + `+0.65R` Fast-BE Shield), and Autonomous 24/7 4-Agent Architecture.
 
 ---
 
-## What's New in v6.1.0
+## What's New in v6.2.0 (All 6 Root Causes Fixed)
 
-### 1. 4 Autonomous Dedicated Agents (`0 ms` Instant Lens Switching)
-* **Scalp (`1H -> 15m -> 5m`)**, **Intraday (`4H -> 1H -> 15m`)**, **Mid-Day (`4H -> 1H -> 30m`)**, and **Swing (`1D -> 4H -> 1H`)** each maintain their own isolated `A+` / `A` queues, Structural Confluence scores, latch states, and live transition logs off one shared in-memory candle buffer.
-* Switching timeframes pulls straight from each agent's memory cache with zero reload delay and zero duplicate exchange API calls.
-
-### 2. Smartphone-Proof Top-Bar Agent Radar Icon + 1-Tap Roster
-* Sits cleanly beside your top-left live status pill — engineered to fit seamlessly on every device down to `320px` smartphones without disturbing your **3-icon right tray (`Search`, `Controls`, `Settings`)**.
-* Spins subtly while scanning, then displays a crisp status checkmark/count and 4 live agent status dots (`Green` = `A+` Ready, `Amber` = `A` Stalking, `Blue` = Clear).
-* Tap the icon to open the **24/7 Agent Roster Popover**, showing Live + 24/7 Cloud scan timestamps, per-agent **ARMED / MUTED** toggles, and 1-tap desk switching.
-
-### 3. Turbo Shared Data Pipe
-* **BTC-First Boot & Progressive Streaming Paint:** Resolves BTC first to arm the BTC Leader Gate at millisecond 0, then streams each coin card onto the screen immediately as it finishes.
-* **Session Host Pinning & Live WS Fast-Path:** Pins your fastest working exchange per session, scopes Crypto scans to Crypto-only when on the Crypto tab, and skips redundant `1m`/`5m` REST calls once WebSocket is live.
-
-### 4. True 24/7 Public-Repo Cloud Autonomy (All 4 Telegram Agents)
-* **`sentinel.mjs` v6.1.0** runs all 4 agents (`LENS_MODE=all4`) on a jitter-proof per-agent cadence (`Scalp` 5m, `Intraday` 15m, `Mid-Day` 30m, `Swing` 1H), sends loud **`A+`** PNG cards and silent **`A`** Heads-Up pings for all 4 agents, and publishes public-safe **`agents-status.json`** so overnight cloud scans appear immediately in your Top-Bar Agent Radar.
-* **`cloudflare-worker.js` v6.1.0** supports exact-minute `5m` dispatch (`SENTINEL_TF=5m`) alongside 24/7 KV Time-Stops.
+1. **Dual-Direction Competition (`LONG` vs `SHORT`) & Fast Structure Bias Flip:** Evaluates both `LONG` and `SHORT` independently on every asset—removing the lagging `4H` 9/21 EMA lock and the hidden `NEUTRAL -> LONG` fallback so Grimes switches cleanly on confirmed `1H + Trigger BOS` and `20 EMA` slope.
+2. **Continuous Whole-Graph Daily (`1D`) Tracing:** Continuously reads up to 96 Daily bars (~3 months) across all 4 agents (`Scalp`, `Intraday`, `Mid-Day`, `Swing`) and `sentinel.mjs` to map Daily `20 EMA`, 90-day range position, and multi-week macro S/R walls—plus a compact **`48 | 120 | 90D`** zoom toggle inside the Detail Sheet chart bar (zero changes to the top toolbar).
+3. **Math Bug Fixes + Buy/Sell Pressure Leg Asymmetry:** Fixed chronological A->B->C retracement validation (prevents crashes scoring as bullish pullbacks), fixed sign-inversion in `The Anti` MACD threshold when `slow < 0`, and added rolling 6-bar Buy/Sell Pressure + Impulse-vs-Pullback asymmetry guarding.
+4. **Full-History Walk-Forward Expectancy Gate:** Simulates both `LONG` and `SHORT` across all loaded trigger & Daily bars, blends real closed trade history, and automatically locks `A+` whenever verified expectancy is cold (`<= +0.04R`).
+5. **Balanced Short-TP (`0.85R–1.0R`) & `+0.65R` Fast Breakeven Shield:** Decouples `TP1` from wide anti-sweep stops so winners bank realistically (`Short TP 70/30` default, `Short TP 100%`, or `Classic 50/50`) and moves SL to Breakeven automatically at `+0.65R`.

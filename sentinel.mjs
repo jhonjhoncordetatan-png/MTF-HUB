@@ -1,4 +1,4 @@
-// MTF Hub v6.1.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v6.2.0 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -125,7 +125,7 @@ async function fetchCandles(sym, tf) {
 
   try {
     const r = await fetch(
-      `https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${binMap[tf]}&limit=85`,
+      `https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${binMap[tf]}&limit=120`,
       { signal: AbortSignal.timeout(8000) }
     );
     if (r.ok) {
@@ -140,7 +140,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.1.0' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.2.0' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -180,7 +180,112 @@ function compute24hChange(tfMap, fallbackCandles) {
   return 0;
 }
 
-// --- Grimes A+ Evaluation Engine (Synced with v5.6 Fixes) ---
+
+// --- v6.2.0 Daily Whole-Graph Trace, Buy/Sell Pressure Asymmetry & Full-History Expectancy Helpers ---
+function calcPressureAsymSentinel(candles, dir) {
+  const closed = candles.length >= 4 ? candles.slice(0, -1) : candles;
+  if (closed.length < 10) return { buyPct: 50, sellPct: 50, heavyCounter: false };
+  const tail6 = closed.slice(-6);
+  const avgV = closed.slice(-20).reduce((s, b) => s + Math.max(b.v || 1, 1), 0) / Math.max(1, closed.slice(-20).length);
+  let buyF = 0, sellF = 0;
+  for (const b of tail6) {
+    const rng = Math.max(b.h - b.l, 1e-8);
+    const clv = (b.c - b.l) / rng;
+    const body = Math.abs(b.c - b.o) / rng;
+    const vWt = Math.max(0.5, Math.min(2.2, (b.v || avgV) / Math.max(avgV, 1e-8)));
+    const f = (0.45 + 0.55 * body) * vWt;
+    buyF += f * clv;
+    sellF += f * (1 - clv);
+  }
+  const buyPct = Math.round((buyF / Math.max(buyF + sellF, 1e-8)) * 100);
+  const sellPct = 100 - buyPct;
+  const isLong = dir === 'LONG';
+  const last3 = closed.slice(-3);
+  const strongCounter = last3.filter(b => {
+    const rng = Math.max(b.h - b.l, 1e-8);
+    const clv = (b.c - b.l) / rng;
+    const vWt = (b.v || avgV) / Math.max(avgV, 1e-8);
+    return isLong ? (b.c < b.o && clv <= 0.32 && vWt >= 1.1) : (b.c > b.o && clv >= 0.68 && vWt >= 1.1);
+  }).length;
+  const heavyCounter = isLong ? (sellPct >= 66 || strongCounter >= 2) : (buyPct >= 66 || strongCounter >= 2);
+  return { buyPct, sellPct, heavyCounter };
+}
+
+function analyzeDailyMacroSentinel(d1Candles, price) {
+  if (!d1Candles || d1Candles.length < 12) {
+    return { trend: 'RANGE', macroWallLong: false, macroWallShort: false, rangePct: 50 };
+  }
+  const closed = d1Candles.slice(0, -1);
+  const closes = closed.map(c => c.c);
+  const e20Arr = ema(closes, Math.min(20, closes.length));
+  const e20 = e20Arr.at(-1) || price;
+  const e20Prev = e20Arr[Math.max(0, e20Arr.length - 6)] || e20;
+  const slopePct = e20Prev ? ((e20 - e20Prev) / e20Prev) * 100 : 0;
+  const dAtr = Math.max(atr(closed, Math.min(14, closed.length - 1)).at(-1) || price * 0.015, price * 0.008);
+  const hi = Math.max(...closed.map(c => c.h));
+  const lo = Math.min(...closed.map(c => c.l));
+  const rangePct = Math.round(((price - lo) / Math.max(hi - lo, 1e-8)) * 100);
+  let trend = 'RANGE';
+  if (price > e20 && slopePct > 0.18) trend = 'BULL';
+  else if (price < e20 && slopePct < -0.18) trend = 'BEAR';
+  const macroWallLong = hi > price && (hi - price) <= dAtr * 0.45 && rangePct >= 82;
+  const macroWallShort = lo < price && (price - lo) <= dAtr * 0.45 && rangePct <= 18;
+  return { trend, macroWallLong, macroWallShort, rangePct };
+}
+
+function simulateSideExpectancySentinel(candles, dir) {
+  const closed = candles.slice(0, -1);
+  if (closed.length < 35) return { n: 0, wr: 50, expR: 0, cold: false };
+  const closes = closed.map(c => c.c);
+  const e20 = ema(closes, 20);
+  const atrArr = atr(closed, 14);
+  const isLong = dir === 'LONG';
+  const rList = [];
+  for (let i = 22; i < closed.length - 5; i++) {
+    const b = closed[i], prev = closed[i - 1];
+    const localAtr = Math.max(atrArr[i] || b.c * 0.004, b.c * 0.0015);
+    const rng = Math.max(b.h - b.l, 1e-8);
+    const clv = (b.c - b.l) / rng;
+    const dist = Math.abs(b.c - e20[i]) / localAtr;
+    const slopeOk = isLong ? (e20[i] >= e20[i - 3] * 0.9992) : (e20[i] <= e20[i - 3] * 1.0008);
+    const ok = isLong
+      ? (slopeOk && dist <= 1.25 && (b.l <= e20[i] + 0.6 * localAtr || prev.l <= e20[i - 1] + 0.6 * localAtr) && b.c > b.o && clv >= 0.56)
+      : (slopeOk && dist <= 1.25 && (b.h >= e20[i] - 0.6 * localAtr || prev.h >= e20[i - 1] - 0.6 * localAtr) && b.c < b.o && clv <= 0.44);
+    if (!ok) continue;
+    const entryP = b.c, slDist = localAtr * 1.45;
+    const slP = isLong ? entryP - slDist : entryP + slDist;
+    const beP = isLong ? entryP + slDist * 0.65 : entryP - slDist * 0.65;
+    const tp1P = isLong ? entryP + slDist * 0.95 : entryP - slDist * 0.95;
+    const tp2P = isLong ? entryP + slDist * 1.75 : entryP - slDist * 1.75;
+    let hitTp1 = false, beLock = false, resR = null;
+    for (let j = i + 1; j <= Math.min(closed.length - 1, i + 10); j++) {
+      const fb = closed[j];
+      const actSl = beLock ? entryP : slP;
+      if (!hitTp1) {
+        if ((isLong && fb.l <= actSl) || (!isLong && fb.h >= actSl)) { resR = beLock ? 0.0 : -1.0; break; }
+        if ((isLong && fb.h >= beP) || (!isLong && fb.l <= beP)) beLock = true;
+        if ((isLong && fb.h >= tp1P) || (!isLong && fb.l <= tp1P)) { hitTp1 = true; beLock = true; }
+        if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { resR = 0.7 * 0.95 + 0.3 * 1.75; break; }
+      } else {
+        if ((isLong && fb.l <= entryP) || (!isLong && fb.h >= entryP)) { resR = 0.7 * 0.95; break; }
+        if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { resR = 0.7 * 0.95 + 0.3 * 1.75; break; }
+      }
+    }
+    if (resR === null) {
+      const endP = closed[Math.min(closed.length - 1, i + 10)].c;
+      const eR = Math.max(-1.0, Math.min(1.75, (isLong ? endP - entryP : entryP - endP) / slDist));
+      resR = hitTp1 ? (0.7 * 0.95 + 0.3 * Math.max(0, eR)) : eR;
+    }
+    rList.push(resR);
+    i += 2;
+  }
+  const n = rList.length;
+  const wins = rList.filter(r => r > 0.05).length;
+  const expR = n ? +(rList.reduce((a, b) => a + b, 0) / n).toFixed(2) : 0;
+  return { n, wr: n ? Math.round((wins / n) * 100) : 50, expR, cold: (n >= 4 && expR <= 0.04) || (n >= 2 && expR <= -0.35) };
+}
+
+// --- Grimes v6.2.0 Dual-Direction Expectancy & Daily Whole-Graph Evaluation Engine ---
 function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
@@ -205,13 +310,46 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const fWindow = fast.slice(-40, -1);
   const fMax = Math.max(...fWindow), fMin = Math.min(...fWindow);
 
+  // v6.2.0 Dual-Direction Competition + Fast Structure Flip (CHoCH + 20 EMA Slope + Daily Whole-Graph)
+  const dailyMacro = analyzeDailyMacroSentinel(tfMap['1d'], price);
+  const ema20Slope = ema20Arr.length >= 6 && ema20Arr.at(-6) ? ((ema20 - ema20Arr.at(-6)) / ema20Arr.at(-6)) * 100 : 0;
+  const zLongS = swingStructure2Bar(cZone.slice(0, -1), 'LONG');
+  const zShortS = swingStructure2Bar(cZone.slice(0, -1), 'SHORT');
+  const tLongS = swingStructure2Bar(slice, 'LONG');
+  const tShortS = swingStructure2Bar(slice, 'SHORT');
+  const pLongS = calcPressureAsymSentinel(cTrig, 'LONG');
+  const pShortS = calcPressureAsymSentinel(cTrig, 'SHORT');
+  const eLongS = simulateSideExpectancySentinel(cTrig, 'LONG');
+  const eShortS = simulateSideExpectancySentinel(cTrig, 'SHORT');
+
+  const scoreCand = (side) => {
+    const isL = side === 'LONG';
+    let pts = 0;
+    if ((isL && biasDir === 'BULL') || (!isL && biasDir === 'BEAR')) pts += 16;
+    if ((isL && zoneDir === 'BULL') || (!isL && zoneDir === 'BEAR')) pts += 18;
+    if ((isL && trigDir === 'BULL') || (!isL && trigDir === 'BEAR')) pts += 12;
+    if ((isL && dailyMacro.trend === 'BULL') || (!isL && dailyMacro.trend === 'BEAR')) pts += 14;
+    if ((isL && (zLongS.aligned || tLongS.bos)) || (!isL && (zShortS.aligned || tShortS.bos))) pts += 16;
+    if ((isL && ema20Slope > 0.03 && price >= ema20 * 0.997) || (!isL && ema20Slope < -0.03 && price <= ema20 * 1.003)) pts += 12;
+    const pInf = isL ? pLongS : pShortS;
+    if (pInf.heavyCounter) pts -= 18;
+    const exInf = isL ? eLongS : eShortS;
+    if (exInf.n >= 3) pts += Math.max(-14, Math.min(14, exInf.expR * 25));
+    if ((isL && dailyMacro.macroWallLong) || (!isL && dailyMacro.macroWallShort)) pts -= 14;
+    return pts;
+  };
+  const lPts = scoreCand('LONG'), sPts = scoreCand('SHORT');
   let dir = null;
-  if (biasDir === 'BULL' && zoneDir === 'BULL') dir = 'LONG';
-  else if (biasDir === 'BEAR' && zoneDir === 'BEAR') dir = 'SHORT';
-  else if (forceTest) dir = (biasDir === 'BEAR' || trigDir === 'BEAR') ? 'SHORT' : 'LONG';
+  if (lPts >= sPts + 8 && lPts >= 40) dir = 'LONG';
+  else if (sPts >= lPts + 8 && sPts >= 40) dir = 'SHORT';
+  else if (forceTest) dir = (sPts > lPts) ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
-  // v6.1.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
+  const activePress = dir === 'LONG' ? pLongS : pShortS;
+  const activeExp = dir === 'LONG' ? eLongS : eShortS;
+  const dailyWallBlocked = (dir === 'LONG' && dailyMacro.macroWallLong) || (dir === 'SHORT' && dailyMacro.macroWallShort);
+
+  // v6.2.0 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
   const er14 = kaufmanER(closes, 14);
   const chop14 = choppinessIndex(slice, 14);
   const chopVeto = adx14 < cfg.adxMin || chop14 >= 61.5 || (er14 < 0.18 && adx14 < cfg.adxMin + 3);
@@ -222,7 +360,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const divergenceVeto = (dir === 'LONG' && kcPct > 82 && last.h >= recentHigh && fNow < fMax * 0.85) ||
                          (dir === 'SHORT' && kcPct < 18 && last.l <= recentLow && fNow > fMin * 0.85);
 
-  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto)) return null;
+  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto || dailyWallBlocked || activePress.heavyCounter)) return null;
 
   const barRange = Math.max(last.h - last.l, 1e-8);
   const clv = (last.c - last.l) / barRange;
@@ -248,14 +386,23 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
 
   let template = null;
   let templateShort = 'PULLBACK';
-  const fastHookBull = fNow > fPrev && fPrev <= sNow && fNow > sNow;
-  const fastHookBear = fNow < fPrev && fPrev >= sNow && fNow < sNow;
+  const antiTol = Math.max(Math.abs(sNow) * 0.15, 1e-8);
+  const fastHookBull = fNow > fPrev && fPrev <= sNow + antiTol && fNow > sNow - antiTol;
+  const fastHookBear = fNow < fPrev && fPrev >= sNow - antiTol && fNow < sNow + antiTol;
+  const leg24 = slice.slice(-24);
+  let legHi = -Infinity, legLo = Infinity, legHiI = 0, legLoI = 0;
+  for (let i = 0; i < leg24.length; i++) {
+    if (leg24[i].h >= legHi) { legHi = leg24[i].h; legHiI = i; }
+    if (leg24[i].l <= legLo) { legLo = leg24[i].l; legLoI = i; }
+  }
+  const chronoPbLong = legLoI < legHiI && legHiI < leg24.length - 1;
+  const chronoPbShort = legHiI < legLoI && legLoI < leg24.length - 1;
 
   const touchedEmaLong = last.l <= ema20 + 0.75 * atr14 || prev.l <= ema20 + 0.75 * atr14;
   const touchedEmaShort = last.h >= ema20 - 0.75 * atr14 || prev.h >= ema20 - 0.75 * atr14;
 
   if (dir === 'LONG') {
-    if (distToEma <= 1.5 && clv >= 0.56 && touchedEmaLong && last.c > last.o) {
+    if (chronoPbLong && distToEma <= 1.5 && clv >= 0.56 && touchedEmaLong && last.c > last.o) {
       template = 'PULLBACK CONTINUATION';
       templateShort = 'PULLBACK';
     } else if (fastHookBull && clv >= 0.55) {
@@ -269,7 +416,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   } else {
-    if (distToEma <= 1.5 && clv <= 0.44 && touchedEmaShort && last.c < last.o) {
+    if (chronoPbShort && distToEma <= 1.5 && clv <= 0.44 && touchedEmaShort && last.c < last.o) {
       template = 'PULLBACK CONTINUATION';
       templateShort = 'PULLBACK';
     } else if (fastHookBear && clv <= 0.45) {
@@ -283,7 +430,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   }
-  // v6.1.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
+  // v6.2.0 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
   const zoneStruct = swingStructure2Bar(cZone.slice(0, -1), dir);
   const trigStruct = swingStructure2Bar(slice, dir);
   const bosOk = zoneStruct.aligned || trigStruct.bos;
@@ -307,11 +454,11 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else {
       return null;
     }
-  } else if (!forceTest && (!bosOk || !closedTriggerOk)) {
+  } else if (!forceTest && (!bosOk || !closedTriggerOk || activeExp.cold)) {
     grade = 'A';
   }
 
-  // v6.1.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
+  // v6.2.0 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
   const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
   const p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / Math.max(atr14, 1e-8))));
   const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
@@ -321,13 +468,15 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const slDist = Math.max(rawSlDist + 0.3 * atr14, p90WickAtr * atr14);
   const sl = price - sign * slDist;
 
+  // v6.2.0 Balanced Short-TP1 (0.85R-1.05R capped realistically) + Realistic TP2 (1.65R-2.05R)
   const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
   const pivotDist = sign * (pivotTarget - price);
-  const tp1 = (pivotDist >= slDist * 1.1 && pivotDist <= slDist * 2.5)
-    ? pivotTarget
-    : (price + sign * slDist * 1.35);
-  const swingSpan = Math.max(recentHigh - recentLow, slDist * 2.0);
-  const tp2 = price + sign * Math.max(swingSpan, slDist * 2.1);
+  const maxTp1Atr = cfg.trigTf === '1h' ? atr14 * 2.25 : atr14 * 1.55;
+  const tp1Ceil = Math.min(slDist * 1.10, Math.max(slDist * 0.85, maxTp1Atr));
+  const tp1Dist = (pivotDist >= slDist * 0.85 && pivotDist <= tp1Ceil) ? pivotDist : Math.min(tp1Ceil, slDist * 0.95);
+  const tp1 = price + sign * tp1Dist;
+  const swingSpan = Math.max(recentHigh - recentLow, slDist * 1.65);
+  const tp2 = price + sign * Math.min(slDist * 2.1, Math.max(swingSpan, slDist * 1.7));
   const rr = Math.abs(tp2 - price) / Math.max(Math.abs(price - sl), 1e-8);
   const chg24h = compute24hChange(tfMap, cTrig);
 
@@ -339,6 +488,9 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     chop14: Math.round(chop14),
     bosOk,
     anchors,
+    dailyTrend: dailyMacro.trend,
+    expR: activeExp.expR,
+    buyPct: activePress.buyPct,
     template,
     templateShort,
     lensLabel: cfg.label,
@@ -844,7 +996,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.1.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.2.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1034,7 +1186,7 @@ async function main() {
   });
   if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
 
-  let existingAgentsStatus = { version: '6.1.0', updatedAt: now, btcBias: null, agents: {} };
+  let existingAgentsStatus = { version: '6.2.0', updatedAt: now, btcBias: null, agents: {} };
   if (fs.existsSync(AGENTS_STATUS_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
@@ -1071,7 +1223,7 @@ async function main() {
 
   for (const sym of SYMBOLS) {
     try {
-      const neededTfs = [...new Set(['15m', '1h', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
+      const neededTfs = [...new Set(['15m', '1h', '1d', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
       const fetchedArr = await Promise.all(neededTfs.map(tf => fetchCandles(sym, tf)));
       const tfMap = {};
       neededTfs.forEach((tf, i) => { tfMap[tf] = fetchedArr[i]; });
@@ -1154,7 +1306,7 @@ async function main() {
   // Refresh final rolling stats and persist sentinel-ledger.json if updated
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.1.0';
+    ledger.version = '6.2.0';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
@@ -1165,7 +1317,7 @@ async function main() {
     sentLog._agentLastRun[k] = now;
     existingAgentsStatus.agents[k] = runAgentSummary[k];
   });
-  existingAgentsStatus.version = '6.1.0';
+  existingAgentsStatus.version = '6.2.0';
   existingAgentsStatus.updatedAt = now;
   existingAgentsStatus.updatedIso = new Date(now).toISOString();
   existingAgentsStatus.btcBias = btcBias;

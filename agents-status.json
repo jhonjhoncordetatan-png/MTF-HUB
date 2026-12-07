@@ -1,33 +1,24 @@
 {
-  "version": "6.1.0",
-  "updatedAt": 1796643119965,
-  "updatedIso": "2026-12-07T11:31:59.965Z",
-  "btcBias": {
-    "b4": "BEAR",
-    "b1": "BULL"
-  },
+  "version": "6.2.0",
+  "updatedAt": 0,
+  "updatedIso": null,
+  "btcBias": null,
   "agents": {
     "scalp": {
       "key": "scalp",
-      "label": "SCALP (1H → 15m → 5m)",
-      "shortLens": "1H → 15M → 5M",
-      "lastScanAt": 1796643119965,
-      "aplusCount": 1,
+      "label": "SCALP (1H -> 15m -> 5m)",
+      "shortLens": "1H -> 15M -> 5M",
+      "lastScanAt": 0,
+      "aplusCount": 0,
       "gradeACount": 0,
-      "aplus": [
-        {
-          "sym": "XRP",
-          "bias": "LONG",
-          "tpl": "PULLBACK"
-        }
-      ],
+      "aplus": [],
       "gradeA": []
     },
     "intraday": {
       "key": "intraday",
-      "label": "INTRADAY (4H → 1H → 15m)",
-      "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1796643119965,
+      "label": "INTRADAY (4H -> 1H -> 15m)",
+      "shortLens": "4H -> 1H -> 15M",
+      "lastScanAt": 0,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -35,9 +26,9 @@
     },
     "midday": {
       "key": "midday",
-      "label": "MID-DAY (4H → 1H → 30m)",
-      "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1796643119965,
+      "label": "MID-DAY (4H -> 1H -> 30m)",
+      "shortLens": "4H -> 1H -> 30M",
+      "lastScanAt": 0,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -45,60 +36,13 @@
     },
     "swing": {
       "key": "swing",
-      "label": "SWING (1D → 4H → 1H)",
-      "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1796643119965,
-      "aplusCount": 7,
-      "gradeACount": 2,
-      "aplus": [
-        {
-          "sym": "BTC",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "ETH",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "SOL",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "DOGE",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "BNB",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "AVAX",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "SUI",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        }
-      ],
-      "gradeA": [
-        {
-          "sym": "ADA",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        },
-        {
-          "sym": "LINK",
-          "bias": "SHORT",
-          "tpl": "PULLBACK"
-        }
-      ]
+      "label": "SWING (1D -> 4H -> 1H)",
+      "shortLens": "1D -> 4H -> 1H",
+      "lastScanAt": 0,
+      "aplusCount": 0,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
     }
   }
 }
