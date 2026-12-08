@@ -1,14 +1,17 @@
 {
   "version": "6.3.0",
-  "updatedAt": 0,
-  "updatedIso": null,
-  "btcBias": null,
+  "updatedAt": 1796737198330,
+  "updatedIso": "2026-12-08T13:39:58.330Z",
+  "btcBias": {
+    "b4": "BEAR",
+    "b1": "BULL"
+  },
   "marketContext": {
-    "fearGreed": null,
-    "fearGreedLabel": null,
+    "fearGreed": 7,
+    "fearGreedLabel": "Extreme Fear",
     "circuitBreakerUntil": 0,
     "openDirectionCounts": {
-      "LONG": 0,
+      "LONG": 2,
       "SHORT": 0
     }
   },
@@ -25,33 +28,74 @@
     },
     "intraday": {
       "key": "intraday",
-      "label": "INTRADAY (4H -> 1H -> 15m)",
-      "shortLens": "4H -> 1H -> 15M",
-      "lastScanAt": 0,
-      "aplusCount": 0,
-      "gradeACount": 0,
-      "aplus": [],
-      "gradeA": []
+      "label": "INTRADAY (4H → 1H → 15m)",
+      "shortLens": "4H → 1H → 15M",
+      "lastScanAt": 1796737198330,
+      "aplusCount": 1,
+      "gradeACount": 2,
+      "aplus": [
+        {
+          "sym": "XRP",
+          "bias": "LONG",
+          "tpl": "PULLBACK",
+          "rsRank": 4
+        }
+      ],
+      "gradeA": [
+        {
+          "sym": "ADA",
+          "bias": "LONG",
+          "tpl": "GRADE A",
+          "rsRank": 3
+        },
+        {
+          "sym": "AVAX",
+          "bias": "LONG",
+          "tpl": "GRADE A",
+          "rsRank": 2
+        }
+      ]
     },
     "midday": {
       "key": "midday",
-      "label": "MID-DAY (4H -> 1H -> 30m)",
-      "shortLens": "4H -> 1H -> 30M",
-      "lastScanAt": 0,
-      "aplusCount": 0,
-      "gradeACount": 0,
-      "aplus": [],
-      "gradeA": []
+      "label": "MID-DAY (4H → 1H → 30m)",
+      "shortLens": "4H → 1H → 30M",
+      "lastScanAt": 1796737198330,
+      "aplusCount": 1,
+      "gradeACount": 1,
+      "aplus": [
+        {
+          "sym": "XRP",
+          "bias": "LONG",
+          "tpl": "PULLBACK",
+          "rsRank": 4
+        }
+      ],
+      "gradeA": [
+        {
+          "sym": "AVAX",
+          "bias": "LONG",
+          "tpl": "GRADE A",
+          "rsRank": 2
+        }
+      ]
     },
     "swing": {
       "key": "swing",
-      "label": "SWING (1D -> 4H -> 1H)",
-      "shortLens": "1D -> 4H -> 1H",
-      "lastScanAt": 0,
+      "label": "SWING (1D → 4H → 1H)",
+      "shortLens": "1D → 4H → 1H",
+      "lastScanAt": 1796737198330,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 1,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "XRP",
+          "bias": "LONG",
+          "tpl": "GRADE A",
+          "rsRank": 4
+        }
+      ]
     }
   }
 }
