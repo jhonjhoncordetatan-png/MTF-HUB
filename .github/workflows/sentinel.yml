@@ -1,9 +1,9 @@
-name: MTF Hub 24/7 4-Agent Sentinel
+name: MTF Hub 24/7 6-Book Grimes Sentinel
 
 on:
   schedule:
-    # Public repo 24/7 autonomous cadence (1 min past every 5m close for Scalp/Intraday/Mid-Day/Swing)
-    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+    # Reliable 15-minute cadence (2 mins past each 15m close) for Intraday / Mid-Day / Swing
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
     inputs:
       test_alert:
@@ -12,7 +12,7 @@ on:
         required: false
         default: false
       force_all_agents:
-        description: 'Force all 4 agents (Scalp, Intraday, Mid-Day, Swing) to scan immediately'
+        description: 'Force all configured agents to scan immediately'
         type: boolean
         required: false
         default: true
@@ -32,7 +32,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v7
@@ -40,8 +40,16 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Cache npm store for Liquid Glass PNG renderer
+        uses: actions/cache@v5
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-resvg-v6.3.0
+          restore-keys: |
+            ${{ runner.os }}-npm-resvg-
+
       - name: Install Liquid Glass PNG Renderer (@resvg/resvg-js)
-        run: npm install --no-save --no-audit --no-fund @resvg/resvg-js
+        run: npm install --no-save --no-audit --no-fund --prefer-offline @resvg/resvg-js
 
       - name: Restore cooldown & agent cadence state
         uses: actions/cache/restore@v5
@@ -51,32 +59,37 @@ jobs:
           restore-keys: |
             sentinel-state-
 
-      - name: Run 4-Agent Adam Grimes Sentinel & Continuous Audit
+      - name: Run 6-Book Grimes Sentinel & Continuous Net-of-Fee Audit
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MTF_HUB_URL: ${{ secrets.MTF_HUB_URL }}
+          AI_GATE_API_URL: ${{ secrets.AI_GATE_API_URL }}
+          AI_GATE_API_KEY: ${{ secrets.AI_GATE_API_KEY }}
+          AI_GATE_MODEL: ${{ vars.AI_GATE_MODEL || 'gemini-2.5-flash' }}
           WATCHLIST: ${{ vars.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI' }}
           ALERT_COOLDOWN_MIN: ${{ vars.ALERT_COOLDOWN_MIN || '45' }}
-          LENS_MODE: ${{ vars.LENS_MODE || 'all4' }}
+          LENS_MODE: ${{ vars.LENS_MODE || 'default3' }}
           SEND_GRADE_A_HEADSUP: ${{ vars.SEND_GRADE_A_HEADSUP || 'true' }}
+          MAX_SAME_DIR_OPEN: ${{ vars.MAX_SAME_DIR_OPEN || '2' }}
+          ROUND_TRIP_FEE_PCT: ${{ vars.ROUND_TRIP_FEE_PCT || '0.15' }}
           FORCE_ALL_AGENTS: ${{ inputs.force_all_agents && 'true' || 'false' }}
           TEST_ALERT: ${{ inputs.test_alert && 'true' || 'false' }}
         run: |
           node sentinel.mjs
           if [ ! -f .sentinel-state.json ]; then echo "{}" > .sentinel-state.json; fi
 
-      - name: Publish Continuous Learning ledger & 24/7 Agent Status
+      - name: Publish Continuous Learning ledger & 24/7 Agent Status (change-only)
         run: |
           git config user.name "MTF Hub Sentinel Bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -n "$(git status --porcelain sentinel-ledger.json agents-status.json)" ]; then
             git add sentinel-ledger.json agents-status.json
-            git commit -m "chore(sentinel): sync 4-agent status & continuous ledger [skip ci]"
+            git commit -m "chore(sentinel): sync 6-book status & ledger [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME:-main}"
             git push origin HEAD:"${GITHUB_REF_NAME:-main}"
           else
-            echo "No changes to sentinel-ledger.json or agents-status.json"
+            echo "No material changes to sentinel-ledger.json or agents-status.json"
           fi
 
       - name: Save cooldown & agent cadence state
