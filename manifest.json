@@ -1,8 +1,8 @@
 {
-  "name": "MTF Hub v6.3.0 \u2014 6-Book Grimes & MTF Intelligence Desk",
+  "name": "MTF Hub v6.3.2 \u2014 30s Pre-Confirm Auditor & 6-Book Desk",
   "short_name": "MTF Hub",
-  "version": "6.3.0",
-  "description": "MTF Hub v6.3.0 \u2014 Grimes Market Structure upgraded with Murphy S/R & Volume, Nison Candles, O'Neil RS Leadership, Schwager Asymmetric R:R, Douglas Guardrails, Graham Funding/Sentiment, and 24/7 Sentinel.",
+  "version": "6.3.2",
+  "description": "MTF Hub v6.3.2 \u2014 Dedicated 30-Second Pre-Confirm Auditor Agent (Bull vs Bear, Live Tape, Visual Chart AI Gate) + 6-Book Grimes Order-Flow Engine.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

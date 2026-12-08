@@ -1,9 +1,9 @@
 {
   "name": "mtf-hub",
-  "version": "6.3.0",
+  "version": "6.3.2",
   "private": true,
   "type": "module",
-  "description": "MTF Hub v6.3.0 \u2014 6-Book Grimes MTF Trading Desk & 24/7 Sentinel",
+  "description": "MTF Hub v6.3.2 \u2014 30s Pre-Confirm Auditor & 6-Book Grimes Trading Desk",
   "engines": {
     "node": ">=20.0.0"
   },

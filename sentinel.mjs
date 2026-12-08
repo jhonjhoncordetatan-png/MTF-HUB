@@ -1,4 +1,4 @@
-// MTF Hub v6.3.0 — 24/7 6-Book Grimes Multi-Lens Sentinel + Net-of-Fee Continuous Audit + Optional AI Context Gate
+// MTF Hub v6.3.2 — 24/7 6-Book Grimes Sentinel + Independent Bull-vs-Bear & Visual AI Pre-Alert Auditor
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -11,7 +11,7 @@ const CHAT_ID            = process.env.TELEGRAM_CHAT_ID || '';
 const APP_URL            = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
 const AI_GATE_API_URL    = (process.env.AI_GATE_API_URL || '').trim();
 const AI_GATE_API_KEY    = (process.env.AI_GATE_API_KEY || '').trim();
-const AI_GATE_MODEL      = (process.env.AI_GATE_MODEL || 'gemini-2.5-flash').trim();
+const AI_GATE_MODEL      = (process.env.AI_GATE_MODEL || 'gemini-3.5-flash-lite').trim();
 const COOLDOWN_MS        = Number(process.env.ALERT_COOLDOWN_MIN || 45) * 60_000;
 const MAX_SAME_DIR_OPEN  = Math.max(1, Number(process.env.MAX_SAME_DIR_OPEN || 2));
 const ROUND_TRIP_FEE_PCT = Math.max(0, Number(process.env.ROUND_TRIP_FEE_PCT || 0.15)) / 100;
@@ -240,12 +240,13 @@ function aggregateBarsByStep(bars, stepMs) {
     const bucket = Math.floor(b.t / stepMs) * stepMs;
     if (!cur || cur.t !== bucket) {
       if (cur) out.push(cur);
-      cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v };
+      cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, bv: typeof b.bv === 'number' ? b.bv : undefined };
     } else {
       if (b.h > cur.h) cur.h = b.h;
       if (b.l < cur.l) cur.l = b.l;
       cur.c = b.c;
       cur.v += b.v;
+      if (typeof b.bv === 'number') cur.bv = (cur.bv || 0) + b.bv;
     }
   }
   if (cur) out.push(cur);
@@ -265,7 +266,7 @@ async function fetchCandles(sym, tf) {
     if (r.ok) {
       const rows = await r.json();
       if (Array.isArray(rows) && rows.length >= 40) {
-        return rows.map(k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+        return rows.map(k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5], bv: k[9] !== undefined ? +k[9] : undefined }));
       }
     }
   } catch {}
@@ -274,7 +275,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.3.0' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.3.2' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -286,7 +287,7 @@ async function fetchCandles(sym, tf) {
   return rows2.slice(-96);
 }
 
-// Book 6 (Graham): Live Derivatives Funding Rates (Binance Futures + Bybit Linear Fallback) + Fear & Greed
+// Book 6 (Graham) + v6.3.2 Order-Flow Basis: Live Funding Rates & Futures-vs-Spot Basis % (Binance + Bybit Fallback)
 async function fetchFundingRatesMap() {
   const out = {};
   try {
@@ -296,7 +297,15 @@ async function fetchFundingRatesMap() {
       if (Array.isArray(arr)) {
         for (const row of arr) {
           if (row.symbol && row.symbol.endsWith('USDT') && row.lastFundingRate !== undefined) {
-            out[row.symbol.slice(0, -4)] = parseFloat(row.lastFundingRate);
+            const mark = parseFloat(row.markPrice);
+            const idx  = parseFloat(row.indexPrice);
+            const basisPct = (mark > 0 && idx > 0) ? +(((mark - idx) / idx) * 100).toFixed(4) : null;
+            out[row.symbol.slice(0, -4)] = {
+              fundingRate: parseFloat(row.lastFundingRate),
+              basisPct,
+              markPrice: mark || null,
+              indexPrice: idx || null
+            };
           }
         }
         return out;
@@ -309,7 +318,15 @@ async function fetchFundingRatesMap() {
       const j = await r2.json();
       for (const row of (j?.result?.list || [])) {
         if (row.symbol && row.symbol.endsWith('USDT') && row.fundingRate !== undefined) {
-          out[row.symbol.slice(0, -4)] = parseFloat(row.fundingRate);
+          const mark = parseFloat(row.markPrice);
+          const idx  = parseFloat(row.indexPrice);
+          const basisPct = (mark > 0 && idx > 0) ? +(((mark - idx) / idx) * 100).toFixed(4) : null;
+          out[row.symbol.slice(0, -4)] = {
+            fundingRate: parseFloat(row.fundingRate),
+            basisPct,
+            markPrice: mark || null,
+            indexPrice: idx || null
+          };
         }
       }
     }
@@ -329,10 +346,38 @@ async function fetchFearGreedIndex() {
   return { value: null, label: 'Unavailable' };
 }
 
-// Optional Hybrid AI Context Gate (Runs ONLY on verified A+ candidates when AI_GATE_API_URL & AI_GATE_API_KEY are set)
-async function evaluateWithAiContextGate(sig, marketContext) {
+// v6.3.2 Independent Pre-Alert Visual & Quantitative Auditor Gate (Multimodal Chart PNG + Bull vs Bear Metrics)
+async function evaluateWithAiContextGate(sig, marketContext, pngBuf = null) {
   if (!AI_GATE_API_URL || !AI_GATE_API_KEY) return null;
   try {
+    const metricsJson = JSON.stringify({
+      symbol: sig.sym,
+      dir: sig.dir,
+      lens: sig.shortLens,
+      template: sig.template,
+      bullPts: sig.bullPts,
+      bearPts: sig.bearPts,
+      candle: sig.nisonCandle,
+      rvol: sig.rvol,
+      adx: +sig.adx14.toFixed(1),
+      er14: sig.er14,
+      chop14: sig.chop14,
+      rsRank: sig.rsRank,
+      rsTotal: sig.rsTotal,
+      fundingPct: sig.fundingRate !== null ? +(sig.fundingRate * 100).toFixed(4) : null,
+      basisPct: sig.basisPct,
+      takerBuyPct: sig.buyPct,
+      realTakerDelta: sig.hasRealDelta,
+      absorption: sig.absorptionType || 'NONE',
+      fearGreed: marketContext.fearGreed,
+      rr: +sig.rr.toFixed(2)
+    });
+    const userContent = (pngBuf && pngBuf.length > 0)
+      ? [
+          { type: 'text', text: metricsJson },
+          { type: 'image_url', image_url: { url: `data:image/png;base64,${Buffer.from(pngBuf).toString('base64')}` } }
+        ]
+      : metricsJson;
     const payload = {
       model: AI_GATE_MODEL,
       temperature: 0.1,
@@ -340,26 +385,11 @@ async function evaluateWithAiContextGate(sig, marketContext) {
       messages: [
         {
           role: 'system',
-          content: 'You are an institutional risk desk co-pilot applying Douglas, Schwager, Murphy, Nison, O\'Neil, and Graham. Return strict JSON: {"action":"APPROVE"|"REDUCE_HALF"|"VETO","regime":"TREND_EXPANSION"|"CROWDED_TOP"|"CHOP"|"EVENT_RISK","reason":"max 18 words"}.'
+          content: 'You are an independent Pre-Alert Chart & Order-Flow Auditor applying Douglas, Schwager, Murphy, Nison, O\'Neil, and Graham. Inspect both the chart image (if attached) and metrics to verify the formation matches the direction. Return strict JSON: {"action":"APPROVE"|"REDUCE_HALF"|"VETO","regime":"TREND_EXPANSION"|"CROWDED_TOP"|"CHOP"|"EVENT_RISK","reason":"max 18 words"}.'
         },
         {
           role: 'user',
-          content: JSON.stringify({
-            symbol: sig.sym,
-            dir: sig.dir,
-            lens: sig.shortLens,
-            template: sig.template,
-            candle: sig.nisonCandle,
-            rvol: sig.rvol,
-            adx: +sig.adx14.toFixed(1),
-            er14: sig.er14,
-            chop14: sig.chop14,
-            rsRank: sig.rsRank,
-            rsTotal: sig.rsTotal,
-            fundingPct: sig.fundingRate !== null ? +(sig.fundingRate * 100).toFixed(4) : null,
-            fearGreed: marketContext.fearGreed,
-            rr: +sig.rr.toFixed(2)
-          })
+          content: userContent
         }
       ]
     };
@@ -414,25 +444,78 @@ function compute7dChange(tfMap) {
   return 0;
 }
 
-function calcPressureAsymSentinel(candles, dir) {
+function calcPressureAsymSentinel(candles, dir, sr = null) {
   const closed = candles.length >= 4 ? candles.slice(0, -1) : candles;
-  if (closed.length < 10) return { buyPct: 50, sellPct: 50, heavyCounter: false };
+  if (closed.length < 10) return { buyPct: 50, sellPct: 50, heavyCounter: false, hasRealDelta: false, cvdBearDiv: false, cvdBullDiv: false, bullAbsorb: false, bearAbsorb: false, delta3Pct: 50 };
   const tail6 = closed.slice(-6);
   const avgV = closed.slice(-20).reduce((s, b) => s + Math.max(b.v || 1, 1), 0) / Math.max(1, closed.slice(-20).length);
+  const hasRealDelta = tail6.every(b => typeof b.bv === 'number' && !Number.isNaN(b.bv) && b.v > 0);
+
   let buyF = 0, sellF = 0;
   for (const b of tail6) {
-    const rng = Math.max(b.h - b.l, 1e-8);
-    const clv = (b.c - b.l) / rng;
-    const body = Math.abs(b.c - b.o) / rng;
-    const vWt = Math.max(0.5, Math.min(2.2, (b.v || avgV) / Math.max(avgV, 1e-8)));
-    const f = (0.45 + 0.55 * body) * vWt;
-    buyF += f * clv;
-    sellF += f * (1 - clv);
+    if (hasRealDelta) {
+      const bVol = Math.max(0, Math.min(b.v, b.bv));
+      buyF += bVol;
+      sellF += Math.max(0, b.v - bVol);
+    } else {
+      const rng = Math.max(b.h - b.l, 1e-8);
+      const clv = (b.c - b.l) / rng;
+      const body = Math.abs(b.c - b.o) / rng;
+      const vWt = Math.max(0.5, Math.min(2.2, (b.v || avgV) / Math.max(avgV, 1e-8)));
+      const f = (0.45 + 0.55 * body) * vWt;
+      buyF += f * clv;
+      sellF += f * (1 - clv);
+    }
   }
   const buyPct = Math.round((buyF / Math.max(buyF + sellF, 1e-8)) * 100);
   const sellPct = 100 - buyPct;
-  const isLong = dir === 'LONG';
+
   const last3 = closed.slice(-3);
+  let b3 = 0, v3 = 0;
+  for (const b of last3) {
+    const bvEst = hasRealDelta ? Math.max(0, Math.min(b.v, b.bv)) : (b.v * ((b.c - b.l) / Math.max(b.h - b.l, 1e-8)));
+    b3 += bvEst;
+    v3 += Math.max(b.v || 0, 1e-8);
+  }
+  const delta3Pct = Math.round((b3 / Math.max(v3, 1e-8)) * 100);
+
+  // Cumulative Volume Delta (CVD) divergence over last 24 closed bars
+  const win24 = closed.slice(-24);
+  let cvdBearDiv = false, cvdBullDiv = false;
+  if (hasRealDelta && win24.length >= 16) {
+    const cvdArr = [];
+    let cum = 0;
+    for (const b of win24) {
+      const bVol = Math.max(0, Math.min(b.v, b.bv));
+      cum += (2 * bVol - b.v);
+      cvdArr.push(cum);
+    }
+    const half = Math.floor(win24.length / 2);
+    const p1Hi = Math.max(...win24.slice(0, half).map(b => b.h));
+    const p2Hi = Math.max(...win24.slice(half).map(b => b.h));
+    const c1Hi = Math.max(...cvdArr.slice(0, half));
+    const c2Hi = Math.max(...cvdArr.slice(half));
+    cvdBearDiv = (p2Hi > p1Hi * 1.0015) && (c2Hi < c1Hi);
+
+    const p1Lo = Math.min(...win24.slice(0, half).map(b => b.l));
+    const p2Lo = Math.min(...win24.slice(half).map(b => b.l));
+    const c1Lo = Math.min(...cvdArr.slice(0, half));
+    const c2Lo = Math.min(...cvdArr.slice(half));
+    cvdBullDiv = (p2Lo < p1Lo * 0.9985) && (c2Lo > c1Lo);
+  }
+
+  // Demand / Supply Zone Absorption Detection (passive limit orders absorbing aggressive dumps/pumps)
+  const lastB = closed.at(-1);
+  const lastRng = Math.max(lastB.h - lastB.l, 1e-8);
+  const lastClv = (lastB.c - lastB.l) / lastRng;
+  const lastVolRatio = (lastB.v || 0) / Math.max(avgV, 1e-8);
+  const lastDelta = hasRealDelta ? (2 * Math.max(0, Math.min(lastB.v, lastB.bv)) - lastB.v) : 0;
+  const nearDemand = sr?.nearestDemand ? (lastB.l <= sr.nearestDemand.high * 1.003) : false;
+  const nearSupply = sr?.nearestSupply ? (lastB.h >= sr.nearestSupply.low * 0.997) : false;
+  const bullAbsorb = hasRealDelta && lastDelta < 0 && lastVolRatio >= 1.15 && lastClv >= 0.60 && (nearDemand || lastB.l <= Math.min(...closed.slice(-12, -1).map(b => b.l)) * 1.002);
+  const bearAbsorb = hasRealDelta && lastDelta > 0 && lastVolRatio >= 1.15 && lastClv <= 0.40 && (nearSupply || lastB.h >= Math.max(...closed.slice(-12, -1).map(b => b.h)) * 0.998);
+
+  const isLong = dir === 'LONG';
   const recent3Vol = last3.reduce((s, b) => s + (b.v || avgV), 0) / Math.max(1, last3.length) / Math.max(avgV, 1e-8);
   const strongCounter = last3.filter(b => {
     const rng = Math.max(b.h - b.l, 1e-8);
@@ -440,8 +523,12 @@ function calcPressureAsymSentinel(candles, dir) {
     const vWt = (b.v || avgV) / Math.max(avgV, 1e-8);
     return isLong ? (b.c < b.o && clv <= 0.30 && vWt >= 1.30) : (b.c > b.o && clv >= 0.70 && vWt >= 1.30);
   }).length;
-  const heavyCounter = isLong ? ((sellPct >= 74 && recent3Vol >= 1.25) || strongCounter >= 2) : ((buyPct >= 74 && recent3Vol >= 1.25) || strongCounter >= 2);
-  return { buyPct, sellPct, heavyCounter };
+  const rawHeavyCounter = isLong
+    ? ((sellPct >= (hasRealDelta ? 66 : 74) && recent3Vol >= 1.20) || strongCounter >= 2)
+    : ((buyPct >= (hasRealDelta ? 66 : 74) && recent3Vol >= 1.20) || strongCounter >= 2);
+  // Do NOT treat Demand/Supply Absorption as a bearish/bullish trap against the reversal!
+  const heavyCounter = isLong ? (rawHeavyCounter && !bullAbsorb) : (rawHeavyCounter && !bearAbsorb);
+  return { buyPct, sellPct, delta3Pct, heavyCounter, hasRealDelta, cvdBearDiv, cvdBullDiv, bullAbsorb, bearAbsorb };
 }
 
 function analyzeDailyMacroSentinel(d1Candles, price) {
@@ -466,7 +553,7 @@ function analyzeDailyMacroSentinel(d1Candles, price) {
   return { trend, macroWallLong, macroWallShort, rangePct };
 }
 
-// --- MTF Hub v6.3.0: 6-Book Grimes Independent Evaluation Engine ---
+// --- MTF Hub v6.3.2: 6-Book Grimes Independent Evaluation Engine ---
 function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null, extCtx = {}) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
@@ -508,8 +595,9 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const zShortS = swingStructure2Bar(cZone.slice(0, -1), 'SHORT');
   const tLongS = swingStructure2Bar(slice, 'LONG');
   const tShortS = swingStructure2Bar(slice, 'SHORT');
-  const pLongS = calcPressureAsymSentinel(cTrig, 'LONG');
-  const pShortS = calcPressureAsymSentinel(cTrig, 'SHORT');
+  const sr = computeProSRZones(tfMap, price, atr14);
+  const pLongS = calcPressureAsymSentinel(cTrig, 'LONG', sr);
+  const pShortS = calcPressureAsymSentinel(cTrig, 'SHORT', sr);
 
   const scoreCand = (side) => {
     const isL = side === 'LONG';
@@ -522,14 +610,16 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     if ((isL && ema20Slope > 0.03 && price >= ema20 * 0.997) || (!isL && ema20Slope < -0.03 && price <= ema20 * 1.003)) pts += 12;
     if ((isL && price >= vwap24) || (!isL && price <= vwap24)) pts += 8;
     const pInf = isL ? pLongS : pShortS;
+    if ((isL && pInf.delta3Pct >= 56) || (!isL && pInf.delta3Pct <= 44)) pts += 8;
+    if ((isL && pInf.bullAbsorb) || (!isL && pInf.bearAbsorb)) pts += 12;
     if (pInf.heavyCounter) pts -= 18;
     if ((isL && dailyMacro.macroWallLong) || (!isL && dailyMacro.macroWallShort)) pts -= 14;
     return pts;
   };
   const lPts = scoreCand('LONG'), sPts = scoreCand('SHORT');
   let dir = null;
-  if (lPts >= sPts + 8 && lPts >= 42) dir = 'LONG';
-  else if (sPts >= lPts + 8 && sPts >= 42) dir = 'SHORT';
+  if (lPts >= sPts + 14 && lPts >= 46) dir = 'LONG';
+  else if (sPts >= lPts + 14 && sPts >= 46) dir = 'SHORT';
   else if (forceTest) dir = (sPts > lPts) ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
@@ -551,13 +641,18 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const chaseAtr = ((dir === 'LONG' ? (livePrice - last.c) : (last.c - livePrice)) / atr14);
   const chaseVeto = chaseAtr > 0.42;
 
-  // Book 6 (Graham): Derivatives Funding Rate & Extreme Crowd Sentiment Veto
-  const fundingRate = (extCtx.fundingMap && typeof extCtx.fundingMap[sym] === 'number') ? extCtx.fundingMap[sym] : null;
+  // Book 6 (Graham) + v6.3.2 Basis & CVD Divergence Confirmation
+  const derivInfo = (extCtx.fundingMap && extCtx.fundingMap[sym]) ? extCtx.fundingMap[sym] : null;
+  const fundingRate = (derivInfo && typeof derivInfo === 'object') ? derivInfo.fundingRate : (typeof derivInfo === 'number' ? derivInfo : null);
+  const basisPct = (derivInfo && typeof derivInfo === 'object' && typeof derivInfo.basisPct === 'number') ? derivInfo.basisPct : null;
   const fgVal = extCtx.fearGreed?.value ?? null;
   const fundingVeto = fundingRate !== null && ((dir === 'LONG' && fundingRate > 0.0005) || (dir === 'SHORT' && fundingRate < -0.0004));
+  const basisHardVeto = basisPct !== null && ((dir === 'LONG' && basisPct > 0.25) || (dir === 'SHORT' && basisPct < -0.25));
+  const basisCaution = basisPct !== null && ((dir === 'LONG' && basisPct > 0.15) || (dir === 'SHORT' && basisPct < -0.15));
+  const cvdTrapVeto = activePress.hasRealDelta && ((dir === 'LONG' && activePress.cvdBearDiv && kcPct > 65) || (dir === 'SHORT' && activePress.cvdBullDiv && kcPct < 35));
   const sentimentVeto = fgVal !== null && ((dir === 'LONG' && fgVal >= 88) || (dir === 'SHORT' && fgVal <= 12));
 
-  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto || dailyWallBlocked || activePress.heavyCounter || fundingVeto || sentimentVeto || chaseVeto)) {
+  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto || dailyWallBlocked || activePress.heavyCounter || fundingVeto || basisHardVeto || cvdTrapVeto || sentimentVeto || chaseVeto)) {
     return null;
   }
 
@@ -607,6 +702,9 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else if (fastHookBull && clv >= 0.55) {
       template = 'THE ANTI (TREND SHIFT)';
       templateShort = 'THE ANTI';
+    } else if (activePress.bullAbsorb) {
+      template = 'DEMAND ABSORPTION (SPRING)';
+      templateShort = 'ABSORPTION';
     } else if (last.l < recentLow && last.c > recentLow && clv >= 0.58) {
       template = 'FAILURE TEST (SPRING 2B)';
       templateShort = 'SPRING 2B';
@@ -621,6 +719,9 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else if (fastHookBear && clv <= 0.45) {
       template = 'THE ANTI (TREND SHIFT)';
       templateShort = 'THE ANTI';
+    } else if (activePress.bearAbsorb) {
+      template = 'SUPPLY ABSORPTION (UPTHRUST)';
+      templateShort = 'ABSORPTION';
     } else if (last.h > recentHigh && last.c < recentHigh && clv <= 0.42) {
       template = 'FAILURE TEST (UPTHRUST 2B)';
       templateShort = 'UPTHRUST 2B';
@@ -635,7 +736,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const trigStruct = swingStructure2Bar(slice, dir);
   const bosOk = zoneStruct.aligned || trigStruct.bos;
   const nison = detectNisonCandleSignal(slice, dir);
-  const isCounterTemplate = (templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B' || templateShort === 'THE ANTI');
+  const isCounterTemplate = (templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B' || templateShort === 'THE ANTI' || templateShort === 'ABSORPTION');
 
   // Book 3 (O'Neil): Relative Strength Rank Gate (Long top half leaders, Short bottom half laggards)
   const rsInfo = extCtx.rsRankMap?.[sym] || null;
@@ -666,7 +767,6 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const sl = price - sign * slDist;
 
   // Book 1 (Murphy): Opposing Multi-TF S/R Wall Room-to-Run Check (>= 1.15R clear runway required)
-  const sr = computeProSRZones(tfMap, price, atr14);
   const srRoomBlocked = (dir === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - price) < slDist * 1.15) ||
                         (dir === 'SHORT' && sr.nearestDemand && (price - sr.nearestDemand.high) < slDist * 1.15);
 
@@ -696,15 +796,21 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else {
       return null;
     }
-  } else if (!forceTest && (!bosOk || !closedTriggerOk || !volExpanded || !rsAligned)) {
+  } else if (!forceTest && (!bosOk || !closedTriggerOk || !volExpanded || !rsAligned || basisCaution)) {
     grade = 'A';
   }
 
   const chg24h = compute24hChange(tfMap, cTrig);
+  const absorptionType = activePress.bullAbsorb ? 'DEMAND_ABSORB' : (activePress.bearAbsorb ? 'SUPPLY_ABSORB' : null);
+  const deltaTag = activePress.hasRealDelta
+    ? `Delta ${dir === 'LONG' ? activePress.buyPct + '%B' : activePress.sellPct + '%S'}`
+    : `Flow ${activePress.buyPct}%B`;
   const sixBookSummary = [
     `Murphy RVOL ${rvol}x`,
-    `Nison ${nison.name}`,
-    rsRank ? `O'Neil RS #${rsRank}/${rsTotal}` : null,
+    deltaTag,
+    absorptionType ? (absorptionType === 'DEMAND_ABSORB' ? 'Demand Absorb' : 'Supply Absorb') : `Nison ${nison.name}`,
+    rsRank ? `RS #${rsRank}/${rsTotal}` : null,
+    basisPct !== null ? `Basis ${basisPct >= 0 ? '+' : ''}${basisPct.toFixed(2)}%` : null,
     fundingRate !== null ? `Fund ${(fundingRate * 100).toFixed(3)}%` : null
   ].filter(Boolean).join(' · ');
 
@@ -712,6 +818,8 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     sym,
     dir,
     grade,
+    bullPts: lPts,
+    bearPts: sPts,
     er14: +er14.toFixed(2),
     chop14: Math.round(chop14),
     bosOk,
@@ -722,6 +830,9 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     rsRank,
     rsTotal,
     fundingRate,
+    basisPct,
+    hasRealDelta: activePress.hasRealDelta,
+    absorptionType,
     sixBookSummary,
     dailyTrend: dailyMacro.trend,
     buyPct: activePress.buyPct,
@@ -754,7 +865,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       const r = a5 / a20;
       return r <= 0.74 ? 'SQUEEZE' : (r >= 1.48 ? 'SHOCK' : 'NORMAL');
     })(),
-    templateCode: templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B'
+    templateCode: templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B' || templateShort === 'ABSORPTION'
       ? 'FAILURE_TEST'
       : (templateShort === 'THE ANTI' ? 'THE_ANTI' : (templateShort === 'COILED BASE' ? 'COILED_BASE' : 'PULLBACK')),
     isTest: forceTest
@@ -1232,7 +1343,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.3.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.3.2', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1478,7 +1589,7 @@ async function main() {
   });
   if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
 
-  let existingAgentsStatus = { version: '6.3.0', updatedAt: 0, btcBias: null, agents: {} };
+  let existingAgentsStatus = { version: '6.3.2', updatedAt: 0, btcBias: null, agents: {} };
   if (fs.existsSync(AGENTS_STATUS_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
@@ -1588,11 +1699,12 @@ async function main() {
         continue;
       }
 
-      const aiVerdict = await evaluateWithAiContextGate(sig, { fearGreed: fearGreed.value });
+      const previewPngForAudit = (AI_GATE_API_URL && AI_GATE_API_KEY) ? await renderCardPng(sig) : null;
+      const aiVerdict = await evaluateWithAiContextGate(sig, { fearGreed: fearGreed.value }, previewPngForAudit);
       if (aiVerdict) {
         sig.aiVerdict = aiVerdict;
         if (aiVerdict.action === 'VETO') {
-          console.log(`AI Context Gate VETOED ${key}: ${aiVerdict.reason}`);
+          console.log(`Visual AI Auditor VETOED ${key}: ${aiVerdict.reason}`);
           continue;
         }
         if (aiVerdict.action === 'REDUCE_HALF') {
@@ -1620,6 +1732,8 @@ async function main() {
         rsRank: sig.rsRank,
         rvol: sig.rvol,
         fundingRate: sig.fundingRate,
+        basisPct: sig.basisPct,
+        absorptionType: sig.absorptionType,
         entry: +sig.price.toFixed(6),
         sl: +sig.sl.toFixed(6),
         tp1: +sig.tp1.toFixed(6),
@@ -1645,7 +1759,7 @@ async function main() {
   // 4. Persist sentinel-ledger.json ONLY when entries/outcomes changed
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.3.0';
+    ledger.version = '6.3.2';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
@@ -1673,7 +1787,7 @@ async function main() {
   });
   const heartbeatElapsed = !existingAgentsStatus.updatedAt || (now - existingAgentsStatus.updatedAt >= 60 * 60_000);
   if (prevSigDigest !== nextSigDigest || heartbeatElapsed || !fs.existsSync(AGENTS_STATUS_FILE)) {
-    existingAgentsStatus.version = '6.3.0';
+    existingAgentsStatus.version = '6.3.2';
     existingAgentsStatus.updatedAt = now;
     existingAgentsStatus.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(AGENTS_STATUS_FILE, JSON.stringify(existingAgentsStatus, null, 2) + '\n');
@@ -1682,7 +1796,7 @@ async function main() {
   }
 
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));
-  console.log(`Scan complete (v6.3.0). Mode: ${LENS_MODE}, Agents: [${activeLenses.join(',')}], Symbols: ${Object.keys(candleCacheBySym).length}, Alerts: ${alertsSent}, OpenDir: L${openDirCounts.LONG}/S${openDirCounts.SHORT}`);
+  console.log(`Scan complete (v6.3.2). Mode: ${LENS_MODE}, Agents: [${activeLenses.join(',')}], Symbols: ${Object.keys(candleCacheBySym).length}, Alerts: ${alertsSent}, OpenDir: L${openDirCounts.LONG}/S${openDirCounts.SHORT}`);
 }
 
 main();

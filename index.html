@@ -5178,6 +5178,90 @@
       .gadv-plan-grid { grid-template-columns: 1fr; gap: 5px; }
       .mtf-gesture-hint { display: none; }
     }
+
+    /* v6.3.2 Dedicated 30-Second Pre-Confirm Auditor Agent Panel */
+    .gval-audit-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+      box-shadow: inset 0 1px 0 var(--glass-spec);
+    }
+    .gval-audit-panel.pass { border-color: var(--bull); background: linear-gradient(145deg, var(--bull-soft), var(--bg-card)); }
+    .gval-audit-panel.override { border-color: var(--amber); background: linear-gradient(145deg, var(--amber-soft), var(--bg-card)); }
+    .gval-audit-panel.abort { border-color: var(--bear); background: linear-gradient(145deg, var(--bear-soft), var(--bg-card)); }
+    .gval-audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .gval-audit-status {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .gval-audit-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      margin-bottom: 7px;
+      border: 0.5px solid var(--hairline);
+    }
+    .gval-audit-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--bull));
+      transition: width 0.35s linear;
+    }
+    .gval-audit-panel.abort .gval-audit-bar { background: var(--bear); }
+    .gval-audit-panel.override .gval-audit-bar { background: var(--amber); }
+    .gval-mini-chart-wrap {
+      width: 100%;
+      height: 118px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-input);
+      border: 0.5px solid var(--hairline);
+      margin-bottom: 7px;
+      position: relative;
+    }
+    #gvalMiniChartCanvas {
+      width: 100%;
+      height: 118px;
+      display: block;
+    }
+    .gval-audit-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .gval-audit-mcell {
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .gval-audit-mk { font-size: 8.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .gval-audit-mv { font-size: 10.5px; font-weight: 800; color: var(--text-primary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gval-audit-note {
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+    .gval-audit-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
   </style>
 </head>
 <body>
@@ -5187,7 +5271,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.0</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.2</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5217,7 +5301,7 @@
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.0</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.2</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -6776,6 +6860,21 @@
           <div id="gvalChecklist" class="gval-checklist"></div>
         </div>
 
+        <!-- v6.3.2 Dedicated 30-Second Pre-Confirm Auditor Agent + Live Formation Mini-Chart -->
+        <div id="gvalAuditPanel" class="gval-audit-panel">
+          <div class="gval-audit-top">
+            <span id="gvalAuditTitle" class="gval-audit-status">🔍 Auditor Agent · Scanning 30s…</span>
+            <button type="button" id="gvalReAuditBtn" class="filter-clear-btn" onclick="restartPreConfirmAudit()">Re-Audit</button>
+          </div>
+          <div class="gval-audit-track"><div id="gvalAuditBar" class="gval-audit-bar"></div></div>
+          <div class="gval-mini-chart-wrap">
+            <canvas id="gvalMiniChartCanvas"></canvas>
+          </div>
+          <div class="gval-audit-metrics" id="gvalAuditMetrics"></div>
+          <div id="gvalAuditNote" class="gval-audit-note">Observing live tape hold, real Taker Delta, and closed-candle Bull vs Bear structure…</div>
+          <div id="gvalAuditOverrideWrap" class="gval-audit-actions" style="display:none"></div>
+        </div>
+
         <!-- v6.2.3 Grimes Course Workbook 3-Second Pre-Trade Plan Gate -->
         <div id="gvalPlanGateBox" class="plan-gate-box"></div>
 
@@ -7132,6 +7231,7 @@
     let wsTickRate = 0;
     let wsRateTimer = null;
     let sentimentInfo = { label: 'F&G — Loading', bull: true, value: null };
+    let futuresBasisMap = {};
     let activeFilter = 'ALL';
     let searchQuery = '';
     let activeDetailSym = null;
@@ -8061,12 +8161,13 @@
         const bucket = Math.floor(b.t / stepMs) * stepMs;
         if (!cur || cur.t !== bucket) {
           if (cur) out.push(cur);
-          cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v };
+          cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, bv: typeof b.bv === 'number' ? b.bv : undefined };
         } else {
           if (b.h > cur.h) cur.h = b.h;
           if (b.l < cur.l) cur.l = b.l;
           cur.c = b.c;
           cur.v += b.v;
+          if (typeof b.bv === 'number') cur.bv = (cur.bv || 0) + b.bv;
         }
       }
       if (cur) out.push(cur);
@@ -8116,7 +8217,7 @@
               const j = resArr[idx];
               if (!Array.isArray(j) || !j.length) throw new Error('Binance empty');
               map[tf] = j.map(r => ({
-                t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5]
+                t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5], bv: r[9] !== undefined ? +r[9] : undefined
               }));
             });
             pinnedBinanceHost = host;
@@ -8389,7 +8490,7 @@
       }
     }
 
-    function ingestRealTimeTick(sym, newPrice, open24h, eventTs = null, tradeQty = 0) {
+    function ingestRealTimeTick(sym, newPrice, open24h, eventTs = null, tradeQty = 0, isTakerBuy = null) {
       const nowMs = Date.now();
       wsLastTickTs = nowMs;
       wsTickCounter++;
@@ -8422,14 +8523,18 @@
         const tfMs = (TF_SECONDS[tf] || 900) * 1000;
         const barBucket = Math.floor(tickTs / tfMs) * tfMs;
         const last = arr[arr.length - 1];
+        const bvAdd = (qty > 0 && isTakerBuy !== null) ? (isTakerBuy ? qty : 0) : null;
         if (last.t && barBucket >= last.t + tfMs) {
-          arr.push({ t: barBucket, o: newPrice, h: newPrice, l: newPrice, c: newPrice, v: qty });
+          arr.push({ t: barBucket, o: newPrice, h: newPrice, l: newPrice, c: newPrice, v: qty, bv: bvAdd !== null ? bvAdd : undefined });
           if (arr.length > 96) arr.shift();
         } else {
           last.c = newPrice;
           if (newPrice > last.h) last.h = newPrice;
           if (newPrice < last.l) last.l = newPrice;
-          if (qty > 0) last.v = (last.v || 0) + qty;
+          if (qty > 0) {
+            last.v = (last.v || 0) + qty;
+            if (bvAdd !== null) last.bv = (typeof last.bv === 'number' ? last.bv : (last.v * 0.5)) + bvAdd;
+          }
         }
       });
 
@@ -8687,7 +8792,7 @@
               if (!d || !d.s) return;
               const sym = d.s.replace(/USDT$/, '');
               if ((d.e === 'trade' || d.e === 'aggTrade') && d.p) {
-                ingestRealTimeTick(sym, parseFloat(d.p), null, d.E || d.T || null, parseFloat(d.q) || 0);
+                ingestRealTimeTick(sym, parseFloat(d.p), null, d.E || d.T || null, parseFloat(d.q) || 0, typeof d.m === 'boolean' ? !d.m : null);
               } else if (!d.e && d.b && d.a) {
                 // Real-time millisecond @bookTicker best bid/ask midpoint
                 const mid = (parseFloat(d.b) + parseFloat(d.a)) * 0.5;
@@ -9053,10 +9158,12 @@
         bias = (longSidePts >= 36 && !pressLong.heavyCounter) ? 'LONG' : 'NEUTRAL';
       } else if (longSidePts >= shortSidePts + 8 && longSidePts >= 34) {
         bias = 'LONG';
-        fastFlipActive = (biasTfDirInit === 'BEAR' && (zStructLong.aligned || tStructLong.bos) && keltQuick.slopePct > 0.03 && price >= vwap24);
+        const deltaConfLong = pressLong.delta3Pct >= 55 || pressLong.bullAbsorb;
+        fastFlipActive = (biasTfDirInit === 'BEAR' && (zStructLong.aligned || tStructLong.bos) && keltQuick.slopePct > 0.03 && price >= vwap24 && deltaConfLong);
       } else if (shortSidePts >= longSidePts + 8 && shortSidePts >= 34) {
         bias = 'SHORT';
-        fastFlipActive = (biasTfDirInit === 'BULL' && (zStructShort.aligned || tStructShort.bos) && keltQuick.slopePct < -0.03 && price <= vwap24);
+        const deltaConfShort = pressShort.delta3Pct <= 45 || pressShort.bearAbsorb;
+        fastFlipActive = (biasTfDirInit === 'BULL' && (zStructShort.aligned || tStructShort.bos) && keltQuick.slopePct < -0.03 && price <= vwap24 && deltaConfShort);
       } else {
         bias = 'NEUTRAL';
       }
@@ -9256,20 +9363,32 @@
         structure.agentRead = `${structure.agentRead} (⚠ Cold Edge: 0.5% Size)`;
       }
 
-      // v6.3.0 6-Book Gate Integration: Nison Candle + Murphy RVOL + Graham Extreme F&G Veto
+      // v6.3.1 6-Book + Order-Flow & Futures Basis Confirmation Gate
       const candleSig = detectCandleSignal(refCandles, bias);
       const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
       const fgNum = (sentimentInfo && typeof sentimentInfo.value === 'number') ? sentimentInfo.value : null;
       const grahamSentimentVeto = (mktInit === 'crypto' && fgNum !== null) && ((bias === 'LONG' && fgNum >= 88) || (bias === 'SHORT' && fgNum <= 12));
-      const murphyVolOk = rvol >= (isCounterTemplate ? 1.0 : 1.15);
-      const sixBookAPlusOk = candleAligned && murphyVolOk && !grahamSentimentVeto;
-      if (grahamSentimentVeto && !tpWallWarning) {
+      const basisInfo = (mktInit === 'crypto' && futuresBasisMap && futuresBasisMap[item.sym]) ? futuresBasisMap[item.sym] : null;
+      const basisPct = (basisInfo && typeof basisInfo.basisPct === 'number') ? basisInfo.basisPct : null;
+      const fundingRateLive = (basisInfo && typeof basisInfo.fundingRate === 'number') ? basisInfo.fundingRate : null;
+      const fundingHardVeto = fundingRateLive !== null && ((bias === 'LONG' && fundingRateLive > 0.0005) || (bias === 'SHORT' && fundingRateLive < -0.0004));
+      const basisHardVeto = basisPct !== null && ((bias === 'LONG' && basisPct > 0.25) || (bias === 'SHORT' && basisPct < -0.25));
+      const basisCaution = basisPct !== null && ((bias === 'LONG' && basisPct > 0.15) || (bias === 'SHORT' && basisPct < -0.15));
+      const cvdTrapVeto = !!(activePressure && activePressure.hasRealDelta && ((bias === 'LONG' && activePressure.cvdBearDiv && keltner.pctPos > 65) || (bias === 'SHORT' && activePressure.cvdBullDiv && keltner.pctPos < 35)));
+      const absorbBonus = !!(activePressure && ((bias === 'LONG' && activePressure.bullAbsorb) || (bias === 'SHORT' && activePressure.bearAbsorb)));
+      const murphyVolOk = rvol >= (isCounterTemplate || absorbBonus ? 1.0 : 1.15);
+      const sixBookAPlusOk = (candleAligned || absorbBonus) && murphyVolOk && !grahamSentimentVeto && !fundingHardVeto && !basisHardVeto && !basisCaution && !cvdTrapVeto;
+      if (cvdTrapVeto && !tpWallWarning) {
+        tpWallWarning = `Order-Flow CVD Trap: price pushing extreme while real Taker Volume Delta diverges — A+ locked.`;
+      } else if ((fundingHardVeto || basisHardVeto) && !tpWallWarning) {
+        tpWallWarning = `Overheated Perp Basis/Funding (${basisPct !== null ? (basisPct >= 0 ? '+' : '') + basisPct.toFixed(2) + '% basis' : 'extreme funding'}) — A+ locked.`;
+      } else if (grahamSentimentVeto && !tpWallWarning) {
         tpWallWarning = `Graham Sentiment Veto (F&G ${fgNum}): extreme crowd positioning — A+ locked.`;
       }
 
-      // Dual-Tier Grading (v6.3.0: Requires 6-Book confirmation for A+; falls back to Grade A Stalk if RVOL/Candle pending)
+      // Dual-Tier Grading (v6.3.1: Requires 6-Book + Real Taker Delta / Basis confirmation for A+)
       grade = 'C';
-      if (!hardVeto && !grahamSentimentVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
+      if (!hardVeto && !grahamSentimentVeto && !fundingHardVeto && !basisHardVeto && !cvdTrapVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
         if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4 && sixBookAPlusOk) {
           grade = 'A+';
         } else if (score >= 58 && (tfQualifies || isCounterTemplate || fastFlipActive) && structure.gatesPassed >= 2 && !structure.structOpposing) {
@@ -9281,19 +9400,14 @@
         grade = 'B';
       }
 
-      // Preset-matched Signal Latch (Scalp: 60s, Intraday: 3m, Swing: 10m)
-      const presetLatchMs = isScalp ? 60000 : (isMacro ? 900000 : (activePreset === 'swing' ? 600000 : (isMidday ? 300000 : GRIMES_LATCH_MS)));
+      // v6.3.2 Zero-Stale-Latch Rule: A+ badge clears immediately if live closed-candle formation invalidates
       let latchedUntil = 0;
       const nowTs = Date.now();
       const latchKey = `${activePreset}_${item.sym}`;
-      const prevLatch = aplusLatchMap[latchKey];
       if (grade === 'A+' && (liveDataFlag || state.demoMode)) {
-        latchedUntil = nowTs + presetLatchMs;
+        latchedUntil = nowTs + 30000;
         aplusLatchMap[latchKey] = { ts: nowTs, until: latchedUntil, bias, score };
-      } else if ((liveDataFlag || state.demoMode) && prevLatch && nowTs < prevLatch.until && prevLatch.bias === bias && !hardVeto && structure.gatesPassed >= 3 && score >= GRIMES_LATCH_MIN_SCORE) {
-        grade = 'A+';
-        latchedUntil = prevLatch.until;
-      } else if (prevLatch && (nowTs >= prevLatch.until || hardVeto || score < GRIMES_LATCH_MIN_SCORE)) {
+      } else {
         delete aplusLatchMap[latchKey];
       }
       if (!liveDataFlag && !state.demoMode) {
@@ -9400,6 +9514,8 @@
         dailyCtx,
         dualExpectancy,
         pressure: activePressure,
+        basisPct,
+        fundingRate: fundingRateLive,
         fastFlipActive,
         pdh,
         pdl,
@@ -9588,6 +9704,23 @@
             bull: v >= 50,
             value: v
           };
+        }
+      } catch (e) {}
+      try {
+        const arr = await fetchWithTimeout('https://fapi.binance.com/fapi/v1/premiumIndex', 5500);
+        if (Array.isArray(arr)) {
+          const next = {};
+          arr.forEach(row => {
+            if (row && row.symbol && row.symbol.endsWith('USDT') && row.lastFundingRate !== undefined) {
+              const mark = parseFloat(row.markPrice);
+              const idx = parseFloat(row.indexPrice);
+              next[row.symbol.slice(0, -4)] = {
+                fundingRate: parseFloat(row.lastFundingRate),
+                basisPct: (mark > 0 && idx > 0) ? +(((mark - idx) / idx) * 100).toFixed(4) : null
+              };
+            }
+          });
+          futuresBasisMap = next;
         }
       } catch (e) {}
     }
@@ -9912,6 +10045,7 @@
                   (d.dailyCtx ? `<span class="daily-mini-pill ${d.fastFlipActive ? 'flip' : (d.dailyCtx.trend==='BULL'?'bull':(d.dailyCtx.trend==='BEAR'?'bear':''))}">${d.fastFlipActive ? '⚡FLIP' : '1D ' + d.dailyCtx.trend[0]}</span>` : '') +
                   (d.structure ? `<span class="struct-pill ${d.structure.gatesPassed === 4 ? 'high' : (d.structure.gatesPassed >= 2 ? 'mid' : 'low')}">Struct ${d.structure.gatesPassed}/4</span>` : '') +
                   (d.structure && d.structure.liveEdge && d.structure.liveEdge.n >= 3 ? `<span class="rs-tag ${d.structure.liveEdge.expR >= 0 ? 'pos' : 'neg'}">${d.structure.liveEdge.expR >= 0 ? '+' : ''}${d.structure.liveEdge.expR.toFixed(2)}R</span>` : '') +
+                  (d.pressure && (d.pressure.bullAbsorb || d.pressure.bearAbsorb) ? `<span class="sr-mini-tag ${d.pressure.bullAbsorb ? 'bull' : 'bear'}">ABSORB</span>` : (d.pressure && d.pressure.hasRealDelta ? `<span class="rs-tag ${d.pressure.buyPct >= 54 ? 'pos' : (d.pressure.buyPct <= 46 ? 'neg' : '')}">Δ${d.pressure.buyPct}%B</span>` : '')) +
                   (d.grimes && d.grimes.volRegime === 'SQUEEZE' ? '<span class="vol-tag squeeze">SQZ</span>' : '') +
                   srBadge
                 )}
@@ -13819,6 +13953,493 @@
     /* =========================================================================
        v5.6.2 GRIMES VALIDATION & 1-TAP CONFIRM TRADE SHEET (FROZEN SNAPSHOT)
        ========================================================================= */
+    /* =========================================================================
+       v6.3.2 DEDICATED 30-SECOND PRE-CONFIRM AUDITOR AGENT (BULL VS BEAR +
+       LIVE TAPE MONITOR + VISUAL FORMATION MINI-CHART + OPTIONAL AI VISION)
+       ========================================================================= */
+    const PRE_CONFIRM_AUDIT_SEC = 30;
+
+    function drawGvalMiniChart(snap, livePriceOverride = null) {
+      const canvas = document.getElementById('gvalMiniChartCanvas');
+      if (!canvas || !snap) return;
+      const d = marketData[snap.sym];
+      const tf = (snap.topDownStory && snap.topDownStory.trigTf ? snap.topDownStory.trigTf.toLowerCase() : (state.lensTriggerTf || '15m'));
+      const rawBars = (d && d.tfMap && (d.tfMap[tf] || d.tfMap['15m'])) ? (d.tfMap[tf] || d.tfMap['15m']) : [];
+      const bars = rawBars.slice(-26);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = canvas.clientWidth || 320;
+      const cssH = canvas.clientHeight || 118;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cs = getComputedStyle(document.documentElement);
+      const colBg = cs.getPropertyValue('--bg-input').trim() || '#0F141E';
+      const colBull = cs.getPropertyValue('--bull').trim() || '#10B981';
+      const colBear = cs.getPropertyValue('--bear').trim() || '#FB7185';
+      const colAcc = cs.getPropertyValue('--accent').trim() || '#38BDF8';
+      const colAmb = cs.getPropertyValue('--amber').trim() || '#F59E0B';
+      const colMut = cs.getPropertyValue('--text-muted').trim() || '#64748B';
+
+      ctx.fillStyle = colBg;
+      ctx.fillRect(0, 0, cssW, cssH);
+      if (!bars.length) return;
+
+      const closes = bars.map(b => b.c);
+      const ema20 = calcEMA(closes, Math.min(20, closes.length));
+      const curPx = livePriceOverride || (d ? d.price : snap.entry);
+      const levels = [snap.sl, snap.tp1, curPx].filter(v => typeof v === 'number' && v > 0);
+      let hi = Math.max(...bars.map(b => b.h), ...levels);
+      let lo = Math.min(...bars.map(b => b.l), ...levels);
+      const pad = Math.max((hi - lo) * 0.12, curPx * 0.0015);
+      hi += pad; lo -= pad;
+
+      const padL = 6, padR = 50, padT = 8, padB = 10;
+      const plotW = Math.max(40, cssW - padL - padR);
+      const plotH = Math.max(30, cssH - padT - padB);
+      const yOf = (p) => padT + plotH * (1 - (p - lo) / Math.max(hi - lo, 1e-9));
+      const stepX = plotW / bars.length;
+      const bodyW = Math.max(3, stepX * 0.58);
+
+      // 20 EMA centerline
+      ctx.beginPath();
+      ema20.forEach((v, i) => {
+        const x = padL + i * stepX + stepX / 2;
+        const y = yOf(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = colAmb;
+      ctx.lineWidth = 1.3;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Candlesticks
+      bars.forEach((b, i) => {
+        const cx = padL + i * stepX + stepX / 2;
+        const isUp = b.c >= b.o;
+        const col = isUp ? colBull : colBear;
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, yOf(b.h));
+        ctx.lineTo(cx, yOf(b.l));
+        ctx.stroke();
+        const topY = yOf(Math.max(b.o, b.c));
+        const botY = yOf(Math.min(b.o, b.c));
+        ctx.fillRect(cx - bodyW / 2, topY, bodyW, Math.max(1.8, botY - topY));
+      });
+
+      // Entry / SL / TP1 reference lines
+      const drawLvl = (priceVal, color, lbl, dashed) => {
+        if (!priceVal || priceVal <= 0) return;
+        const y = Math.max(padT + 4, Math.min(cssH - padB - 2, yOf(priceVal)));
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.1;
+        if (dashed) ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW + 2, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = color;
+        ctx.font = '700 9px -apple-system, sans-serif';
+        ctx.fillText(lbl, padL + plotW + 5, y + 3);
+        ctx.restore();
+      };
+      drawLvl(snap.tp1, colBull, 'TP1', true);
+      drawLvl(curPx, colAcc, 'NOW', false);
+      drawLvl(snap.sl, colBear, 'SL', true);
+
+      // Top-left lens watermark
+      ctx.fillStyle = colMut;
+      ctx.font = '700 9px -apple-system, sans-serif';
+      ctx.fillText(`${snap.sym} · ${tf.toUpperCase()} (${snap.bias})`, padL + 2, padT + 7);
+    }
+
+    function computeIndependentBullBearAudit(sym) {
+      const live = marketData[sym];
+      if (!live || !live.tfMap) return null;
+      const trigTf = live.trigTf || state.lensTriggerTf || '15m';
+      const biasTf = state.lensBiasTf || '4h';
+      const zoneTf = state.lensZoneTf || '1h';
+      const cTrig = live.tfMap[trigTf] || live.tfMap['15m'] || [];
+      const cZone = live.tfMap[zoneTf] || live.tfMap['1h'] || cTrig;
+      const closedTrig = cTrig.length >= 4 ? cTrig.slice(0, -1) : cTrig;
+      if (closedTrig.length < 12) return null;
+
+      const qBar = closedTrig[closedTrig.length - 1];
+      const qRng = Math.max(qBar.h - qBar.l, 1e-8);
+      const qClv = (qBar.c - qBar.l) / qRng;
+      const price = live.price;
+      const atr14 = Math.max(live.atr15 || (price * 0.004), 1e-8);
+      const kelt = calcKeltnerChannels(closedTrig, 20, 14, 2.25);
+      const sr = computeProSRZones(live.tfMap, price, atr14);
+      const zLong = evaluateSwingStructure(cZone.slice(0, -1), 'LONG');
+      const zShort = evaluateSwingStructure(cZone.slice(0, -1), 'SHORT');
+      const tLong = evaluateSwingStructure(closedTrig, 'LONG');
+      const tShort = evaluateSwingStructure(closedTrig, 'SHORT');
+      const pLong = calcPressureAsymmetry(cTrig, 'LONG');
+      const pShort = calcPressureAsymmetry(cTrig, 'SHORT');
+      const cSigLong = detectCandleSignal(closedTrig, 'LONG');
+      const cSigShort = detectCandleSignal(closedTrig, 'SHORT');
+      const bDir = (live.tfStates && live.tfStates[biasTf]) ? live.tfStates[biasTf].dir : 'NEUTRAL';
+      const zDir = (live.tfStates && live.tfStates[zoneTf]) ? live.tfStates[zoneTf].dir : 'NEUTRAL';
+      const dTrend = live.dailyCtx ? live.dailyCtx.trend : 'RANGE';
+      const vwap24 = live.vwap24 || price;
+
+      const evalSide = (side) => {
+        const isL = side === 'LONG';
+        let score = 0;
+        const reasons = [];
+        if ((isL && bDir === 'BULL') || (!isL && bDir === 'BEAR')) { score += 18; reasons.push(`${biasTf.toUpperCase()} ${bDir}`); }
+        if ((isL && zDir === 'BULL') || (!isL && zDir === 'BEAR')) { score += 18; reasons.push(`${zoneTf.toUpperCase()} ${zDir}`); }
+        if ((isL && dTrend === 'BULL') || (!isL && dTrend === 'BEAR')) { score += 10; reasons.push(`1D ${dTrend}`); }
+        if ((isL && (zLong.aligned || tLong.bos)) || (!isL && (zShort.aligned || tShort.bos))) { score += 16; reasons.push('BOS Aligned'); }
+        if ((isL && kelt.slopePct > 0.02 && price >= kelt.mid * 0.997) || (!isL && kelt.slopePct < -0.02 && price <= kelt.mid * 1.003)) { score += 12; reasons.push('20 EMA Slope'); }
+        if ((isL && price >= vwap24) || (!isL && price <= vwap24)) { score += 8; reasons.push('VWAP'); }
+        const cAligned = isL ? (cSigLong.bullish && qBar.c > qBar.o && qClv >= 0.56) : (cSigShort.bearish && qBar.c < qBar.o && qClv <= 0.44);
+        if (cAligned) { score += 12; reasons.push(`Closed ${isL ? cSigLong.name : cSigShort.name}`); }
+        const pInfo = isL ? pLong : pShort;
+        if ((isL && pInfo.delta3Pct >= 54) || (!isL && pInfo.delta3Pct <= 46)) { score += 10; reasons.push(`Delta ${isL ? pInfo.buyPct + '%B' : pInfo.sellPct + '%S'}`); }
+        if ((isL && pInfo.bullAbsorb) || (!isL && pInfo.bearAbsorb)) { score += 14; reasons.push(isL ? 'Demand Absorption' : 'Supply Absorption'); }
+        if (pInfo.heavyCounter) score -= 22;
+
+        // Fresh Stop / Target / S/R Runway independently calculated for this side
+        const dirSign = isL ? 1 : -1;
+        const swAnchor = isL
+          ? (tLong.lastL && tLong.lastL < price ? tLong.lastL : Math.min(...closedTrig.slice(-8).map(c => c.l)))
+          : (tShort.lastH && tShort.lastH > price ? tShort.lastH : Math.max(...closedTrig.slice(-8).map(c => c.h)));
+        const rawDist = Math.abs(price - swAnchor) + atr14 * 0.28;
+        const slDist = Math.max(atr14 * 1.35, Math.min(rawDist, atr14 * 2.25));
+        const sl = price - dirSign * slDist;
+        const tp1 = price + dirSign * (slDist * 1.25);
+        const tp2 = price + dirSign * (slDist * Math.max(2.4, state.rrTarget || 2.5));
+        const wallBlocked = isL
+          ? !!(sr.nearestSupply && (sr.nearestSupply.low - price) < slDist * 1.15)
+          : !!(sr.nearestDemand && (price - sr.nearestDemand.high) < slDist * 1.15);
+        if (wallBlocked) score -= 18;
+        const cvdTrap = !!(pInfo.hasRealDelta && ((isL && pInfo.cvdBearDiv && kelt.pctPos > 65) || (!isL && pInfo.cvdBullDiv && kelt.pctPos < 35)));
+        if (cvdTrap) score -= 18;
+        const basisPct = (live.mkt === 'crypto' && futuresBasisMap && futuresBasisMap[sym]) ? futuresBasisMap[sym].basisPct : null;
+        const basisBlocked = basisPct !== null && ((isL && basisPct > 0.25) || (!isL && basisPct < -0.25));
+        if (basisBlocked) score -= 18;
+
+        const safeEntry = !wallBlocked && !cvdTrap && !basisBlocked && !pInfo.heavyCounter && (cAligned || (isL && pInfo.bullAbsorb) || (!isL && pInfo.bearAbsorb));
+        return { side, score: Math.max(0, Math.min(100, score)), safeEntry, wallBlocked, cvdTrap, basisBlocked, sl, tp1, tp2, slDist, reasons, pInfo };
+      };
+
+      const longAudit = evalSide('LONG');
+      const shortAudit = evalSide('SHORT');
+      return { longAudit, shortAudit, atr14, qBar, qClv, trigTf };
+    }
+
+    async function callCloudflareVisualAudit(snap, auditCtx) {
+      const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
+      if (!relayBase || state.demoMode) return null;
+      const canvas = document.getElementById('gvalMiniChartCanvas');
+      if (!canvas) return null;
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
+        const res = await fetch(`${relayBase}/ai-gate`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model: 'gemini-3.5-flash-lite',
+            temperature: 0.1,
+            response_format: { type: 'json_object' },
+            messages: [
+              {
+                role: 'system',
+                content: 'You are an independent Pre-Confirm Trade Auditor inspecting a live chart formation and Bull vs Bear metrics. Return STRICT JSON only: {"verdict":"PASS"|"SWITCH_LONG"|"SWITCH_SHORT"|"ABORT","reason":"max 18 words"}. Only return SWITCH_* if the opposite trend formation and levels are clearly superior; otherwise ABORT bad trades.'
+              },
+              {
+                role: 'user',
+                content: [
+                  {
+                    type: 'text',
+                    text: JSON.stringify({
+                      symbol: snap.sym,
+                      scannedBias: snap.bias,
+                      bullScore: auditCtx.longAudit.score,
+                      bearScore: auditCtx.shortAudit.score,
+                      bullSafe: auditCtx.longAudit.safeEntry,
+                      bearSafe: auditCtx.shortAudit.safeEntry,
+                      bullReasons: auditCtx.longAudit.reasons.slice(0, 4),
+                      bearReasons: auditCtx.shortAudit.reasons.slice(0, 4)
+                    })
+                  },
+                  { type: 'image_url', image_url: { url: dataUrl } }
+                ]
+              }
+            ]
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content ? data.choices[0].message.content : '';
+        const parsed = JSON.parse(raw);
+        if (parsed && ['PASS', 'SWITCH_LONG', 'SWITCH_SHORT', 'ABORT'].includes(parsed.verdict)) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function startPreConfirmAudit(sym) {
+      if (!gvalState || !gvalState.snapshot) return;
+      const live = marketData[sym];
+      const startPrice = live ? live.price : gvalState.snapshot.entry;
+      const startTs = Date.now();
+      const baseAudit = computeIndependentBullBearAudit(sym);
+
+      gvalState.audit = {
+        status: 'AUDITING', // AUDITING | PASS | OVERRIDE | ABORT
+        startedAt: startTs,
+        durationSec: PRE_CONFIRM_AUDIT_SEC,
+        remainingSec: PRE_CONFIRM_AUDIT_SEC,
+        startPrice,
+        minPrice: startPrice,
+        maxPrice: startPrice,
+        samples: 0,
+        upTicks: 0,
+        downTicks: 0,
+        lastSamplePrice: startPrice,
+        bullScore: baseAudit ? baseAudit.longAudit.score : 50,
+        bearScore: baseAudit ? baseAudit.shortAudit.score : 50,
+        dictatedDir: gvalState.snapshot.bias,
+        overridePlan: null,
+        aiVisionVerdict: null,
+        reason: 'Monitoring 30s live order flow, candle hold & Bull vs Bear structure…'
+      };
+
+      drawGvalMiniChart(gvalState.snapshot, startPrice);
+
+      // Fire optional Cloudflare Visual AI Gate asynchronously during the 30s countdown
+      if (baseAudit && state.relayUrl && !state.demoMode) {
+        callCloudflareVisualAudit(gvalState.snapshot, baseAudit).then(v => {
+          if (gvalState && gvalState.audit && gvalState.sym === sym && v) {
+            gvalState.audit.aiVisionVerdict = v;
+            renderPreConfirmAuditUI();
+          }
+        });
+      }
+      renderPreConfirmAuditUI();
+    }
+
+    function restartPreConfirmAudit() {
+      if (!gvalState || !gvalState.sym) return;
+      startPreConfirmAudit(gvalState.sym);
+      renderGrimesConfirmSheet();
+    }
+
+    function tickPreConfirmAudit() {
+      if (!gvalState || !gvalState.snapshot || !gvalState.audit) return;
+      const au = gvalState.audit;
+      const snap = gvalState.snapshot;
+      const live = marketData[snap.sym];
+      const curPx = live ? live.price : snap.entry;
+
+      // Record live tick excursion & momentum hold
+      au.samples++;
+      if (curPx > au.maxPrice) au.maxPrice = curPx;
+      if (curPx < au.minPrice) au.minPrice = curPx;
+      if (curPx > au.lastSamplePrice) au.upTicks++;
+      else if (curPx < au.lastSamplePrice) au.downTicks++;
+      au.lastSamplePrice = curPx;
+
+      drawGvalMiniChart(snap, curPx);
+      if (au.status !== 'AUDITING') {
+        renderPreConfirmAuditUI();
+        return;
+      }
+
+      const elapsed = Math.floor((Date.now() - au.startedAt) / 1000);
+      au.remainingSec = Math.max(0, au.durationSec - elapsed);
+
+      // Re-run independent Bull vs Bear score live each second
+      const liveAudit = computeIndependentBullBearAudit(snap.sym);
+      if (liveAudit) {
+        au.bullScore = liveAudit.longAudit.score;
+        au.bearScore = liveAudit.shortAudit.score;
+      }
+
+      if (au.remainingSec <= 0) {
+        finalizePreConfirmAudit(liveAudit, curPx);
+      } else {
+        renderPreConfirmAuditUI();
+      }
+    }
+
+    function finalizePreConfirmAudit(liveAudit, curPx) {
+      const snap = gvalState.snapshot;
+      const au = gvalState.audit;
+      if (!snap || !au) return;
+
+      const scannedDir = snap.bias;
+      const oppDir = scannedDir === 'LONG' ? 'SHORT' : 'LONG';
+      const atr14 = (liveAudit && liveAudit.atr14) ? liveAudit.atr14 : Math.max(snap.atr15 || (curPx * 0.004), 1e-8);
+      const isLong = scannedDir === 'LONG';
+
+      // 1. Live 30s Tape Hold Check: did price snap back aggressively against scanned direction?
+      const advMoveAtr = isLong ? ((au.startPrice - curPx) / atr14) : ((curPx - au.startPrice) / atr14);
+      const maxAdvAtr = isLong ? ((au.startPrice - au.minPrice) / atr14) : ((au.maxPrice - au.startPrice) / atr14);
+      const totalDirTicks = Math.max(1, au.upTicks + au.downTicks);
+      const tapeOpposingPct = Math.round(((isLong ? au.downTicks : au.upTicks) / totalDirTicks) * 100);
+      const tapeSnappedBack = advMoveAtr > 0.30 || maxAdvAtr > 0.48 || (totalDirTicks >= 6 && tapeOpposingPct >= 68);
+
+      // 2. Independent Bull vs Bear Closed-Candle Check
+      const ownSide = liveAudit ? (isLong ? liveAudit.longAudit : liveAudit.shortAudit) : null;
+      const oppSide = liveAudit ? (isLong ? liveAudit.shortAudit : liveAudit.longAudit) : null;
+      const aiV = au.aiVisionVerdict;
+
+      const ownStrong = ownSide ? (ownSide.score >= 58 && ownSide.safeEntry && ownSide.score >= oppSide.score + 6) : !tapeSnappedBack;
+      const oppDominates = oppSide && ownSide && (oppSide.score >= 62 && oppSide.safeEntry && oppSide.score >= ownSide.score + 12);
+
+      // Combine deterministic 30s tape + Bull/Bear structure + optional Gemini Visual Audit
+      if (aiV && aiV.verdict === 'ABORT') {
+        au.status = 'ABORT';
+        au.dictatedDir = 'NONE';
+        au.reason = `Visual AI Auditor ABORTED ${scannedDir}: ${aiV.reason}`;
+      } else if (
+        (oppDominates && (tapeSnappedBack || !ownStrong)) ||
+        (aiV && ((isLong && aiV.verdict === 'SWITCH_SHORT') || (!isLong && aiV.verdict === 'SWITCH_LONG')) && oppSide && oppSide.safeEntry)
+      ) {
+        au.status = 'OVERRIDE';
+        au.dictatedDir = oppDir;
+        au.overridePlan = oppSide;
+        const aiNote = aiV ? ` · Visual AI: ${aiV.reason}` : '';
+        au.reason = `Scan said ${scannedDir} (${ownSide ? ownSide.score : 0}), but Auditor dictates STRONG ${oppDir} (${oppSide.score}: ${oppSide.reasons.slice(0, 3).join(', ')})${aiNote}.`;
+        playActionSound('bell');
+      } else if (tapeSnappedBack || !ownStrong) {
+        au.status = 'ABORT';
+        au.dictatedDir = 'NONE';
+        const failParts = [];
+        if (tapeSnappedBack) failParts.push(`30s tape snapped back (${tapeOpposingPct}% opposing ticks)`);
+        if (ownSide && ownSide.wallBlocked) failParts.push('opposing S/R wall too close');
+        if (ownSide && ownSide.cvdTrap) failParts.push('CVD order-flow divergence trap');
+        if (ownSide && ownSide.basisBlocked) failParts.push('overheated perp basis');
+        if (ownSide && ownSide.score < 58) failParts.push(`weak closed structure (${ownSide.score}/100 vs ${oppSide ? oppSide.score : 0})`);
+        if (!failParts.length) failParts.push('formation did not hold closed-candle audit');
+        au.reason = `STAND DOWN — ${scannedDir} failed 30s audit: ${failParts.join(' · ')}.`;
+        playActionSound('stop');
+      } else {
+        au.status = 'PASS';
+        au.dictatedDir = scannedDir;
+        const aiNote = (aiV && aiV.verdict === 'PASS') ? ` · Visual AI: ${aiV.reason}` : '';
+        au.reason = `VERIFIED STRONG ${scannedDir} (${ownSide ? ownSide.score : 75} vs ${oppSide ? oppSide.score : 30}) · 30s tape held cleanly${aiNote}.`;
+        playActionSound('confirm');
+      }
+
+      renderGrimesConfirmSheet();
+    }
+
+    function applyAuditorOverrideSwitch() {
+      if (!gvalState || !gvalState.snapshot || !gvalState.audit || !gvalState.audit.overridePlan) return;
+      const opp = gvalState.audit.overridePlan;
+      const snap = gvalState.snapshot;
+      snap.bias = opp.side;
+      snap.entry = marketData[snap.sym] ? marketData[snap.sym].price : snap.entry;
+      snap.sl = opp.sl;
+      snap.tp1 = opp.tp1;
+      snap.tp2 = opp.tp2;
+      snap.score = opp.score;
+      snap.grade = 'A+';
+      snap.grimes = Object.assign({}, snap.grimes, { template: `Auditor Override · Strong ${opp.side}` });
+      gvalState.audit.status = 'PASS';
+      gvalState.audit.dictatedDir = opp.side;
+      gvalState.audit.overridePlan = null;
+      gvalState.audit.reason = `Switched to Auditor-dictated STRONG ${opp.side} with fresh SL & TP levels. Ready to confirm.`;
+      playActionSound('confirm');
+      drawGvalMiniChart(snap, snap.entry);
+      renderGrimesConfirmSheet();
+      showToast(`Auditor switched setup to STRONG ${opp.side}`, true);
+    }
+
+    function renderPreConfirmAuditUI() {
+      const panel = document.getElementById('gvalAuditPanel');
+      const titleEl = document.getElementById('gvalAuditTitle');
+      const barEl = document.getElementById('gvalAuditBar');
+      const metEl = document.getElementById('gvalAuditMetrics');
+      const noteEl = document.getElementById('gvalAuditNote');
+      const ovWrap = document.getElementById('gvalAuditOverrideWrap');
+      const execBtn = document.getElementById('gvalConfirmExecBtn');
+      if (!panel || !gvalState || !gvalState.audit || !gvalState.snapshot) return;
+
+      const au = gvalState.audit;
+      const snap = gvalState.snapshot;
+      const pct = Math.min(100, Math.round(((au.durationSec - au.remainingSec) / Math.max(1, au.durationSec)) * 100));
+
+      panel.className = 'gval-audit-panel' + (au.status === 'PASS' ? ' pass' : (au.status === 'OVERRIDE' ? ' override' : (au.status === 'ABORT' ? ' abort' : '')));
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      if (titleEl) {
+        if (au.status === 'AUDITING') titleEl.textContent = `🔍 Dedicated Auditor · Re-Checking (${au.remainingSec}s)`;
+        else if (au.status === 'PASS') titleEl.textContent = `✓ AUDITOR VERDICT: STRONG ${au.dictatedDir}`;
+        else if (au.status === 'OVERRIDE') titleEl.textContent = `⚡ AUDITOR OVERRIDE → STRONG ${au.dictatedDir}`;
+        else titleEl.textContent = `⛔ AUDITOR ABORT · STAND DOWN`;
+      }
+
+      const live = marketData[snap.sym];
+      const deltaTxt = (live && live.pressure) ? `${live.pressure.buyPct}%B / ${live.pressure.sellPct}%S` : `${au.upTicks}↑/${au.downTicks}↓`;
+      const aiTxt = au.aiVisionVerdict ? `AI: ${au.aiVisionVerdict.verdict}` : (state.relayUrl && !state.demoMode ? 'AI Vision…' : 'Local Tape');
+      if (metEl) {
+        metEl.innerHTML = `
+          <div class="gval-audit-mcell"><div class="gval-audit-mk">Bull vs Bear</div><div class="gval-audit-mv tabular"><span class="txt-bull">${au.bullScore}</span> / <span class="txt-bear">${au.bearScore}</span></div></div>
+          <div class="gval-audit-mcell"><div class="gval-audit-mk">Order Flow</div><div class="gval-audit-mv tabular">${deltaTxt}</div></div>
+          <div class="gval-audit-mcell"><div class="gval-audit-mk">Eye Check</div><div class="gval-audit-mv">${aiTxt}</div></div>
+        `;
+      }
+      if (noteEl) noteEl.textContent = au.reason;
+
+      if (ovWrap) {
+        if (au.status === 'OVERRIDE' && au.overridePlan) {
+          const isOppLong = au.dictatedDir === 'LONG';
+          ovWrap.style.display = 'flex';
+          ovWrap.innerHTML = `
+            <button type="button" class="btn ${isOppLong ? 'btn-bull' : 'btn-bear'}" style="flex:1;padding:8px 10px;font-size:12px" onclick="applyAuditorOverrideSwitch()">⇄ Switch to STRONG ${au.dictatedDir}</button>
+            <button type="button" class="btn" style="padding:8px 10px;font-size:12px" onclick="closeGrimesConfirmSheet()">Stand Down</button>
+          `;
+        } else {
+          ovWrap.style.display = 'none';
+          ovWrap.innerHTML = '';
+        }
+      }
+
+      // Gate the Confirm Execution Button strictly on Auditor Verdict
+      if (execBtn) {
+        const plan = computeGvalPlan();
+        const activeSlot = findActiveSlot(snap.sym, plan.isReal ? 'real' : 'demo');
+        if (!activeSlot) {
+          if (au.status === 'AUDITING') {
+            execBtn.disabled = true;
+            execBtn.className = 'btn gval-confirm-btn';
+            execBtn.textContent = `🔍 Auditor Verifying Formation (${au.remainingSec}s)…`;
+          } else if (au.status === 'ABORT') {
+            execBtn.disabled = true;
+            execBtn.className = 'btn gval-confirm-btn';
+            execBtn.textContent = `⛔ Blocked by Auditor — Stand Down`;
+          } else if (au.status === 'OVERRIDE') {
+            execBtn.disabled = true;
+            execBtn.className = 'btn gval-confirm-btn';
+            execBtn.textContent = `⚡ Wrong Side — Tap Switch to STRONG ${au.dictatedDir} Above`;
+          } else {
+            execBtn.disabled = false;
+            const isShort = snap.bias === 'SHORT';
+            execBtn.className = 'btn gval-confirm-btn ' + (isShort ? 'btn-bear' : 'btn-bull');
+            const acctTxt = plan.isReal ? 'Real' : 'Demo';
+            const ordTxt = gvalState.orderType === 'LIMIT' ? 'Limit' : 'Market';
+            execBtn.textContent = `✓ Confirm Audited ${acctTxt} ${ordTxt} ${snap.bias} · ${snap.sym}`;
+          }
+        }
+      }
+    }
+
     function openGrimesConfirmSheet(sym, dirOverride = null, deepLinkHint = null) {
       const live = marketData[sym];
       if (!live) {
@@ -13911,21 +14532,26 @@
         sym,
         snapshot,
         orderType: defaultOrderType,
-        exitMode: 'short70',
+        exitMode: 'split50',
         timeStopMode: 'auto',
         riskPct: suggestedRisk,
         autoReduced,
         clAdvice,
         staleWarn,
         postToTg: tgCanPost,
+        audit: null,
         timer: null
       };
       isConfirmSubmitting = false;
       activeDetailSym = sym;
-      renderGrimesConfirmSheet();
       openSheet('grimesConfirmSheet');
+      startPreConfirmAudit(sym);
+      renderGrimesConfirmSheet();
       clearInterval(gvalState.timer);
-      gvalState.timer = setInterval(updateGvalLatchCountdown, 1000);
+      gvalState.timer = setInterval(() => {
+        updateGvalLatchCountdown();
+        tickPreConfirmAudit();
+      }, 1000);
     }
 
     function closeGrimesConfirmSheet() {
@@ -14174,23 +14800,24 @@
       }
 
       const execBtn = document.getElementById('gvalConfirmExecBtn');
-      execBtn.disabled = false;
       if (activeSlot) {
+        execBtn.disabled = false;
         execBtn.className = 'btn btn-accent gval-confirm-btn';
         execBtn.textContent = activeSlot.type === 'POS'
           ? `Already Working · Open ${snap.sym} Cockpit ↗`
           : `Limit Already Queued · View in Apps ↗`;
       } else {
-        execBtn.className = 'btn gval-confirm-btn ' + (isShort ? 'btn-bear' : 'btn-bull');
-        const acctTxt = plan.isReal ? 'Real' : 'Demo';
-        const ordTxt = gvalState.orderType === 'LIMIT' ? 'Limit' : 'Market';
-        execBtn.textContent = `✓ Confirm ${acctTxt} ${ordTxt} ${snap.bias} · ${snap.sym}`;
+        renderPreConfirmAuditUI();
       }
     }
 
     async function executeGrimesConfirmedTrade() {
       const snap = gvalState.snapshot;
       if (!snap || isConfirmSubmitting) return;
+      if (gvalState.audit && gvalState.audit.status !== 'PASS') {
+        showToast(gvalState.audit.status === 'AUDITING' ? `Wait for 30s Auditor (${gvalState.audit.remainingSec}s left)` : 'Trade blocked by Pre-Confirm Auditor', true);
+        return;
+      }
       const plan = computeGvalPlan();
       const mode = plan.isReal ? 'real' : 'demo';
 
@@ -18056,7 +18683,8 @@
       const gateStructure = (grimes.templateCode !== 'NONE' && grimes.templateCode !== 'PULLBACK_PRE') && bosAligned && !structOpposing;
       const cleanEmaTrend = touchedEma && inFavorableZone && adx14 >= 22 && bosAligned;
       const gateLocation = (uniqueAnchors.length >= 2 && inFavorableZone) || cleanEmaTrend || (uniqueAnchors.length >= 1 && (sweepReclaim || grimes.templateCode === 'COILED_BASE'));
-      const gateTrigger = closedConfirmed || sweepReclaim || liveStopTrigger;
+      // v6.3.2 Closed-Bar Formation Integrity: no mid-bar liveStopTrigger false A+ promotions
+      const gateTrigger = closedConfirmed || sweepReclaim;
 
       const gatesPassed = (gateRegime ? 1 : 0) + (gateStructure ? 1 : 0) + (gateLocation ? 1 : 0) + (gateTrigger ? 1 : 0);
       const stretchedFromEma = distEmaAtr > 1.25;
@@ -18602,29 +19230,77 @@
     function calcPressureAsymmetry(candles, bias) {
       const closed = (candles && candles.length >= 4) ? candles.slice(0, -1) : (candles || []);
       if (closed.length < 10) {
-        return { buyPct: 50, sellPct: 50, asymRatio: 1.0, heavyCounter: false, strongCounterBars: 0, label: 'Balanced 50/50' };
+        return { buyPct: 50, sellPct: 50, delta3Pct: 50, asymRatio: 1.0, heavyCounter: false, strongCounterBars: 0, hasRealDelta: false, cvdBearDiv: false, cvdBullDiv: false, bullAbsorb: false, bearAbsorb: false, label: 'Balanced 50/50' };
       }
-      // v6.2.3 Include live forming bounce bar so healthy 4-5 bar pullbacks never self-veto right as buyers step in!
       const recentBars = (candles && candles.length >= 6) ? candles : closed;
       const tail6 = recentBars.slice(-6);
       let buyForce = 0, sellForce = 0;
       const vols = closed.slice(-20).map(b => Math.max(b.v || 1, 1));
       const avgV = vols.reduce((a, b) => a + b, 0) / Math.max(1, vols.length);
+      const hasRealDelta = closed.slice(-6).every(b => typeof b.bv === 'number' && !isNaN(b.bv) && b.v > 0);
 
       tail6.forEach((b, idx) => {
-        const rng = Math.max(b.h - b.l, 1e-8);
-        const clv = (b.c - b.l) / rng;
-        const body = Math.abs(b.c - b.o) / rng;
-        const isLiveBar = idx === tail6.length - 1 && recentBars === candles;
-        const rawVol = isLiveBar ? Math.max(b.v || 0, avgV * 0.85) : (b.v || avgV);
-        const vWt = Math.max(0.5, Math.min(2.2, rawVol / Math.max(avgV, 1e-8)));
-        const barForce = (0.45 + 0.55 * body) * vWt;
-        buyForce += barForce * clv;
-        sellForce += barForce * (1 - clv);
+        if (hasRealDelta && typeof b.bv === 'number' && b.v > 0) {
+          const bVol = Math.max(0, Math.min(b.v, b.bv));
+          buyForce += bVol;
+          sellForce += Math.max(0, b.v - bVol);
+        } else {
+          const rng = Math.max(b.h - b.l, 1e-8);
+          const clv = (b.c - b.l) / rng;
+          const body = Math.abs(b.c - b.o) / rng;
+          const isLiveBar = idx === tail6.length - 1 && recentBars === candles;
+          const rawVol = isLiveBar ? Math.max(b.v || 0, avgV * 0.85) : (b.v || avgV);
+          const vWt = Math.max(0.5, Math.min(2.2, rawVol / Math.max(avgV, 1e-8)));
+          const barForce = (0.45 + 0.55 * body) * vWt;
+          buyForce += barForce * clv;
+          sellForce += barForce * (1 - clv);
+        }
       });
       const totF = Math.max(buyForce + sellForce, 1e-8);
       const buyPct = Math.round((buyForce / totF) * 100);
       const sellPct = 100 - buyPct;
+
+      const last3 = closed.slice(-3);
+      let b3 = 0, v3 = 0;
+      last3.forEach(b => {
+        const bvEst = (hasRealDelta && typeof b.bv === 'number') ? Math.max(0, Math.min(b.v, b.bv)) : (b.v * ((b.c - b.l) / Math.max(b.h - b.l, 1e-8)));
+        b3 += bvEst;
+        v3 += Math.max(b.v || 0, 1e-8);
+      });
+      const delta3Pct = Math.round((b3 / Math.max(v3, 1e-8)) * 100);
+
+      // CVD Divergence & Demand/Supply Absorption (v6.3.1)
+      let cvdBearDiv = false, cvdBullDiv = false;
+      const win24 = closed.slice(-24);
+      if (hasRealDelta && win24.length >= 16) {
+        const cvdArr = [];
+        let cum = 0;
+        win24.forEach(b => {
+          const bVol = Math.max(0, Math.min(b.v, typeof b.bv === 'number' ? b.bv : b.v * 0.5));
+          cum += (2 * bVol - b.v);
+          cvdArr.push(cum);
+        });
+        const half = Math.floor(win24.length / 2);
+        const p1Hi = Math.max(...win24.slice(0, half).map(b => b.h));
+        const p2Hi = Math.max(...win24.slice(half).map(b => b.h));
+        const c1Hi = Math.max(...cvdArr.slice(0, half));
+        const c2Hi = Math.max(...cvdArr.slice(half));
+        cvdBearDiv = (p2Hi > p1Hi * 1.0015) && (c2Hi < c1Hi);
+
+        const p1Lo = Math.min(...win24.slice(0, half).map(b => b.l));
+        const p2Lo = Math.min(...win24.slice(half).map(b => b.l));
+        const c1Lo = Math.min(...cvdArr.slice(0, half));
+        const c2Lo = Math.min(...cvdArr.slice(half));
+        cvdBullDiv = (p2Lo < p1Lo * 0.9985) && (c2Lo > c1Lo);
+      }
+
+      const lastB = closed[closed.length - 1];
+      const lastRng = Math.max(lastB.h - lastB.l, 1e-8);
+      const lastClv = (lastB.c - lastB.l) / lastRng;
+      const lastVolRatio = (lastB.v || 0) / Math.max(avgV, 1e-8);
+      const lastDelta = (hasRealDelta && typeof lastB.bv === 'number') ? (2 * Math.max(0, Math.min(lastB.v, lastB.bv)) - lastB.v) : 0;
+      const bullAbsorb = hasRealDelta && lastDelta < 0 && lastVolRatio >= 1.15 && lastClv >= 0.60 && lastB.l <= Math.min(...closed.slice(-12, -1).map(b => b.l)) * 1.003;
+      const bearAbsorb = hasRealDelta && lastDelta > 0 && lastVolRatio >= 1.15 && lastClv <= 0.40 && lastB.h >= Math.max(...closed.slice(-12, -1).map(b => b.h)) * 0.997;
 
       // Grimes Leg Asymmetry: compare prior impulse leg (bars -12..-5) vs recent pullback leg (bars -4..-1)
       const isLong = bias === 'LONG';
@@ -18647,8 +19323,6 @@
       const pbCounterF = isShort ? avgLegForce(pbSlice, true) : avgLegForce(pbSlice, false);
       const asymRatio = +(impF / Math.max(pbCounterF, 1e-6)).toFixed(2);
 
-      // v6.2.3 Reserve hard veto for genuine high-volume distribution (>= 74% + >= 1.25x volume, or 2+ heavy-vol counter bars)
-      const last3 = closed.slice(-3);
       const recent3AvgVol = last3.reduce((s, b) => s + (b.v || avgV), 0) / Math.max(1, last3.length) / Math.max(avgV, 1e-8);
       const strongCounterBars = last3.filter(b => {
         const rng = Math.max(b.h - b.l, 1e-8);
@@ -18657,14 +19331,17 @@
         return isLong ? (b.c < b.o && clv <= 0.30 && vWt >= 1.30) : (isShort ? (b.c > b.o && clv >= 0.70 && vWt >= 1.30) : false);
       }).length;
 
-      const heavyCounter = (isLong && ((sellPct >= 74 && recent3AvgVol >= 1.25) || (asymRatio < 0.72 && strongCounterBars >= 2)))
-        || (isShort && ((buyPct >= 74 && recent3AvgVol >= 1.25) || (asymRatio < 0.72 && strongCounterBars >= 2)));
+      const rawHeavyCounter = (isLong && ((sellPct >= (hasRealDelta ? 66 : 74) && recent3AvgVol >= 1.20) || (asymRatio < 0.72 && strongCounterBars >= 2)))
+        || (isShort && ((buyPct >= (hasRealDelta ? 66 : 74) && recent3AvgVol >= 1.20) || (asymRatio < 0.72 && strongCounterBars >= 2)));
+      const heavyCounter = isLong ? (rawHeavyCounter && !bullAbsorb) : (isShort ? (rawHeavyCounter && !bearAbsorb) : false);
 
-      let label = `Buy ${buyPct}% / Sell ${sellPct}%`;
-      if (heavyCounter) label = isLong ? `Heavy Sell ${sellPct}% (Trap)` : `Heavy Buy ${buyPct}% (Trap)`;
-      else if (asymRatio >= 1.25 && (isLong || isShort)) label = `${isLong ? 'Buy' : 'Sell'} ${isLong ? buyPct : sellPct}% · Clean Asym`;
+      let label = `${hasRealDelta ? 'Delta' : 'Flow'} ${buyPct}%B / ${sellPct}%S`;
+      if (isLong && bullAbsorb) label = `Demand Absorption (${sellPct}%S absorbed)`;
+      else if (isShort && bearAbsorb) label = `Supply Absorption (${buyPct}%B absorbed)`;
+      else if (heavyCounter) label = isLong ? `Heavy Sell ${sellPct}% (Trap)` : `Heavy Buy ${buyPct}% (Trap)`;
+      else if (asymRatio >= 1.25 && (isLong || isShort)) label = `${hasRealDelta ? 'Δ' : ''}${isLong ? 'Buy' : 'Sell'} ${isLong ? buyPct : sellPct}% · Clean`;
 
-      return { buyPct, sellPct, asymRatio, heavyCounter, strongCounterBars, label };
+      return { buyPct, sellPct, delta3Pct, asymRatio, heavyCounter, strongCounterBars, hasRealDelta, cvdBearDiv, cvdBullDiv, bullAbsorb, bearAbsorb, label };
     }
 
     function analyzeDailyWholeGraph(tfMap, price) {
