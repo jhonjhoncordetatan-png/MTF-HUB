@@ -5187,7 +5187,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.2.3</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.0</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5217,7 +5217,7 @@
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.2.3</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.0</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -7131,7 +7131,7 @@
     let wsTickCounter = 0;
     let wsTickRate = 0;
     let wsRateTimer = null;
-    let sentimentInfo = { label: 'F&G — Loading', bull: true };
+    let sentimentInfo = { label: 'F&G — Loading', bull: true, value: null };
     let activeFilter = 'ALL';
     let searchQuery = '';
     let activeDetailSym = null;
@@ -8189,14 +8189,14 @@
         map['1m'] = parseCB(c1m).slice(-96);
         map['5m'] = parseCB(c5m).slice(-96);
         map['15m'] = m15.slice(-96);
-        map['30m'] = aggregateCandles(m15, 2).slice(-72);
+        map['30m'] = aggregateBarsByStep(m15, 1800000).slice(-72);
         map['1h'] = h1.slice(-96);
-        map['2h'] = aggregateCandles(h1, 2).slice(-64);
-        map['4h'] = aggregateCandles(h1, 4).slice(-50);
+        map['2h'] = aggregateBarsByStep(h1, 7200000).slice(-64);
+        map['4h'] = aggregateBarsByStep(h1, 14400000).slice(-50);
         if (Array.isArray(c1d) && c1d.length >= 20) {
           const d1 = parseCB(c1d);
           map['1d'] = d1.slice(-96);
-          map['1w'] = aggregateCandles(d1, 7).slice(-40);
+          map['1w'] = aggregateBarsByStep(d1, 604800000).slice(-40);
         }
         return { map, label: 'COINBASE', liveData: true };
       }
@@ -8357,7 +8357,7 @@
             arr[arr.length - 1].c = q.c;
             map[tf] = arr;
           });
-          return { map, chg24h: q.dp || 0, label: 'FINNHUB', liveData: true };
+          return { map, chg24h: q.dp || 0, label: 'FINNHUB · QUOTE', liveData: false };
         }
       }
       throw new Error('Stock quote failed');
@@ -9040,7 +9040,7 @@
         if ((isL && pInfo.buyPct >= 55) || (!isL && pInfo.sellPct >= 55)) pts += 8;
         if (pInfo.heavyCounter) pts -= 14;
         const ex = dualExpectancy[side];
-        if (ex && ex.totalN >= 3) pts += Math.max(-14, Math.min(14, ex.expR * 25));
+        if (ex && ex.totalN >= 8) pts += Math.max(-4, Math.min(4, ex.expR * 8));
         if ((isL && dailyCtx.macroWallLong) || (!isL && dailyCtx.macroWallShort)) pts -= 12;
         return pts;
       };
@@ -9145,29 +9145,30 @@
         : Math.max(atr15 * adaptiveFloorAtr, Math.min(Math.abs(entry - grimes.structSl), atr15 * maxAdaptiveAtr));
       const finalSl = entry - dirSign * gSlDist;
 
+      // v6.3.0 Book 4 (Schwager) Asymmetric Payoff: TP1 >= 1.25R (35% partial) + TP2 Runner 2.4R-3.2R
       const tp1Candidate = grimes.tp1Pivot;
       const tp1RawDist = dirSign * (tp1Candidate - entry);
-      const maxTp1Atr = isSwing ? atr15 * 2.25 : atr15 * 1.55;
-      const tp1Floor = gSlDist * 0.85;
-      const tp1Ceil = Math.min(gSlDist * 1.10, Math.max(tp1Floor, maxTp1Atr));
+      const tp1Floor = gSlDist * 1.25;
+      const tp1Ceil = gSlDist * 1.55;
       const tp1DistFinal = (tp1RawDist >= tp1Floor && tp1RawDist <= tp1Ceil)
         ? tp1RawDist
-        : Math.min(tp1Ceil, gSlDist * 0.95);
+        : tp1Floor;
       const tp1 = entry + dirSign * tp1DistFinal;
 
       const tp2Candidate = grimes.tp2MMO;
       const tp2RawDist = dirSign * (tp2Candidate - entry);
-      const maxRrCap = isSwing ? 2.6 : 2.1;
-      const tp2DistFinal = (tp2RawDist >= gSlDist * 1.45 && tp2RawDist <= gSlDist * maxRrCap)
+      const maxRrCap = isSwing ? 3.2 : 3.0;
+      const minRrFloor = Math.max(2.4, state.rrTarget || 2.5);
+      const tp2DistFinal = (tp2RawDist >= gSlDist * minRrFloor && tp2RawDist <= gSlDist * maxRrCap)
         ? tp2RawDist
-        : (gSlDist * Math.min(maxRrCap, Math.max(1.65, state.rrTarget || 1.8)));
+        : (gSlDist * Math.min(maxRrCap, minRrFloor));
       const tp2 = entry + dirSign * tp2DistFinal;
 
-      // Room-to-Run Gatekeeper against opposing S/R Zone (0.85R room required against FINAL anti-sweep stop)
+      // Book 1 (Murphy): Room-to-Run Gatekeeper against opposing S/R Zone (>= 1.15R clear runway)
       let srRoomBlocked = false;
-      if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < gSlDist * 0.85) {
+      if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < gSlDist * 1.15) {
         srRoomBlocked = true;
-      } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < gSlDist * 0.85) {
+      } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < gSlDist * 1.15) {
         srRoomBlocked = true;
       }
 
@@ -9255,10 +9256,21 @@
         structure.agentRead = `${structure.agentRead} (⚠ Cold Edge: 0.5% Size)`;
       }
 
-      // Dual-Tier Grading (v6.2.3: Cold Expectancy steps risk to 0.5% instead of silencing valid 4/4 A+ setups)
+      // v6.3.0 6-Book Gate Integration: Nison Candle + Murphy RVOL + Graham Extreme F&G Veto
+      const candleSig = detectCandleSignal(refCandles, bias);
+      const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
+      const fgNum = (sentimentInfo && typeof sentimentInfo.value === 'number') ? sentimentInfo.value : null;
+      const grahamSentimentVeto = (mktInit === 'crypto' && fgNum !== null) && ((bias === 'LONG' && fgNum >= 88) || (bias === 'SHORT' && fgNum <= 12));
+      const murphyVolOk = rvol >= (isCounterTemplate ? 1.0 : 1.15);
+      const sixBookAPlusOk = candleAligned && murphyVolOk && !grahamSentimentVeto;
+      if (grahamSentimentVeto && !tpWallWarning) {
+        tpWallWarning = `Graham Sentiment Veto (F&G ${fgNum}): extreme crowd positioning — A+ locked.`;
+      }
+
+      // Dual-Tier Grading (v6.3.0: Requires 6-Book confirmation for A+; falls back to Grade A Stalk if RVOL/Candle pending)
       grade = 'C';
-      if (!hardVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
-        if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4) {
+      if (!hardVeto && !grahamSentimentVeto && !(mktInit === 'ph' && bias !== 'LONG')) {
+        if (score >= GRIMES_APLUS_SCORE && tfQualifies && !rangeBlocked && structure.gatesPassed === 4 && sixBookAPlusOk) {
           grade = 'A+';
         } else if (score >= 58 && (tfQualifies || isCounterTemplate || fastFlipActive) && structure.gatesPassed >= 2 && !structure.structOpposing) {
           grade = 'A';
@@ -9303,9 +9315,6 @@
       } else if (blockedByHtf && !tpWallWarning) {
         tpWallWarning = `Counter-trend against ${biasTf.toUpperCase()} Bias (${biasTfState.dir}) — A+ capped.`;
       }
-
-      const candleSig = detectCandleSignal(refCandles, bias);
-      const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
 
       const aplusChecks = {
         tfPass: tfQualifies,
@@ -9576,7 +9585,8 @@
           const v = +j.data[0].value;
           sentimentInfo = {
             label: `F&G ${v} · ${j.data[0].value_classification}`,
-            bull: v >= 50
+            bull: v >= 50,
+            value: v
           };
         }
       } catch (e) {}

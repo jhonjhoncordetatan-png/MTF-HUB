@@ -1,12 +1,12 @@
 {
-  "name": "MTF Hub v5.7.0 \u2014 Multi-Lens Timeframes, Cloud Time-Stop & Responsive Review",
+  "name": "MTF Hub v6.3.0 \u2014 6-Book Grimes & MTF Intelligence Desk",
   "short_name": "MTF Hub",
-  "version": "6.2.3",
-  "description": "MTF Hub v5.6 \u2014 Adam Grimes Market Structure Playbook, Linked Glass Lens (3x-5x MTF), Unified Execution Engine, and 24/7 Sentinel.",
+  "version": "6.3.0",
+  "description": "MTF Hub v6.3.0 \u2014 Grimes Market Structure upgraded with Murphy S/R & Volume, Nison Candles, O'Neil RS Leadership, Schwager Asymmetric R:R, Douglas Guardrails, Graham Funding/Sentiment, and 24/7 Sentinel.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#0B0E14",
   "theme_color": "#0B0E14",
   "icons": [

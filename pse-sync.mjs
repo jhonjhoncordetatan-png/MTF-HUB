@@ -1,4 +1,4 @@
-// MTF Hub v5.6.3 — Shared 18-Stock PSE Blue-Chip + PSEi Live OHLCV Sync (Node 20+, Zero Dependencies)
+// MTF Hub v6.3.0 — Shared 18-Stock PSE Blue-Chip + PSEi Live OHLCV Sync (Node 20+, Zero Dependencies)
 import fs from 'node:fs';
 
 const PSE_SYMBOLS = (process.env.PSE_WATCHLIST || 'SM,SMPH,BDO,BPI,MBT,ICT,JFC,ALI,AC,TEL,GLO,MER,AP,AEV,SMC,URC,PGOLD,DMC')
@@ -97,7 +97,7 @@ async function main() {
   }
 
   const payload = {
-    version: '5.6.3',
+    version: '6.3.0',
     synced: okCount > 0 || !!prevData.synced,
     updatedAt: Date.now(),
     updatedIso: new Date().toISOString(),

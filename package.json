@@ -1,0 +1,15 @@
+{
+  "name": "mtf-hub",
+  "version": "6.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MTF Hub v6.3.0 \u2014 6-Book Grimes MTF Trading Desk & 24/7 Sentinel",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "sentinel": "node sentinel.mjs",
+    "sentinel:test": "TEST_ALERT=true node sentinel.mjs",
+    "pse:sync": "node pse-sync.mjs"
+  }
+}

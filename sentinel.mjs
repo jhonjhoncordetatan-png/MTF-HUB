@@ -1,32 +1,38 @@
-// MTF Hub v6.2.2 — 24/7 Grimes Multi-Lens Sentinel + Continuous Learning Ledger + Uniform 1200x675 Liquid Glass Cards
+// MTF Hub v6.3.0 — 24/7 6-Book Grimes Multi-Lens Sentinel + Net-of-Fee Continuous Audit + Optional AI Context Gate
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
   .split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
 
-// LENS_MODE: 'all4' (Scalp+Intraday+Mid-Day+Swing) | 'multi' (Intraday+Swing) | 'scalp' | 'intraday' | 'midday' | 'swing'
-const LENS_MODE   = (process.env.LENS_MODE || 'all4').trim().toLowerCase();
-const BOT_TOKEN   = process.env.TELEGRAM_BOT_TOKEN || '';
-const CHAT_ID     = process.env.TELEGRAM_CHAT_ID || '';
-const APP_URL     = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
-const COOLDOWN_MS = Number(process.env.ALERT_COOLDOWN_MIN || 45) * 60_000;
-const TEST_ALERT  = String(process.env.TEST_ALERT || '').toLowerCase() === 'true';
-const SEND_IMAGES = String(process.env.TELEGRAM_IMAGE_CARDS || 'true').toLowerCase() !== 'false';
+// LENS_MODE: 'default3' (Intraday+Mid-Day+Swing — zero 5m GitHub cron jitter) | 'all4' | 'multi' | 'scalp' | 'intraday' | 'midday' | 'swing'
+const LENS_MODE          = (process.env.LENS_MODE || 'default3').trim().toLowerCase();
+const BOT_TOKEN          = process.env.TELEGRAM_BOT_TOKEN || '';
+const CHAT_ID            = process.env.TELEGRAM_CHAT_ID || '';
+const APP_URL            = (process.env.MTF_HUB_URL || '').replace(/\/+$/, '');
+const AI_GATE_API_URL    = (process.env.AI_GATE_API_URL || '').trim();
+const AI_GATE_API_KEY    = (process.env.AI_GATE_API_KEY || '').trim();
+const AI_GATE_MODEL      = (process.env.AI_GATE_MODEL || 'gemini-2.5-flash').trim();
+const COOLDOWN_MS        = Number(process.env.ALERT_COOLDOWN_MIN || 45) * 60_000;
+const MAX_SAME_DIR_OPEN  = Math.max(1, Number(process.env.MAX_SAME_DIR_OPEN || 2));
+const ROUND_TRIP_FEE_PCT = Math.max(0, Number(process.env.ROUND_TRIP_FEE_PCT || 0.15)) / 100;
+const TEST_ALERT         = String(process.env.TEST_ALERT || '').toLowerCase() === 'true';
+const SEND_IMAGES        = String(process.env.TELEGRAM_IMAGE_CARDS || 'true').toLowerCase() !== 'false';
 const SEND_GRADE_A_HEADSUP = String(process.env.SEND_GRADE_A_HEADSUP || 'true').toLowerCase() !== 'false';
-const STATE_FILE  = '.sentinel-state.json';
-const LEDGER_FILE = 'sentinel-ledger.json';
+const STATE_FILE         = '.sentinel-state.json';
+const LEDGER_FILE        = 'sentinel-ledger.json';
 const AGENTS_STATUS_FILE = 'agents-status.json';
-const AGENT_CADENCE_MIN = { scalp: 4, intraday: 13, midday: 27, swing: 55, macro: 230 };
+const AGENT_CADENCE_MIN  = { scalp: 4, intraday: 13, midday: 27, swing: 55, macro: 230 };
+const TF_STEP_MS         = { '1m': 60_000, '5m': 300_000, '15m': 900_000, '30m': 1_800_000, '1h': 3_600_000, '2h': 7_200_000, '4h': 14_400_000, '1d': 86_400_000, '1w': 604_800_000 };
 
 const LENS_CONFIG = {
-  scalp:    { label: 'SCALP (1H → 15m → 5m)',       shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
-  intraday: { label: 'INTRADAY (4H → 1H → 15m)',    shortLens: '4H → 1H → 15M',  biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
-  midday:   { label: 'MID-DAY (4H → 1H → 30m)',     shortLens: '4H → 1H → 30M',  biasTf: '4h', zoneTf: '1h',  trigTf: '30m', adxMin: 18 },
-  swing:    { label: 'SWING (1D → 4H → 1H)',        shortLens: '1D → 4H → 1H',   biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 },
-  macro:    { label: 'MACRO SWING (1W → 1D → 4H)',  shortLens: '1W → 1D → 4H',   biasTf: '1w', zoneTf: '1d',  trigTf: '4h',  adxMin: 18 }
+  scalp:    { label: 'SCALP (1H → 15m → 5m)',      shortLens: '1H → 15M → 5M',  biasTf: '1h', zoneTf: '15m', trigTf: '5m',  adxMin: 16 },
+  intraday: { label: 'INTRADAY (4H → 1H → 15m)',   shortLens: '4H → 1H → 15M',  biasTf: '4h', zoneTf: '1h',  trigTf: '15m', adxMin: 18 },
+  midday:   { label: 'MID-DAY (4H → 1H → 30m)',    shortLens: '4H → 1H → 30M',  biasTf: '4h', zoneTf: '1h',  trigTf: '30m', adxMin: 18 },
+  swing:    { label: 'SWING (1D → 4H → 1H)',       shortLens: '1D → 4H → 1H',   biasTf: '1d', zoneTf: '4h',  trigTf: '1h',  adxMin: 18 },
+  macro:    { label: 'MACRO SWING (1W → 1D → 4H)', shortLens: '1W → 1D → 4H',   biasTf: '1w', zoneTf: '1d',  trigTf: '4h',  adxMin: 18 }
 };
 
-// --- Math Helpers (Synced with MTF Hub v5.6 Grimes Engine) ---
+// --- Unified Math Helpers (Wilder RMA ATR/ADX aligned 1:1 with index.html PWA) ---
 const sma = (arr, n) => arr.map((_, i) => {
   if (i < n - 1) return null;
   let sum = 0;
@@ -42,31 +48,68 @@ const ema = (arr, n) => {
 };
 
 const atr = (candles, n = 14) => {
+  if (!candles || candles.length < 2) return [candles?.[0] ? candles[0].c * 0.008 : 1];
   const tr = [candles[0].h - candles[0].l];
   for (let i = 1; i < candles.length; i++) {
     const c = candles[i], p = candles[i - 1];
     tr.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
   }
-  return ema(tr, n);
+  const out = [];
+  let sum = 0;
+  for (let i = 0; i < tr.length; i++) {
+    if (i < n) {
+      sum += tr[i];
+      out.push(sum / (i + 1));
+    } else {
+      out.push((out[i - 1] * (n - 1) + tr[i]) / n);
+    }
+  }
+  return out;
 };
 
 const adx = (candles, n = 14) => {
-  if (candles.length < n * 2) return 22;
-  const tr = [], pDM = [], mDM = [];
+  if (!candles || candles.length < n * 2) return 22;
+  const trList = [], plusDM = [], minusDM = [];
   for (let i = 1; i < candles.length; i++) {
-    const c = candles[i], p = candles[i - 1];
-    const up = c.h - p.h, dn = p.l - c.l;
-    pDM.push(up > dn && up > 0 ? up : 0);
-    mDM.push(dn > up && dn > 0 ? dn : 0);
-    tr.push(Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c)));
+    const cur = candles[i], prev = candles[i - 1];
+    const up = cur.h - prev.h;
+    const dn = prev.l - cur.l;
+    plusDM.push(up > dn && up > 0 ? up : 0);
+    minusDM.push(dn > up && dn > 0 ? dn : 0);
+    trList.push(Math.max(cur.h - cur.l, Math.abs(cur.h - prev.c), Math.abs(cur.l - prev.c)));
   }
-  const sTR = ema(tr, n), sP = ema(pDM, n), sM = ema(mDM, n);
-  const dx = sTR.map((v, i) => {
-    if (!v) return 0;
-    const pdi = (sP[i] / v) * 100, mdi = (sM[i] / v) * 100;
-    return (pdi + mdi) ? (Math.abs(pdi - mdi) / (pdi + mdi)) * 100 : 0;
-  });
-  return ema(dx, n).at(-1);
+  let trSum = 0, pSum = 0, mSum = 0;
+  for (let i = 0; i < n; i++) {
+    trSum += trList[i];
+    pSum += plusDM[i];
+    mSum += minusDM[i];
+  }
+  const dxArr = [];
+  for (let i = n; i < trList.length; i++) {
+    trSum = trSum - (trSum / n) + trList[i];
+    pSum  = pSum  - (pSum  / n) + plusDM[i];
+    mSum  = mSum  - (mSum  / n) + minusDM[i];
+    if (trSum <= 0) continue;
+    const pDI = (pSum / trSum) * 100;
+    const mDI = (mSum / trSum) * 100;
+    const denom = pDI + mDI;
+    dxArr.push(denom > 0 ? (Math.abs(pDI - mDI) / denom) * 100 : 0);
+  }
+  if (!dxArr.length) return 22;
+  const tail = dxArr.slice(-n);
+  return tail.reduce((a, b) => a + b, 0) / tail.length;
+};
+
+const calcVWAP = (candles) => {
+  if (!candles || !candles.length) return 0;
+  let pv = 0, vSum = 0;
+  for (const c of candles) {
+    const tp = (c.h + c.l + c.c) / 3;
+    const v = Math.max(c.v || 0, 1e-6);
+    pv += tp * v;
+    vSum += v;
+  }
+  return vSum > 0 ? pv / vSum : candles.at(-1).c;
 };
 
 const modifiedMACD = (closes) => {
@@ -76,7 +119,6 @@ const modifiedMACD = (closes) => {
   const slow = sma(fast, 16).map(v => v ?? 0);
   return { fast, slow };
 };
-
 
 const kaufmanER = (closes, n = 14) => {
   if (!closes || closes.length <= n) return 0.35;
@@ -118,10 +160,102 @@ const swingStructure2Bar = (candles, dir) => {
   return { aligned, bos, lastH, lastL, prevH, prevL };
 };
 
-// --- Market Data Fetcher (Binance Vision Primary + Coinbase Fallback) ---
+// Book 1 (Murphy): Multi-Timeframe Support / Resistance Zone Engine
+function computeProSRZones(tfMap, price, atrRef) {
+  const pivots = [];
+  const tfWeights = { '15m': 1, '1h': 2, '4h': 3, '1d': 4 };
+  for (const tf of ['15m', '1h', '4h', '1d']) {
+    const arr = tfMap[tf] || [];
+    const w = tfWeights[tf];
+    for (let i = 2; i < arr.length - 2; i++) {
+      const cur = arr[i];
+      if (cur.h > arr[i - 1].h && cur.h > arr[i - 2].h && cur.h >= arr[i + 1].h && cur.h >= arr[i + 2].h) {
+        pivots.push({ price: cur.h, type: 'SUPPLY', tf, w });
+      }
+      if (cur.l < arr[i - 1].l && cur.l < arr[i - 2].l && cur.l <= arr[i + 1].l && cur.l <= arr[i + 2].l) {
+        pivots.push({ price: cur.l, type: 'DEMAND', tf, w });
+      }
+    }
+  }
+  const tol = Math.max(atrRef * 0.45, price * 0.003);
+  const clusters = [];
+  for (const p of pivots) {
+    const hit = clusters.find(cl => Math.abs(cl.mid - p.price) <= tol);
+    if (hit) {
+      hit.count++;
+      hit.weight += p.w;
+      hit.low = Math.min(hit.low, p.price);
+      hit.high = Math.max(hit.high, p.price);
+      hit.mid = (hit.low + hit.high) / 2;
+      if (tfWeights[p.tf] > tfWeights[hit.topTf]) hit.topTf = p.tf;
+    } else {
+      const half = Math.max(atrRef * 0.22, price * 0.0014);
+      clusters.push({ mid: p.price, low: p.price - half, high: p.price + half, count: 1, weight: p.w, topTf: p.tf });
+    }
+  }
+  const supplyZones = clusters.filter(z => z.mid > price * 1.0005).sort((a, b) => (b.weight * 2 + b.count) - (a.weight * 2 + a.count)).slice(0, 2).sort((a, b) => a.mid - b.mid);
+  const demandZones = clusters.filter(z => z.mid < price * 0.9995).sort((a, b) => (b.weight * 2 + b.count) - (a.weight * 2 + a.count)).slice(0, 2).sort((a, b) => b.mid - a.mid);
+  return { supplyZones, demandZones, nearestSupply: supplyZones[0] || null, nearestDemand: demandZones[0] || null };
+}
+
+// Book 2 (Nison): Closed-Candle Rejection Wick / Engulfing / Strong Impulse Gate
+function detectNisonCandleSignal(closedSlice, dir) {
+  if (!closedSlice || closedSlice.length < 3) return { name: 'Developing', aligned: false, strong: false };
+  const c = closedSlice.at(-1);
+  const p = closedSlice.at(-2);
+  const body = Math.abs(c.c - c.o);
+  const range = Math.max(c.h - c.l, 1e-8);
+  const upperWick = c.h - Math.max(c.o, c.c);
+  const lowerWick = Math.min(c.o, c.c) - c.l;
+  const pBody = Math.abs(p.c - p.o);
+  const isLong = dir === 'LONG';
+
+  if (lowerWick > body * 1.8 && lowerWick > range * 0.48 && c.c >= c.o * 0.998) {
+    return { name: 'Hammer / Bull Wick', aligned: isLong, strong: true };
+  }
+  if (upperWick > body * 1.8 && upperWick > range * 0.48 && c.c <= c.o * 1.002) {
+    return { name: 'Shooting Star / Bear Wick', aligned: !isLong, strong: true };
+  }
+  if (c.c > c.o && p.c < p.o && body > pBody * 1.05 && c.c >= p.o && c.o <= p.c) {
+    return { name: 'Bullish Engulfing', aligned: isLong, strong: true };
+  }
+  if (c.c < c.o && p.c > p.o && body > pBody * 1.05 && c.c <= p.o && c.o >= p.c) {
+    return { name: 'Bearish Engulfing', aligned: !isLong, strong: true };
+  }
+  if (body >= range * 0.55) {
+    const bullImp = c.c > c.o;
+    return { name: bullImp ? 'Bull Impulse Close' : 'Bear Impulse Close', aligned: isLong ? bullImp : !bullImp, strong: true };
+  }
+  const clv = (c.c - c.l) / range;
+  const softOk = isLong ? (c.c > c.o && clv >= 0.58) : (c.c < c.o && clv <= 0.42);
+  return { name: softOk ? 'Clean Directional Close' : 'Indecision Bar', aligned: softOk, strong: false };
+}
+
+// UTC-Aligned Candle Aggregation (Fixes broken raw chunk slicing for Coinbase fallback)
+function aggregateBarsByStep(bars, stepMs) {
+  if (!Array.isArray(bars) || !bars.length) return [];
+  const out = [];
+  let cur = null;
+  for (const b of bars) {
+    const bucket = Math.floor(b.t / stepMs) * stepMs;
+    if (!cur || cur.t !== bucket) {
+      if (cur) out.push(cur);
+      cur = { t: bucket, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v };
+    } else {
+      if (b.h > cur.h) cur.h = b.h;
+      if (b.l < cur.l) cur.l = b.l;
+      cur.c = b.c;
+      cur.v += b.v;
+    }
+  }
+  if (cur) out.push(cur);
+  return out.slice(-96);
+}
+
+// --- Market Data Fetchers (Binance Vision Primary + Coinbase UTC Fallback) ---
 async function fetchCandles(sym, tf) {
   const binMap = { '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': '2h', '4h': '4h', '1d': '1d', '1w': '1w' };
-  const cbMap  = { '5m': 300, '15m': 900, '30m': 900, '1h': 3600, '2h': 3600, '4h': 14400, '1d': 86400, '1w': 86400 };
+  const cbMap  = { '5m': 300, '15m': 900, '30m': 900, '1h': 3600, '2h': 3600, '4h': 3600, '1d': 86400, '1w': 86400 };
 
   try {
     const r = await fetch(
@@ -136,27 +270,117 @@ async function fetchCandles(sym, tf) {
     }
   } catch {}
 
-  const gran = cbMap[tf] === 14400 ? 3600 : cbMap[tf];
+  const gran = cbMap[tf] || 900;
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.2.2' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.3.0' },
       signal: AbortSignal.timeout(8000)
     }
   );
   if (!r2.ok) throw new Error(`${sym} ${tf} unavailable`);
   const rows2 = (await r2.json()).slice(0, 280).reverse().map(k => ({ t: k[0] * 1000, l: +k[1], h: +k[2], o: +k[3], c: +k[4], v: +k[5] }));
-  const groupMap = { '30m': 2, '2h': 2, '4h': 4, '1w': 7 };
-  if (groupMap[tf]) {
-    const gSize = groupMap[tf];
-    const agg = [];
-    for (let i = 0; i < rows2.length; i += gSize) {
-      const ch = rows2.slice(i, i + gSize);
-      if (ch.length) agg.push({ t: ch[0].t, o: ch[0].o, h: Math.max(...ch.map(x => x.h)), l: Math.min(...ch.map(x => x.l)), c: ch.at(-1).c, v: ch.reduce((s, x) => s + x.v, 0) });
-    }
-    return agg.slice(-60);
+  if (tf === '30m' || tf === '2h' || tf === '4h' || tf === '1w') {
+    return aggregateBarsByStep(rows2, TF_STEP_MS[tf]);
   }
-  return rows2.slice(-85);
+  return rows2.slice(-96);
+}
+
+// Book 6 (Graham): Live Derivatives Funding Rates (Binance Futures + Bybit Linear Fallback) + Fear & Greed
+async function fetchFundingRatesMap() {
+  const out = {};
+  try {
+    const r = await fetch('https://fapi.binance.com/fapi/v1/premiumIndex', { signal: AbortSignal.timeout(6000) });
+    if (r.ok) {
+      const arr = await r.json();
+      if (Array.isArray(arr)) {
+        for (const row of arr) {
+          if (row.symbol && row.symbol.endsWith('USDT') && row.lastFundingRate !== undefined) {
+            out[row.symbol.slice(0, -4)] = parseFloat(row.lastFundingRate);
+          }
+        }
+        return out;
+      }
+    }
+  } catch {}
+  try {
+    const r2 = await fetch('https://api.bybit.com/v5/market/tickers?category=linear&limit=500', { signal: AbortSignal.timeout(6000) });
+    if (r2.ok) {
+      const j = await r2.json();
+      for (const row of (j?.result?.list || [])) {
+        if (row.symbol && row.symbol.endsWith('USDT') && row.fundingRate !== undefined) {
+          out[row.symbol.slice(0, -4)] = parseFloat(row.fundingRate);
+        }
+      }
+    }
+  } catch {}
+  return out;
+}
+
+async function fetchFearGreedIndex() {
+  try {
+    const r = await fetch('https://api.alternative.me/fng/?limit=1', { signal: AbortSignal.timeout(5000) });
+    if (r.ok) {
+      const j = await r.json();
+      const row = j?.data?.[0];
+      if (row) return { value: Number(row.value), label: String(row.value_classification || '') };
+    }
+  } catch {}
+  return { value: null, label: 'Unavailable' };
+}
+
+// Optional Hybrid AI Context Gate (Runs ONLY on verified A+ candidates when AI_GATE_API_URL & AI_GATE_API_KEY are set)
+async function evaluateWithAiContextGate(sig, marketContext) {
+  if (!AI_GATE_API_URL || !AI_GATE_API_KEY) return null;
+  try {
+    const payload = {
+      model: AI_GATE_MODEL,
+      temperature: 0.1,
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content: 'You are an institutional risk desk co-pilot applying Douglas, Schwager, Murphy, Nison, O\'Neil, and Graham. Return strict JSON: {"action":"APPROVE"|"REDUCE_HALF"|"VETO","regime":"TREND_EXPANSION"|"CROWDED_TOP"|"CHOP"|"EVENT_RISK","reason":"max 18 words"}.'
+        },
+        {
+          role: 'user',
+          content: JSON.stringify({
+            symbol: sig.sym,
+            dir: sig.dir,
+            lens: sig.shortLens,
+            template: sig.template,
+            candle: sig.nisonCandle,
+            rvol: sig.rvol,
+            adx: +sig.adx14.toFixed(1),
+            er14: sig.er14,
+            chop14: sig.chop14,
+            rsRank: sig.rsRank,
+            rsTotal: sig.rsTotal,
+            fundingPct: sig.fundingRate !== null ? +(sig.fundingRate * 100).toFixed(4) : null,
+            fearGreed: marketContext.fearGreed,
+            rr: +sig.rr.toFixed(2)
+          })
+        }
+      ]
+    };
+    const res = await fetch(AI_GATE_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${AI_GATE_API_KEY}`
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const raw = data?.choices?.[0]?.message?.content || data?.text || '';
+    const parsed = JSON.parse(raw);
+    if (parsed && ['APPROVE', 'REDUCE_HALF', 'VETO'].includes(parsed.action)) return parsed;
+  } catch (err) {
+    console.warn('AI Context Gate skipped (fail-open):', err.message);
+  }
+  return null;
 }
 
 function tfTrend(candles) {
@@ -180,8 +404,16 @@ function compute24hChange(tfMap, fallbackCandles) {
   return 0;
 }
 
+function compute7dChange(tfMap) {
+  const d1 = tfMap['1d'];
+  if (d1 && d1.length >= 8) {
+    const ref = d1[d1.length - 8];
+    const last = d1.at(-1);
+    if (ref && ref.c > 0) return ((last.c - ref.c) / ref.c) * 100;
+  }
+  return 0;
+}
 
-// --- v6.2.2 Daily Whole-Graph Trace, Buy/Sell Pressure Asymmetry & Full-History Expectancy Helpers ---
 function calcPressureAsymSentinel(candles, dir) {
   const closed = candles.length >= 4 ? candles.slice(0, -1) : candles;
   if (closed.length < 10) return { buyPct: 50, sellPct: 50, heavyCounter: false };
@@ -234,79 +466,22 @@ function analyzeDailyMacroSentinel(d1Candles, price) {
   return { trend, macroWallLong, macroWallShort, rangePct };
 }
 
-function simulateSideExpectancySentinel(candles, dir) {
-  const closed = candles.slice(0, -1);
-  if (closed.length < 35) return { n: 0, wr: 50, expR: 0, cold: false };
-  const closes = closed.map(c => c.c);
-  const e20 = ema(closes, 20);
-  const atrArr = atr(closed, 14);
-  const isLong = dir === 'LONG';
-  const rList = [];
-  for (let i = 22; i < closed.length - 5; i++) {
-    const b = closed[i], prev = closed[i - 1];
-    const localAtr = Math.max(atrArr[i] || b.c * 0.004, b.c * 0.0015);
-    const rng = Math.max(b.h - b.l, 1e-8);
-    const clv = (b.c - b.l) / rng;
-    const dist = Math.abs(b.c - e20[i]) / localAtr;
-    let path10 = 0;
-    for (let m = Math.max(1, i - 9); m <= i; m++) path10 += Math.abs(closes[m] - closes[m - 1]);
-    const er10 = path10 > 0 ? Math.abs(closes[i] - closes[Math.max(0, i - 10)]) / path10 : 0;
-    const emaMoveAtr = Math.abs(e20[i] - e20[Math.max(0, i - 6)]) / localAtr;
-    if (er10 < 0.20 && emaMoveAtr < 0.35) continue;
-
-    const slopeOk = isLong ? (e20[i] >= e20[i - 3] * 0.9992) : (e20[i] <= e20[i - 3] * 1.0008);
-    const ok = isLong
-      ? (slopeOk && dist <= 1.25 && (b.l <= e20[i] + 0.6 * localAtr || prev.l <= e20[i - 1] + 0.6 * localAtr) && b.c > b.o && clv >= 0.56)
-      : (slopeOk && dist <= 1.25 && (b.h >= e20[i] - 0.6 * localAtr || prev.h >= e20[i - 1] - 0.6 * localAtr) && b.c < b.o && clv <= 0.44);
-    if (!ok) continue;
-    const entryP = b.c, slDist = localAtr * 1.45;
-    const slP = isLong ? entryP - slDist : entryP + slDist;
-    const beP = isLong ? entryP + slDist * 0.65 : entryP - slDist * 0.65;
-    const tp1P = isLong ? entryP + slDist * 0.95 : entryP - slDist * 0.95;
-    const tp2P = isLong ? entryP + slDist * 1.75 : entryP - slDist * 1.75;
-    let hitTp1 = false, beLock = false, resR = null;
-    for (let j = i + 1; j <= Math.min(closed.length - 1, i + 10); j++) {
-      const fb = closed[j];
-      const actSl = beLock ? entryP : slP;
-      if (!hitTp1) {
-        if ((isLong && fb.l <= actSl) || (!isLong && fb.h >= actSl)) { resR = beLock ? 0.0 : -1.0; break; }
-        if ((isLong && fb.h >= beP) || (!isLong && fb.l <= beP)) beLock = true;
-        if ((isLong && fb.h >= tp1P) || (!isLong && fb.l <= tp1P)) { hitTp1 = true; beLock = true; }
-        if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { resR = 0.7 * 0.95 + 0.3 * 1.75; break; }
-      } else {
-        if ((isLong && fb.l <= entryP) || (!isLong && fb.h >= entryP)) { resR = 0.7 * 0.95; break; }
-        if ((isLong && fb.h >= tp2P) || (!isLong && fb.l <= tp2P)) { resR = 0.7 * 0.95 + 0.3 * 1.75; break; }
-      }
-    }
-    if (resR === null) {
-      const endP = closed[Math.min(closed.length - 1, i + 10)].c;
-      const eR = Math.max(-1.0, Math.min(1.75, (isLong ? endP - entryP : entryP - endP) / slDist));
-      resR = hitTp1 ? (0.7 * 0.95 + 0.3 * Math.max(0, eR)) : eR;
-    }
-    rList.push(resR);
-    i += 2;
-  }
-  const n = rList.length;
-  const wins = rList.filter(r => r > 0.05).length;
-  const expR = n ? +(rList.reduce((a, b) => a + b, 0) / n).toFixed(2) : 0;
-  return { n, wr: n ? Math.round((wins / n) * 100) : 50, expR, cold: (n >= 4 && expR <= 0.04) || (n >= 2 && expR <= -0.35) };
-}
-
-// --- Grimes v6.2.2 Dual-Direction Expectancy & Daily Whole-Graph Evaluation Engine ---
-function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null) {
+// --- MTF Hub v6.3.0: 6-Book Grimes Independent Evaluation Engine ---
+function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null, extCtx = {}) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
   const trigDir = tfTrend(cTrig);
 
-  const slice = cTrig.slice(0, -1); // Last closed bar to avoid mid-bar repaint flicker
+  const slice = cTrig.slice(0, -1); // Strictly closed bars for signal integrity
   const closes = slice.map(c => c.c);
   const last = slice.at(-1), prev = slice.at(-2);
-  const price = cTrig.at(-1).c;
+  const livePrice = cTrig.at(-1).c;
+  const price = livePrice;
 
   const ema20Arr = ema(closes, 20);
   const atrArr = atr(slice, 14);
   const ema20 = ema20Arr.at(-1);
-  const atr14 = atrArr.at(-1);
+  const atr14 = Math.max(atrArr.at(-1) || price * 0.004, 1e-8);
   const kcUpper = ema20 + 2.25 * atr14;
   const kcLower = ema20 - 2.25 * atr14;
   const kcPct = ((last.c - kcLower) / Math.max(kcUpper - kcLower, 1e-8)) * 100;
@@ -317,7 +492,16 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const fWindow = fast.slice(-40, -1);
   const fMax = Math.max(...fWindow), fMin = Math.min(...fWindow);
 
-  // v6.2.2 Dual-Direction Competition + Fast Structure Flip (CHoCH + 20 EMA Slope + Daily Whole-Graph)
+  // Book 1 (Murphy): 24h VWAP + Volume Contraction -> Expansion (RVOL)
+  const vwap24 = calcVWAP((tfMap['15m'] || cTrig).slice(-96));
+  const volBase = slice.slice(-21, -1).reduce((s, b) => s + Math.max(b.v || 0, 1e-6), 0) / Math.max(1, slice.slice(-21, -1).length);
+  const rvol = +((last.v || 0) / Math.max(volBase, 1e-6)).toFixed(2);
+  const pbVolBars = slice.slice(-5, -1);
+  const pbVolRatio = pbVolBars.length
+    ? (pbVolBars.reduce((s, b) => s + (b.v || 0), 0) / pbVolBars.length) / Math.max(volBase, 1e-6)
+    : 1.0;
+
+  // Dual-Direction Competition (Clean structural score — 10-hour recency-noise bias REMOVED per Douglas)
   const dailyMacro = analyzeDailyMacroSentinel(tfMap['1d'], price);
   const ema20Slope = ema20Arr.length >= 6 && ema20Arr.at(-6) ? ((ema20 - ema20Arr.at(-6)) / ema20Arr.at(-6)) * 100 : 0;
   const zLongS = swingStructure2Bar(cZone.slice(0, -1), 'LONG');
@@ -326,37 +510,33 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const tShortS = swingStructure2Bar(slice, 'SHORT');
   const pLongS = calcPressureAsymSentinel(cTrig, 'LONG');
   const pShortS = calcPressureAsymSentinel(cTrig, 'SHORT');
-  const eLongS = simulateSideExpectancySentinel(cTrig, 'LONG');
-  const eShortS = simulateSideExpectancySentinel(cTrig, 'SHORT');
 
   const scoreCand = (side) => {
     const isL = side === 'LONG';
     let pts = 0;
-    if ((isL && biasDir === 'BULL') || (!isL && biasDir === 'BEAR')) pts += 16;
-    if ((isL && zoneDir === 'BULL') || (!isL && zoneDir === 'BEAR')) pts += 18;
+    if ((isL && biasDir === 'BULL') || (!isL && biasDir === 'BEAR')) pts += 18;
+    if ((isL && zoneDir === 'BULL') || (!isL && zoneDir === 'BEAR')) pts += 20;
     if ((isL && trigDir === 'BULL') || (!isL && trigDir === 'BEAR')) pts += 12;
     if ((isL && dailyMacro.trend === 'BULL') || (!isL && dailyMacro.trend === 'BEAR')) pts += 14;
     if ((isL && (zLongS.aligned || tLongS.bos)) || (!isL && (zShortS.aligned || tShortS.bos))) pts += 16;
     if ((isL && ema20Slope > 0.03 && price >= ema20 * 0.997) || (!isL && ema20Slope < -0.03 && price <= ema20 * 1.003)) pts += 12;
+    if ((isL && price >= vwap24) || (!isL && price <= vwap24)) pts += 8;
     const pInf = isL ? pLongS : pShortS;
     if (pInf.heavyCounter) pts -= 18;
-    const exInf = isL ? eLongS : eShortS;
-    if (exInf.n >= 3) pts += Math.max(-14, Math.min(14, exInf.expR * 25));
     if ((isL && dailyMacro.macroWallLong) || (!isL && dailyMacro.macroWallShort)) pts -= 14;
     return pts;
   };
   const lPts = scoreCand('LONG'), sPts = scoreCand('SHORT');
   let dir = null;
-  if (lPts >= sPts + 8 && lPts >= 40) dir = 'LONG';
-  else if (sPts >= lPts + 8 && sPts >= 40) dir = 'SHORT';
+  if (lPts >= sPts + 8 && lPts >= 42) dir = 'LONG';
+  else if (sPts >= lPts + 8 && sPts >= 42) dir = 'SHORT';
   else if (forceTest) dir = (sPts > lPts) ? 'SHORT' : 'LONG';
   if (!dir) return null;
 
   const activePress = dir === 'LONG' ? pLongS : pShortS;
-  const activeExp = dir === 'LONG' ? eLongS : eShortS;
   const dailyWallBlocked = (dir === 'LONG' && dailyMacro.macroWallLong) || (dir === 'SHORT' && dailyMacro.macroWallShort);
 
-  // v6.2.2 Adaptive Regime & BTC Leader Gate (Kaufman ER + Choppiness Index + BTC 4H/1H)
+  // Regime, BTC Leader, Climax, Divergence & Anti-Chase Vetoes
   const er14 = kaufmanER(closes, 14);
   const chop14 = choppinessIndex(slice, 14);
   const chopVeto = adx14 < cfg.adxMin || chop14 >= 61.5 || (er14 < 0.18 && adx14 < cfg.adxMin + 3);
@@ -367,7 +547,19 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const divergenceVeto = (dir === 'LONG' && kcPct > 82 && last.h >= recentHigh && fNow < fMax * 0.85) ||
                          (dir === 'SHORT' && kcPct < 18 && last.l <= recentLow && fNow > fMin * 0.85);
 
-  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto || dailyWallBlocked || activePress.heavyCounter)) return null;
+  // Anti-Chase Guard (Nison): block if live unclosed bar already ran > 0.42 ATR past closed trigger bar
+  const chaseAtr = ((dir === 'LONG' ? (livePrice - last.c) : (last.c - livePrice)) / atr14);
+  const chaseVeto = chaseAtr > 0.42;
+
+  // Book 6 (Graham): Derivatives Funding Rate & Extreme Crowd Sentiment Veto
+  const fundingRate = (extCtx.fundingMap && typeof extCtx.fundingMap[sym] === 'number') ? extCtx.fundingMap[sym] : null;
+  const fgVal = extCtx.fearGreed?.value ?? null;
+  const fundingVeto = fundingRate !== null && ((dir === 'LONG' && fundingRate > 0.0005) || (dir === 'SHORT' && fundingRate < -0.0004));
+  const sentimentVeto = fgVal !== null && ((dir === 'LONG' && fgVal >= 88) || (dir === 'SHORT' && fgVal <= 12));
+
+  if (!forceTest && (chopVeto || btcBlocked || freeBarVeto || divergenceVeto || dailyWallBlocked || activePress.heavyCounter || fundingVeto || sentimentVeto || chaseVeto)) {
+    return null;
+  }
 
   const barRange = Math.max(last.h - last.l, 1e-8);
   const clv = (last.c - last.l) / barRange;
@@ -388,7 +580,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   }
   const barQuality = (bodyRatio >= 0.5 && ((clv >= 0.66 && openLoc <= 0.45) || (clv <= 0.34 && openLoc >= 0.55)))
     ? 'Clean Impulse' : (bodyRatio < 0.25 ? 'Stall/Doji' : 'Normal Bar');
-  const distToEma = Math.abs(last.c - ema20) / Math.max(atr14, 1e-8);
+  const distToEma = Math.abs(last.c - ema20) / atr14;
   const insidePrev = prev.h <= slice.at(-3).h && prev.l >= slice.at(-3).l;
 
   let template = null;
@@ -437,17 +629,60 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
       templateShort = 'COILED BASE';
     }
   }
-  // v6.2.2 Structural Confluence & Dual-Tier Grade (A+ vs Grade A Stalk)
+
+  // Structural Confluence + Book 1 (Murphy S/R + RVOL) + Book 2 (Nison Candle) + Book 3 (O'Neil RS Rank)
   const zoneStruct = swingStructure2Bar(cZone.slice(0, -1), dir);
   const trigStruct = swingStructure2Bar(slice, dir);
   const bosOk = zoneStruct.aligned || trigStruct.bos;
+  const nison = detectNisonCandleSignal(slice, dir);
+  const isCounterTemplate = (templateShort === 'SPRING 2B' || templateShort === 'UPTHRUST 2B' || templateShort === 'THE ANTI');
+
+  // Book 3 (O'Neil): Relative Strength Rank Gate (Long top half leaders, Short bottom half laggards)
+  const rsInfo = extCtx.rsRankMap?.[sym] || null;
+  const rsTotal = extCtx.rsTotal || SYMBOLS.length;
+  const rsRank = rsInfo ? rsInfo.rank : null;
+  const rsAligned = !rsRank || sym === 'BTC' || isCounterTemplate ||
+    (dir === 'LONG' ? rsRank <= Math.ceil(rsTotal * 0.5) : rsRank > Math.floor(rsTotal * 0.5));
+
+  // Book 1 (Murphy): Volume Expansion Gate
+  const volExpanded = rvol >= (isCounterTemplate ? 1.0 : 1.15);
+
   const anchors = [];
   if (distToEma <= 1.25 || (dir === 'LONG' ? touchedEmaLong : touchedEmaShort)) anchors.push('20 EMA');
   if (dir === 'LONG' && trigStruct.prevH && Math.abs(price - trigStruct.prevH) <= atr14 * 0.8) anchors.push('S/R Flip');
   if (dir === 'SHORT' && trigStruct.prevL && Math.abs(price - trigStruct.prevL) <= atr14 * 0.8) anchors.push('S/R Flip');
   if (dir === 'LONG' && trigStruct.lastL && (price - trigStruct.lastL) <= atr14 * 1.4) anchors.push('Swing Demand');
   if (dir === 'SHORT' && trigStruct.lastH && (trigStruct.lastH - price) <= atr14 * 1.4) anchors.push('Swing Supply');
-  const closedTriggerOk = dir === 'LONG' ? (last.c > last.o && clv >= 0.56) : (last.c < last.o && clv <= 0.44);
+  const closedTriggerOk = nison.aligned && (dir === 'LONG' ? (last.c > last.o && clv >= 0.56) : (last.c < last.o && clv <= 0.44));
+
+  // Book 4 (Schwager): Anti-Sweep Stop + Asymmetric Payoff (TP1 >= 1.25R, TP2 Runner 2.4R-3.2R)
+  const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
+  const p90WickAtr = Math.max(1.35, Math.min(1.75, 1.05 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / atr14)));
+  const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
+  const swingHigh = trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...slice.slice(-8).map(c => c.h));
+  const sign = dir === 'LONG' ? 1 : -1;
+  const rawSlDist = dir === 'LONG' ? (price - swingLow) : (swingHigh - price);
+  const slDist = Math.max(rawSlDist + 0.25 * atr14, p90WickAtr * atr14);
+  const sl = price - sign * slDist;
+
+  // Book 1 (Murphy): Opposing Multi-TF S/R Wall Room-to-Run Check (>= 1.15R clear runway required)
+  const sr = computeProSRZones(tfMap, price, atr14);
+  const srRoomBlocked = (dir === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - price) < slDist * 1.15) ||
+                        (dir === 'SHORT' && sr.nearestDemand && (price - sr.nearestDemand.high) < slDist * 1.15);
+
+  if (!forceTest && srRoomBlocked) return null;
+
+  // Asymmetric TP1 (1.25R - 1.55R, bank 35%) and TP2 Runner (2.40R - 3.20R, trail 65%)
+  const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
+  const pivotDist = sign * (pivotTarget - price);
+  const tp1Dist = (pivotDist >= slDist * 1.25 && pivotDist <= slDist * 1.55) ? pivotDist : (slDist * 1.25);
+  const tp1 = price + sign * tp1Dist;
+
+  const swingSpan = Math.max(recentHigh - recentLow, slDist * 2.4);
+  const runnerMult = (rsRank && rsRank <= 3 && dir === 'LONG') || (rsRank && rsRank >= rsTotal - 2 && dir === 'SHORT') ? 3.0 : 2.5;
+  const tp2Dist = Math.min(slDist * 3.2, Math.max(swingSpan, slDist * runnerMult));
+  const tp2 = price + sign * tp2Dist;
+  const rr = Math.abs(tp2 - price) / Math.max(Math.abs(price - sl), 1e-8);
 
   let grade = 'A+';
   if (!template) {
@@ -461,31 +696,17 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     } else {
       return null;
     }
-  } else if (!forceTest && (!bosOk || !closedTriggerOk)) {
+  } else if (!forceTest && (!bosOk || !closedTriggerOk || !volExpanded || !rsAligned)) {
     grade = 'A';
   }
 
-  // v6.2.2 Anti-Sweep Adaptive Stop (1.45x-1.85x ATR behind confirmed swing)
-  const wicks24 = slice.slice(-24).map(b => Math.max(Math.min(b.o, b.c) - b.l, b.h - Math.max(b.o, b.c))).sort((a, b) => a - b);
-  const p90WickAtr = Math.max(1.45, Math.min(1.85, 1.15 + ((wicks24[Math.floor(wicks24.length * 0.9)] || 0) / Math.max(atr14, 1e-8))));
-  const swingLow = trigStruct.lastL && trigStruct.lastL < price ? trigStruct.lastL : Math.min(...slice.slice(-8).map(c => c.l));
-  const swingHigh = trigStruct.lastH && trigStruct.lastH > price ? trigStruct.lastH : Math.max(...slice.slice(-8).map(c => c.h));
-  const sign = dir === 'LONG' ? 1 : -1;
-  const rawSlDist = dir === 'LONG' ? (price - swingLow) : (swingHigh - price);
-  const slDist = Math.max(rawSlDist + 0.3 * atr14, p90WickAtr * atr14);
-  const sl = price - sign * slDist;
-
-  // v6.2.2 Balanced Short-TP1 (0.85R-1.05R capped realistically) + Realistic TP2 (1.65R-2.05R)
-  const pivotTarget = dir === 'LONG' ? recentHigh : recentLow;
-  const pivotDist = sign * (pivotTarget - price);
-  const maxTp1Atr = cfg.trigTf === '1h' ? atr14 * 2.25 : atr14 * 1.55;
-  const tp1Ceil = Math.min(slDist * 1.10, Math.max(slDist * 0.85, maxTp1Atr));
-  const tp1Dist = (pivotDist >= slDist * 0.85 && pivotDist <= tp1Ceil) ? pivotDist : Math.min(tp1Ceil, slDist * 0.95);
-  const tp1 = price + sign * tp1Dist;
-  const swingSpan = Math.max(recentHigh - recentLow, slDist * 1.65);
-  const tp2 = price + sign * Math.min(slDist * 2.1, Math.max(swingSpan, slDist * 1.7));
-  const rr = Math.abs(tp2 - price) / Math.max(Math.abs(price - sl), 1e-8);
   const chg24h = compute24hChange(tfMap, cTrig);
+  const sixBookSummary = [
+    `Murphy RVOL ${rvol}x`,
+    `Nison ${nison.name}`,
+    rsRank ? `O'Neil RS #${rsRank}/${rsTotal}` : null,
+    fundingRate !== null ? `Fund ${(fundingRate * 100).toFixed(3)}%` : null
+  ].filter(Boolean).join(' · ');
 
   return {
     sym,
@@ -495,9 +716,14 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
     chop14: Math.round(chop14),
     bosOk,
     anchors,
+    rvol,
+    pbVolRatio: +pbVolRatio.toFixed(2),
+    nisonCandle: nison.name,
+    rsRank,
+    rsTotal,
+    fundingRate,
+    sixBookSummary,
     dailyTrend: dailyMacro.trend,
-    expR: activeExp.expR,
-    expCold: !!activeExp.cold,
     buyPct: activePress.buyPct,
     template,
     templateShort,
@@ -693,8 +919,8 @@ function buildLiquidGlassCardSvg(sig) {
   const execRows = [
     { k: 'ENTRY',       v: '$' + fmt(sig.price), col: pal.text },
     { k: 'STOP LOSS',   v: '$' + fmt(sig.sl),    col: pal.bear },
-    { k: 'TP1 (50%+BE)',v: '$' + fmt(sig.tp1),   col: pal.bullSoft },
-    { k: 'TP2 (AB=CD)', v: '$' + fmt(sig.tp2),   col: pal.bull }
+    { k: 'TP1 (35% Bank)',v: '$' + fmt(sig.tp1), col: pal.bullSoft },
+    { k: 'TP2 (Runner)', v: '$' + fmt(sig.tp2),  col: pal.bull }
   ];
   const execRowsSvg = execRows.map((r, idx) => {
     const ry = panelY + 46 + idx * 45;
@@ -810,7 +1036,7 @@ function buildLiquidGlassCardSvg(sig) {
     <!-- R:R Pill + Management Note -->
     <rect x="${rightX + 24}" y="${panelY + 204}" width="128" height="34" rx="17" fill="${pal.pill}" stroke="${pal.border}" stroke-width="1.1"/>
     <text x="${rightX + 88}" y="${panelY + 227}" text-anchor="middle" fill="${pal.text}" font-size="15.5" font-weight="700">${escXml(rrLabel)}</text>
-    <text x="${rightX + rightW - 24}" y="${panelY + 226}" text-anchor="end" fill="${sig.edgeCaution ? pal.amber : pal.bullSoft}" font-size="14" font-weight="700">${escXml(sig.edgeBadge || '50% TP1 · BE Shield')}</text>
+    <text x="${rightX + rightW - 24}" y="${panelY + 226}" text-anchor="end" fill="${sig.edgeCaution ? pal.amber : pal.bullSoft}" font-size="14" font-weight="700">${escXml(sig.edgeBadge || '35% TP1 · Trail Runner')}</text>
 
     <!-- 3-TF Grimes Lens Alignment Bars -->
     ${tfBarsSvg}
@@ -942,6 +1168,8 @@ async function sendTelegram(sig) {
     `<b>${sig.template}</b> · ${sig.shortLens} · ${phtTime}`,
     `Entry <code>$${fmt(sig.price)}</code> | SL <code>$${fmt(sig.sl)}</code>`,
     `TP1 <code>$${fmt(sig.tp1)}</code> | TP2 <code>$${fmt(sig.tp2)}</code> (1:${sig.rr.toFixed(1)})`,
+    ...(sig.sixBookSummary ? [`<i>📚 ${sig.sixBookSummary}</i>`] : []),
+    ...(sig.aiVerdict ? [`<i>🤖 AI Gate (${sig.aiVerdict.action}): ${sig.aiVerdict.reason}</i>`] : []),
     ...(sig.edgeLesson ? [`<i>✦ ${sig.edgeLesson}</i>`] : [])
   ].join('\n');
 
@@ -996,7 +1224,7 @@ async function sendTelegram(sig) {
   return j2?.result?.message_id || null;
 }
 
-// --- Continuous Learning Ledger (Audits past signals & computes rolling expectancy/lessons) ---
+// --- Continuous Learning Ledger (Strictly Post-Entry Audit + Real Fee Deduction + Portfolio Guardrails) ---
 function loadLedger() {
   if (fs.existsSync(LEDGER_FILE)) {
     try {
@@ -1004,7 +1232,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.2.2', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.3.0', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1012,40 +1240,80 @@ const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 36
 function getTimeStopMsForTf(tf) {
   const t = String(tf || '15m').toLowerCase();
   const sec = SENTINEL_TF_SEC[t] || 900;
-  const bars = t === '1h' ? 8 : (t === '1d' ? 5 : (t === '1w' ? 4 : 6));
+  const bars = t === '1h' ? 10 : (t === '1d' ? 6 : (t === '1w' ? 4 : 8));
   return bars * sec * 1000;
+}
+
+// Book 5 (Douglas): Circuit Breaker (auto-pause 18h after 3 consecutive losses or -2.5R 24h drawdown)
+function checkPortfolioCircuitBreaker(ledger, now) {
+  const closed = (ledger.entries || []).filter(e => e.status !== 'OPEN' && typeof e.rResult === 'number');
+  if (!closed.length) return { tripped: false, reason: '' };
+  const last3 = closed.slice(0, 3);
+  if (last3.length === 3 && last3.every(e => e.rResult < 0)) {
+    const newestClose = last3[0].closedAt || 0;
+    if (now - newestClose < 18 * 3600_000) {
+      return { tripped: true, until: newestClose + 18 * 3600_000, reason: '3 consecutive losses — 18h discipline pause active' };
+    }
+  }
+  const dayAgo = now - 24 * 3600_000;
+  const dayR = closed.filter(e => (e.closedAt || 0) >= dayAgo).reduce((s, e) => s + e.rResult, 0);
+  if (dayR <= -2.5) {
+    return { tripped: true, until: now + 12 * 3600_000, reason: `24h drawdown ${dayR.toFixed(2)}R (<= -2.5R limit)` };
+  }
+  return { tripped: false, reason: '' };
+}
+
+function getOpenDirectionCounts(ledger) {
+  const counts = { LONG: 0, SHORT: 0 };
+  for (const e of (ledger.entries || [])) {
+    if (e.status === 'OPEN' && (e.dir === 'LONG' || e.dir === 'SHORT')) counts[e.dir]++;
+  }
+  return counts;
 }
 
 async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
   let changed = false;
   for (const e of ledger.entries) {
     if (e.status !== 'OPEN') continue;
-    const tfMap = candleCacheBySym[e.sym];
-    const bars = tfMap && (tfMap[e.trigTf] || tfMap['15m'] || tfMap['1h']);
+    const reqTf = String(e.trigTf || '15m').toLowerCase();
+    if (!candleCacheBySym[e.sym]) candleCacheBySym[e.sym] = {};
+    if (!candleCacheBySym[e.sym][reqTf]) {
+      try {
+        candleCacheBySym[e.sym][reqTf] = await fetchCandles(e.sym, reqTf);
+      } catch {
+        continue;
+      }
+    }
+    const bars = candleCacheBySym[e.sym][reqTf];
     if (!Array.isArray(bars) || !bars.length) continue;
 
     const rUnit = Math.max(Math.abs(e.entry - e.sl), e.entry * 0.001);
+    const feeR = (ROUND_TRIP_FEE_PCT * e.entry) / rUnit;
     const isLong = e.dir === 'LONG';
     const lastPrice = bars.at(-1).c;
-    const tfMs = (SENTINEL_TF_SEC[String(e.trigTf || '15m').toLowerCase()] || 900) * 1000;
+    const tfMs = (SENTINEL_TF_SEC[reqTf] || 900) * 1000;
+    const tp1R = Math.abs(e.tp1 - e.entry) / rUnit;
+    const tp2R = Math.abs(e.tp2 - e.entry) / rUnit;
+    const beTriggerPrice = isLong ? (e.entry + 1.50 * rUnit) : (e.entry - 1.50 * rUnit);
+    const reducedSlPrice = isLong ? (e.entry - 0.25 * rUnit) : (e.entry + 0.25 * rUnit);
     let hi = e.entry, lo = e.entry;
     let justHitTp1 = false;
 
-    // Chronological bar-by-bar audit (conservative intrabar SL-first prevents false TP2 wins)
+    // Strictly post-entry bar-by-bar audit (b.t < e.openedAt skipped — eliminates pre-entry wick bug)
     for (const b of bars) {
-      if (b.t + tfMs < e.openedAt) continue;
+      if (b.t < e.openedAt) continue;
       if (b.h > hi) hi = b.h;
       if (b.l < lo) lo = b.l;
 
       const hitSl  = isLong ? (b.l <= e.sl)    : (b.h >= e.sl);
-      const hitBe  = isLong ? (b.l <= e.entry) : (b.h >= e.entry);
       const hitTp1 = isLong ? (b.h >= e.tp1)   : (b.l <= e.tp1);
+      const hitBeTrigger = isLong ? (b.h >= beTriggerPrice) : (b.l <= beTriggerPrice);
       const hitTp2 = isLong ? (b.h >= e.tp2)   : (b.l <= e.tp2);
 
       if (!e.tp1Hit) {
         if (hitSl) {
           e.status = 'SL_LOSS';
-          e.rResult = -1.0;
+          e.rResult = +(-1.0 - feeR).toFixed(2);
           e.closedAt = Math.min(now, b.t + tfMs);
           changed = true;
           break;
@@ -1055,28 +1323,35 @@ async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
           justHitTp1 = true;
           changed = true;
         }
+        if (hitBeTrigger) {
+          e.beLocked = true;
+          changed = true;
+        }
         if (hitTp2) {
           e.status = 'TP2_WIN';
-          const tp1R = Math.abs(e.tp1 - e.entry) / rUnit;
-          const tp2R = Math.abs(e.tp2 - e.entry) / rUnit;
-          e.rResult = +((tp1R * 0.5) + (tp2R * 0.5)).toFixed(2);
+          e.rResult = +((tp1R * 0.35) + (tp2R * 0.65) - feeR).toFixed(2);
           e.closedAt = Math.min(now, b.t + tfMs);
           changed = true;
           break;
         }
       } else {
-        if (hitBe) {
-          e.status = 'TP1_BE';
-          e.rResult = +((Math.abs(e.tp1 - e.entry) / rUnit) * 0.5).toFixed(2);
+        const runnerStop = e.beLocked ? e.entry : reducedSlPrice;
+        const hitRunnerStop = isLong ? (b.l <= runnerStop) : (b.h >= runnerStop);
+        if (hitBeTrigger && !e.beLocked) {
+          e.beLocked = true;
+          changed = true;
+        }
+        if (hitRunnerStop) {
+          e.status = e.beLocked ? 'TP1_BE' : 'TP1_SHIELD';
+          const remR = e.beLocked ? 0.0 : -0.25;
+          e.rResult = +((tp1R * 0.35) + (remR * 0.65) - feeR).toFixed(2);
           e.closedAt = Math.min(now, b.t + tfMs);
           changed = true;
           break;
         }
         if (hitTp2) {
           e.status = 'TP2_WIN';
-          const tp1R = Math.abs(e.tp1 - e.entry) / rUnit;
-          const tp2R = Math.abs(e.tp2 - e.entry) / rUnit;
-          e.rResult = +((tp1R * 0.5) + (tp2R * 0.5)).toFixed(2);
+          e.rResult = +((tp1R * 0.35) + (tp2R * 0.65) - feeR).toFixed(2);
           e.closedAt = Math.min(now, b.t + tfMs);
           changed = true;
           break;
@@ -1090,43 +1365,50 @@ async function auditOpenLedgerEntries(ledger, candleCacheBySym, now) {
     if (advR > (e.maeR || 0)) { e.maeR = +advR.toFixed(2); changed = true; }
 
     if (justHitTp1 && e.tgMsgId && e.status === 'OPEN') {
-      await sendTelegramReply(e.tgMsgId, `✅ <b>TP1 HIT (50% Banked)</b> · ${e.sym}/USDT\nTP1 <code>$${fmt(e.tp1)}</code> reached · SL locked at Breakeven.`, true);
+      await sendTelegramReply(e.tgMsgId, `✅ <b>TP1 HIT (35% Banked)</b> · ${e.sym}/USDT\nTP1 <code>$${fmt(e.tp1)}</code> reached · Risk reduced to -0.25R (BE unlocks at +1.5R).`, true);
     }
 
     if (e.status === 'OPEN' && e.timeStopAt && now >= e.timeStopAt && !e.tp1Hit) {
       e.status = 'TIME_STOP';
       const curR = (isLong ? (lastPrice - e.entry) : (e.entry - lastPrice)) / rUnit;
-      e.rResult = +Math.max(-1.0, Math.min(2.0, curR)).toFixed(2);
+      e.rResult = +(Math.max(-1.0, Math.min(2.5, curR)) - feeR).toFixed(2);
       e.closedAt = now;
       changed = true;
     }
     if (e.status !== 'OPEN' && e.tgMsgId && !e.tgClosedNotified) {
       e.tgClosedNotified = true;
-      const lbl = e.status === 'TP2_WIN' ? '🏆 TP2 TARGET HIT' : (e.status === 'TP1_BE' ? '🛡️ CLOSED AT BREAKEVEN (TP1 BANKED)' : (e.status === 'TIME_STOP' ? '⏱ TIME-STOP CLOSED' : '🛑 STOP LOSS HIT'));
-      await sendTelegramReply(e.tgMsgId, `${lbl} · <b>${e.sym}/USDT</b>\nOutcome: <b>${e.rResult >= 0 ? '+' : ''}${e.rResult}R</b> (Peak +${e.mfeR || 0}R)`, true);
+      const lbl = e.status === 'TP2_WIN'
+        ? '🏆 TP2 RUNNER TARGET HIT'
+        : (e.status === 'TP1_BE'
+          ? '🛡️ CLOSED AT BREAKEVEN (TP1 BANKED)'
+          : (e.status === 'TP1_SHIELD'
+            ? '🛡️ REDUCED-RISK SHIELD EXIT (TP1 BANKED)'
+            : (e.status === 'TIME_STOP' ? '⏱ TIME-STOP CLOSED' : '🛑 STOP LOSS HIT')));
+      await sendTelegramReply(e.tgMsgId, `${lbl} · <b>${e.sym}/USDT</b>\nNet Outcome (incl. fees): <b>${e.rResult >= 0 ? '+' : ''}${e.rResult}R</b> (Peak +${e.mfeR || 0}R)`, true);
     }
   }
   return changed;
 }
 
 function computeRollingEdge(ledger, tplCode, volRegime) {
-  const closed = (ledger.entries || []).filter(e => e.status !== 'OPEN').slice(0, 30);
+  const closed = (ledger.entries || []).filter(e => e.status !== 'OPEN' && typeof e.rResult === 'number').slice(0, 40);
   const byTpl = {};
   for (const e of closed) {
     const k = e.templateCode || 'PULLBACK';
     if (!byTpl[k]) byTpl[k] = { n: 0, wins: 0, sumR: 0 };
     byTpl[k].n++;
-    if ((e.rResult || 0) > 0) byTpl[k].wins++;
-    byTpl[k].sumR += (e.rResult || 0);
+    if (e.rResult > 0) byTpl[k].wins++;
+    byTpl[k].sumR += e.rResult;
   }
   const overallN = closed.length;
-  const overallWins = closed.filter(e => (e.rResult || 0) > 0).length;
-  const overallExp = overallN ? closed.reduce((s, e) => s + (e.rResult || 0), 0) / overallN : 0;
+  const overallWins = closed.filter(e => e.rResult > 0).length;
+  const overallExp = overallN ? closed.reduce((s, e) => s + e.rResult, 0) / overallN : 0;
 
   ledger.stats = {
     sampleSize: overallN,
     winRate: overallN ? +((overallWins / overallN) * 100).toFixed(1) : null,
     expectancyR: +overallExp.toFixed(2),
+    netFeesIncluded: true,
     byTemplate: Object.fromEntries(Object.entries(byTpl).map(([k, v]) => [k, {
       n: v.n,
       winRate: +((v.wins / v.n) * 100).toFixed(1),
@@ -1138,18 +1420,15 @@ function computeRollingEdge(ledger, tplCode, volRegime) {
     return { edgeCaution: true, edgeBadge: 'SHOCK · 0.5% Size', edgeLesson: 'Shock volatility regime — step down to 0.5% risk or 20 EMA Limit.' };
   }
   const tStat = byTpl[tplCode];
-  if (tStat && tStat.n >= 3) {
+  if (overallN >= 20 && tStat && tStat.n >= 8) {
     const wr = Math.round((tStat.wins / tStat.n) * 100);
     const exp = tStat.sumR / tStat.n;
-    if (exp < -0.1) {
-      return { edgeCaution: true, edgeBadge: `Cold ${exp.toFixed(2)}R · 0.5%`, edgeLesson: `Rolling audit (${tStat.n}): ${wr}% Win (${exp.toFixed(2)}R) — advising 0.5% size.` };
+    if (exp < 0) {
+      return { edgeCaution: true, edgeBadge: `Cold ${exp.toFixed(2)}R · 0.5%`, edgeLesson: `Net audit (${tStat.n}): ${wr}% Win (${exp.toFixed(2)}R) — advising 0.5% size.` };
     }
-    return { edgeCaution: false, edgeBadge: `Edge +${exp.toFixed(2)}R · 1.0%`, edgeLesson: `Rolling edge (${tStat.n}): ${wr}% Win · +${exp.toFixed(2)}R · Auto-Trail after TP1.` };
+    return { edgeCaution: false, edgeBadge: `Edge +${exp.toFixed(2)}R · 1.0%`, edgeLesson: `Net edge (${tStat.n}): ${wr}% Win · +${exp.toFixed(2)}R · 35% TP1 / Trail 65%.` };
   }
-  if (overallN >= 3) {
-    return { edgeCaution: false, edgeBadge: `Desk ${overallExp >= 0 ? '+' : ''}${overallExp.toFixed(2)}R · 1.0%`, edgeLesson: `Rolling desk (${overallN}): ${Math.round((overallWins / overallN) * 100)}% Win · ${overallExp >= 0 ? '+' : ''}${overallExp.toFixed(2)}R.` };
-  }
-  return { edgeCaution: false, edgeBadge: '50% TP1 · Auto-Trail', edgeLesson: 'Continuous audit armed — outcomes will auto-calibrate next alerts.' };
+  return { edgeCaution: false, edgeBadge: '35% TP1 · Trail Runner', edgeLesson: `Collecting clean net-of-fee sample (${overallN}/20) · 1.0% fixed risk.` };
 }
 
 async function main() {
@@ -1159,13 +1438,16 @@ async function main() {
     const testSym = SYMBOLS[0] || 'BTC';
     const cfg = LENS_CONFIG.intraday;
     console.log(`TEST_ALERT=true -> Building live Liquid Glass test card for ${testSym}...`);
-    const [c4h, c1h, c15m] = await Promise.all([
+    const [c4h, c1h, c15m, c1d, fundingMap, fearGreed] = await Promise.all([
       fetchCandles(testSym, '4h'),
       fetchCandles(testSym, '1h'),
-      fetchCandles(testSym, '15m')
+      fetchCandles(testSym, '15m'),
+      fetchCandles(testSym, '1d'),
+      fetchFundingRatesMap(),
+      fetchFearGreedIndex()
     ]);
-    const tfMap = { '4h': c4h, '1h': c1h, '15m': c15m };
-    const sig = evaluateGrimesAPlus(testSym, c4h, c1h, c15m, cfg, tfMap, true);
+    const tfMap = { '4h': c4h, '1h': c1h, '15m': c15m, '1d': c1d };
+    const sig = evaluateGrimesAPlus(testSym, c4h, c1h, c15m, cfg, tfMap, true, null, { fundingMap, fearGreed });
     Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
     await sendTelegram(sig);
     console.log(`Test Liquid Glass card sent for ${testSym} ($${fmt(sig.price)}).`);
@@ -1179,9 +1461,11 @@ async function main() {
 
   const configuredLenses = LENS_MODE === 'all4'
     ? ['scalp', 'intraday', 'midday', 'swing']
-    : (LENS_MODE === 'multi'
-      ? ['intraday', 'swing']
-      : (LENS_CONFIG[LENS_MODE] ? [LENS_MODE] : ['scalp', 'intraday', 'midday', 'swing']));
+    : (LENS_MODE === 'default3'
+      ? ['intraday', 'midday', 'swing']
+      : (LENS_MODE === 'multi'
+        ? ['intraday', 'swing']
+        : (LENS_CONFIG[LENS_MODE] ? [LENS_MODE] : ['intraday', 'midday', 'swing'])));
 
   const now = Date.now();
   if (!sentLog._agentLastRun || typeof sentLog._agentLastRun !== 'object') sentLog._agentLastRun = {};
@@ -1194,7 +1478,7 @@ async function main() {
   });
   if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
 
-  let existingAgentsStatus = { version: '6.2.2', updatedAt: now, btcBias: null, agents: {} };
+  let existingAgentsStatus = { version: '6.3.0', updatedAt: 0, btcBias: null, agents: {} };
   if (fs.existsSync(AGENTS_STATUS_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
@@ -1215,124 +1499,190 @@ async function main() {
     };
   });
 
-  let alertsSent = 0;
-  let ledgerChanged = false;
-  const candleCacheBySym = {};
+  // 1. Fetch Global Market Context (BTC Leader + Graham Funding Rates + Fear & Greed)
+  const [fundingMap, fearGreed] = await Promise.all([
+    fetchFundingRatesMap(),
+    fetchFearGreedIndex()
+  ]);
 
-  // Prefetch BTC 4H & 1H for v6.0 BTC Leader Correlation Gate
   let btcBias = null;
-  try {
-    const [b4, b1] = await Promise.all([fetchCandles('BTC', '4h'), fetchCandles('BTC', '1h')]);
-    btcBias = { b4: tfTrend(b4), b1: tfTrend(b1) };
-    console.log(`BTC Leader Gate: 4H=${btcBias.b4}, 1H=${btcBias.b1}`);
-  } catch (e) {
-    console.warn('BTC Leader Gate unavailable:', e.message);
-  }
+  const candleCacheBySym = {};
+  const neededTfs = [...new Set(['15m', '1h', '4h', '1d', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
 
   for (const sym of SYMBOLS) {
     try {
-      const neededTfs = [...new Set(['15m', '1h', '1d', ...activeLenses.flatMap(k => [LENS_CONFIG[k].biasTf, LENS_CONFIG[k].zoneTf, LENS_CONFIG[k].trigTf])])];
       const fetchedArr = await Promise.all(neededTfs.map(tf => fetchCandles(sym, tf)));
       const tfMap = {};
       neededTfs.forEach((tf, i) => { tfMap[tf] = fetchedArr[i]; });
       candleCacheBySym[sym] = tfMap;
-
-      // Audit open trades for this symbol first so rolling stats are fresh before firing next alert
-      if (await auditOpenLedgerEntries(ledger, candleCacheBySym, now)) ledgerChanged = true;
-
-      for (const lensKey of activeLenses) {
-        const cfg = LENS_CONFIG[lensKey];
-        const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg, tfMap, false, btcBias);
-        if (!sig) continue;
-
-        const key = `${sig.sym}_${lensKey}_${sig.dir}_${sig.grade || 'A+'}`;
-        if (sentLog[key] && (now - sentLog[key]) < COOLDOWN_MS) {
-          console.log(`Cooldown active for ${key}, skipping duplicate alert.`);
-          continue;
-        }
-
-        if (runAgentSummary[lensKey]) {
-          if (sig.grade === 'A+') {
-            runAgentSummary[lensKey].aplusCount++;
-            runAgentSummary[lensKey].aplus.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort });
-          } else if (sig.grade === 'A') {
-            runAgentSummary[lensKey].gradeACount++;
-            runAgentSummary[lensKey].gradeA.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort });
-          }
-        }
-
-        if (sig.grade === 'A') {
-          if (SEND_GRADE_A_HEADSUP) {
-            await sendTelegramGradeAHeadsUp(sig);
-            sentLog[key] = now;
-            alertsSent++;
-            console.log(`Silent Grade-A Heads-Up sent: ${key} (${sig.template})`);
-          }
-          continue;
-        }
-
-        Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
-        const tgMsgId = await sendTelegram(sig);
-        sentLog[key] = now;
-        alertsSent++;
-
-        // Record into shared Continuous Learning ledger
-        ledger.entries.unshift({
-          id: `sl_${now}_${sig.sym}_${lensKey}`,
-          sym: sig.sym,
-          dir: sig.dir,
-          lens: lensKey,
-          trigTf: sig.trigTf,
-          template: sig.template,
-          templateShort: sig.templateShort,
-          templateCode: sig.templateCode,
-          volRegime: sig.volRegime,
-          entry: +sig.price.toFixed(6),
-          sl: +sig.sl.toFixed(6),
-          tp1: +sig.tp1.toFixed(6),
-          tp2: +sig.tp2.toFixed(6),
-          tp1Hit: false,
-          mfeR: 0,
-          maeR: 0,
-          rResult: null,
-          status: 'OPEN',
-          openedAt: now,
-          timeStopAt: now + getTimeStopMsForTf(sig.trigTf),
-          tgMsgId: tgMsgId || null,
-          tgClosedNotified: false,
-          closedAt: null
-        });
-        if (ledger.entries.length > 120) ledger.entries = ledger.entries.slice(0, 120);
-        ledgerChanged = true;
-        console.log(`Liquid Glass card sent & logged: ${key} (${sig.template})`);
-      }
     } catch (err) {
-      console.warn(`Skipped ${sym}:`, err.message);
+      console.warn(`Skipped fetch for ${sym}:`, err.message);
     }
   }
 
-  // Refresh final rolling stats and persist sentinel-ledger.json if updated
+  if (candleCacheBySym['BTC']?.['4h'] && candleCacheBySym['BTC']?.['1h']) {
+    btcBias = { b4: tfTrend(candleCacheBySym['BTC']['4h']), b1: tfTrend(candleCacheBySym['BTC']['1h']) };
+    console.log(`BTC Leader Gate: 4H=${btcBias.b4}, 1H=${btcBias.b1} | F&G=${fearGreed.value ?? 'N/A'}`);
+  }
+
+  // Book 3 (O'Neil): Cross-Sectional Relative Strength Ranking across all fetched coins
+  const rsScores = Object.entries(candleCacheBySym).map(([sym, tfMap]) => {
+    const c24 = compute24hChange(tfMap, tfMap['15m']);
+    const c7d = compute7dChange(tfMap);
+    return { sym, rsScore: c24 * 0.6 + c7d * 0.4 };
+  }).sort((a, b) => b.rsScore - a.rsScore);
+  const rsRankMap = {};
+  rsScores.forEach((row, idx) => { rsRankMap[row.sym] = { rank: idx + 1, score: +row.rsScore.toFixed(2) }; });
+
+  // 2. Audit ALL Open Ledger Entries ONCE before evaluating new signals
+  let ledgerChanged = await auditOpenLedgerEntries(ledger, candleCacheBySym, now);
+  const circuit = checkPortfolioCircuitBreaker(ledger, now);
+  const openDirCounts = getOpenDirectionCounts(ledger);
+  if (circuit.tripped) {
+    console.log(`Douglas Circuit Breaker Active: ${circuit.reason}`);
+  }
+
+  // 3. Evaluate Every Symbol Across Active Lenses with Full 6-Book + Optional AI Context Gate
+  let alertsSent = 0;
+  const extCtx = { fundingMap, fearGreed, rsRankMap, rsTotal: rsScores.length || SYMBOLS.length };
+
+  for (const sym of Object.keys(candleCacheBySym)) {
+    const tfMap = candleCacheBySym[sym];
+    for (const lensKey of activeLenses) {
+      const cfg = LENS_CONFIG[lensKey];
+      const sig = evaluateGrimesAPlus(sym, tfMap[cfg.biasTf], tfMap[cfg.zoneTf], tfMap[cfg.trigTf], cfg, tfMap, false, btcBias, extCtx);
+      if (!sig) continue;
+
+      if (runAgentSummary[lensKey]) {
+        if (sig.grade === 'A+') {
+          runAgentSummary[lensKey].aplusCount++;
+          runAgentSummary[lensKey].aplus.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort, rsRank: sig.rsRank });
+        } else if (sig.grade === 'A') {
+          runAgentSummary[lensKey].gradeACount++;
+          runAgentSummary[lensKey].gradeA.push({ sym: sig.sym, bias: sig.dir, tpl: sig.templateShort, rsRank: sig.rsRank });
+        }
+      }
+
+      const key = `${sig.sym}_${lensKey}_${sig.dir}_${sig.grade || 'A+'}`;
+      if (sentLog[key] && (now - sentLog[key]) < COOLDOWN_MS) {
+        console.log(`Cooldown active for ${key}, skipping duplicate alert.`);
+        continue;
+      }
+
+      if (sig.grade === 'A') {
+        if (SEND_GRADE_A_HEADSUP && !circuit.tripped) {
+          await sendTelegramGradeAHeadsUp(sig);
+          sentLog[key] = now;
+          alertsSent++;
+          console.log(`Silent Grade-A Heads-Up sent: ${key} (${sig.template})`);
+        }
+        continue;
+      }
+
+      if (circuit.tripped) {
+        console.log(`Blocked A+ ${key} — Circuit Breaker active.`);
+        continue;
+      }
+      if ((openDirCounts[sig.dir] || 0) >= MAX_SAME_DIR_OPEN) {
+        console.log(`Blocked A+ ${key} — Max ${MAX_SAME_DIR_OPEN} open ${sig.dir} positions reached (correlation cap).`);
+        continue;
+      }
+
+      const aiVerdict = await evaluateWithAiContextGate(sig, { fearGreed: fearGreed.value });
+      if (aiVerdict) {
+        sig.aiVerdict = aiVerdict;
+        if (aiVerdict.action === 'VETO') {
+          console.log(`AI Context Gate VETOED ${key}: ${aiVerdict.reason}`);
+          continue;
+        }
+        if (aiVerdict.action === 'REDUCE_HALF') {
+          sig.edgeCaution = true;
+          sig.edgeBadge = 'AI Caution · 0.5% Size';
+        }
+      }
+
+      Object.assign(sig, computeRollingEdge(ledger, sig.templateCode, sig.volRegime));
+      const tgMsgId = await sendTelegram(sig);
+      sentLog[key] = now;
+      alertsSent++;
+      openDirCounts[sig.dir] = (openDirCounts[sig.dir] || 0) + 1;
+
+      ledger.entries.unshift({
+        id: `sl_${now}_${sig.sym}_${lensKey}`,
+        sym: sig.sym,
+        dir: sig.dir,
+        lens: lensKey,
+        trigTf: sig.trigTf,
+        template: sig.template,
+        templateShort: sig.templateShort,
+        templateCode: sig.templateCode,
+        volRegime: sig.volRegime,
+        rsRank: sig.rsRank,
+        rvol: sig.rvol,
+        fundingRate: sig.fundingRate,
+        entry: +sig.price.toFixed(6),
+        sl: +sig.sl.toFixed(6),
+        tp1: +sig.tp1.toFixed(6),
+        tp2: +sig.tp2.toFixed(6),
+        tp1Hit: false,
+        beLocked: false,
+        mfeR: 0,
+        maeR: 0,
+        rResult: null,
+        status: 'OPEN',
+        openedAt: now,
+        timeStopAt: now + getTimeStopMsForTf(sig.trigTf),
+        tgMsgId: tgMsgId || null,
+        tgClosedNotified: false,
+        closedAt: null
+      });
+      if (ledger.entries.length > 150) ledger.entries = ledger.entries.slice(0, 150);
+      ledgerChanged = true;
+      console.log(`6-Book Liquid Glass card sent & logged: ${key} (${sig.template} · RS #${sig.rsRank})`);
+    }
+  }
+
+  // 4. Persist sentinel-ledger.json ONLY when entries/outcomes changed
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.2.2';
+    ledger.version = '6.3.0';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
   }
 
-  // Persist public-safe 24/7 agents-status.json (zero secrets/PII)
+  // 5. Anti-Commit-Bloat Guard: Only write agents-status.json when signals/bias changed OR > 60m heartbeat passed
+  const prevSigDigest = JSON.stringify({
+    btcBias: existingAgentsStatus.btcBias,
+    agents: Object.fromEntries(Object.entries(existingAgentsStatus.agents || {}).map(([k, v]) => [k, { aplus: v.aplus, gradeA: v.gradeA }]))
+  });
   activeLenses.forEach(k => {
     sentLog._agentLastRun[k] = now;
     existingAgentsStatus.agents[k] = runAgentSummary[k];
   });
-  existingAgentsStatus.version = '6.2.2';
-  existingAgentsStatus.updatedAt = now;
-  existingAgentsStatus.updatedIso = new Date(now).toISOString();
   existingAgentsStatus.btcBias = btcBias;
-  fs.writeFileSync(AGENTS_STATUS_FILE, JSON.stringify(existingAgentsStatus, null, 2) + '\n');
+  existingAgentsStatus.marketContext = {
+    fearGreed: fearGreed.value,
+    fearGreedLabel: fearGreed.label,
+    circuitBreakerUntil: circuit.tripped ? circuit.until : 0,
+    openDirectionCounts: openDirCounts
+  };
+  const nextSigDigest = JSON.stringify({
+    btcBias: existingAgentsStatus.btcBias,
+    agents: Object.fromEntries(Object.entries(existingAgentsStatus.agents || {}).map(([k, v]) => [k, { aplus: v.aplus, gradeA: v.gradeA }]))
+  });
+  const heartbeatElapsed = !existingAgentsStatus.updatedAt || (now - existingAgentsStatus.updatedAt >= 60 * 60_000);
+  if (prevSigDigest !== nextSigDigest || heartbeatElapsed || !fs.existsSync(AGENTS_STATUS_FILE)) {
+    existingAgentsStatus.version = '6.3.0';
+    existingAgentsStatus.updatedAt = now;
+    existingAgentsStatus.updatedIso = new Date(now).toISOString();
+    fs.writeFileSync(AGENTS_STATUS_FILE, JSON.stringify(existingAgentsStatus, null, 2) + '\n');
+  } else {
+    console.log('No signal/bias change & heartbeat < 60m — skipping agents-status.json rewrite (anti-commit-bloat).');
+  }
 
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));
-  console.log(`Scan complete. Mode: ${LENS_MODE}, Ran agents: [${activeLenses.join(',')}], Symbols: ${SYMBOLS.length}, Alerts sent: ${alertsSent}, Ledger entries: ${ledger.entries.length}`);
+  console.log(`Scan complete (v6.3.0). Mode: ${LENS_MODE}, Agents: [${activeLenses.join(',')}], Symbols: ${Object.keys(candleCacheBySym).length}, Alerts: ${alertsSent}, OpenDir: L${openDirCounts.LONG}/S${openDirCounts.SHORT}`);
 }
 
 main();
