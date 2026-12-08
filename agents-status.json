@@ -1,14 +1,17 @@
 {
-  "version": "6.2.0",
-  "updatedAt": 0,
-  "updatedIso": null,
-  "btcBias": null,
+  "version": "6.2.2",
+  "updatedAt": 1796690698421,
+  "updatedIso": "2026-12-08T00:44:58.421Z",
+  "btcBias": {
+    "b4": "BEAR",
+    "b1": "BULL"
+  },
   "agents": {
     "scalp": {
       "key": "scalp",
-      "label": "SCALP (1H -> 15m -> 5m)",
-      "shortLens": "1H -> 15M -> 5M",
-      "lastScanAt": 0,
+      "label": "SCALP (1H → 15m → 5m)",
+      "shortLens": "1H → 15M → 5M",
+      "lastScanAt": 1796690698421,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -16,19 +19,41 @@
     },
     "intraday": {
       "key": "intraday",
-      "label": "INTRADAY (4H -> 1H -> 15m)",
-      "shortLens": "4H -> 1H -> 15M",
-      "lastScanAt": 0,
-      "aplusCount": 0,
-      "gradeACount": 0,
-      "aplus": [],
-      "gradeA": []
+      "label": "INTRADAY (4H → 1H → 15m)",
+      "shortLens": "4H → 1H → 15M",
+      "lastScanAt": 1796690698421,
+      "aplusCount": 3,
+      "gradeACount": 1,
+      "aplus": [
+        {
+          "sym": "BTC",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "XRP",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "AVAX",
+          "bias": "SHORT",
+          "tpl": "COILED BASE"
+        }
+      ],
+      "gradeA": [
+        {
+          "sym": "BNB",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        }
+      ]
     },
     "midday": {
       "key": "midday",
-      "label": "MID-DAY (4H -> 1H -> 30m)",
-      "shortLens": "4H -> 1H -> 30M",
-      "lastScanAt": 0,
+      "label": "MID-DAY (4H → 1H → 30m)",
+      "shortLens": "4H → 1H → 30M",
+      "lastScanAt": 1796690698421,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -36,13 +61,40 @@
     },
     "swing": {
       "key": "swing",
-      "label": "SWING (1D -> 4H -> 1H)",
-      "shortLens": "1D -> 4H -> 1H",
-      "lastScanAt": 0,
-      "aplusCount": 0,
-      "gradeACount": 0,
-      "aplus": [],
-      "gradeA": []
+      "label": "SWING (1D → 4H → 1H)",
+      "shortLens": "1D → 4H → 1H",
+      "lastScanAt": 1796690698421,
+      "aplusCount": 1,
+      "gradeACount": 4,
+      "aplus": [
+        {
+          "sym": "AVAX",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        }
+      ],
+      "gradeA": [
+        {
+          "sym": "XRP",
+          "bias": "SHORT",
+          "tpl": "THE ANTI"
+        },
+        {
+          "sym": "DOGE",
+          "bias": "SHORT",
+          "tpl": "GRADE A"
+        },
+        {
+          "sym": "BNB",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        },
+        {
+          "sym": "SUI",
+          "bias": "SHORT",
+          "tpl": "PULLBACK"
+        }
+      ]
     }
   }
 }
