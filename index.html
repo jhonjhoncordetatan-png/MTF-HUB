@@ -5262,6 +5262,206 @@
       gap: 6px;
       margin-top: 7px;
     }
+
+    /* ===== v6.3.4 Minimal High-Contrast Scan Display & Smooth 1-Tap Coin Show ===== */
+    .scan-card.compact-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec), 0 4px 14px rgba(0, 0, 0, 0.14);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 108px;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scan-card.compact-card:active {
+      transform: scale(0.985);
+    }
+    .scan-card.compact-card.aplus-long {
+      border-color: var(--bull);
+      background: linear-gradient(155deg, var(--bull-soft) 0%, var(--bg-card) 58%);
+    }
+    .scan-card.compact-card.aplus-short {
+      border-color: var(--bear);
+      background: linear-gradient(155deg, var(--bear-soft) 0%, var(--bg-card) 58%);
+    }
+    .scan-card.compact-card.grade-a-card {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(155deg, var(--amber-soft) 0%, var(--bg-card) 55%);
+    }
+    .compact-top {
+      gap: 10px;
+    }
+    .compact-sym-line {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .compact-sym {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .compact-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .compact-chg {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .grade-mini {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .scan-cue-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .scan-cue-pill.bull { background: var(--bull-soft); color: var(--bull); border-color: rgba(16, 185, 129, 0.35); }
+    .scan-cue-pill.bear { background: var(--bear-soft); color: var(--bear); border-color: rgba(244, 63, 94, 0.35); }
+    .scan-cue-pill.warn { background: var(--amber-soft); color: var(--amber); border-color: rgba(245, 158, 11, 0.38); }
+    .scan-cue-pill.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .compact-bot {
+      margin-top: 10px;
+      padding-top: 9px;
+      gap: 10px;
+    }
+    .tf-bars.slim { gap: 6px; }
+    .tf-bars.slim .tf-bar { width: 20px; height: 5px; border-radius: 999px; }
+    .tf-bars.slim .tf-lbl { font-size: 10px; font-weight: 700; color: var(--text-secondary); margin-top: 2px; }
+    .scan-tap-chevron {
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+    .scan-action-line {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+    .scan-action-line strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    /* Decluttered, High-Contrast Top Bar, Desk Status & Thumb-Friendly Filter Strip */
+    .desk-agent-bar {
+      padding: 11px 13px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      border: 1px solid var(--glass-border);
+    }
+    .desk-agent-top {
+      margin-bottom: 6px;
+      flex-wrap: nowrap;
+    }
+    .desk-agent-id {
+      font-size: 12.5px;
+      font-weight: 800;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .desk-agent-call {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+    .desk-cloud-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--hairline);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mkt-strip {
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mkt-pills {
+      gap: 7px;
+      padding: 2px 1px;
+    }
+    .mkt-pill {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    @media (max-width: 520px) {
+      .fx-mini-badge { display: none; }
+      .top-header { padding-left: 12px; padding-right: 12px; }
+      .status-pill-btn {
+        height: 36px;
+        padding: 0 11px;
+        font-size: 12px;
+        max-width: 146px;
+      }
+      .agent-radar-btn {
+        height: 36px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .header-actions.premium-tray .circle-glass-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+    .empty-stalk-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .empty-stalk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .empty-stalk-chip:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
@@ -5271,7 +5471,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.2</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.4</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5301,7 +5501,7 @@
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.2</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.4</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -5629,15 +5829,15 @@
       <div class="mkt-strip">
         <div class="mkt-pills" id="mktFilterPills">
           <button class="mkt-pill aplus-pill" id="aplusQuickPill" onclick="toggleAPlusQuickPill()">
-            <span>A+</span><span class="aplus-pill-cnt tabular" id="aplusQuickCnt">0</span>
+            <span>Ready A+</span><span class="aplus-pill-cnt tabular" id="aplusQuickCnt">0</span>
           </button>
           <button class="mkt-pill gradea-pill" id="gradeAQuickPill" onclick="toggleGradeAQuickPill()">
-            <span>A</span><span class="aplus-pill-cnt tabular" id="gradeAQuickCnt">0</span>
+            <span>Stalk</span><span class="aplus-pill-cnt tabular" id="gradeAQuickCnt">0</span>
           </button>
           <button class="mkt-pill active" data-mkt="all" onclick="setScannerMarketTab('all')">All</button>
           <button class="mkt-pill" data-mkt="crypto" onclick="setScannerMarketTab('crypto')">Crypto</button>
           <button class="mkt-pill" data-mkt="us" onclick="setScannerMarketTab('us')">US</button>
-          <button class="mkt-pill" data-mkt="ph" onclick="setScannerMarketTab('ph')">PH · PSE</button>
+          <button class="mkt-pill" data-mkt="ph" onclick="setScannerMarketTab('ph')">PSE</button>
         </div>
         <span class="fx-mini-badge tabular" id="fxSessionBadge">$1 = ₱64.08</span>
       </div>
@@ -6863,8 +7063,11 @@
         <!-- v6.3.2 Dedicated 30-Second Pre-Confirm Auditor Agent + Live Formation Mini-Chart -->
         <div id="gvalAuditPanel" class="gval-audit-panel">
           <div class="gval-audit-top">
-            <span id="gvalAuditTitle" class="gval-audit-status">🔍 Auditor Agent · Scanning 30s…</span>
-            <button type="button" id="gvalReAuditBtn" class="filter-clear-btn" onclick="restartPreConfirmAudit()">Re-Audit</button>
+            <span id="gvalAuditTitle" class="gval-audit-status">🔍 Auditor Agent · Scanning…</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+              <button type="button" id="gvalAuditSpeedBtn" class="filter-clear-btn" onclick="toggleAuditDurationMode()">30s</button>
+              <button type="button" id="gvalReAuditBtn" class="filter-clear-btn" onclick="restartPreConfirmAudit()">Re-Audit</button>
+            </div>
           </div>
           <div class="gval-audit-track"><div id="gvalAuditBar" class="gval-audit-bar"></div></div>
           <div class="gval-mini-chart-wrap">
@@ -8079,6 +8282,14 @@
 
       const nearestSupply = supplyZones[0] || null;
       const nearestDemand = demandZones[0] || null;
+      const htfSupplyZones = clusters
+        .filter(z => z.mid > price * 1.0005 && (z.topTf === '4h' || z.topTf === '1d'))
+        .sort((a, b) => a.mid - b.mid);
+      const htfDemandZones = clusters
+        .filter(z => z.mid < price * 0.9995 && (z.topTf === '4h' || z.topTf === '1d'))
+        .sort((a, b) => b.mid - a.mid);
+      const nearestHtfSupply = htfSupplyZones[0] || null;
+      const nearestHtfDemand = htfDemandZones[0] || null;
 
       // Detect Liquidity Sweep or S/R Flip on recent 15m candles
       const c15 = tfMap['15m'] || [];
@@ -8094,7 +8305,7 @@
       }
 
       const poc24 = computeVolumeProfilePOC(c15.slice(-96), 20);
-      return { supplyZones, demandZones, nearestSupply, nearestDemand, poc24, srEvent };
+      return { supplyZones, demandZones, nearestSupply, nearestDemand, nearestHtfSupply, nearestHtfDemand, poc24, srEvent };
     }
 
     function generateSyntheticCandles(seedPrice, tfIndex, driftBias) {
@@ -8544,6 +8755,9 @@
 
       // Throttled 2.5s live Grimes re-evaluation directly on WS-updated candles
       scheduleLiveConfluenceEval(sym);
+
+      // v6.3.4 Feed live ticks into background-warmed Auditor when user is inspecting this coin
+      if (typeof recordWarmAuditTick === 'function') recordWarmAuditTick(sym, newPrice);
 
       // Queue for native 60-120Hz frame-synced millisecond painting
       const dir = newPrice > oldPrice ? 'tick-up' : (newPrice < oldPrice ? 'tick-down' : '');
@@ -8998,7 +9212,7 @@
           ? { name: 'Strong Bull Impulse', bullish: true, bearish: false, strong: true }
           : { name: 'Strong Bear Impulse', bullish: false, bearish: true, strong: true };
       }
-      return { name: c.c >= c.o ? 'Steady Green Close' : 'Steady Red Close', bullish: c.c >= c.o, bearish: c.c < c.o, strong: false };
+      return { name: c.c > c.o ? 'Steady Green Close' : (c.c < c.o ? 'Steady Red Close' : 'Doji / Flat'), bullish: c.c > c.o, bearish: c.c < c.o, strong: false };
     }
 
     function evaluateAssetConfluence(item, tfMap, chgOverride, quoteUnit, liveDataFlag = true, lensOverride = null) {
@@ -9156,11 +9370,11 @@
       let fastFlipActive = false;
       if (mktInit === 'ph') {
         bias = (longSidePts >= 36 && !pressLong.heavyCounter) ? 'LONG' : 'NEUTRAL';
-      } else if (longSidePts >= shortSidePts + 8 && longSidePts >= 34) {
+      } else if (longSidePts >= shortSidePts + 10 && longSidePts >= 38) {
         bias = 'LONG';
         const deltaConfLong = pressLong.delta3Pct >= 55 || pressLong.bullAbsorb;
         fastFlipActive = (biasTfDirInit === 'BEAR' && (zStructLong.aligned || tStructLong.bos) && keltQuick.slopePct > 0.03 && price >= vwap24 && deltaConfLong);
-      } else if (shortSidePts >= longSidePts + 8 && shortSidePts >= 34) {
+      } else if (shortSidePts >= longSidePts + 10 && shortSidePts >= 38) {
         bias = 'SHORT';
         const deltaConfShort = pressShort.delta3Pct <= 45 || pressShort.bearAbsorb;
         fastFlipActive = (biasTfDirInit === 'BULL' && (zStructShort.aligned || tStructShort.bos) && keltQuick.slopePct < -0.03 && price <= vwap24 && deltaConfShort);
@@ -9271,11 +9485,11 @@
         : (gSlDist * Math.min(maxRrCap, minRrFloor));
       const tp2 = entry + dirSign * tp2DistFinal;
 
-      // Book 1 (Murphy): Room-to-Run Gatekeeper against opposing S/R Zone (>= 1.15R clear runway)
+      // v6.3.3 Book 1 (Murphy): Room-to-Run Gatekeeper strictly against HTF (4h/1d) opposing walls (>= 1.05R)
       let srRoomBlocked = false;
-      if (bias === 'LONG' && sr.nearestSupply && (sr.nearestSupply.low - entry) < gSlDist * 1.15) {
+      if (bias === 'LONG' && sr.nearestHtfSupply && (sr.nearestHtfSupply.low - entry) < gSlDist * 1.05) {
         srRoomBlocked = true;
-      } else if (bias === 'SHORT' && sr.nearestDemand && (entry - sr.nearestDemand.high) < gSlDist * 1.15) {
+      } else if (bias === 'SHORT' && sr.nearestHtfDemand && (entry - sr.nearestHtfDemand.high) < gSlDist * 1.05) {
         srRoomBlocked = true;
       }
 
@@ -9285,10 +9499,10 @@
         tpWallWarning = `BTC Leader Gate: ${structure.btcNote} — altcoin trend A+ locked until BTC aligns.`;
       } else if (structure.regime === 'EQUILIBRIUM_CHOP' && grimes.templateCode !== 'FAILURE_TEST') {
         tpWallWarning = `Equilibrium Chop (CHOP ${structure.chop14} · ER ${structure.er14}): trend pullbacks locked out — stand down.`;
-      } else if (srRoomBlocked && bias === 'LONG' && sr.nearestSupply) {
-        tpWallWarning = `Resistance Overhead (${sr.nearestSupply.topTf} Supply ${curSign}${fmtPrice(sr.nearestSupply.low)}) — A+ blocked until breakout.`;
-      } else if (srRoomBlocked && bias === 'SHORT' && sr.nearestDemand) {
-        tpWallWarning = `Support Below (${sr.nearestDemand.topTf} Demand ${curSign}${fmtPrice(sr.nearestDemand.high)}) — A+ blocked until breakdown.`;
+      } else if (srRoomBlocked && bias === 'LONG' && sr.nearestHtfSupply) {
+        tpWallWarning = `HTF Resistance Overhead (${sr.nearestHtfSupply.topTf} Supply ${curSign}${fmtPrice(sr.nearestHtfSupply.low)}) — A+ blocked until breakout.`;
+      } else if (srRoomBlocked && bias === 'SHORT' && sr.nearestHtfDemand) {
+        tpWallWarning = `HTF Support Below (${sr.nearestHtfDemand.topTf} Demand ${curSign}${fmtPrice(sr.nearestHtfDemand.high)}) — A+ blocked until breakdown.`;
       } else if (bias === 'LONG' && high24 > entry && high24 < tp2) {
         tpWallWarning = `24h High wall (${curSign}${fmtPrice(high24)}) sits ahead of TP — consider partial take-profit there.`;
       } else if (bias === 'SHORT' && low24 < entry && low24 > tp2) {
@@ -9363,8 +9577,9 @@
         structure.agentRead = `${structure.agentRead} (⚠ Cold Edge: 0.5% Size)`;
       }
 
-      // v6.3.1 6-Book + Order-Flow & Futures Basis Confirmation Gate
-      const candleSig = detectCandleSignal(refCandles, bias);
+      // v6.3.3 6-Book + Order-Flow & Futures Basis Gate (strictly on CLOSED trigger candle to stop live-tick flicker)
+      const closedRefCandles = (refCandles && refCandles.length >= 4) ? refCandles.slice(0, -1) : refCandles;
+      const candleSig = detectCandleSignal(closedRefCandles, bias);
       const candleAligned = (bias === 'LONG' && candleSig.bullish) || (bias === 'SHORT' && candleSig.bearish);
       const fgNum = (sentimentInfo && typeof sentimentInfo.value === 'number') ? sentimentInfo.value : null;
       const grahamSentimentVeto = (mktInit === 'crypto' && fgNum !== null) && ((bias === 'LONG' && fgNum >= 88) || (bias === 'SHORT' && fgNum <= 12));
@@ -9376,7 +9591,8 @@
       const basisCaution = basisPct !== null && ((bias === 'LONG' && basisPct > 0.15) || (bias === 'SHORT' && basisPct < -0.15));
       const cvdTrapVeto = !!(activePressure && activePressure.hasRealDelta && ((bias === 'LONG' && activePressure.cvdBearDiv && keltner.pctPos > 65) || (bias === 'SHORT' && activePressure.cvdBullDiv && keltner.pctPos < 35)));
       const absorbBonus = !!(activePressure && ((bias === 'LONG' && activePressure.bullAbsorb) || (bias === 'SHORT' && activePressure.bearAbsorb)));
-      const murphyVolOk = rvol >= (isCounterTemplate || absorbBonus ? 1.0 : 1.15);
+      const isBreakoutTpl = (grimes && grimes.templateCode === 'COILED_BASE');
+      const murphyVolOk = rvol >= (isBreakoutTpl ? 1.15 : 0.85);
       const sixBookAPlusOk = (candleAligned || absorbBonus) && murphyVolOk && !grahamSentimentVeto && !fundingHardVeto && !basisHardVeto && !basisCaution && !cvdTrapVeto;
       if (cvdTrapVeto && !tpWallWarning) {
         tpWallWarning = `Order-Flow CVD Trap: price pushing extreme while real Taker Volume Delta diverges — A+ locked.`;
@@ -9983,10 +10199,21 @@
               </div>
             </div>`;
         } else {
+          const topContenders = allItems
+            .filter(d => d.liveData !== false)
+            .sort((a, b) => (b.score || 0) - (a.score || 0))
+            .slice(0, 3);
+          const chipsHtml = topContenders.length
+            ? `<div style="margin-top:10px;font-size:11.5px;color:var(--text-secondary)">Top coins closest to trigger (tap to inspect):</div>
+               <div class="empty-stalk-chips">
+                 ${topContenders.map(c => `<button type="button" class="empty-stalk-chip" onclick="handleScanCardClick('${c.sym}')"><span>${c.sym}</span><span class="${c.bias==='SHORT'?'txt-bear':(c.bias==='LONG'?'txt-bull':'txt-muted')}">${c.grade} ${c.bias==='NEUTRAL'?'WAIT':c.bias}</span></button>`).join('')}
+               </div>`
+            : '';
           container.innerHTML = `
-            <div class="ios-group" style="padding:24px 16px;text-align:center;color:var(--text-muted)">
-              No setups match your active filter.
-              <div style="margin-top:10px"><button class="btn" onclick="clearScannerFilter()">Show All Assets</button></div>
+            <div class="ios-group" style="padding:22px 16px;text-align:center;color:var(--text-muted)">
+              <div style="font-size:13.5px;font-weight:700;color:var(--text-primary)">No ${activeFilter === 'APLUS' ? 'A+ Ready' : (activeFilter === 'GRADE_A' ? 'Stalking' : 'matching')} setups right now</div>
+              ${chipsHtml}
+              <div style="margin-top:14px"><button class="btn btn-accent" onclick="clearScannerFilter()">Show All Assets</button></div>
             </div>`;
         }
         return;
@@ -9997,13 +10224,30 @@
         const isBear = d.bias === 'SHORT';
         const isPcSel = (window.innerWidth >= 1200 && pcSelectedScanSym === d.sym);
         const cardCls = (d.grade === 'A+' ? (isBull ? 'aplus-long' : (isBear ? 'aplus-short' : '')) : (d.grade === 'A' ? 'grade-a-card' : '')) + (isPcSel ? ' pc-selected' : '');
-        const pillCls = d.grade === 'A' ? 'grade-a' : (isBull ? 'bull' : (isBear ? 'bear' : 'neutral'));
-        const sideShort = isBull ? 'L' : (isBear ? 'S' : 'N');
+        const pillCls = d.grade === 'A+' ? (isBear ? 'bear' : 'bull') : (d.grade === 'A' ? 'grade-a' : 'neutral');
+        const statusLabel = d.grade === 'A+'
+          ? `A+ ${isBear ? 'SHORT' : 'LONG'}`
+          : (d.grade === 'A' ? `STALK ${isBear ? 'S' : 'L'}` : (d.grade === 'TV' ? 'CHART' : (d.bias === 'NEUTRAL' ? 'WAIT' : `${d.grade} ${isBear ? 'S' : 'L'}`)));
         const chgSign = d.chg24h >= 0 ? '+' : '';
         const chgCls = d.chg24h >= 0 ? 'txt-bull' : 'txt-bear';
         const mktTag = d.mkt === 'ph' ? '<span class="mkt-tag ph">PSE</span>' : (d.mkt === 'us' ? '<span class="mkt-tag us">US</span>' : '');
-        const srEvt = d.srZones && d.srZones.srEvent ? d.srZones.srEvent : '';
-        const srBadge = srEvt ? `<span class="sr-mini-tag ${srEvt.includes('LONG')?'bull':(srEvt.includes('SHORT')?'bear':'')}">${srEvt}</span>` : '';
+        const activeSl = findActiveSlot(d.sym, state.accountMode);
+
+        // Single clean primary cue pill (progressive disclosure: deep stats live 1 tap inside Coin Show)
+        let cueHtml = '';
+        if (d.liveData === false) {
+          cueHtml = '<span class="scan-cue-pill accent">Live Chart</span>';
+        } else if (d.pressure && (d.pressure.bullAbsorb || d.pressure.bearAbsorb)) {
+          cueHtml = `<span class="scan-cue-pill ${d.pressure.bullAbsorb ? 'bull' : 'bear'}">${d.pressure.bullAbsorb ? 'Demand Absorb' : 'Supply Absorb'}</span>`;
+        } else if (d.fastFlipActive) {
+          cueHtml = `<span class="scan-cue-pill warn">⚡ Flip ${d.bias}</span>`;
+        } else if (d.pressure && d.pressure.hasRealDelta) {
+          const domBuy = d.pressure.buyPct >= 54;
+          const domSell = d.pressure.buyPct <= 46;
+          cueHtml = `<span class="scan-cue-pill ${domBuy ? 'bull' : (domSell ? 'bear' : '')}">Δ ${domSell ? (100 - d.pressure.buyPct) + '% Sell' : d.pressure.buyPct + '% Buy'}</span>`;
+        } else if (d.structure) {
+          cueHtml = `<span class="scan-cue-pill ${d.structure.gatesPassed === 4 ? 'bull' : (d.structure.gatesPassed >= 2 ? 'warn' : '')}">${d.structure.gatesPassed}/4 Struct</span>`;
+        }
 
         const cardBarTfs = state.lensPreset === 'macro'
           ? ['15m', '1h', '4h', '1d', '1w']
@@ -10011,8 +10255,17 @@
         const tfBarsHtml = cardBarTfs.map(tf => {
           const st = d.tfStates[tf] || { dir: 'NEUTRAL' };
           const bCls = st.dir === 'BULL' ? 'bull' : (st.dir === 'BEAR' ? 'bear' : '');
-          return `<div class="tf-item"><div class="tf-bar ${bCls}"></div><span class="tf-lbl">${tf}</span></div>`;
+          return `<div class="tf-item"><div class="tf-bar ${bCls}"></div><span class="tf-lbl">${tf.toUpperCase()}</span></div>`;
         }).join('');
+
+        const tplShort = (d.grimes && d.grimes.template) ? d.grimes.template.replace(/\s*\(.*?\)/g, '') : 'Pullback';
+        const actionLineHtml = (d.liveData !== false && (d.grade === 'A+' || d.grade === 'A'))
+          ? `<div class="scan-action-line">${
+              d.grade === 'A+'
+                ? `<strong>Ready · ${tplShort}</strong> · TP1 <strong class="${isBear ? 'txt-bear' : 'txt-bull'}">${d.curSign}${fmtPrice(d.tp1 || d.tp)}</strong> · Tap to Audit &amp; Confirm`
+                : `<strong>Stalk · ${tplShort}</strong> · ${d.structure && d.structure.promoHint ? d.structure.promoHint : 'Watch ' + (state.lensTriggerTf || '15m').toUpperCase() + ' close'}`
+            }</div>`
+          : '';
 
         return `
           <article class="scan-card compact-card ${cardCls}" data-sym="${d.sym}" onclick="handleScanCardClick('${d.sym}')">
@@ -10023,14 +10276,9 @@
                   <div class="compact-sym-line">
                     <span class="compact-sym">${d.displaySym}</span>
                     ${mktTag}
-                    <span class="grade-mini ${pillCls}">${d.grade} ${sideShort}</span>
-                    ${(() => {
-                      const sl = findActiveSlot(d.sym, state.accountMode);
-                      if (!sl) return '';
-                      return `<span class="occupied-pill">${sl.type === 'POS' ? 'IN TRADE' : 'QUEUED'}</span>`;
-                    })()}
+                    <span class="grade-mini ${pillCls}">${statusLabel}</span>
+                    ${activeSl ? `<span class="occupied-pill">${activeSl.type === 'POS' ? 'IN TRADE' : 'QUEUED'}</span>` : ''}
                   </div>
-                  <div class="compact-sub">TP1 <strong class="${isBear?'txt-bear':'txt-bull'}">${d.curSign}${fmtPrice(d.tp1 || d.tp)}</strong> · ADX ${(d.adx14||22).toFixed(0)}${d.grimes && typeof d.grimes.trendR2 === 'number' ? ` · R² ${d.grimes.trendR2.toFixed(2)}` : ''}${d.grimes && d.grimes.volDecayState && d.grimes.volDecayState !== 'NORMAL' ? ` · ${d.grimes.volDecayLabel}` : ''}</div>
                 </div>
               </div>
               <div class="compact-price-col tabular">
@@ -10040,21 +10288,12 @@
             </div>
             <div class="compact-bot">
               <div class="tf-bars slim">${tfBarsHtml}</div>
-              <div style="display:flex;align-items:center;gap:5px">
-                ${d.liveData === false ? '<span class="tv-only-tag">TV Live Chart</span>' : (
-                  (d.dailyCtx ? `<span class="daily-mini-pill ${d.fastFlipActive ? 'flip' : (d.dailyCtx.trend==='BULL'?'bull':(d.dailyCtx.trend==='BEAR'?'bear':''))}">${d.fastFlipActive ? '⚡FLIP' : '1D ' + d.dailyCtx.trend[0]}</span>` : '') +
-                  (d.structure ? `<span class="struct-pill ${d.structure.gatesPassed === 4 ? 'high' : (d.structure.gatesPassed >= 2 ? 'mid' : 'low')}">Struct ${d.structure.gatesPassed}/4</span>` : '') +
-                  (d.structure && d.structure.liveEdge && d.structure.liveEdge.n >= 3 ? `<span class="rs-tag ${d.structure.liveEdge.expR >= 0 ? 'pos' : 'neg'}">${d.structure.liveEdge.expR >= 0 ? '+' : ''}${d.structure.liveEdge.expR.toFixed(2)}R</span>` : '') +
-                  (d.pressure && (d.pressure.bullAbsorb || d.pressure.bearAbsorb) ? `<span class="sr-mini-tag ${d.pressure.bullAbsorb ? 'bull' : 'bear'}">ABSORB</span>` : (d.pressure && d.pressure.hasRealDelta ? `<span class="rs-tag ${d.pressure.buyPct >= 54 ? 'pos' : (d.pressure.buyPct <= 46 ? 'neg' : '')}">Δ${d.pressure.buyPct}%B</span>` : '')) +
-                  (d.grimes && d.grimes.volRegime === 'SQUEEZE' ? '<span class="vol-tag squeeze">SQZ</span>' : '') +
-                  srBadge
-                )}
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                ${cueHtml}
+                <span class="scan-tap-chevron" aria-hidden="true">›</span>
               </div>
             </div>
-            ${d.liveData !== false && (d.grade === 'A+' || d.grade === 'A') && d.structure ? `
-              <div class="agent-card-line">
-                <span><strong>${d.grade === 'A+' ? 'Execute:' : 'Stalk:'}</strong> ${d.structure.agentRead}</span>
-              </div>` : ''}
+            ${actionLineHtml}
           </article>`;
       }).join('');
       if (savedScrollY > 0 && Math.abs(window.scrollY - savedScrollY) > 4) {
@@ -10185,6 +10424,7 @@
 
     function openDetailModal(sym) {
       activeDetailSym = sym;
+      if (typeof startWarmAuditForSym === 'function') startWarmAuditForSym(sym);
       const dObj = marketData[sym];
       if (!state.demoMode && dObj && dObj.mkt === 'crypto' && (!wsLiveConnected || !liveSocket || liveSocket.readyState !== WebSocket.OPEN)) {
         connectLiveWebSocket();
@@ -13957,7 +14197,45 @@
        v6.3.2 DEDICATED 30-SECOND PRE-CONFIRM AUDITOR AGENT (BULL VS BEAR +
        LIVE TAPE MONITOR + VISUAL FORMATION MINI-CHART + OPTIONAL AI VISION)
        ========================================================================= */
-    const PRE_CONFIRM_AUDIT_SEC = 30;
+    let preConfirmAuditSec = 30;
+    const preAuditWarmMap = {};
+
+    function startWarmAuditForSym(sym) {
+      const live = marketData[sym];
+      if (!live) return;
+      const now = Date.now();
+      const existing = preAuditWarmMap[sym];
+      if (existing && (now - existing.startedAt) < 45000) return;
+      preAuditWarmMap[sym] = {
+        startedAt: now,
+        startPrice: live.price,
+        minPrice: live.price,
+        maxPrice: live.price,
+        samples: 0,
+        upTicks: 0,
+        downTicks: 0,
+        lastPrice: live.price
+      };
+    }
+
+    function recordWarmAuditTick(sym, price) {
+      const w = preAuditWarmMap[sym];
+      if (!w || !price) return;
+      if ((Date.now() - w.startedAt) > 90000) { delete preAuditWarmMap[sym]; return; }
+      w.samples++;
+      if (price > w.maxPrice) w.maxPrice = price;
+      if (price < w.minPrice) w.minPrice = price;
+      if (price > w.lastPrice) w.upTicks++;
+      else if (price < w.lastPrice) w.downTicks++;
+      w.lastPrice = price;
+    }
+
+    function toggleAuditDurationMode() {
+      preConfirmAuditSec = preConfirmAuditSec === 30 ? 15 : 30;
+      const btn = document.getElementById('gvalAuditSpeedBtn');
+      if (btn) btn.textContent = `${preConfirmAuditSec}s`;
+      restartPreConfirmAudit();
+    }
 
     function drawGvalMiniChart(snap, livePriceOverride = null) {
       const canvas = document.getElementById('gvalMiniChartCanvas');
@@ -14119,8 +14397,8 @@
         const tp1 = price + dirSign * (slDist * 1.25);
         const tp2 = price + dirSign * (slDist * Math.max(2.4, state.rrTarget || 2.5));
         const wallBlocked = isL
-          ? !!(sr.nearestSupply && (sr.nearestSupply.low - price) < slDist * 1.15)
-          : !!(sr.nearestDemand && (price - sr.nearestDemand.high) < slDist * 1.15);
+          ? !!(sr.nearestHtfSupply && (sr.nearestHtfSupply.low - price) < slDist * 1.05)
+          : !!(sr.nearestHtfDemand && (price - sr.nearestHtfDemand.high) < slDist * 1.05);
         if (wallBlocked) score -= 18;
         const cvdTrap = !!(pInfo.hasRealDelta && ((isL && pInfo.cvdBearDiv && kelt.pctPos > 65) || (!isL && pInfo.cvdBullDiv && kelt.pctPos < 35)));
         if (cvdTrap) score -= 18;
@@ -14191,31 +14469,39 @@
       return null;
     }
 
-    function startPreConfirmAudit(sym) {
+    function startPreConfirmAudit(sym, ignoreWarm = false) {
       if (!gvalState || !gvalState.snapshot) return;
       const live = marketData[sym];
-      const startPrice = live ? live.price : gvalState.snapshot.entry;
-      const startTs = Date.now();
+      const curPx = live ? live.price : gvalState.snapshot.entry;
+      const nowTs = Date.now();
       const baseAudit = computeIndependentBullBearAudit(sym);
+      const warm = (!ignoreWarm && preAuditWarmMap[sym] && (nowTs - preAuditWarmMap[sym].startedAt) <= 60000) ? preAuditWarmMap[sym] : null;
+      const warmElapsed = warm ? Math.min(Math.max(0, preConfirmAuditSec - 5), Math.floor((nowTs - warm.startedAt) / 1000)) : 0;
+      const startTs = nowTs - warmElapsed * 1000;
+      const remSec = Math.max(5, preConfirmAuditSec - warmElapsed);
+      const speedBtn = document.getElementById('gvalAuditSpeedBtn');
+      if (speedBtn) speedBtn.textContent = `${preConfirmAuditSec}s`;
 
       gvalState.audit = {
         status: 'AUDITING', // AUDITING | PASS | OVERRIDE | ABORT
         startedAt: startTs,
-        durationSec: PRE_CONFIRM_AUDIT_SEC,
-        remainingSec: PRE_CONFIRM_AUDIT_SEC,
-        startPrice,
-        minPrice: startPrice,
-        maxPrice: startPrice,
-        samples: 0,
-        upTicks: 0,
-        downTicks: 0,
-        lastSamplePrice: startPrice,
+        durationSec: preConfirmAuditSec,
+        remainingSec: remSec,
+        startPrice: warm ? warm.startPrice : curPx,
+        minPrice: warm ? Math.min(warm.minPrice, curPx) : curPx,
+        maxPrice: warm ? Math.max(warm.maxPrice, curPx) : curPx,
+        samples: warm ? warm.samples : 0,
+        upTicks: warm ? warm.upTicks : 0,
+        downTicks: warm ? warm.downTicks : 0,
+        lastSamplePrice: curPx,
         bullScore: baseAudit ? baseAudit.longAudit.score : 50,
         bearScore: baseAudit ? baseAudit.shortAudit.score : 50,
         dictatedDir: gvalState.snapshot.bias,
         overridePlan: null,
         aiVisionVerdict: null,
-        reason: 'Monitoring 30s live order flow, candle hold & Bull vs Bear structure…'
+        reason: warmElapsed >= 3
+          ? `Pre-warmed ${warmElapsed}s while viewing chart — finalizing ${remSec}s live tape & Bull/Bear audit…`
+          : `Monitoring ${preConfirmAuditSec}s live order flow, candle hold & Bull vs Bear structure…`
       };
 
       drawGvalMiniChart(gvalState.snapshot, startPrice);
@@ -14234,7 +14520,8 @@
 
     function restartPreConfirmAudit() {
       if (!gvalState || !gvalState.sym) return;
-      startPreConfirmAudit(gvalState.sym);
+      delete preAuditWarmMap[gvalState.sym];
+      startPreConfirmAudit(gvalState.sym, true);
       renderGrimesConfirmSheet();
     }
 
@@ -18820,18 +19107,19 @@
           </div>`
         : '';
 
+      const shortRegime = deskRegime === 'TRENDING IMBALANCE' ? 'Trending' : (deskRegime === 'EQUILIBRIUM CHOP' ? 'Choppy' : 'Vol Shock');
+      const cloudAgo = (cloudAgentsStatusCache && cloudAgentsStatusCache.updatedAt) ? formatShortAgo(cloudAgentsStatusCache.updatedAt) : null;
+      const cloudPillHtml = `<button type="button" class="desk-cloud-tag" onclick="toggleAgentRosterPopover()" title="Open 24/7 Agent Roster">${cloudAgo ? '24/7 · ' + cloudAgo : '4 Agents ▾'}</button>`;
       const inner = `
         <div class="desk-agent-top">
-          <span class="desk-agent-id"><span class="desk-agent-pulse ${pulseCls}"></span>Grimes Desk Agent</span>
-          <div class="desk-agent-badges">
-            <span class="gq-pill ${regimePillCls}">${deskRegime}</span>
-            <span class="gq-pill info">BTC ${btc4}/${btc1}</span>
-            <span class="gq-pill good">${aplusList.length} A+</span>
-            <span class="gq-pill warn">${gradeAList.length} A</span>
-          </div>
+          <span class="desk-agent-id">
+            <span class="desk-agent-pulse ${pulseCls}"></span>
+            <span>${shortRegime}</span>
+            <span class="gq-pill info" style="font-size:10.5px;padding:2px 7px">BTC ${btc4[0]}/${btc1[0]}</span>
+          </span>
+          ${cloudPillHtml}
         </div>
-        <div class="desk-agent-call">${callHtml}</div>
-        ${tickerHtml}`;
+        <div class="desk-agent-call">${callHtml}</div>`;
 
       ['deskAgentScanBar', 'deskAgentInsightsBar'].forEach(id => {
         const el = document.getElementById(id);
@@ -19708,10 +19996,10 @@
         btn.classList.toggle('has-gradea', totalAPlus === 0 && totalGradeA > 0);
       }
       if (cntEl) {
-        if (isTurboScanning && completedAgents === 0) cntEl.textContent = '…';
-        else if (totalAPlus > 0) cntEl.textContent = `${totalAPlus} A+`;
-        else if (totalGradeA > 0) cntEl.textContent = `${totalGradeA} A`;
-        else cntEl.textContent = completedAgents >= 4 ? '✓' : `${completedAgents}/4`;
+        if (isTurboScanning && completedAgents === 0) cntEl.textContent = 'Scan…';
+        else if (totalAPlus > 0) cntEl.textContent = `${totalAPlus} Ready`;
+        else if (totalGradeA > 0) cntEl.textContent = `${totalGradeA} Stalk`;
+        else cntEl.textContent = completedAgents >= 4 ? '24/7 ✓' : `${completedAgents}/4`;
       }
       if (icoEl) {
         icoEl.innerHTML = isTurboScanning

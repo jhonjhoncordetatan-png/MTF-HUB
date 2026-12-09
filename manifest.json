@@ -1,8 +1,8 @@
 {
-  "name": "MTF Hub v6.3.2 \u2014 30s Pre-Confirm Auditor & 6-Book Desk",
+  "name": "MTF Hub v6.3.4 \u2014 Minimal 1-Tap Desk & 24/7 Grimes Sentinel",
   "short_name": "MTF Hub",
-  "version": "6.3.2",
-  "description": "MTF Hub v6.3.2 \u2014 Dedicated 30-Second Pre-Confirm Auditor Agent (Bull vs Bear, Live Tape, Visual Chart AI Gate) + 6-Book Grimes Order-Flow Engine.",
+  "version": "6.3.4",
+  "description": "MTF Hub v6.3.4 \u2014 Clean minimal 1-tap Coin Show scan cards, decluttered top desk bar, background-warmed Auditor (15s/30s), and unified 24/7 Sentinel parity.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
