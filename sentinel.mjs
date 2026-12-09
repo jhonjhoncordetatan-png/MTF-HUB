@@ -1,4 +1,4 @@
-// MTF Hub v6.3.4 — 24/7 6-Book Grimes Sentinel + Unified Human-Desk Parity with Minimal Frontend
+// MTF Hub v6.3.6 — 24/7 6-Book Grimes Sentinel + Unified Human-Desk Parity with Minimal Frontend
 import fs from 'node:fs';
 
 const SYMBOLS = (process.env.WATCHLIST || 'BTC,ETH,SOL,XRP,DOGE,BNB,ADA,AVAX,LINK,SUI')
@@ -284,7 +284,7 @@ async function fetchCandles(sym, tf) {
   const r2 = await fetch(
     `https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=${gran}`,
     {
-      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.3.4' },
+      headers: { 'User-Agent': 'MTF-Hub-Sentinel/6.3.6' },
       signal: AbortSignal.timeout(8000)
     }
   );
@@ -296,7 +296,7 @@ async function fetchCandles(sym, tf) {
   return rows2.slice(-96);
 }
 
-// Book 6 (Graham) + v6.3.4 Order-Flow Basis: Live Funding Rates & Futures-vs-Spot Basis % (Binance + Bybit Fallback)
+// Book 6 (Graham) + v6.3.6 Order-Flow Basis: Live Funding Rates & Futures-vs-Spot Basis % (Binance + Bybit Fallback)
 async function fetchFundingRatesMap() {
   const out = {};
   try {
@@ -355,7 +355,7 @@ async function fetchFearGreedIndex() {
   return { value: null, label: 'Unavailable' };
 }
 
-// v6.3.4 Independent Pre-Alert Visual & Quantitative Auditor Gate (Multimodal Chart PNG + Bull vs Bear Metrics)
+// v6.3.6 Independent Pre-Alert Visual & Quantitative Auditor Gate (Multimodal Chart PNG + Bull vs Bear Metrics)
 async function evaluateWithAiContextGate(sig, marketContext, pngBuf = null) {
   if (!AI_GATE_API_URL || !AI_GATE_API_KEY) return null;
   try {
@@ -389,7 +389,6 @@ async function evaluateWithAiContextGate(sig, marketContext, pngBuf = null) {
       : metricsJson;
     const payload = {
       model: AI_GATE_MODEL,
-      temperature: 0.1,
       response_format: { type: 'json_object' },
       messages: [
         {
@@ -413,8 +412,15 @@ async function evaluateWithAiContextGate(sig, marketContext, pngBuf = null) {
     });
     if (!res.ok) return null;
     const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content || data?.text || '';
-    const parsed = JSON.parse(raw);
+    const raw = String(data?.choices?.[0]?.message?.content || data?.text || '').trim();
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    let parsed = null;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch {
+      const m = cleaned.match(/\{[\s\S]*\}/);
+      if (m) parsed = JSON.parse(m[0]);
+    }
     if (parsed && ['APPROVE', 'REDUCE_HALF', 'VETO'].includes(parsed.action)) return parsed;
   } catch (err) {
     console.warn('AI Context Gate skipped (fail-open):', err.message);
@@ -562,7 +568,7 @@ function analyzeDailyMacroSentinel(d1Candles, price) {
   return { trend, macroWallLong, macroWallShort, rangePct };
 }
 
-// --- MTF Hub v6.3.4: 6-Book Grimes Independent Evaluation Engine ---
+// --- MTF Hub v6.3.6: 6-Book Grimes Independent Evaluation Engine ---
 function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = false, btcBias = null, extCtx = {}) {
   const biasDir = tfTrend(cBias);
   const zoneDir = tfTrend(cZone);
@@ -650,7 +656,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const chaseAtr = ((dir === 'LONG' ? (livePrice - last.c) : (last.c - livePrice)) / atr14);
   const chaseVeto = chaseAtr > 0.65;
 
-  // Book 6 (Graham) + v6.3.4 Basis & CVD Divergence Confirmation
+  // Book 6 (Graham) + v6.3.6 Basis & CVD Divergence Confirmation
   const derivInfo = (extCtx.fundingMap && extCtx.fundingMap[sym]) ? extCtx.fundingMap[sym] : null;
   const fundingRate = (derivInfo && typeof derivInfo === 'object') ? derivInfo.fundingRate : (typeof derivInfo === 'number' ? derivInfo : null);
   const basisPct = (derivInfo && typeof derivInfo === 'object' && typeof derivInfo.basisPct === 'number') ? derivInfo.basisPct : null;
@@ -776,7 +782,7 @@ function evaluateGrimesAPlus(sym, cBias, cZone, cTrig, cfg, tfMap, forceTest = f
   const slDist = Math.min(atr14 * maxAdaptiveAtr, Math.max(rawSlDist + 0.25 * atr14, p90WickAtr * atr14));
   const sl = price - sign * slDist;
 
-  // v6.3.4 Book 1 (Murphy): Opposing HTF (4h/1d) Wall Room-to-Run Check (>= 1.05R clear runway)
+  // v6.3.6 Book 1 (Murphy): Opposing HTF (4h/1d) Wall Room-to-Run Check (>= 1.05R clear runway)
   const srRoomBlocked = (dir === 'LONG' && sr.nearestHtfSupply && (sr.nearestHtfSupply.low - price) < slDist * 1.05) ||
                         (dir === 'SHORT' && sr.nearestHtfDemand && (price - sr.nearestHtfDemand.high) < slDist * 1.05);
 
@@ -1353,7 +1359,7 @@ function loadLedger() {
       if (parsed && Array.isArray(parsed.entries)) return parsed;
     } catch {}
   }
-  return { version: '6.3.4', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
+  return { version: '6.3.6', updatedAt: 0, updatedIso: '', stats: {}, entries: [] };
 }
 
 const SENTINEL_TF_SEC = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '1d': 86400, '1w': 604800 };
@@ -1599,7 +1605,7 @@ async function main() {
   });
   if (!activeLenses.length) activeLenses.push(configuredLenses[0]);
 
-  let existingAgentsStatus = { version: '6.3.4', updatedAt: 0, btcBias: null, agents: {} };
+  let existingAgentsStatus = { version: '6.3.6', updatedAt: 0, btcBias: null, agents: {} };
   if (fs.existsSync(AGENTS_STATUS_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(AGENTS_STATUS_FILE, 'utf8'));
@@ -1769,7 +1775,7 @@ async function main() {
   // 4. Persist sentinel-ledger.json ONLY when entries/outcomes changed
   computeRollingEdge(ledger, 'PULLBACK', 'NORMAL');
   if (ledgerChanged || !fs.existsSync(LEDGER_FILE)) {
-    ledger.version = '6.3.4';
+    ledger.version = '6.3.6';
     ledger.updatedAt = now;
     ledger.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2) + '\n');
@@ -1797,7 +1803,7 @@ async function main() {
   });
   const heartbeatElapsed = !existingAgentsStatus.updatedAt || (now - existingAgentsStatus.updatedAt >= 30 * 60_000);
   if (prevSigDigest !== nextSigDigest || heartbeatElapsed || !fs.existsSync(AGENTS_STATUS_FILE)) {
-    existingAgentsStatus.version = '6.3.4';
+    existingAgentsStatus.version = '6.3.6';
     existingAgentsStatus.updatedAt = now;
     existingAgentsStatus.updatedIso = new Date(now).toISOString();
     fs.writeFileSync(AGENTS_STATUS_FILE, JSON.stringify(existingAgentsStatus, null, 2) + '\n');
@@ -1808,7 +1814,7 @@ async function main() {
   fs.writeFileSync(STATE_FILE, JSON.stringify(sentLog, null, 2));
   const aplusFound = activeLenses.reduce((acc, k) => acc + (runAgentSummary[k]?.aplusCount || 0), 0);
   const gradeAFound = activeLenses.reduce((acc, k) => acc + (runAgentSummary[k]?.gradeACount || 0), 0);
-  console.log(`Scan complete (v6.3.4). Mode: ${LENS_MODE}, Agents: [${activeLenses.join(',')}], Symbols: ${Object.keys(candleCacheBySym).length}, Found: ${aplusFound} A+ / ${gradeAFound} Grade A, Alerts Sent: ${alertsSent}, OpenDir: L${openDirCounts.LONG}/S${openDirCounts.SHORT}`);
+  console.log(`Scan complete (v6.3.6). Mode: ${LENS_MODE}, Agents: [${activeLenses.join(',')}], Symbols: ${Object.keys(candleCacheBySym).length}, Found: ${aplusFound} A+ / ${gradeAFound} Grade A, Alerts Sent: ${alertsSent}, OpenDir: L${openDirCounts.LONG}/S${openDirCounts.SHORT}`);
 }
 
 main();

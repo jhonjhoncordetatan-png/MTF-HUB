@@ -5528,7 +5528,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.5</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.6</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5558,7 +5558,7 @@
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.5</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.6</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -14318,16 +14318,54 @@
       restartPreConfirmAudit();
     }
 
+    function resolveAuditTfSeries(tfMap, preferredTf, minLen = 6) {
+      if (!tfMap || typeof tfMap !== 'object') return { tf: preferredTf || '15m', bars: [] };
+      const order = [];
+      [preferredTf, '15m', '1h', '4h', '1d', '30m', '5m', '1w'].forEach(k => {
+        if (k && !order.includes(k)) order.push(k);
+      });
+      Object.keys(tfMap).forEach(k => {
+        if (k && !order.includes(k)) order.push(k);
+      });
+      for (const k of order) {
+        const arr = tfMap[k];
+        if (Array.isArray(arr) && arr.length >= minLen) return { tf: k, bars: arr };
+      }
+      for (const k of order) {
+        const arr = tfMap[k];
+        if (Array.isArray(arr) && arr.length >= 2) return { tf: k, bars: arr };
+      }
+      return { tf: preferredTf || '15m', bars: [] };
+    }
+
+    function parseAuditorJsonSafe(rawText) {
+      if (!rawText) return null;
+      if (typeof rawText === 'object') return rawText;
+      const cleaned = String(rawText).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const m = cleaned.match(/\{[\s\S]*\}/);
+        if (m) {
+          try { return JSON.parse(m[0]); } catch (e2) {}
+        }
+      }
+      return null;
+    }
+
     function drawGvalMiniChart(snap, livePriceOverride = null) {
       const canvas = document.getElementById('gvalMiniChartCanvas');
       if (!canvas || !snap) return;
       const d = marketData[snap.sym];
-      const tf = (snap.topDownStory && snap.topDownStory.trigTf ? snap.topDownStory.trigTf.toLowerCase() : (state.lensTriggerTf || '15m'));
-      const rawBars = (d && d.tfMap && (d.tfMap[tf] || d.tfMap['15m'])) ? (d.tfMap[tf] || d.tfMap['15m']) : [];
+      const prefTf = (snap.topDownStory && snap.topDownStory.trigTf ? snap.topDownStory.trigTf.toLowerCase() : (state.lensTriggerTf || '15m'));
+      const resolved = resolveAuditTfSeries(d && d.tfMap, prefTf, 4);
+      const tf = resolved.tf;
+      const rawBars = resolved.bars;
       const bars = rawBars.slice(-26);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cssW = canvas.clientWidth || 320;
-      const cssH = canvas.clientHeight || 118;
+      const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+      const cssW = Math.max(240, Math.round((rect && rect.width) || canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || 320));
+      const cssH = Math.max(100, Math.round((rect && rect.height) || canvas.clientHeight || 118));
       canvas.width = Math.round(cssW * dpr);
       canvas.height = Math.round(cssH * dpr);
       const ctx = canvas.getContext('2d');
@@ -14422,13 +14460,16 @@
     function computeIndependentBullBearAudit(sym) {
       const live = marketData[sym];
       if (!live || !live.tfMap) return null;
-      const trigTf = live.trigTf || state.lensTriggerTf || '15m';
+      const prefTrigTf = live.trigTf || state.lensTriggerTf || '15m';
       const biasTf = state.lensBiasTf || '4h';
       const zoneTf = state.lensZoneTf || '1h';
-      const cTrig = live.tfMap[trigTf] || live.tfMap['15m'] || [];
-      const cZone = live.tfMap[zoneTf] || live.tfMap['1h'] || cTrig;
+      const trigResolved = resolveAuditTfSeries(live.tfMap, prefTrigTf, 8);
+      const trigTf = trigResolved.tf;
+      const cTrig = trigResolved.bars;
+      const zoneResolved = resolveAuditTfSeries(live.tfMap, zoneTf, 6);
+      const cZone = (zoneResolved.bars && zoneResolved.bars.length >= 6) ? zoneResolved.bars : cTrig;
       const closedTrig = cTrig.length >= 4 ? cTrig.slice(0, -1) : cTrig;
-      if (closedTrig.length < 12) return null;
+      if (closedTrig.length < 6) return null;
 
       const qBar = closedTrig[closedTrig.length - 1];
       const qRng = Math.max(qBar.h - qBar.l, 1e-8);
@@ -14498,11 +14539,17 @@
         const basisCaution = basisPct !== null && ((isL && basisPct > 0.15) || (!isL && basisPct < -0.15));
         const recSizePct = (basisCaution || preferLimit || score < 68) ? 0.5 : 1.0;
 
-        const safeEntry = !wallBlocked && !cvdTrap && !basisBlocked && !pInfo.heavyCounter && (cAligned || (isL && pInfo.bullAbsorb) || (!isL && pInfo.bearAbsorb));
+        const hasAbsorb = !!(isL ? pInfo.bullAbsorb : pInfo.bearAbsorb);
+        const candleName = isL ? cSigLong.name : cSigShort.name;
+        const safeEntry = !wallBlocked && !cvdTrap && !basisBlocked && !pInfo.heavyCounter && (cAligned || hasAbsorb);
         return {
           side,
           score: Math.max(0, Math.min(100, score)),
           safeEntry,
+          candleAligned: cAligned,
+          candleName,
+          hasAbsorb,
+          heavyCounter: !!pInfo.heavyCounter,
           wallBlocked,
           cvdTrap,
           basisBlocked,
@@ -14529,19 +14576,20 @@
 
     async function callCloudflareVisualAudit(snap, auditCtx) {
       const relayBase = (state.relayUrl || '').trim().replace(/\/+$/, '');
-      if (!relayBase || state.demoMode) return null;
+      if (!relayBase || state.demoMode) return { status: 'IDLE', verdict: null };
       const canvas = document.getElementById('gvalMiniChartCanvas');
-      if (!canvas) return null;
+      if (!canvas) return { status: 'UNAVAILABLE', verdict: null };
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const toId = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
       try {
         const dataUrl = canvas.toDataURL('image/png');
         const headers = { 'Content-Type': 'application/json' };
         if (state.relaySecret) headers['X-Relay-Secret'] = state.relaySecret;
-        const res = await fetch(`${relayBase}/ai-gate`, {
+        const fetchOpts = {
           method: 'POST',
           headers,
           body: JSON.stringify({
             model: 'gemini-3.5-flash-lite',
-            temperature: 0.1,
             response_format: { type: 'json_object' },
             messages: [
               {
@@ -14569,16 +14617,22 @@
               }
             ]
           })
-        });
-        if (!res.ok) return null;
+        };
+        if (ctrl) fetchOpts.signal = ctrl.signal;
+        const res = await fetch(`${relayBase}/ai-gate`, fetchOpts);
+        if (!res.ok) return { status: 'UNAVAILABLE', verdict: null };
         const data = await res.json();
-        const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content ? data.choices[0].message.content : '';
-        const parsed = JSON.parse(raw);
+        const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content ? data.choices[0].message.content : (data && data.text ? data.text : '');
+        const parsed = parseAuditorJsonSafe(raw);
         if (parsed && ['PASS', 'SWITCH_LONG', 'SWITCH_SHORT', 'ABORT'].includes(parsed.verdict)) {
-          return parsed;
+          return { status: 'DONE', verdict: parsed };
         }
-      } catch (e) {}
-      return null;
+        return { status: 'UNAVAILABLE', verdict: null };
+      } catch (e) {
+        return { status: (e && e.name === 'AbortError') ? 'TIMEOUT' : 'UNAVAILABLE', verdict: null };
+      } finally {
+        if (toId) clearTimeout(toId);
+      }
     }
 
     function startPreConfirmAudit(sym, ignoreWarm = false) {
@@ -14612,21 +14666,33 @@
         overridePlan: null,
         separateIdea: null,
         aiVisionVerdict: null,
+        aiVisionState: (baseAudit && state.relayUrl && !state.demoMode) ? 'PENDING' : 'IDLE',
+        auditRunId: nowTs,
         reason: warmElapsed >= 3
           ? `Pre-warmed ${warmElapsed}s while viewing chart — finalizing ${remSec}s live tape & Bull/Bear audit…`
           : `Monitoring ${preConfirmAuditSec}s live order flow, candle hold & Bull vs Bear structure…`
       };
 
-      drawGvalMiniChart(gvalState.snapshot, startPrice);
-
-      // Fire optional Cloudflare Visual AI Gate asynchronously during the 30s countdown
-      if (baseAudit && state.relayUrl && !state.demoMode) {
-        callCloudflareVisualAudit(gvalState.snapshot, baseAudit).then(v => {
-          if (gvalState && gvalState.audit && gvalState.sym === sym && v) {
-            gvalState.audit.aiVisionVerdict = v;
+      const runId = nowTs;
+      const paintAndTriggerVision = () => {
+        if (!gvalState || !gvalState.snapshot || !gvalState.audit || gvalState.audit.auditRunId !== runId) return;
+        const latestPx = marketData[sym] ? marketData[sym].price : curPx;
+        drawGvalMiniChart(gvalState.snapshot, latestPx);
+        if (baseAudit && state.relayUrl && !state.demoMode) {
+          callCloudflareVisualAudit(gvalState.snapshot, baseAudit).then(res => {
+            if (!gvalState || !gvalState.audit || gvalState.sym !== sym || gvalState.audit.auditRunId !== runId) return;
+            gvalState.audit.aiVisionState = res ? res.status : 'UNAVAILABLE';
+            if (res && res.verdict) gvalState.audit.aiVisionVerdict = res.verdict;
             renderPreConfirmAuditUI();
-          }
-        });
+          });
+        }
+      };
+
+      drawGvalMiniChart(gvalState.snapshot, curPx);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => setTimeout(paintAndTriggerVision, 40));
+      } else {
+        setTimeout(paintAndTriggerVision, 50);
       }
       renderPreConfirmAuditUI();
     }
@@ -14760,11 +14826,14 @@
         au.separateIdea = buildIdea(ownSide, 'ABORT');
         const failParts = [];
         if (tapeSnappedBack) failParts.push(`live tape snapped back (${tapeOpposingPct}% opposing ticks)`);
-        if (ownSide && ownSide.wallBlocked) failParts.push('opposing HTF S/R wall too close');
+        if (ownSide && ownSide.wallBlocked) failParts.push(`opposing ${ownSide.wallLabel} too close`);
         if (ownSide && ownSide.cvdTrap) failParts.push('CVD order-flow divergence trap');
         if (ownSide && ownSide.basisBlocked) failParts.push('overheated perp basis');
+        if (ownSide && ownSide.heavyCounter) failParts.push('heavy opposing volume pressure');
+        if (ownSide && !ownSide.candleAligned && !ownSide.hasAbsorb) failParts.push(`last closed bar (${ownSide.candleName || 'developing'}) not yet ${scannedDir}`);
         if (ownSide && ownSide.score < 58) failParts.push(`weak closed structure (${ownSide.score}/100 vs ${oppSide ? oppSide.score : 0})`);
-        if (!failParts.length) failParts.push('formation did not hold closed-candle audit');
+        else if (ownSide && oppSide && ownSide.score < oppSide.score + 6) failParts.push(`Bull/Bear edge too narrow (${ownSide.score} vs ${oppSide.score})`);
+        if (!failParts.length) failParts.push('closed-candle structure did not clear safety checks');
         au.reason = `STAND DOWN — ${scannedDir} failed audit: ${failParts.join(' · ')}.`;
         playActionSound('stop');
       } else {
@@ -14793,9 +14862,26 @@
       snap.score = opp.score;
       snap.grade = 'A+';
       snap.grimes = Object.assign({}, snap.grimes, { template: `Auditor Override · Strong ${opp.side}` });
+      const cs = snap.curSign || '$';
+      if (opp.preferLimit) gvalState.orderType = 'LIMIT';
+      if (opp.recSizePct === 0.5 && gvalState.riskPct > 0.5) gvalState.riskPct = 0.5;
       gvalState.audit.status = 'PASS';
       gvalState.audit.dictatedDir = opp.side;
       gvalState.audit.overridePlan = null;
+      gvalState.audit.separateIdea = {
+        verdictKind: 'PASS',
+        side: opp.side,
+        headline: `Switched & Verified: STRONG ${opp.side} now active with fresh SL, TP1, and TP2 levels.`,
+        entryPlan: opp.preferLimit
+          ? `Limit near 20 EMA (${cs}${fmtPrice(opp.limitPrice)}) — stretched ${opp.distEmaAtr}× ATR`
+          : `Market Entry OK (${opp.distEmaAtr}× ATR from 20 EMA)`,
+        preferLimit: !!opp.preferLimit,
+        limitPrice: opp.limitPrice,
+        slPrice: opp.sl,
+        runwayTxt: opp.wallDistR !== null ? `${opp.wallDistR.toFixed(1)}R to ${opp.wallLabel}` : 'Open HTF Runway',
+        wallBlocked: !!opp.wallBlocked,
+        recSizePct: opp.recSizePct || 0.5
+      };
       gvalState.audit.reason = `Switched to Auditor-dictated STRONG ${opp.side} with fresh SL & TP levels. Ready to confirm.`;
       playActionSound('confirm');
       drawGvalMiniChart(snap, snap.entry);
@@ -14829,7 +14915,11 @@
 
       const live = marketData[snap.sym];
       const deltaTxt = (live && live.pressure) ? `${live.pressure.buyPct}%B / ${live.pressure.sellPct}%S` : `${au.upTicks}↑/${au.downTicks}↓`;
-      const aiTxt = au.aiVisionVerdict ? `AI: ${au.aiVisionVerdict.verdict}` : (state.relayUrl && !state.demoMode ? 'AI Vision…' : 'Local Tape');
+      const aiTxt = au.aiVisionVerdict
+        ? `AI: ${au.aiVisionVerdict.verdict}`
+        : (au.aiVisionState === 'PENDING'
+            ? 'AI Vision…'
+            : (au.aiVisionState === 'TIMEOUT' ? 'AI Timeout' : 'Local Tape'));
       if (metEl) {
         metEl.innerHTML = `
           <div class="gval-audit-mcell"><div class="gval-audit-mk">Bull vs Bear</div><div class="gval-audit-mv tabular"><span class="txt-bull">${au.bullScore}</span> / <span class="txt-bear">${au.bearScore}</span></div></div>
@@ -14995,6 +15085,11 @@
       const suggestedRisk = autoReduced ? 0.5 : (state.execRiskPct || state.riskPct || 1.0);
       const tgCanPost = !state.demoMode && !!state.tgOnConfirm && isTelegramTransportConfigured();
 
+      if (gvalState && gvalState.timer) {
+        clearInterval(gvalState.timer);
+        gvalState.timer = null;
+      }
+      closeDetailSheet();
       gvalState = {
         sym,
         snapshot,
@@ -15014,7 +15109,6 @@
       openSheet('grimesConfirmSheet');
       startPreConfirmAudit(sym);
       renderGrimesConfirmSheet();
-      clearInterval(gvalState.timer);
       gvalState.timer = setInterval(() => {
         updateGvalLatchCountdown();
         tickPreConfirmAudit();
@@ -15282,7 +15376,7 @@
       const snap = gvalState.snapshot;
       if (!snap || isConfirmSubmitting) return;
       if (gvalState.audit && gvalState.audit.status !== 'PASS') {
-        showToast(gvalState.audit.status === 'AUDITING' ? `Wait for 30s Auditor (${gvalState.audit.remainingSec}s left)` : 'Trade blocked by Pre-Confirm Auditor', true);
+        showToast(gvalState.audit.status === 'AUDITING' ? `Wait for ${gvalState.audit.durationSec}s Auditor (${gvalState.audit.remainingSec}s left)` : 'Trade blocked by Pre-Confirm Auditor', true);
         return;
       }
       const plan = computeGvalPlan();

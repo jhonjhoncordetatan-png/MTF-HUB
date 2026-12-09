@@ -1,10 +1,14 @@
-# MTF Hub v6.3.4 — Minimal 1-Tap Scan Redesign + Fast Human-Desk Parity
+# MTF Hub v6.3.6 — Verified Dedicated Auditor Hotfix Release
 
-Full GitHub-ready release redesigned for instant readability, buttery mobile scrolling, and 1-tap progressive disclosure into the Coin Show & Pre-Confirm Auditor.
+Full GitHub-ready release resolving all 5 Dedicated Auditor bugs (plus a timer cleanup fix) so the Pre-Confirm Auditor, Live Mini-Chart, PSE Stock Audits, and Visual AI Gate run smoothly on both mobile and desktop.
 
-## What's New in v6.3.4
-1. **Minimal "1-Click to Coin Show" Scan Cards (`index.html`):** Replaced cramped 6-pill bottom rows and clipped subtitles with crisp 15.5px typography, a single high-contrast status badge (`A+ LONG`, `STALK L`, `WAIT`), legible `10px` MTF bars, **maximum 1 live cue pill** (`Demand Absorb`, `⚡ Flip`, `Δ 62% Buy`, or `4/4 Struct`), and a clean `›` tap chevron. Deep metrics (ADX, R², Basis, Funding, Full Chart) open cleanly with 1 tap.
-2. **Smooth 60–120Hz Mobile Rendering (`index.html`):** Added CSS `content-visibility: auto` + `contain-intrinsic-size` on scan cards and streamlined tap transitions.
-3. **Decluttered Top Header, Desk Bar & Filter Strip (`index.html`):** Simplified the Desk Agent panel into a readable 2-line high-contrast callout + clickable `24/7` cloud status pill, enlarged thumb-friendly filter pills (`Ready A+`, `Stalk`, `All`, `Crypto`, `US`, `PSE`), hid the cramped FX badge on narrow phones, and added a zero-dead-end empty state with 1-tap Top Contender chips.
-4. **Background-Warmed Pre-Confirm Auditor + `15s` / `30s` Speed Toggle (`index.html`):** Opening a coin chart silently starts collecting live tape ticks (`preAuditWarmMap`) and credits that inspection time when you tap Confirm (always preserving at least a 5-second final lock).
-5. **Unified Frontend ↔ 24/7 Sentinel Parity (`index.html` + `sentinel.mjs` + `cloudflare-worker-v6.3.4.js`):** Matched Bull-vs-Bear dominance (`+10 / >= 38`), HTF-only S/R runway (`4H`/`1D`), and `0.85x` pullback RVOL across both engines, and sped up default Cloudflare Edge Sentinel dispatch to **10 minutes** (configurable to `5` minutes via `SENTINEL_DISPATCH_MIN`).
+## 5 Auditor Bugs Fixed in v6.3.6
+1. **Fixed `startPrice` Runtime Crash (`index.html`):** Fixed `ReferenceError: startPrice is not defined` inside `startPreConfirmAudit()`, which previously halted the Auditor before the countdown timer, progress bar, or mini-chart could start. Also clears any prior `gvalState.timer` before opening a new audit.
+2. **PSE & Multi-Market Timeframe Fallback (`index.html`):** Added `resolveAuditTfSeries()` so both `drawGvalMiniChart()` and `computeIndependentBullBearAudit()` cleanly fall back across `15m -> 1h -> 4h -> 1d` (minimum 6 closed bars), enabling full Bull-vs-Bear scoring and live mini-charts on PSE stocks (`1h`/`1d` data).
+3. **AI Vision 9s Timeout, Status Lifecycle & Fenced JSON Parser (`index.html` + `sentinel.mjs`):** Added `AbortController` 9-second timeout, explicit `aiVisionState` (`PENDING -> DONE / TIMEOUT / Local Tape`), Markdown code-fence stripping via `parseAuditorJsonSafe()`, and removed unused custom `temperature` for `gemini-3.5-flash-lite`.
+4. **Clean Sheet & Canvas Rendering (`index.html`):** Closes `#detailSheet` before opening `#grimesConfirmSheet` (eliminating double-backdrop stacking and iOS scroll lock) and paints the mini-chart via `requestAnimationFrame` at exact layout width before taking the Visual AI PNG snapshot.
+5. **Clear Override & Abort Diagnostics (`index.html`):** Prints exact candle/volume/spread abort reasons instead of generic errors, and refreshes the **Auditor's Separate Idea** card cleanly to `Switched & Verified` (with auto Limit/0.5% risk rules) after tapping **Switch to STRONG LONG/SHORT**.
+
+## Compatibility
+- 100% compatible with **`cloudflare-worker-v6.3.4.js`** (no Cloudflare Worker redeploy required).
+- Preserves browser storage key `mtf_hub_state_v6` so existing Demo/Real positions and settings stay intact.

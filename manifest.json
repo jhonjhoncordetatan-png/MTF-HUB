@@ -1,8 +1,8 @@
 {
-  "name": "MTF Hub v6.3.5 \u2014 Audit-First 1-Tap Grimes Desk",
+  "name": "MTF Hub v6.3.6 \u2014 Verified Audit-First 1-Tap Grimes Desk",
   "short_name": "MTF Hub",
-  "version": "6.3.5",
-  "description": "MTF Hub v6.3.5 \u2014 Mandatory Dedicated Pre-Trade Auditor on every entry with independent second-opinion trade idea, minimal 1-tap Coin Show scan cards, and 24/7 Sentinel.",
+  "version": "6.3.6",
+  "description": "MTF Hub v6.3.6 \u2014 All 5 Dedicated Auditor bugs fixed (startPrice crash, PSE TF fallback, AI Vision timeout & fenced JSON parser, clean sheet/canvas layout, clear override/abort feedback).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
