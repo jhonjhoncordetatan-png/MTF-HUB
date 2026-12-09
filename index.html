@@ -5462,6 +5462,63 @@
       cursor: pointer;
     }
     .empty-stalk-chip:active { transform: scale(0.96); }
+
+    /* ===== v6.3.5 Mandatory Dedicated Audit Button & Independent Trade Idea Card ===== */
+    .det-audit-cta {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .gval-audit-idea {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-card-elev);
+      border: 0.5px solid var(--glass-border);
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+    .gval-audit-idea-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .gval-audit-idea strong {
+      color: var(--text-primary);
+    }
+    .gval-idea-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .gval-idea-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--hairline);
+      color: var(--text-primary);
+    }
+    .gval-idea-tag.bull { color: var(--bull); border-color: rgba(16, 185, 129, 0.35); background: var(--bull-soft); }
+    .gval-idea-tag.bear { color: var(--bear); border-color: rgba(244, 63, 94, 0.35); background: var(--bear-soft); }
+    .gval-idea-tag.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.4); background: var(--amber-soft); }
   </style>
 </head>
 <body>
@@ -5471,7 +5528,7 @@
       <img src="./icon-192.png" alt="MTF Hub" style="width:54px;height:54px;border-radius:14px;display:block" onerror="this.style.display='none'" />
     </div>
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.4</span></div>
+      <div class="mtf-splash-title">MTF Hub <span style="color:var(--gold,#EAB308)">v6.3.5</span></div>
       <div class="mtf-splash-pill">Grimes Lens · 4H → 1H → 15M · 24/7 Sentinel</div>
     </div>
     <div id="mtfSplashStatus" class="mtf-splash-status">Hydrating workspace & live WS…</div>
@@ -5501,7 +5558,7 @@
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.4</div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">MTF Hub v6.3.5</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px" id="authSubtitle">Sign in to your Grimes Trading Workspace</div>
         </div>
         <span class="gq-pill info">24/7 Desk</span>
@@ -6296,10 +6353,11 @@
         <div class="ios-group-label">Execution Levels & Inline Position Size</div>
         <div class="kpi-grid cols-4" id="detSizingGrid"></div>
 
-        <!-- Action Buttons (Adapts to Demo Practice vs Real Portfolio) -->
+        <!-- v6.3.5 Mandatory Dedicated Pre-Trade Audit CTA + Direction Audit Triggers -->
+        <button type="button" class="btn btn-accent det-audit-cta" id="detBtnRunAudit" onclick="runDedicatedAuditFromDetail()">🔍 Run Dedicated Pre-Trade Audit</button>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
-          <button class="btn btn-bull" id="detBtnLong" onclick="handleTradeAction('LONG')">Paper Long</button>
-          <button class="btn btn-bear" id="detBtnShort" onclick="handleTradeAction('SHORT')">Paper Short</button>
+          <button class="btn btn-bull" id="detBtnLong" onclick="handleTradeAction('LONG')">Audit Long</button>
+          <button class="btn btn-bear" id="detBtnShort" onclick="handleTradeAction('SHORT')">Audit Short</button>
           <button class="btn" onclick="trackSetupForward()">Track Report</button>
         </div>
 
@@ -7075,6 +7133,7 @@
           </div>
           <div class="gval-audit-metrics" id="gvalAuditMetrics"></div>
           <div id="gvalAuditNote" class="gval-audit-note">Observing live tape hold, real Taker Delta, and closed-candle Bull vs Bear structure…</div>
+          <div id="gvalAuditIdeaBox" class="gval-audit-idea" style="display:none"></div>
           <div id="gvalAuditOverrideWrap" class="gval-audit-actions" style="display:none"></div>
         </div>
 
@@ -10540,8 +10599,14 @@
       document.getElementById('detSubInfo').textContent = `${d.name} · ${srcName}${wsLiveConnected && !state.demoMode && d.mkt === 'crypto' ? ' · Live WS' : ''}`;
       document.getElementById('detLivePriceBadge').textContent = curSign + fmtPrice(d.price);
       const isReal = state.accountMode === 'real';
-      document.getElementById('detBtnLong').textContent = isReal ? 'Real Long' : 'Paper Long';
-      document.getElementById('detBtnShort').textContent = isReal ? 'Real Short' : 'Paper Short';
+      document.getElementById('detBtnLong').textContent = isReal ? 'Audit Real L' : 'Audit Paper L';
+      document.getElementById('detBtnShort').textContent = isReal ? 'Audit Real S' : 'Audit Paper S';
+      const detAuditBtn = document.getElementById('detBtnRunAudit');
+      if (detAuditBtn) {
+        detAuditBtn.textContent = d.bias && d.bias !== 'NEUTRAL'
+          ? `🔍 Run Dedicated Audit (Verify ${d.grade} ${d.bias})`
+          : `🔍 Run Dedicated Audit (Check Real Direction)`;
+      }
 
       const rsiZone = d.rsi15 > 70 ? 'Overbought' : (d.rsi15 < 30 ? 'Oversold' : (d.rsi15 >= 50 ? 'Bullish Speed' : 'Bearish Speed'));
       const volStatus = d.rvol >= 1.25 ? 'High Participation' : (d.rvol >= 0.9 ? 'Normal Flow' : 'Thin Volume');
@@ -11774,7 +11839,23 @@
     }
 
     function handleTradeAction(dir) {
-      openUnifiedExecutionTicket(dir);
+      const sym = activeDetailSym;
+      if (!sym || !marketData[sym]) {
+        showToast('Waiting for live market data', true);
+        return;
+      }
+      openGrimesConfirmSheet(sym, dir);
+    }
+
+    function runDedicatedAuditFromDetail() {
+      const sym = activeDetailSym;
+      if (!sym || !marketData[sym]) {
+        showToast('Waiting for live market data', true);
+        return;
+      }
+      const d = marketData[sym];
+      const dirArg = (d.bias === 'LONG' || d.bias === 'SHORT') ? d.bias : null;
+      openGrimesConfirmSheet(sym, dirArg);
     }
 
     function openUnifiedExecutionTicket(dir, symOverride = null) {
@@ -14406,13 +14487,44 @@
         const basisBlocked = basisPct !== null && ((isL && basisPct > 0.25) || (!isL && basisPct < -0.25));
         if (basisBlocked) score -= 18;
 
+        const distEmaAtr = +(Math.abs(price - kelt.mid) / atr14).toFixed(2);
+        const preferLimit = distEmaAtr > 0.85;
+        const limitPrice = kelt.mid;
+        const htfWall = isL ? sr.nearestHtfSupply : sr.nearestHtfDemand;
+        const wallDistR = htfWall
+          ? +((isL ? (htfWall.low - price) : (price - htfWall.high)) / Math.max(slDist, 1e-8)).toFixed(2)
+          : null;
+        const wallLabel = htfWall ? `${htfWall.topTf.toUpperCase()} ${isL ? 'Supply' : 'Demand'}` : 'Open Runway';
+        const basisCaution = basisPct !== null && ((isL && basisPct > 0.15) || (!isL && basisPct < -0.15));
+        const recSizePct = (basisCaution || preferLimit || score < 68) ? 0.5 : 1.0;
+
         const safeEntry = !wallBlocked && !cvdTrap && !basisBlocked && !pInfo.heavyCounter && (cAligned || (isL && pInfo.bullAbsorb) || (!isL && pInfo.bearAbsorb));
-        return { side, score: Math.max(0, Math.min(100, score)), safeEntry, wallBlocked, cvdTrap, basisBlocked, sl, tp1, tp2, slDist, reasons, pInfo };
+        return {
+          side,
+          score: Math.max(0, Math.min(100, score)),
+          safeEntry,
+          wallBlocked,
+          cvdTrap,
+          basisBlocked,
+          basisCaution,
+          sl,
+          tp1,
+          tp2,
+          slDist,
+          distEmaAtr,
+          preferLimit,
+          limitPrice,
+          wallDistR,
+          wallLabel,
+          recSizePct,
+          reasons,
+          pInfo
+        };
       };
 
       const longAudit = evalSide('LONG');
       const shortAudit = evalSide('SHORT');
-      return { longAudit, shortAudit, atr14, qBar, qClv, trigTf };
+      return { longAudit, shortAudit, atr14, ema20: kelt.mid, qBar, qClv, trigTf };
     }
 
     async function callCloudflareVisualAudit(snap, auditCtx) {
@@ -14498,6 +14610,7 @@
         bearScore: baseAudit ? baseAudit.shortAudit.score : 50,
         dictatedDir: gvalState.snapshot.bias,
         overridePlan: null,
+        separateIdea: null,
         aiVisionVerdict: null,
         reason: warmElapsed >= 3
           ? `Pre-warmed ${warmElapsed}s while viewing chart — finalizing ${remSec}s live tape & Bull/Bear audit…`
@@ -14588,10 +14701,47 @@
       const ownStrong = ownSide ? (ownSide.score >= 58 && ownSide.safeEntry && ownSide.score >= oppSide.score + 6) : !tapeSnappedBack;
       const oppDominates = oppSide && ownSide && (oppSide.score >= 62 && oppSide.safeEntry && oppSide.score >= ownSide.score + 12);
 
+      // v6.3.5 Build Independent "Separate Trade Idea" (evaluates real entry quality independently from scan label)
+      const cs = snap.curSign || '$';
+      const buildIdea = (targetSide, verdictKind) => {
+        if (!targetSide) return null;
+        const entryPlan = targetSide.preferLimit
+          ? `Limit near 20 EMA (${cs}${fmtPrice(targetSide.limitPrice)}) — stretched ${targetSide.distEmaAtr}× ATR`
+          : `Market Entry OK (${targetSide.distEmaAtr}× ATR from 20 EMA)`;
+        const runwayTxt = targetSide.wallDistR !== null
+          ? `${targetSide.wallDistR.toFixed(1)}R to ${targetSide.wallLabel}`
+          : 'Open HTF Runway';
+        const drivers = targetSide.reasons.length ? targetSide.reasons.slice(0, 3).join(' + ') : 'Mixed structure';
+        let headline = '';
+        if (verdictKind === 'PASS') {
+          headline = `Labeled ${targetSide.side} is confirmed by independent closed structure (${drivers}).`;
+        } else if (verdictKind === 'OVERRIDE') {
+          headline = `Scan labeled ${scannedDir}, but real structure favors ${targetSide.side} (${drivers}).`;
+        } else {
+          const betterSide = (oppSide && ownSide && oppSide.score > ownSide.score) ? oppSide : ownSide;
+          headline = betterSide
+            ? `Do NOT force ${scannedDir} here. Better plan: stay flat and stalk ${betterSide.side} near 20 EMA (${cs}${fmtPrice(betterSide.limitPrice)}) after a clean candle close.`
+            : `Structure is conflicted — staying in cash protects capital until a clean break forms.`;
+        }
+        return {
+          verdictKind,
+          side: targetSide.side,
+          headline,
+          entryPlan,
+          preferLimit: targetSide.preferLimit,
+          limitPrice: targetSide.limitPrice,
+          slPrice: targetSide.sl,
+          runwayTxt,
+          wallBlocked: targetSide.wallBlocked,
+          recSizePct: targetSide.recSizePct
+        };
+      };
+
       // Combine deterministic 30s tape + Bull/Bear structure + optional Gemini Visual Audit
       if (aiV && aiV.verdict === 'ABORT') {
         au.status = 'ABORT';
         au.dictatedDir = 'NONE';
+        au.separateIdea = buildIdea(ownSide, 'ABORT');
         au.reason = `Visual AI Auditor ABORTED ${scannedDir}: ${aiV.reason}`;
       } else if (
         (oppDominates && (tapeSnappedBack || !ownStrong)) ||
@@ -14600,26 +14750,31 @@
         au.status = 'OVERRIDE';
         au.dictatedDir = oppDir;
         au.overridePlan = oppSide;
+        au.separateIdea = buildIdea(oppSide, 'OVERRIDE');
         const aiNote = aiV ? ` · Visual AI: ${aiV.reason}` : '';
         au.reason = `Scan said ${scannedDir} (${ownSide ? ownSide.score : 0}), but Auditor dictates STRONG ${oppDir} (${oppSide.score}: ${oppSide.reasons.slice(0, 3).join(', ')})${aiNote}.`;
         playActionSound('bell');
       } else if (tapeSnappedBack || !ownStrong) {
         au.status = 'ABORT';
         au.dictatedDir = 'NONE';
+        au.separateIdea = buildIdea(ownSide, 'ABORT');
         const failParts = [];
-        if (tapeSnappedBack) failParts.push(`30s tape snapped back (${tapeOpposingPct}% opposing ticks)`);
-        if (ownSide && ownSide.wallBlocked) failParts.push('opposing S/R wall too close');
+        if (tapeSnappedBack) failParts.push(`live tape snapped back (${tapeOpposingPct}% opposing ticks)`);
+        if (ownSide && ownSide.wallBlocked) failParts.push('opposing HTF S/R wall too close');
         if (ownSide && ownSide.cvdTrap) failParts.push('CVD order-flow divergence trap');
         if (ownSide && ownSide.basisBlocked) failParts.push('overheated perp basis');
         if (ownSide && ownSide.score < 58) failParts.push(`weak closed structure (${ownSide.score}/100 vs ${oppSide ? oppSide.score : 0})`);
         if (!failParts.length) failParts.push('formation did not hold closed-candle audit');
-        au.reason = `STAND DOWN — ${scannedDir} failed 30s audit: ${failParts.join(' · ')}.`;
+        au.reason = `STAND DOWN — ${scannedDir} failed audit: ${failParts.join(' · ')}.`;
         playActionSound('stop');
       } else {
         au.status = 'PASS';
         au.dictatedDir = scannedDir;
+        au.separateIdea = buildIdea(ownSide, 'PASS');
+        if (ownSide && ownSide.preferLimit) gvalState.orderType = 'LIMIT';
+        if (ownSide && ownSide.recSizePct === 0.5 && gvalState.riskPct > 0.5) gvalState.riskPct = 0.5;
         const aiNote = (aiV && aiV.verdict === 'PASS') ? ` · Visual AI: ${aiV.reason}` : '';
-        au.reason = `VERIFIED STRONG ${scannedDir} (${ownSide ? ownSide.score : 75} vs ${oppSide ? oppSide.score : 30}) · 30s tape held cleanly${aiNote}.`;
+        au.reason = `VERIFIED STRONG ${scannedDir} (${ownSide ? ownSide.score : 75} vs ${oppSide ? oppSide.score : 30}) · live tape held cleanly${aiNote}.`;
         playActionSound('confirm');
       }
 
@@ -14683,6 +14838,31 @@
         `;
       }
       if (noteEl) noteEl.textContent = au.reason;
+
+      const ideaEl = document.getElementById('gvalAuditIdeaBox');
+      if (ideaEl) {
+        if (au.separateIdea && au.status !== 'AUDITING') {
+          const id = au.separateIdea;
+          const cs = snap.curSign || '$';
+          const badgeLbl = id.verdictKind === 'PASS' ? 'Entry Verified' : (id.verdictKind === 'OVERRIDE' ? 'Opposite Thesis' : 'Capital Protection');
+          ideaEl.style.display = 'block';
+          ideaEl.innerHTML = `
+            <div class="gval-audit-idea-hdr">
+              <span>✦ Auditor's Separate Idea</span>
+              <span>${badgeLbl}</span>
+            </div>
+            <div><strong>${id.headline}</strong></div>
+            <div class="gval-idea-tags tabular">
+              <span class="gval-idea-tag ${id.preferLimit ? 'warn' : 'bull'}">${id.entryPlan}</span>
+              <span class="gval-idea-tag ${id.wallBlocked ? 'bear' : ''}">Runway: ${id.runwayTxt}</span>
+              <span class="gval-idea-tag">Invalidation: ${cs}${fmtPrice(id.slPrice)}</span>
+              <span class="gval-idea-tag">Size: ${id.recSizePct}%</span>
+            </div>`;
+        } else {
+          ideaEl.style.display = 'none';
+          ideaEl.innerHTML = '';
+        }
+      }
 
       if (ovWrap) {
         if (au.status === 'OVERRIDE' && au.overridePlan) {
