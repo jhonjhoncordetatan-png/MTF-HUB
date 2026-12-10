@@ -1,7 +1,7 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1796817284123,
-  "updatedIso": "2026-12-09T11:54:44.123Z",
+  "updatedAt": 1796871152962,
+  "updatedIso": "2026-12-10T02:52:32.962Z",
   "btcBias": {
     "b4": "BULL",
     "b1": "BULL"
@@ -30,42 +30,17 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1796817284123,
+      "lastScanAt": 1796871152962,
       "aplusCount": 0,
-      "gradeACount": 4,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "ETH",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 3
-        },
-        {
-          "sym": "XRP",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 6
-        },
-        {
-          "sym": "BNB",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 9
-        },
-        {
-          "sym": "AVAX",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 4
-        }
-      ]
+      "gradeA": []
     },
     "midday": {
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1796817284123,
+      "lastScanAt": 1796871152962,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -75,7 +50,7 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1796817284123,
+      "lastScanAt": 1796871152962,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
