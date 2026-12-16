@@ -1,13 +1,13 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1797321716989,
-  "updatedIso": "2026-12-15T08:01:56.989Z",
+  "updatedAt": 1797392492219,
+  "updatedIso": "2026-12-16T03:41:32.219Z",
   "btcBias": {
     "b4": "BEAR",
     "b1": "BEAR"
   },
   "marketContext": {
-    "fearGreed": 5,
+    "fearGreed": 6,
     "fearGreedLabel": "Extreme Fear",
     "circuitBreakerUntil": 0,
     "openDirectionCounts": {
@@ -30,7 +30,7 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1797321716989,
+      "lastScanAt": 1797392492219,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -40,7 +40,7 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1797321716989,
+      "lastScanAt": 1797392492219,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -50,7 +50,7 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1797321716989,
+      "lastScanAt": 1797392492219,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
