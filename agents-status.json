@@ -1,7 +1,7 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1797678315078,
-  "updatedIso": "2026-12-19T11:05:15.078Z",
+  "updatedAt": 1797695807137,
+  "updatedIso": "2026-12-19T15:56:47.137Z",
   "btcBias": {
     "b4": "BULL",
     "b1": "BULL"
@@ -30,51 +30,32 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1797678315078,
+      "lastScanAt": 1797695807137,
       "aplusCount": 0,
-      "gradeACount": 4,
+      "gradeACount": 0,
+      "aplus": [],
+      "gradeA": []
+    },
+    "midday": {
+      "key": "midday",
+      "label": "MID-DAY (4H → 1H → 30m)",
+      "shortLens": "4H → 1H → 30M",
+      "lastScanAt": 1797695807137,
+      "aplusCount": 0,
+      "gradeACount": 2,
       "aplus": [],
       "gradeA": [
         {
           "sym": "ETH",
           "bias": "LONG",
           "tpl": "PULLBACK",
-          "rsRank": 2
-        },
-        {
-          "sym": "XRP",
-          "bias": "LONG",
-          "tpl": "PULLBACK",
-          "rsRank": 8
-        },
-        {
-          "sym": "LINK",
-          "bias": "LONG",
-          "tpl": "GRADE A",
           "rsRank": 4
         },
         {
-          "sym": "SUI",
+          "sym": "AVAX",
           "bias": "LONG",
           "tpl": "PULLBACK",
-          "rsRank": 1
-        }
-      ]
-    },
-    "midday": {
-      "key": "midday",
-      "label": "MID-DAY (4H → 1H → 30m)",
-      "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1797678315078,
-      "aplusCount": 0,
-      "gradeACount": 1,
-      "aplus": [],
-      "gradeA": [
-        {
-          "sym": "SUI",
-          "bias": "LONG",
-          "tpl": "PULLBACK",
-          "rsRank": 1
+          "rsRank": 6
         }
       ]
     },
@@ -82,7 +63,7 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1797678315078,
+      "lastScanAt": 1797695807137,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
