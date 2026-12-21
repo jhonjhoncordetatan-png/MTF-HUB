@@ -1,9 +1,9 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1797834483425,
-  "updatedIso": "2026-12-21T06:28:03.425Z",
+  "updatedAt": 1797869036580,
+  "updatedIso": "2026-12-21T16:03:56.580Z",
   "btcBias": {
-    "b4": "BULL",
+    "b4": "BEAR",
     "b1": "BEAR"
   },
   "marketContext": {
@@ -30,22 +30,16 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1797834483425,
+      "lastScanAt": 1797869036580,
       "aplusCount": 0,
-      "gradeACount": 2,
+      "gradeACount": 1,
       "aplus": [],
       "gradeA": [
         {
-          "sym": "SOL",
-          "bias": "LONG",
+          "sym": "BTC",
+          "bias": "SHORT",
           "tpl": "GRADE A",
-          "rsRank": 5
-        },
-        {
-          "sym": "LINK",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 1
+          "rsRank": 9
         }
       ]
     },
@@ -53,21 +47,35 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1797834483425,
+      "lastScanAt": 1797869036580,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 1,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "SOL",
+          "bias": "SHORT",
+          "tpl": "GRADE A",
+          "rsRank": 7
+        }
+      ]
     },
     "swing": {
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1797834483425,
+      "lastScanAt": 1797869036580,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 1,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "BTC",
+          "bias": "SHORT",
+          "tpl": "GRADE A",
+          "rsRank": 9
+        }
+      ]
     }
   }
 }
