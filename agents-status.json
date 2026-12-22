@@ -1,13 +1,13 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1797894344468,
-  "updatedIso": "2026-12-21T23:05:44.468Z",
+  "updatedAt": 1797911874823,
+  "updatedIso": "2026-12-22T03:57:54.823Z",
   "btcBias": {
     "b4": "BEAR",
     "b1": "BEAR"
   },
   "marketContext": {
-    "fearGreed": 14,
+    "fearGreed": 12,
     "fearGreedLabel": "Extreme Fear",
     "circuitBreakerUntil": 0,
     "openDirectionCounts": {
@@ -30,58 +30,31 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1797894344468,
+      "lastScanAt": 1797911874823,
       "aplusCount": 0,
-      "gradeACount": 1,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "BTC",
-          "bias": "SHORT",
-          "tpl": "GRADE A",
-          "rsRank": 10
-        }
-      ]
+      "gradeA": []
     },
     "midday": {
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1797894344468,
+      "lastScanAt": 1797911874823,
       "aplusCount": 0,
-      "gradeACount": 2,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "BTC",
-          "bias": "SHORT",
-          "tpl": "GRADE A",
-          "rsRank": 10
-        },
-        {
-          "sym": "SOL",
-          "bias": "SHORT",
-          "tpl": "GRADE A",
-          "rsRank": 4
-        }
-      ]
+      "gradeA": []
     },
     "swing": {
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1797894344468,
+      "lastScanAt": 1797911874823,
       "aplusCount": 0,
-      "gradeACount": 1,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "BTC",
-          "bias": "SHORT",
-          "tpl": "GRADE A",
-          "rsRank": 10
-        }
-      ]
+      "gradeA": []
     }
   }
 }
