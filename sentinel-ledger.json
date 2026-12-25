@@ -1,7 +1,7 @@
 {
-  "version": "6.3.2",
-  "updatedAt": 0,
-  "updatedIso": "",
+  "version": "6.3.6",
+  "updatedAt": 1798235717883,
+  "updatedIso": "2026-12-25T21:55:17.883Z",
   "stats": {
     "sampleSize": 0,
     "winRate": null,
@@ -9,5 +9,37 @@
     "netFeesIncluded": true,
     "byTemplate": {}
   },
-  "entries": []
+  "entries": [
+    {
+      "id": "sl_1798235717883_DOGE_intraday",
+      "sym": "DOGE",
+      "dir": "LONG",
+      "lens": "intraday",
+      "trigTf": "15m",
+      "template": "THE ANTI (TREND SHIFT)",
+      "templateShort": "THE ANTI",
+      "templateCode": "THE_ANTI",
+      "volRegime": "NORMAL",
+      "rsRank": 6,
+      "rvol": 1.49,
+      "fundingRate": null,
+      "basisPct": null,
+      "absorptionType": null,
+      "entry": 0.05004,
+      "sl": 0.049605,
+      "tp1": 0.050584,
+      "tp2": 0.051128,
+      "tp1Hit": false,
+      "beLocked": false,
+      "mfeR": 0,
+      "maeR": 0,
+      "rResult": null,
+      "status": "OPEN",
+      "openedAt": 1798235717883,
+      "timeStopAt": 1798242917883,
+      "tgMsgId": 130,
+      "tgClosedNotified": false,
+      "closedAt": null
+    }
+  ]
 }
