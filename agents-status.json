@@ -1,10 +1,10 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1798298570339,
-  "updatedIso": "2026-12-26T15:22:50.339Z",
+  "updatedAt": 1798313928257,
+  "updatedIso": "2026-12-26T19:38:48.257Z",
   "btcBias": {
     "b4": "BULL",
-    "b1": "BEAR"
+    "b1": "BULL"
   },
   "marketContext": {
     "fearGreed": 15,
@@ -30,7 +30,7 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1798298570339,
+      "lastScanAt": 1798313928257,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
@@ -40,24 +40,17 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1798298570339,
+      "lastScanAt": 1798313928257,
       "aplusCount": 0,
-      "gradeACount": 1,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "AVAX",
-          "bias": "SHORT",
-          "tpl": "GRADE A",
-          "rsRank": 10
-        }
-      ]
+      "gradeA": []
     },
     "swing": {
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1798298570339,
+      "lastScanAt": 1798313928257,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
