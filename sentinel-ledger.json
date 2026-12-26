@@ -1,7 +1,7 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1798235717883,
-  "updatedIso": "2026-12-25T21:55:17.883Z",
+  "updatedAt": 1798251134229,
+  "updatedIso": "2026-12-26T02:12:14.229Z",
   "stats": {
     "sampleSize": 0,
     "winRate": null,
@@ -29,10 +29,10 @@
       "sl": 0.049605,
       "tp1": 0.050584,
       "tp2": 0.051128,
-      "tp1Hit": false,
+      "tp1Hit": true,
       "beLocked": false,
-      "mfeR": 0,
-      "maeR": 0,
+      "mfeR": 1.36,
+      "maeR": 0.16,
       "rResult": null,
       "status": "OPEN",
       "openedAt": 1798235717883,
