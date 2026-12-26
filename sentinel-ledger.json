@@ -1,13 +1,19 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1798251134229,
-  "updatedIso": "2026-12-26T02:12:14.229Z",
+  "updatedAt": 1798274786472,
+  "updatedIso": "2026-12-26T08:46:26.472Z",
   "stats": {
-    "sampleSize": 0,
-    "winRate": null,
-    "expectancyR": 0,
+    "sampleSize": 1,
+    "winRate": 100,
+    "expectancyR": 0.1,
     "netFeesIncluded": true,
-    "byTemplate": {}
+    "byTemplate": {
+      "THE_ANTI": {
+        "n": 1,
+        "winRate": 100,
+        "expectancyR": 0.1
+      }
+    }
   },
   "entries": [
     {
@@ -32,14 +38,14 @@
       "tp1Hit": true,
       "beLocked": false,
       "mfeR": 1.36,
-      "maeR": 0.16,
-      "rResult": null,
-      "status": "OPEN",
+      "maeR": 0.9,
+      "rResult": 0.1,
+      "status": "TP1_SHIELD",
       "openedAt": 1798235717883,
       "timeStopAt": 1798242917883,
       "tgMsgId": 130,
-      "tgClosedNotified": false,
-      "closedAt": null
+      "tgClosedNotified": true,
+      "closedAt": 1798254000000
     }
   ]
 }

@@ -1,17 +1,17 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1798251134229,
-  "updatedIso": "2026-12-26T02:12:14.229Z",
+  "updatedAt": 1798274786472,
+  "updatedIso": "2026-12-26T08:46:26.472Z",
   "btcBias": {
     "b4": "BULL",
-    "b1": "BULL"
+    "b1": "BEAR"
   },
   "marketContext": {
     "fearGreed": 15,
     "fearGreedLabel": "Extreme Fear",
     "circuitBreakerUntil": 0,
     "openDirectionCounts": {
-      "LONG": 1,
+      "LONG": 0,
       "SHORT": 0
     }
   },
@@ -30,16 +30,22 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1798251134229,
+      "lastScanAt": 1798274786472,
       "aplusCount": 0,
-      "gradeACount": 1,
+      "gradeACount": 2,
       "aplus": [],
       "gradeA": [
         {
-          "sym": "ETH",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 3
+          "sym": "BTC",
+          "bias": "SHORT",
+          "tpl": "PULLBACK",
+          "rsRank": 1
+        },
+        {
+          "sym": "AVAX",
+          "bias": "SHORT",
+          "tpl": "PULLBACK",
+          "rsRank": 10
         }
       ]
     },
@@ -47,16 +53,16 @@
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1798251134229,
+      "lastScanAt": 1798274786472,
       "aplusCount": 0,
       "gradeACount": 1,
       "aplus": [],
       "gradeA": [
         {
-          "sym": "BTC",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 1
+          "sym": "ETH",
+          "bias": "SHORT",
+          "tpl": "PULLBACK",
+          "rsRank": 3
         }
       ]
     },
@@ -64,7 +70,7 @@
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1798251134229,
+      "lastScanAt": 1798274786472,
       "aplusCount": 0,
       "gradeACount": 0,
       "aplus": [],
