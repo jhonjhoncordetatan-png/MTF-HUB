@@ -1,7 +1,7 @@
 {
   "version": "6.3.6",
-  "updatedAt": 1798699530138,
-  "updatedIso": "2026-12-31T06:45:30.138Z",
+  "updatedAt": 1798729021001,
+  "updatedIso": "2026-12-31T14:57:01.001Z",
   "btcBias": {
     "b4": "BULL",
     "b1": "BULL"
@@ -30,50 +30,45 @@
       "key": "intraday",
       "label": "INTRADAY (4H → 1H → 15m)",
       "shortLens": "4H → 1H → 15M",
-      "lastScanAt": 1798699530138,
+      "lastScanAt": 1798729021001,
       "aplusCount": 0,
-      "gradeACount": 3,
+      "gradeACount": 0,
       "aplus": [],
-      "gradeA": [
-        {
-          "sym": "BTC",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 2
-        },
-        {
-          "sym": "ETH",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 1
-        },
-        {
-          "sym": "BNB",
-          "bias": "LONG",
-          "tpl": "GRADE A",
-          "rsRank": 3
-        }
-      ]
+      "gradeA": []
     },
     "midday": {
       "key": "midday",
       "label": "MID-DAY (4H → 1H → 30m)",
       "shortLens": "4H → 1H → 30M",
-      "lastScanAt": 1798699530138,
+      "lastScanAt": 1798729021001,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 1,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "ETH",
+          "bias": "LONG",
+          "tpl": "GRADE A",
+          "rsRank": 1
+        }
+      ]
     },
     "swing": {
       "key": "swing",
       "label": "SWING (1D → 4H → 1H)",
       "shortLens": "1D → 4H → 1H",
-      "lastScanAt": 1798699530138,
+      "lastScanAt": 1798729021001,
       "aplusCount": 0,
-      "gradeACount": 0,
+      "gradeACount": 1,
       "aplus": [],
-      "gradeA": []
+      "gradeA": [
+        {
+          "sym": "ETH",
+          "bias": "LONG",
+          "tpl": "PULLBACK",
+          "rsRank": 1
+        }
+      ]
     }
   }
 }
